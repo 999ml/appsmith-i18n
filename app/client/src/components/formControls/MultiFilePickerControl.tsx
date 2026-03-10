@@ -18,6 +18,7 @@ import { formatFileSize } from "./utils";
 import { getCurrentWorkspaceId } from "ee/selectors/selectedWorkspaceSelectors";
 import { getPlugin } from "ee/selectors/entitiesSelector";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
+import { createMessage, FILE_PICKER_SELECT_FILES } from "ee/constants/messages";
 
 const HiddenFileInput = styled.input`
   visibility: hidden;
@@ -75,7 +76,7 @@ export interface FileUploadResponse {
 
 function FilePicker(props: FilePickerProps) {
   const {
-    buttonLabel = "Select Files",
+    buttonLabel = createMessage(FILE_PICKER_SELECT_FILES),
     config: { params: uploadParams = {}, uploadToTrigger = false } = {},
   } = props;
   const [uploading, setUploading] = useState(false);

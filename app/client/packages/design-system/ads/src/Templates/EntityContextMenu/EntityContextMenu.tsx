@@ -1,5 +1,6 @@
 import React from "react";
 import { useToggle } from "usehooks-ts";
+import i18next from "i18next";
 
 import { Button } from "../../Button";
 import { Menu, MenuTrigger } from "../../Menu";
@@ -23,7 +24,9 @@ export const EntityContextMenu = (props: Props) => {
   const {
     children,
     dataTestId = DEFAULT_DATA_TEST_ID,
-    tooltipContent = DEFAULT_TOOLTIP_CONTENT,
+    tooltipContent = i18next.t("messages:ENTITY_CONTEXT_MENU_MORE_ACTIONS", {
+      defaultValue: DEFAULT_TOOLTIP_CONTENT,
+    }),
   } = props;
 
   const [isMenuOpen, toggleMenuOpen] = useToggle();

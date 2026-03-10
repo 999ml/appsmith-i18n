@@ -11,7 +11,11 @@ import {
   openCurlImportModal,
 } from "./store/curlImportActions";
 import CurlLogo from "assets/images/Curl-logo.svg";
-import { createMessage, IMPORT_BTN_LABEL } from "ee/constants/messages";
+import {
+  createMessage,
+  IMPORT_BTN_LABEL,
+  IMPORT_FROM_CURL,
+} from "ee/constants/messages";
 import {
   Button,
   Flex,
@@ -84,7 +88,9 @@ const ModalControls = (props: { children: ReactNode }) => {
             <CurlIconWrapper>
               <img alt="CURL" src={CurlLogo} />
             </CurlIconWrapper>
-            <CurlImportText className="text">Import from CURL</CurlImportText>
+            <CurlImportText className="text">
+              {createMessage(IMPORT_FROM_CURL)}
+            </CurlImportText>
           </Flex>
         </ModalHeader>
         <ModalBody>{props.children}</ModalBody>

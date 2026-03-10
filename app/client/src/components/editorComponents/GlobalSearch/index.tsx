@@ -25,8 +25,8 @@ import {
 } from "actions/globalSearchActions";
 import type { SearchCategory, SearchItem, SelectEvent } from "./utils";
 import {
-  filterCategories,
   getEntityId,
+  initCategory,
   getFilterCategoryList,
   getItemPage,
   getItemTitle,
@@ -162,7 +162,6 @@ const getSortedResults = (
   });
 };
 
-const filterCategoryList = getFilterCategoryList();
 const emptyObj = {};
 
 function GlobalSearch() {
@@ -192,11 +191,12 @@ function GlobalSearch() {
   const params = useParams<ExplorerURLParams>();
   const pageIdToBasePageIdMap = useSelector(getPageIdToBasePageIdMap);
   const basePageIdToPageIdMap = useSelector(getBasePageIdToPageIdMap);
+  const filterCategoryList = useMemo(() => getFilterCategoryList(), []);
 
   const toggleShow = () => {
     if (modalOpen) {
       setQuery("");
-      setCategory(filterCategories[SEARCH_CATEGORY_ID.INIT]);
+      setCategory(initCategory);
     }
 
     dispatch(toggleShowGlobalSearchModal());

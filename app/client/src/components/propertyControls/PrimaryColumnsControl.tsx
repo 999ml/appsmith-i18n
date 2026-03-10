@@ -24,6 +24,7 @@ import { getNextEntityName } from "utils/AppsmithUtils";
 import { DraggableListControl } from "pages/Editor/PropertyPane/DraggableListControl";
 import { DraggableListCard } from "components/propertyControls/DraggableListCard";
 import { Button } from "@appsmith/ads";
+import i18n from "i18next";
 
 interface ReduxStateProps {
   dynamicData: DataTree;
@@ -165,7 +166,9 @@ class PrimaryColumnsControl extends BaseControl<ControlProps, State> {
               DraggableListCard({
                 ...props,
                 isDelete: false,
-                placeholder: "Column title",
+                placeholder: i18n.t("widgets:table.column_title_placeholder", {
+                  defaultValue: "Column title",
+                }),
               })
             }
             toggleVisibility={this.toggleVisibility}
@@ -182,7 +185,9 @@ class PrimaryColumnsControl extends BaseControl<ControlProps, State> {
           size="md"
           startIcon="plus"
         >
-          Add new column
+          {i18n.t("widgets:table.add_new_column", {
+            defaultValue: "Add new column",
+          })}
         </Button>
       </div>
     );

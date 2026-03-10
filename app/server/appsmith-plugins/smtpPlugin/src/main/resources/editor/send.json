@@ -11,10 +11,12 @@
       "children": [
         {
           "label": "From email",
+          "labelKey": "SMTP_SEND_FROM_EMAIL_LABEL",
           "configProperty": "actionConfiguration.formData.send.from",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
           "placeholderText": "email@example.com",
+          "placeholderTextKey": "SMTP_SEND_EMAIL_PLACEHOLDER",
           "isRequired": true
         }
       ]
@@ -25,6 +27,7 @@
       "children": [
         {
           "label": "Set reply to email",
+          "labelKey": "SMTP_SEND_SET_REPLY_TO_EMAIL_LABEL",
           "configProperty": "actionConfiguration.formData.send.isReplyTo",
           "controlType": "SWITCH",
           "evaluationSubstitutionType": "TEMPLATE"
@@ -37,10 +40,12 @@
       "children": [
         {
           "label": "Reply to email",
+          "labelKey": "SMTP_SEND_REPLY_TO_EMAIL_LABEL",
           "configProperty": "actionConfiguration.formData.send.replyTo",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
           "placeholderText": "email@example.com",
+          "placeholderTextKey": "SMTP_SEND_EMAIL_PLACEHOLDER",
           "conditionals": {
             "show": "{{actionConfiguration.formData.send.isReplyTo === true}}"
           }

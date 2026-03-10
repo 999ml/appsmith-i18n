@@ -17,6 +17,10 @@ import CodeEditor from "components/editorComponents/LazyCodeEditor";
 import type { ListWidgetProps } from "widgets/ListWidgetV2/widget";
 import type { AdditionalDynamicDataTree } from "utils/autocomplete/customTreeTypeDefCreator";
 import { getBindingTemplate } from "widgets/ListWidgetV2/constants";
+import {
+  createMessage,
+  LIST_WIDGET_VALIDATION_ASSIST_PROMPT,
+} from "ee/constants/messages";
 
 const PromptMessage = styled.span`
   line-height: 17px;
@@ -77,7 +81,7 @@ export function InputText(props: {
         placeholder={placeholder}
         promptMessage={
           <PromptMessage>
-            Access the current listData using{" "}
+            {createMessage(LIST_WIDGET_VALIDATION_ASSIST_PROMPT)}
             <span className="code-wrapper">
               <CurlyBraces>{"{{"}</CurlyBraces>
               currentItem.id

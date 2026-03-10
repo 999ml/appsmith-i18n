@@ -11,6 +11,9 @@ import {
 import {
   REMOVE_CONFIRM_BEFORE_CALLING_HEADING,
   REMOVE_CONFIRM_BEFORE_CALLING_DESCRIPTION,
+  CANCEL,
+  REMOVE,
+  createMessage,
 } from "ee/constants/messages";
 
 interface RemoveConfirmationProps {
@@ -34,15 +37,17 @@ function RemoveConfirmationModal(props: RemoveConfirmationProps) {
         className={"t--remove-confirm-before-calling-confirmation-modal"}
         style={{ width: "600px" }}
       >
-        <ModalHeader>{REMOVE_CONFIRM_BEFORE_CALLING_HEADING()}</ModalHeader>
+        <ModalHeader>
+          {createMessage(REMOVE_CONFIRM_BEFORE_CALLING_HEADING)}
+        </ModalHeader>
         <ModalBody>
           <Text kind="body-m">
-            {REMOVE_CONFIRM_BEFORE_CALLING_DESCRIPTION()}
+            {createMessage(REMOVE_CONFIRM_BEFORE_CALLING_DESCRIPTION)}
           </Text>
         </ModalBody>
         <ModalFooter>
           <Button kind="secondary" onClick={onCancel} size="md">
-            Cancel
+            {createMessage(CANCEL)}
           </Button>
           <Button
             data-testid="t--confirm-before-calling-remove-button"
@@ -50,7 +55,7 @@ function RemoveConfirmationModal(props: RemoveConfirmationProps) {
             onClick={onConfirm}
             size="md"
           >
-            Remove
+            {createMessage(REMOVE)}
           </Button>
         </ModalFooter>
       </ModalContent>

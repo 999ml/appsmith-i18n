@@ -2,20 +2,24 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "ELASTICSEARCH_DS_SECTION_CONNECTION",
       "children": [
         {
           "sectionName": null,
           "children": [
             {
               "label": "Host URL",
+              "labelKey": "ELASTICSEARCH_DS_HOST_URL_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid URL, for example, https://example.com",
+              "validationMessageKey": "ELASTICSEARCH_DS_HOST_URL_VALIDATION_MESSAGE",
               "validationRegex": "^(http|https)://",
               "placeholderText": "myapp.abcde.elasticsearch.net"
             },
             {
               "label": "Port",
+              "labelKey": "ELASTICSEARCH_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "initialValue": ["9200"],
@@ -28,23 +32,29 @@
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "ELASTICSEARCH_DS_SECTION_AUTHENTICATION",
       "children": [
         {
           "label": "Username for Basic Auth",
+          "labelKey": "ELASTICSEARCH_DS_USERNAME_BASIC_AUTH_LABEL",
           "configProperty": "datasourceConfiguration.authentication.username",
           "controlType": "INPUT_TEXT",
-          "placeholderText": "Username"
+          "placeholderText": "Username",
+          "placeholderTextKey": "USERNAME"
         },
         {
           "label": "Password for Basic Auth",
+          "labelKey": "ELASTICSEARCH_DS_PASSWORD_BASIC_AUTH_LABEL",
           "configProperty": "datasourceConfiguration.authentication.password",
           "dataType": "PASSWORD",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Password",
+          "placeholderTextKey": "PASSWORD",
           "encrypted": true
         },
         {
           "label": "Authorization Header (if username, password are not set)",
+          "labelKey": "ELASTICSEARCH_DS_AUTHORIZATION_HEADER_LABEL",
           "configProperty": "datasourceConfiguration.headers[0]",
           "controlType": "FIXED_KEY_INPUT",
           "fixedKey": "Authorization",

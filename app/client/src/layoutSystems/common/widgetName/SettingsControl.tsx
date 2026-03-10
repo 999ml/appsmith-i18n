@@ -5,6 +5,12 @@ import { useSelector } from "react-redux";
 import { snipingModeSelector } from "selectors/editorSelectors";
 import styled from "styled-components";
 import { Icon, Text, Tooltip } from "@appsmith/ads";
+import {
+  BIND_TO,
+  BIND_TO_WIDGET,
+  createMessage,
+  EDIT_WIDGET,
+} from "ee/constants/messages";
 
 // I honestly can't think of a better name for this enum
 export enum Activities {
@@ -109,7 +115,9 @@ export function SettingsControl(props: SettingsControlProps) {
     <Tooltip
       content={
         <Text color="var(--ads-v2-color-white)">
-          {isSnipingMode ? `Bind to widget ${props.name}` : `Edit widget`}
+          {isSnipingMode
+            ? createMessage(BIND_TO_WIDGET, props.name)
+            : createMessage(EDIT_WIDGET)}
         </Text>
       }
       mouseEnterDelay={0}
@@ -132,7 +140,7 @@ export function SettingsControl(props: SettingsControlProps) {
           />
         )}
         <WidgetName className="t--widget-name">
-          {isSnipingMode ? `Bind to ${props.name}` : props.name}
+          {isSnipingMode ? createMessage(BIND_TO, props.name) : props.name}
         </WidgetName>
       </SettingsWrapper>
     </Tooltip>

@@ -6,6 +6,7 @@ import { useTable, useBlockLayout, useResizeColumns } from "react-table";
 import { scrollbarWidth } from "utils/helpers";
 import { getType, Types } from "utils/TypeHelpers";
 import ErrorBoundary from "components/editorComponents/ErrorBoundry";
+import { createMessage, DATASOURCE_NO_RECORDS_TO_SHOW } from "ee/constants/messages";
 
 // TODO(abhinav): The following two imports are from the table widget's component
 // We need to decouple the platform stuff from the widget stuff
@@ -353,7 +354,7 @@ function Table(props: TableProps) {
   if (rows.length === 0 || headerGroups.length === 0)
     return (
       <NoDataMessage data-testid="no-data-table-message">
-        No data records to show
+        {createMessage(DATASOURCE_NO_RECORDS_TO_SHOW)}
       </NoDataMessage>
     );
 

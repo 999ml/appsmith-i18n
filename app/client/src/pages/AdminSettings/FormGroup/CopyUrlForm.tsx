@@ -3,6 +3,11 @@ import styled from "styled-components";
 import copy from "copy-to-clipboard";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import { Icon, Input, Text, toast, Tooltip } from "@appsmith/ads";
+import {
+  ADMIN_SETTINGS_COPIED_TO_CLIPBOARD,
+  ADMIN_SETTINGS_COPIED_TO_CLIPBOARD_WITH_LABEL,
+  createMessage,
+} from "ee/constants/messages";
 
 export const BodyContainer = styled.div`
   width: 100%;
@@ -54,9 +59,15 @@ function CopyUrlForm(props: {
 
   const handleCopy = () => {
     copy(fieldValue);
-    toast.show(`${props.title} copied to clipboard`, {
-      kind: "success",
-    });
+    const titleText = typeof props.title === "string" ? props.title : undefined;
+    toast.show(
+      titleText
+        ? createMessage(ADMIN_SETTINGS_COPIED_TO_CLIPBOARD_WITH_LABEL, titleText)
+        : createMessage(ADMIN_SETTINGS_COPIED_TO_CLIPBOARD),
+      {
+        kind: "success",
+      },
+    );
     AnalyticsUtil.logEvent("URL_COPIED", { snippet: fieldValue });
   };
 

@@ -24,6 +24,16 @@ import {
   selectedWorkspaceLoadingStates,
 } from "ee/selectors/selectedWorkspaceSelectors";
 import type { AxiosProgressEvent } from "axios";
+import {
+  createMessage,
+  WORKSPACE_SETTINGS_EMAIL_LABEL,
+  WORKSPACE_SETTINGS_EMAIL_PLACEHOLDER,
+  WORKSPACE_SETTINGS_UPLOAD_LOGO_LABEL,
+  WORKSPACE_SETTINGS_WEBSITE_LABEL,
+  WORKSPACE_SETTINGS_WEBSITE_PLACEHOLDER,
+  WORKSPACE_SETTINGS_WORKSPACE_NAME_LABEL,
+  WORKSPACE_SETTINGS_WORKSPACE_NAME_PLACEHOLDER,
+} from "ee/constants/messages";
 
 // This wrapper ensures that the scroll behaviour is consistent with the other tabs
 const ScrollWrapper = styled.div`
@@ -197,10 +207,12 @@ export function GeneralSettings() {
                 data-testid="t--workspace-name-input"
                 defaultValue={currentWorkspace && currentWorkspace.name}
                 isRequired
-                label="Workspace name"
+                label={createMessage(WORKSPACE_SETTINGS_WORKSPACE_NAME_LABEL)}
                 labelPosition="top"
                 onChange={onWorkspaceNameChange}
-                placeholder="Workspace name"
+                placeholder={createMessage(
+                  WORKSPACE_SETTINGS_WORKSPACE_NAME_PLACEHOLDER,
+                )}
                 renderAs="input"
                 size="md"
                 type="text"
@@ -212,7 +224,9 @@ export function GeneralSettings() {
         <SettingWrapper>
           <Row className="t--workspace-settings-filepicker">
             <InputLabelWrapper>
-              <Text type={TextType.P1}>Upload logo</Text>
+              <Text type={TextType.P1}>
+                {createMessage(WORKSPACE_SETTINGS_UPLOAD_LOGO_LABEL)}
+              </Text>
             </InputLabelWrapper>
             {isFetchingCurrentWorkspace && (
               <FilePickerLoader className={Classes.SKELETON} />
@@ -238,10 +252,12 @@ export function GeneralSettings() {
                 defaultValue={
                   (currentWorkspace && currentWorkspace.website) || ""
                 }
-                label="Website"
+                label={createMessage(WORKSPACE_SETTINGS_WEBSITE_LABEL)}
                 labelPosition="top"
                 onChange={onWebsiteChange}
-                placeholder="Your website"
+                placeholder={createMessage(
+                  WORKSPACE_SETTINGS_WEBSITE_PLACEHOLDER,
+                )}
                 renderAs="input"
                 size="md"
                 type="text"
@@ -259,10 +275,12 @@ export function GeneralSettings() {
                 defaultValue={
                   (currentWorkspace && currentWorkspace.email) || ""
                 }
-                label="Email"
+                label={createMessage(WORKSPACE_SETTINGS_EMAIL_LABEL)}
                 labelPosition="top"
                 onChange={onEmailChange}
-                placeholder="Email"
+                placeholder={createMessage(
+                  WORKSPACE_SETTINGS_EMAIL_PLACEHOLDER,
+                )}
                 renderAs="input"
                 size="md"
                 type="text"

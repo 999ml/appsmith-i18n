@@ -20,13 +20,16 @@ import { resetSnipingMode as resetSnipingModeAction } from "actions/propertyPane
 import { runActionViaShortcut } from "actions/pluginActionActions";
 import type { SearchCategory } from "components/editorComponents/GlobalSearch/utils";
 import {
-  filterCategories,
+  getFilterCategories,
+  initCategory,
   SEARCH_CATEGORY_ID,
 } from "components/editorComponents/GlobalSearch/utils";
 import { redoAction, undoAction } from "actions/pageActions";
 
 import {
   createMessage,
+  OMNIBAR_CATEGORY_CREATE_NEW,
+  OMNIBAR_CATEGORY_NAVIGATE,
   SAVE_HOTKEY_TOASTER_MESSAGE,
 } from "ee/constants/messages";
 import { matchBuilderPath } from "constants/routes";
@@ -164,7 +167,10 @@ function GlobalHotKeys(props: Props) {
 
       if (isPreviewMode) return;
 
-      const category = filterCategories[categoryId];
+      const category =
+        categoryId === SEARCH_CATEGORY_ID.INIT
+          ? initCategory
+          : getFilterCategories()[categoryId];
 
       setGlobalSearchCategory(category);
       hideInstaller();
@@ -200,14 +206,14 @@ function GlobalHotKeys(props: Props) {
           allowInInput: true,
           combo: "mod + p",
           global: true,
-          label: "Navigate",
+          label: createMessage(OMNIBAR_CATEGORY_NAVIGATE),
           onKeyDown: (e: KeyboardEvent) => onOnmnibarHotKeyDown(e),
         },
         {
           allowInInput: true,
           combo: "mod + plus",
           global: true,
-          label: "Create new",
+          label: createMessage(OMNIBAR_CATEGORY_CREATE_NEW),
           onKeyDown: (e: KeyboardEvent) =>
             onOnmnibarHotKeyDown(e, SEARCH_CATEGORY_ID.ACTION_OPERATION),
         },

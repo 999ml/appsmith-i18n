@@ -17,6 +17,11 @@ import {
 import styled from "styled-components";
 import localStorage from "utils/localStorage";
 import { CollapseContext } from "./PropertyPaneContexts";
+import {
+  createMessage,
+  PROPERTY_PANE_TAB_CONTENT,
+  PROPERTY_PANE_TAB_STYLE,
+} from "ee/constants/messages";
 
 const TagContainer = styled.div``;
 
@@ -195,7 +200,11 @@ export const PropertySection = memo((props: PropertySectionProps) => {
               className={`capitalize t--property-section-tag-${props.tag}`}
               isClosable={false}
             >
-              {props.tag.toLowerCase()}
+              {props.tag === "CONTENT"
+                ? createMessage(PROPERTY_PANE_TAB_CONTENT)
+                : props.tag === "STYLE"
+                  ? createMessage(PROPERTY_PANE_TAB_STYLE)
+                  : props.tag.toLowerCase()}
             </Tag>
           </TagContainer>
         )}

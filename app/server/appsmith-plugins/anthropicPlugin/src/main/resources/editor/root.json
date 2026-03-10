@@ -10,7 +10,9 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "ANTHROPIC_QUERY_COMMAND_LABEL",
               "description": "Choose the method you would like to use",
+              "descriptionKey": "ANTHROPIC_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
               "isRequired": true,
@@ -18,10 +20,12 @@
               "options": [
                 {
                   "label": "Chat",
+                  "labelKey": "ANTHROPIC_QUERY_COMMAND_CHAT",
                   "value": "CHAT"
                 },
                 {
                   "label": "Vision",
+                  "labelKey": "ANTHROPIC_QUERY_COMMAND_VISION",
                   "value": "VISION"
                 }
               ]

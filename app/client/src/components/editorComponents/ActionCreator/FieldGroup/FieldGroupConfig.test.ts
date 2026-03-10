@@ -1,4 +1,4 @@
-import { FIELD_GROUP_CONFIG } from "./FieldGroupConfig";
+import { getFieldGroupConfig } from "./FieldGroupConfig";
 import { AppsmithFunction, FieldType } from "../constants";
 
 describe("Test Field Group Config", () => {
@@ -142,7 +142,7 @@ describe("Test Field Group Config", () => {
   test.each(
     cases.map((x) => [x.index, x.input, x.expectedLabel, x.expectedFields]),
   )("test case %d", (index, input, expectedLabel, expectedFields) => {
-    const result = FIELD_GROUP_CONFIG[input as string];
+    const result = getFieldGroupConfig()[input as string];
 
     expect(result.label).toStrictEqual(expectedLabel as string);
     expect(result.fields).toStrictEqual(expectedFields as string[]);

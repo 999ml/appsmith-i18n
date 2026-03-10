@@ -44,10 +44,10 @@ import {
   AppsmithFunction,
   AppsmithFunctionsWithFields,
   FieldType,
+  getNewModalLabel,
   NAVIGATE_TO_TAB_OPTIONS,
-  NEW_MODAL_LABEL,
 } from "./constants";
-import { FIELD_GROUP_CONFIG } from "./FieldGroup/FieldGroupConfig";
+import { getFieldGroupConfig } from "./FieldGroup/FieldGroupConfig";
 import type {
   DataTreeForActionCreator,
   GenericFunction,
@@ -67,6 +67,11 @@ import type { DataTreeEntity } from "entities/DataTree/dataTreeTypes";
 import type { ModuleInstanceDataState } from "ee/constants/ModuleInstanceConstants";
 import { getModuleIcon } from "pages/Editor/utils";
 import {
+  ACTION_CREATOR_NEW_JS_OBJECT,
+  ACTION_CREATOR_NEW_QUERY,
+  createMessage,
+} from "ee/constants/messages";
+import {
   getAllModules,
   getActionsInCurrentModule,
   getJSCollectionsInCurrentModule,
@@ -77,20 +82,20 @@ import {
   createNewQueryFromActionCreator,
 } from "actions/propertyPaneActions";
 
-const actionList: {
-  label: string;
-  value: string;
-  children?: TreeDropdownOption[];
-}[] = Object.entries(FIELD_GROUP_CONFIG)
-  .filter((action) => {
-    return action[0] !== AppsmithFunction.none;
-  })
-  .map((action) => ({
-    label: action[1].label,
-    value: action[0],
-    children: action[1].children,
-    icon: <Icon name={action[1].icon || "no-action"} size="md" />,
-  }));
+function getBaseActionList() {
+  const fieldGroupConfig = getFieldGroupConfig();
+
+  return Object.entries(fieldGroupConfig)
+    .filter((action) => {
+      return action[0] !== AppsmithFunction.none;
+    })
+    .map((action) => ({
+      label: action[1].label,
+      value: action[0],
+      children: action[1].children,
+      icon: <Icon name={action[1].icon || "no-action"} size="md" />,
+    }));
+}
 
 export function getFieldFromValue(
   value: string,
@@ -357,7 +362,7 @@ function getFieldsForSelectedAction(
     functionMatchesWithPositions.length && functionMatchesWithPositions[0].func;
 
   if (functionMatch && functionMatch.length > 0) {
-    for (const field of FIELD_GROUP_CONFIG[functionMatch].fields) {
+    for (const field of getFieldGroupConfig()[functionMatch].fields) {
       fields.push({
         field: field,
       });
@@ -384,33 +389,36 @@ function getFieldsForSelectedAction(
 export function useModalDropdownList(handleClose: () => void) {
   const dispatch = useDispatch();
   const nextModalName = useSelector(getNextModalName);
+  const modalDropdownList = useSelector(getModalDropdownList) || [];
+  const handleCloseRef = React.useRef(handleClose);
 
-  let finalList: TreeDropdownOption[] = [
-    {
-      label: NEW_MODAL_LABEL,
-      value: "Modal",
-      id: "create",
-      icon: "plus",
-      className: "t--create-modal-btn",
-      onSelect: (option: TreeDropdownOption, setter?: GenericFunction) => {
-        const modalName = nextModalName;
+  React.useEffect(() => {
+    handleCloseRef.current = handleClose;
+  }, [handleClose]);
 
-        if (setter) {
-          setter({
-            value: `${modalName}.name`,
-          });
-          dispatch(createModalAction(modalName));
-          handleClose();
-        }
+  return React.useMemo(() => {
+    return [
+      {
+        label: getNewModalLabel(),
+        value: "Modal",
+        id: "create",
+        icon: "plus",
+        className: "t--create-modal-btn",
+        onSelect: (option: TreeDropdownOption, setter?: GenericFunction) => {
+          const modalName = nextModalName;
+
+          if (setter) {
+            setter({
+              value: `${modalName}.name`,
+            });
+            dispatch(createModalAction(modalName));
+            handleCloseRef.current();
+          }
+        },
       },
-    },
-  ];
-
-  finalList = finalList.concat(
-    (useSelector(getModalDropdownList) || []) as TreeDropdownOption[],
-  );
-
-  return finalList;
+      ...(modalDropdownList as TreeDropdownOption[]),
+    ];
+  }, [dispatch, modalDropdownList, nextModalName]);
 }
 
 export function getApiQueriesAndJSActionOptionsWithChildren(
@@ -427,10 +435,13 @@ export function getApiQueriesAndJSActionOptionsWithChildren(
   modules: Record<string, Module>,
   pluginImages: Record<string, string>,
 ) {
+  const actionList = getBaseActionList();
+
   // this function gets a list of all the queries/apis and attaches it to actionList
   getApiAndQueryOptions(
     plugins,
     actions,
+    actionList,
     dispatch,
     handleClose,
     queryModuleInstances,
@@ -439,7 +450,7 @@ export function getApiQueriesAndJSActionOptionsWithChildren(
   );
 
   // this function gets a list of all the JS Objects and attaches it to actionList
-  getJSOptions(pageId, jsActions, dispatch, jsModuleInstances);
+  getJSOptions(pageId, jsActions, actionList, dispatch, jsModuleInstances);
 
   return actionList;
 }
@@ -447,6 +458,7 @@ export function getApiQueriesAndJSActionOptionsWithChildren(
 function getApiAndQueryOptions(
   plugins: Plugin[],
   actions: ActionDataState,
+  actionList: ReturnType<typeof getBaseActionList>,
   // TODO: Fix this the next time the file is edited
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   dispatch: any,
@@ -460,7 +472,7 @@ function getApiAndQueryOptions(
   const pluginGroups: any = keyBy(plugins, "id");
 
   const createQueryObject: TreeDropdownOption = {
-    label: "New query",
+    label: createMessage(ACTION_CREATOR_NEW_QUERY),
     value: "datasources",
     id: "create",
     icon: "plus",
@@ -549,6 +561,7 @@ function getApiAndQueryOptions(
 export function getJSOptions(
   pageId: string,
   jsActions: Array<JSCollectionData>,
+  actionList: ReturnType<typeof getBaseActionList>,
   // TODO: Fix this the next time the file is edited
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   dispatch: any,
@@ -559,7 +572,7 @@ export function getJSOptions(
   );
 
   const createJSObject: TreeDropdownOption = {
-    label: "New JS Object",
+    label: createMessage(ACTION_CREATOR_NEW_JS_OBJECT),
     value: AppsmithFunction.jsFunction,
     id: "create",
     icon: "plus",
@@ -696,20 +709,48 @@ export function useApisQueriesAndJsActionOptions(handleClose: () => void) {
   const jsModuleInstancesData = useSelector(getJSModuleInstancesData);
   const modules = useSelector(getAllModules);
   const pluginImages = useSelector(getPluginImages);
-  const actions = [...pageActions, ...moduleActions];
-  const jsActions = [...pageJsActions, ...moduleJSCollections];
+  const actions = React.useMemo(
+    () => [...pageActions, ...moduleActions],
+    [pageActions, moduleActions],
+  );
+  const jsActions = React.useMemo(
+    () => [...pageJsActions, ...moduleJSCollections],
+    [pageJsActions, moduleJSCollections],
+  );
+  const handleCloseRef = React.useRef(handleClose);
+
+  React.useEffect(() => {
+    handleCloseRef.current = handleClose;
+  }, [handleClose]);
+
+  const stableHandleClose = React.useCallback(() => {
+    handleCloseRef.current();
+  }, []);
 
   // this function gets all the Queries/API's/JS Objects and attaches it to actionList
-  return getApiQueriesAndJSActionOptionsWithChildren(
-    pageId,
-    plugins,
+  return React.useMemo(() => {
+    return getApiQueriesAndJSActionOptionsWithChildren(
+      pageId,
+      plugins,
+      actions,
+      jsActions,
+      dispatch,
+      stableHandleClose,
+      queryModuleInstances,
+      jsModuleInstancesData,
+      modules,
+      pluginImages,
+    );
+  }, [
     actions,
-    jsActions,
     dispatch,
-    handleClose,
-    queryModuleInstances,
+    jsActions,
     jsModuleInstancesData,
     modules,
+    pageId,
     pluginImages,
-  );
+    plugins,
+    queryModuleInstances,
+    stableHandleClose,
+  ]);
 }

@@ -9,6 +9,11 @@ import type { SettingComponentProps } from "./Common";
 import { FormGroup } from "./Common";
 import { ContentBox } from "../components";
 import { getAssetUrl } from "ee/utils/airgapHelpers";
+import {
+  ADMIN_SETTINGS_IMAGE_PREVIEW_ALT,
+  ADMIN_SETTINGS_UPLOAD_FILE,
+  createMessage,
+} from "ee/constants/messages";
 
 interface ImageInputProps {
   // TODO: Fix this the next time the file is edited
@@ -67,7 +72,7 @@ export const ImageInput = (props: ImageInputProps) => {
       }`}
     >
       <img
-        alt="Preview"
+        alt={createMessage(ADMIN_SETTINGS_IMAGE_PREVIEW_ALT)}
         className="h-8"
         // TODO: Fix this the next time the file is edited
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -75,7 +80,7 @@ export const ImageInput = (props: ImageInputProps) => {
       />
       <div className="absolute inset-0 items-center justify-center hidden gap-2 group-hover:flex bg-opacity-20 hover-state">
         <Button onClick={onFileInputClick} size="md" startIcon="upload-line">
-          Upload file
+          {createMessage(ADMIN_SETTINGS_UPLOAD_FILE)}
         </Button>
       </div>
 

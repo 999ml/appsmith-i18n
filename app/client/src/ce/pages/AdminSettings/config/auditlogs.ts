@@ -7,6 +7,7 @@ import {
 import { AuditLogsUpgradePage } from "../../Upgrade/AuditLogsUpgradePage";
 import store from "store";
 import { getIsAiAgentInstanceEnabled } from "ee/selectors/aiAgentSelectors";
+import { AUDIT_LOGS, createMessage } from "ee/constants/messages";
 
 const isAIAgentInstanceEnabled = getIsAiAgentInstanceEnabled(store.getState());
 
@@ -16,7 +17,7 @@ export const config: AdminConfigType = {
   categoryType: CategoryType.ORGANIZATION,
   controlType: SettingTypes.PAGE,
   component: AuditLogsUpgradePage,
-  title: "Audit logs",
+  title: createMessage(AUDIT_LOGS),
   canSave: false,
   isFeatureEnabled: false,
   isEnterprise: isAIAgentInstanceEnabled ? true : false,

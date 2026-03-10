@@ -14,6 +14,8 @@ import { getWidgetPropsForPropertyPane } from "selectors/propertyPaneSelectors";
 import {
   BINDING_WIDGET_WALKTHROUGH_DESC,
   BINDING_WIDGET_WALKTHROUGH_TITLE,
+  PROPERTY_PANE_ACTION_COPY_WIDGET,
+  PROPERTY_PANE_ACTION_DELETE_WIDGET,
   CONTEXT_INSPECT_STATE,
   createMessage,
 } from "ee/constants/messages";
@@ -227,7 +229,7 @@ function PropertyPaneView(
         ),
       },
       {
-        tooltipContent: "Copy widget",
+        tooltipContent: createMessage(PROPERTY_PANE_ACTION_COPY_WIDGET),
         icon: (
           <Button
             data-testid="t--copy-widget"
@@ -242,7 +244,7 @@ function PropertyPaneView(
 
     if (widgetProperties?.isDeletable !== false) {
       widgetActions.push({
-        tooltipContent: "Delete widget",
+        tooltipContent: createMessage(PROPERTY_PANE_ACTION_DELETE_WIDGET),
         icon: (
           <Button
             data-testid="t--delete-widget"

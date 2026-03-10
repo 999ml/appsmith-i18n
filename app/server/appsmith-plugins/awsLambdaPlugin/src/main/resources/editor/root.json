@@ -10,7 +10,9 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "AWS_LAMBDA_QUERY_COMMAND_LABEL",
               "description": "Choose the method you would like to use",
+              "descriptionKey": "AWS_LAMBDA_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
               "isRequired": true,
@@ -18,18 +20,22 @@
               "options": [
                 {
                   "label": "List all functions",
+                  "labelKey": "AWS_LAMBDA_QUERY_COMMAND_LIST_FUNCTIONS",
                   "value": "LIST_FUNCTIONS"
                 },
                 {
                   "label": "List function versions",
+                  "labelKey": "AWS_LAMBDA_QUERY_COMMAND_LIST_FUNCTION_VERSIONS",
                   "value": "LIST_FUNCTION_VERSIONS"
                 },
                 {
                   "label": "List function aliases",
+                  "labelKey": "AWS_LAMBDA_QUERY_COMMAND_LIST_FUNCTION_ALIASES",
                   "value": "LIST_FUNCTION_ALIASES"
                 },
                 {
                   "label": "Invoke a function",
+                  "labelKey": "AWS_LAMBDA_QUERY_COMMAND_INVOKE_FUNCTION",
                   "value": "INVOKE_FUNCTION"
                 }
               ]

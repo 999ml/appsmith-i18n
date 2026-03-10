@@ -2,9 +2,11 @@
   "form": [
     {
       "sectionName": "General",
+      "sectionNameKey": "GOOGLE_SHEETS_DS_SECTION_GENERAL",
       "children": [
         {
           "label": "Authentication type",
+          "labelKey": "GOOGLE_SHEETS_DS_AUTHENTICATION_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -13,6 +15,7 @@
         },
         {
           "label": "Grant type",
+          "labelKey": "GOOGLE_SHEETS_DS_GRANT_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.grantType",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -21,6 +24,7 @@
         },
         {
           "label": "Account",
+          "labelKey": "GOOGLE_SHEETS_DS_ACCOUNT_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].value",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -32,23 +36,28 @@
         },
         {
           "label": "Permissions | Scope",
+          "labelKey": "GOOGLE_SHEETS_DS_PERMISSIONS_SCOPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.scopeString",
           "controlType": "RADIO_BUTTON",
           "options": [
             {
               "label": "Read / Write / Delete | Selected google sheets",
+              "labelKey": "GOOGLE_SHEETS_DS_SCOPE_SELECTED_SHEETS_READ_WRITE_DELETE",
               "value": "https://www.googleapis.com/auth/drive.file"
             },
             {
               "label": "Read / Write / Delete | All google sheets",
+              "labelKey": "GOOGLE_SHEETS_DS_SCOPE_ALL_SHEETS_READ_WRITE_DELETE",
               "value": "https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/drive"
             },
             {
               "label": "Read / Write | All google sheets",
+              "labelKey": "GOOGLE_SHEETS_DS_SCOPE_ALL_SHEETS_READ_WRITE",
               "value": "https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/drive.readonly"
             },
             {
               "label": "Read | All google sheets",
+              "labelKey": "GOOGLE_SHEETS_DS_SCOPE_ALL_SHEETS_READ",
               "value": "https://www.googleapis.com/auth/spreadsheets.readonly,https://www.googleapis.com/auth/drive.readonly"
             }
           ],
@@ -61,11 +70,13 @@
         },
         {
           "label": "Permissions | Scope",
+          "labelKey": "GOOGLE_SHEETS_DS_PERMISSIONS_SCOPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.scopeString",
           "controlType": "RADIO_BUTTON",
           "options": [
             {
               "label": "Read / Write / Delete | Selected google sheets",
+              "labelKey": "GOOGLE_SHEETS_DS_SCOPE_SELECTED_SHEETS_READ_WRITE_DELETE",
               "value": "https://www.googleapis.com/auth/drive.file"
             }
           ],

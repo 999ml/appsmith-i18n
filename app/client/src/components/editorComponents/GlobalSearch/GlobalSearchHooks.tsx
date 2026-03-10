@@ -17,9 +17,9 @@ import type { EventLocation } from "ee/utils/analyticsUtilTypes";
 import history from "utils/history";
 import type { ActionOperation } from "./utils";
 import {
-  actionOperations,
   attachKind,
-  createQueryOption,
+  getActionOperations,
+  getCreateQueryOption,
   generateCreateQueryForDSOption,
   generateCreateNewDSOption,
   isMatching,
@@ -161,7 +161,7 @@ export const useFilteredAndSortedFileOperations = ({
    *  Work around to get the rest api cloud image.
    *  We don't have it store as a svg
    */
-  const actionOps = updateActionOperations(plugins, actionOperations);
+  const actionOps = updateActionOperations(plugins, getActionOperations());
 
   // TODO: Remove this check once workflows can support multiple JS objects
   if (!disableJSObjectCreation) {
@@ -176,7 +176,7 @@ export const useFilteredAndSortedFileOperations = ({
 
   // Add app datasources
   if (allDatasources.length > 0) {
-    fileOperations.push(createQueryOption);
+    fileOperations.push(getCreateQueryOption());
   }
 
   // Sort datasources based on recency

@@ -6,11 +6,12 @@ import {
   getDefaultRunBehaviorOptionWhenFeatureFlagIsDisabled,
   getRunBehaviorOptionsBasedOnFeatureFlags,
 } from "./utils";
-import { JS_OBJECT_RUN_BEHAVIOR_VALUES } from "constants/AppsmithActionConstants/formConfig/PluginSettings";
+import { getJsObjectRunBehaviorValues } from "constants/AppsmithActionConstants/formConfig/PluginSettings";
 import type { SelectOptionProps } from "@appsmith/ads";
 
 describe("getRunBehaviorOptions", () => {
   it("should return the correct options", () => {
+    const JS_OBJECT_RUN_BEHAVIOR_VALUES = getJsObjectRunBehaviorValues();
     const flagsOutputMatrix: {
       isReactiveActionsEnabled: boolean;
       isOnPageUnloadEnabled: boolean;
@@ -64,6 +65,7 @@ describe("getRunBehaviorOptions", () => {
 });
 
 describe("getDefaultRunBehaviorOptionWhenFeatureFlagIsDisabled", () => {
+  const JS_OBJECT_RUN_BEHAVIOR_VALUES = getJsObjectRunBehaviorValues();
   const onPageLoadOption =
     JS_OBJECT_RUN_BEHAVIOR_VALUES.find(
       (option) => option.value === ActionRunBehaviour.ON_PAGE_LOAD,

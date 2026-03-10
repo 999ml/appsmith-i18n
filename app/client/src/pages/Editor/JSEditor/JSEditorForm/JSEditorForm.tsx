@@ -13,6 +13,7 @@ import type { JSAction, JSCollection } from "entities/JSCollection";
 import type { OnUpdateSettingsProps } from "../JSEditorToolbar";
 import LazyCodeEditor from "components/editorComponents/LazyCodeEditor";
 import { Flex } from "@appsmith/ads";
+import { createMessage, JS_EDITOR_CODE_PLACEHOLDER } from "ee/constants/messages";
 
 interface Props {
   executing: boolean;
@@ -53,7 +54,7 @@ export const JSEditorForm = (props: Props) => {
         isJSObject
         jsObjectName={props.currentJSCollection.name}
         mode={EditorModes.JAVASCRIPT}
-        placeholder="Let's write some code!"
+        placeholder={createMessage(JS_EDITOR_CODE_PLACEHOLDER)}
         showLightningMenu={false}
         showLineNumbers
         size={EditorSize.EXTENDED}

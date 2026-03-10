@@ -13,6 +13,10 @@ import { getIsFormLoginEnabled } from "ee/selectors/organizationSelectors";
 import { forgotPasswordSubmitHandler } from "pages/UserAuth/helpers";
 import {
   createMessage,
+  ADMIN_SETTINGS_GIT_AUTHOR_SECTION,
+  ADMIN_SETTINGS_PROFILE_SUBHEADER,
+  ADMIN_SETTINGS_SECTION_PROFILE,
+  ADMIN_SETTINGS_INVALID_GIT_AUTHOR_DETAILS,
   FORGOT_PASSWORD_SUCCESS_TEXT,
   USER_DISPLAY_NAME_CHAR_CHECK_FAILED,
   USER_DISPLAY_PICTURE_PLACEHOLDER,
@@ -23,6 +27,7 @@ import {
   AUTHOR_EMAIL,
   RESET_BUTTON,
   SAVE_BUTTON,
+  ACCOUNT,
 } from "ee/constants/messages";
 import { Button, Flex, Input, Text, toast } from "@appsmith/ads";
 import { logoutUser, updateUserDetails } from "actions/userActions";
@@ -136,7 +141,7 @@ export const Profile = () => {
         dispatch(updateGlobalGitConfigInit({ authorName, authorEmail }));
       }
     } else {
-      toast.show("Please enter valid git author details", {
+      toast.show(createMessage(ADMIN_SETTINGS_INVALID_GIT_AUTHOR_DETAILS), {
         kind: "error",
       });
       setAuthorNameInState(gitConfig?.authorName);
@@ -210,18 +215,18 @@ export const Profile = () => {
             kind="heading-l"
             renderAs="h1"
           >
-            Account
+            {createMessage(ACCOUNT)}
           </SettingsHeader>
           <SettingsSubHeader
             color="var(--ads-v2-color-fg-emphasis)"
             kind="body-m"
             renderAs="h2"
           >
-            Set your profile and git settings
+            {createMessage(ADMIN_SETTINGS_PROFILE_SUBHEADER)}
           </SettingsSubHeader>
         </HeaderWrapper>
         <SubCategory kind="heading-s" renderAs="p">
-          Profile
+          {createMessage(ADMIN_SETTINGS_SECTION_PROFILE)}
         </SubCategory>
         <Flex flexDirection="column" gap="spaces-5">
           <FieldWrapper>
@@ -279,7 +284,7 @@ export const Profile = () => {
         </Flex>
         {!isAiAgentInstanceEnabled && (
           <SubCategory kind="heading-s" renderAs="p">
-            Git author
+            {createMessage(ADMIN_SETTINGS_GIT_AUTHOR_SECTION)}
           </SubCategory>
         )}
         {!isAiAgentInstanceEnabled && (

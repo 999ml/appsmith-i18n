@@ -3,6 +3,10 @@ import type { SettingComponentProps } from "./Common";
 import { FormGroup } from "./Common";
 import SelectField from "components/editorComponents/form/fields/SelectField";
 import type { SelectOptionProps } from "@appsmith/ads";
+import {
+  ADMIN_SETTINGS_SELECT_OPTION_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 
 export default function DropDown(
   props: {
@@ -23,7 +27,7 @@ export default function DropDown(
         name={setting.id}
         options={dropdownOptions}
         outline={false}
-        placeholder="Select an option"
+        placeholder={createMessage(ADMIN_SETTINGS_SELECT_OPTION_PLACEHOLDER)}
         size="large"
       />
     </FormGroup>

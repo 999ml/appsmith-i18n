@@ -18,6 +18,7 @@ import type { JSONFormWidgetProps } from "widgets/JSONFormWidget/widget";
 import { DraggableListControl } from "pages/Editor/PropertyPane/DraggableListControl";
 import styled from "styled-components";
 import { NO_FIELDS_ADDED, createMessage } from "ee/constants/messages";
+import i18n from "i18next";
 
 import {
   itemHeight,
@@ -225,7 +226,9 @@ class FieldConfigurationControl extends BaseControl<ControlProps, State> {
         size="sm"
         startIcon="plus"
       >
-        Add new field
+        {i18n.t("widgets:field.add_field", {
+          defaultValue: "Add new field",
+        })}
       </Button>
     );
 
@@ -300,7 +303,9 @@ class FieldConfigurationControl extends BaseControl<ControlProps, State> {
               toggleVisibility:
                 id !== ARRAY_ITEM_KEY ? props.toggleVisibility : undefined,
               isDelete: isCustomField && id !== ARRAY_ITEM_KEY,
-              placeholder: "Field label",
+              placeholder: i18n.t("widgets:field.label_placeholder", {
+                defaultValue: "Field label",
+              }),
             });
           }}
           toggleVisibility={this.toggleVisibility}

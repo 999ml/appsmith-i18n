@@ -2,6 +2,11 @@ import React from "react";
 import ConversionButton from "../CanvasLayoutConversion/ConversionButton";
 import styled from "styled-components";
 import {
+  CANVAS_PROPERTY_PANE_TITLE,
+  CANVAS_SIZE_LABEL,
+  createMessage,
+} from "ee/constants/messages";
+import {
   LayoutSystemFeatures,
   useLayoutSystemFeatures,
 } from "../../../layoutSystems/common/useLayoutSystemFeatures";
@@ -25,14 +30,16 @@ export function CanvasPropertyPane() {
   return (
     <div className="relative ">
       <MainHeading className="px-4 py-3 text-sm font-medium">
-        Properties
+        {createMessage(CANVAS_PROPERTY_PANE_TITLE)}
       </MainHeading>
 
       <div className="mt-3 space-y-6">
         <div className="px-4 space-y-2">
           {enableLayoutControl && (
             <>
-              <Title className="text-sm">Canvas size</Title>
+              <Title className="text-sm">
+                {createMessage(CANVAS_SIZE_LABEL)}
+              </Title>
               <MainContainerWidthToggles />
             </>
           )}

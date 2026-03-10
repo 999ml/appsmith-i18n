@@ -6,6 +6,12 @@ import { Button } from "@appsmith/ads";
 import { generateReactKey } from "utils/generators";
 import { debounce } from "lodash";
 import { getNextEntityName } from "utils/AppsmithUtils";
+import {
+  createMessage,
+  KEY_VALUE_ADD_OPTION,
+  KEY_VALUE_NAME_PLACEHOLDER,
+  KEY_VALUE_VALUE_PLACEHOLDER,
+} from "ee/constants/messages";
 
 function updateOptionLabel<T>(
   options: Array<T>,
@@ -207,7 +213,7 @@ export function KeyValueComponent(props: KeyValueComponentProps) {
                 updateKey(index, value);
               }}
               onFocus={onInputFocus}
-              placeholder={"Name"}
+              placeholder={createMessage(KEY_VALUE_NAME_PLACEHOLDER)}
               // @ts-expect-error fix this the next time the file is edited
               value={pair.label}
             />
@@ -219,7 +225,7 @@ export function KeyValueComponent(props: KeyValueComponentProps) {
                 updateValue(index, value);
               }}
               onFocus={onInputFocus}
-              placeholder={"Value"}
+              placeholder={createMessage(KEY_VALUE_VALUE_PLACEHOLDER)}
               value={pair.value}
             />
             <StyledBox />
@@ -247,7 +253,7 @@ export function KeyValueComponent(props: KeyValueComponentProps) {
           size="sm"
           startIcon="plus"
         >
-          {props.addLabel || "Add option"}
+          {props.addLabel || createMessage(KEY_VALUE_ADD_OPTION)}
         </Button>
       </div>
     </>

@@ -10,6 +10,7 @@
       "children": [
         {
           "label": "Bucket name",
+          "labelKey": "S3_QUERY_BUCKET_NAME_LABEL",
           "configProperty": "actionConfiguration.formData.bucket.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -23,6 +24,7 @@
       "children": [
         {
           "label": "List of Files",
+          "labelKey": "S3_QUERY_LIST_OF_FILES_LABEL",
           "configProperty": "actionConfiguration.formData.path.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "isRequired": true,

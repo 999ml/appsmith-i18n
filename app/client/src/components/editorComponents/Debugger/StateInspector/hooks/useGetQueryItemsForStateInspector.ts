@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import { getQuerySegmentItems } from "ee/selectors/entitiesSelector";
 import type { GetGroupHookType } from "../types";
+import { createMessage, STATE_INSPECTOR_GROUP_QUERIES } from "ee/constants/messages";
 
 export const useGetQueryItemsForStateInspector: GetGroupHookType = () => {
   const queries = useSelector(getQuerySegmentItems);
@@ -12,5 +13,5 @@ export const useGetQueryItemsForStateInspector: GetGroupHookType = () => {
     className: "query-item",
   }));
 
-  return { group: "Queries", items: queryItems };
+  return { group: createMessage(STATE_INSPECTOR_GROUP_QUERIES), items: queryItems };
 };

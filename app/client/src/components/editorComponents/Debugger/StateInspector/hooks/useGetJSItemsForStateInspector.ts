@@ -1,6 +1,10 @@
 import { useSelector } from "react-redux";
 import { getJSSegmentItems } from "ee/selectors/entitiesSelector";
 import type { GetGroupHookType } from "../types";
+import {
+  createMessage,
+  STATE_INSPECTOR_GROUP_JS_OBJECTS,
+} from "ee/constants/messages";
 
 export const useGetJSItemsForStateInspector: GetGroupHookType = () => {
   const jsObjects = useSelector(getJSSegmentItems);
@@ -11,5 +15,5 @@ export const useGetJSItemsForStateInspector: GetGroupHookType = () => {
     startIcon: jsObject.icon,
   }));
 
-  return { group: "JS objects", items: jsItems };
+  return { group: createMessage(STATE_INSPECTOR_GROUP_JS_OBJECTS), items: jsItems };
 };

@@ -19,6 +19,11 @@ import { getComplementaryGrayscaleColor } from "widgets/WidgetUtils";
 import { getCurrentApplicationId } from "selectors/editorSelectors";
 import { Colors } from "constants/Colors";
 import { importRemixIcon } from "@appsmith/ads-old";
+import {
+  createMessage,
+  THEME_CARD_APPLY_THEME,
+  THEME_CARD_BUTTON_LABEL,
+} from "ee/constants/messages";
 
 const DeleteIcon = importRemixIcon(
   async () => import("remixicon-react/DeleteBinLineIcon"),
@@ -210,7 +215,7 @@ export function ThemeCard(props: ThemeCard) {
                   boxShadow={primaryBoxShadow}
                   className="px-3 py-0.5 text-sm"
                 >
-                  Button
+                  {createMessage(THEME_CARD_BUTTON_LABEL)}
                 </ThemeColorButton>
                 <ThemeColorButton
                   backgroundColor="white"
@@ -219,7 +224,7 @@ export function ThemeCard(props: ThemeCard) {
                   boxShadow={primaryBoxShadow}
                   className="px-3 py-0.5 border text-sm"
                 >
-                  Button
+                  {createMessage(THEME_CARD_BUTTON_LABEL)}
                 </ThemeColorButton>
               </div>
             </ThemeCardBody>
@@ -229,7 +234,9 @@ export function ThemeCard(props: ThemeCard) {
               selectable ? "group-hover:flex" : ""
             }`}
           >
-            <div className="py-1 text-xs tracking-wide">Apply theme</div>
+            <div className="py-1 text-xs tracking-wide">
+              {createMessage(THEME_CARD_APPLY_THEME)}
+            </div>
           </ThemeCardApplyButton>
           {props.children}
         </div>

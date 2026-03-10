@@ -10,41 +10,51 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "CONFIG_PROPERTY_COMMAND",
               "description": "Choose method you would like to use to query the database",
+              "descriptionKey": "MONGO_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
               "initialValue": "FIND",
               "options": [
                 {
                   "label": "Find document(s)",
+                  "labelKey": "MONGO_QUERY_COMMAND_FIND",
                   "value": "FIND"
                 },
                 {
                   "label": "Insert document(s)",
+                  "labelKey": "MONGO_QUERY_COMMAND_INSERT",
                   "value": "INSERT"
                 },
                 {
                   "label": "Update document(s)",
+                  "labelKey": "MONGO_QUERY_COMMAND_UPDATE",
                   "value": "UPDATE"
                 },
                 {
                   "label": "Delete document(s)",
+                  "labelKey": "MONGO_QUERY_COMMAND_DELETE",
                   "value": "DELETE"
                 },
                 {
                   "label": "Count",
+                  "labelKey": "MONGO_QUERY_COMMAND_COUNT",
                   "value": "COUNT"
                 },
                 {
                   "label": "Distinct",
+                  "labelKey": "MONGO_QUERY_COMMAND_DISTINCT",
                   "value": "DISTINCT"
                 },
                 {
                   "label": "Aggregate",
+                  "labelKey": "MONGO_QUERY_COMMAND_AGGREGATE",
                   "value": "AGGREGATE"
                 },
                 {
                   "label": "Raw",
+                  "labelKey": "MONGO_QUERY_COMMAND_RAW",
                   "value": "RAW"
                 }
               ]

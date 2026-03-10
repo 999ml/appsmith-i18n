@@ -21,7 +21,7 @@ export default function HelpDropdown(props: DebuggerLog) {
   const items = [
     {
       startIcon: <Icon name="book" size="md" />,
-      title: "Documentation",
+      title: createMessage(CUSTOM_WIDGET_FEATURE.debugger.helpDropdown.documentation),
       onClick: () => {
         window.open(CUSTOM_WIDGET_DOC_URL, "_blank");
       },

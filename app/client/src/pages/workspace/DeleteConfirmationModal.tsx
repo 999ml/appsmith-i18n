@@ -9,6 +9,9 @@ import {
   Text,
 } from "@appsmith/ads";
 import {
+  CANCEL,
+  REMOVE,
+  createMessage,
   DELETE_CONFIRMATION_MODAL_TITLE,
   DELETE_CONFIRMATION_MODAL_SUBTITLE,
 } from "ee/constants/messages";
@@ -44,15 +47,21 @@ function DeleteConfirmationModal(props: DeleteConfirmationProps) {
         className={"t--member-delete-confirmation-modal"}
         style={{ width: "600px" }}
       >
-        <ModalHeader>{DELETE_CONFIRMATION_MODAL_TITLE()}</ModalHeader>
+        <ModalHeader>
+          {createMessage(DELETE_CONFIRMATION_MODAL_TITLE)}
+        </ModalHeader>
         <ModalBody>
           <Text kind="body-m">
-            {DELETE_CONFIRMATION_MODAL_SUBTITLE(name || username, entityType)}
+            {createMessage(
+              DELETE_CONFIRMATION_MODAL_SUBTITLE,
+              name || username,
+              entityType,
+            )}
           </Text>
         </ModalBody>
         <ModalFooter>
           <Button kind="secondary" onClick={onClose} size="md">
-            Cancel
+            {createMessage(CANCEL)}
           </Button>
           <Button
             data-testid="t--workspace-leave-button"
@@ -61,7 +70,7 @@ function DeleteConfirmationModal(props: DeleteConfirmationProps) {
             onClick={onConfirm}
             size="md"
           >
-            Remove
+            {createMessage(REMOVE)}
           </Button>
         </ModalFooter>
       </ModalContent>

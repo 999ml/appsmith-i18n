@@ -6,6 +6,7 @@ import {
 import { Tooltip, Select } from "@appsmith/ads";
 import React, { memo } from "react";
 import { useSheets } from "./useSheets";
+import { createMessage, SELECT_SHEET_PLACEHOLDER } from "ee/constants/messages";
 
 export default memo(function SheetsDropdown() {
   const {
@@ -35,7 +36,7 @@ export default memo(function SheetsDropdown() {
           isValid={!error}
           onSelect={onSelect}
           options={options}
-          placeholder="Select sheet"
+          placeholder={createMessage(SELECT_SHEET_PLACEHOLDER)}
           showSearch
           value={selected}
         />

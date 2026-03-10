@@ -3,7 +3,11 @@ import { Tab, TabsList } from "@appsmith/ads";
 import { type Action } from "entities/Action";
 import { EditorTheme } from "components/editorComponents/CodeEditor/EditorConfig";
 import { API_EDITOR_TABS } from "PluginActionEditor/constants/CommonApiConstants";
-import { API_EDITOR_TAB_TITLES, createMessage } from "ee/constants/messages";
+import {
+  API_EDITOR_TAB_TITLES,
+  DATASOURCE_CONFIG_VALUE_LABEL,
+  createMessage,
+} from "ee/constants/messages";
 
 import useGetFormActionValues from "./hooks/useGetFormActionValues";
 import { DatasourceConfig } from "./components/DatasourceConfig";
@@ -101,9 +105,9 @@ const CommonEditorForm = (props: Props) => {
           actionConfig={actionHeaders}
           dataTreePath={`${action.name}.config.headers`}
           hideHeader
-          label="Headers"
+          label={createMessage(API_EDITOR_TAB_TITLES.HEADERS)}
           name="actionConfiguration.headers"
-          placeholder="Value"
+          placeholder={createMessage(DATASOURCE_CONFIG_VALUE_LABEL)}
           pushFields={isChangePermitted}
           theme={theme}
         />
@@ -114,7 +118,7 @@ const CommonEditorForm = (props: Props) => {
           actionConfig={actionParams}
           dataTreePath={`${action.name}.config.queryParameters`}
           hideHeader
-          label="Params"
+          label={createMessage(API_EDITOR_TAB_TITLES.PARAMS)}
           name="actionConfiguration.queryParameters"
           pushFields={isChangePermitted}
           theme={theme}

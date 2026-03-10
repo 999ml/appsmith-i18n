@@ -36,6 +36,10 @@ import ThumbnailSVG from "../thumbnail.svg";
 import { WIDGET_TAGS } from "constants/WidgetConstants";
 import Skeleton from "components/utils/Skeleton";
 import type { MapType } from "../component/types";
+import {
+  MAP_CHART_LIBRARY_SWITCH_MESSAGE,
+  createMessage,
+} from "ee/constants/messages";
 
 const MapChartComponent = lazy(async () =>
   retryPromise(
@@ -468,8 +472,7 @@ class MapChartWidget extends BaseWidget<MapChartWidgetProps, WidgetState> {
       getEditorCallouts(): WidgetCallout[] {
         return [
           {
-            message:
-              "Map chart widget switched from using Fusion chart library to Echarts. Please verify that the chart is displaying properly",
+            message: createMessage(MAP_CHART_LIBRARY_SWITCH_MESSAGE),
           },
         ];
       },

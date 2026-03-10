@@ -30,6 +30,16 @@ import {
   COPY_SSH_KEY,
   ERROR_SSH_KEY_MISCONF_MESSAGE,
   ERROR_SSH_KEY_MISCONF_TITLE,
+  GIT_ADD_DEPLOY_KEY_ALT,
+  GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_PREFIX,
+  GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_REPO_SETTINGS,
+  GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_SUFFIX,
+  GIT_PROVIDER_BITBUCKET,
+  GIT_PROVIDER_GITHUB,
+  GIT_PROVIDER_GITLAB,
+  GIT_SSH_KEY_TYPE_ECDSA,
+  GIT_SSH_KEY_TYPE_RSA,
+  GIT_SSH_KEY_GENERATED_SUCCESS_TOAST,
   HOW_TO_ADD_DEPLOY_KEY,
   READ_DOCS,
   createMessage,
@@ -209,7 +219,9 @@ function AddDeployKey({
     ) {
       generateSSHKey(sshKeyType, {
         onSuccessCallback: () => {
-          toast.show("SSH Key generated successfully", { kind: "success" });
+          toast.show(createMessage(GIT_SSH_KEY_GENERATED_SUCCESS_TOAST), {
+            kind: "success",
+          });
         },
       });
     }
@@ -219,6 +231,19 @@ function AddDeployKey({
     value?.gitProvider,
     value?.remoteUrl,
   );
+
+  const providerLabel = (() => {
+    switch (value?.gitProvider) {
+      case "github":
+        return createMessage(GIT_PROVIDER_GITHUB);
+      case "gitlab":
+        return createMessage(GIT_PROVIDER_GITLAB);
+      case "bitbucket":
+        return createMessage(GIT_PROVIDER_BITBUCKET);
+      default:
+        return "";
+    }
+  })();
 
   const loading = fetchingSSHKeyPair || generatingSSHKey;
 
@@ -269,7 +294,7 @@ function AddDeployKey({
         </WellTitleContainer>
 
         <WellText renderAs="p">
-          Copy below SSH key and paste it in your{" "}
+          {createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_PREFIX)}{" "}
           {!!repositorySettingsUrl && value.gitProvider !== "others" ? (
             <Link
               rel="noreferrer"
@@ -277,12 +302,12 @@ function AddDeployKey({
               target="_blank"
               to={repositorySettingsUrl}
             >
-              repository settings.
+              {createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_REPO_SETTINGS)}
             </Link>
           ) : (
-            "repository settings."
+            createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_REPO_SETTINGS)
           )}{" "}
-          Now, give write access to it.
+          {createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_SUFFIX)}
         </WellText>
         <FieldContainer>
           <StyledSelect
@@ -290,8 +315,10 @@ function AddDeployKey({
             size="sm"
             value={sshKeyType}
           >
-            <Option value="ECDSA">ECDSA 256</Option>
-            <Option value="RSA">RSA 4096</Option>
+            <Option value="ECDSA">
+              {createMessage(GIT_SSH_KEY_TYPE_ECDSA)}
+            </Option>
+            <Option value="RSA">{createMessage(GIT_SSH_KEY_TYPE_RSA)}</Option>
           </StyledSelect>
           {!loading ? (
             <DeployedKeyContainer>
@@ -325,7 +352,7 @@ function AddDeployKey({
             </CollapsibleHeader>
             <CollapsibleContent>
               <DemoImage
-                alt={`Add deploy key in ${value?.gitProvider}`}
+                alt={createMessage(GIT_ADD_DEPLOY_KEY_ALT, providerLabel)}
                 src={GIT_DEMO_GIF.add_deploykey[value?.gitProvider || "github"]}
               />
             </CollapsibleContent>

@@ -27,6 +27,12 @@ import {
   JS_TOGGLE_DISABLED_MESSAGE,
   JS_TOGGLE_SWITCH_JS_MESSAGE,
 } from "ee/constants/messages";
+import {
+  PROPERTY_VALUE_DEVIATED_FROM_THEME,
+  PROPERTY_RESET_VALUE,
+  PROPERTY_CONTROL_EDIT_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 import { ENTITY_TYPE } from "ee/entities/AppsmithConsole/utils";
 import { FEATURE_FLAG } from "ee/entities/FeatureFlag";
 import type { DefaultRootState } from "react-redux";
@@ -64,6 +70,7 @@ import WidgetFactory from "WidgetProvider/factory";
 import { savePropertyInSessionStorageIfRequired } from "./helpers";
 import PanelPropertiesEditor from "./PanelPropertiesEditor";
 import PropertyPaneHelperText from "./PropertyPaneHelperText";
+import i18n from "i18next";
 
 const ResetIcon = importSvg(
   async () => import("assets/icons/control/undo_2.svg"),
@@ -889,7 +896,10 @@ const PropertyControl = memo((props: Props) => {
     const helpText = isControlDisabled
       ? props.disabledHelpText || ""
       : config.controlType === "ACTION_SELECTOR"
-        ? `Configure one or chain multiple actions. ${props.helpText}. All nested actions run at the same time.`
+        ? i18n.t("widgets:common.actionSelectorHelp", {
+            helpText: props.helpText,
+            defaultValue: `Configure one or chain multiple actions. ${props.helpText}. All nested actions run at the same time.`,
+          })
         : props.helpText;
 
     if (config.controlType === "ACTION_SELECTOR") {
@@ -913,9 +923,13 @@ const PropertyControl = memo((props: Props) => {
     }
 
     const JSToggleTooltip = isToggleDisabled
-      ? JS_TOGGLE_DISABLED_MESSAGE
+      ? i18n.t("widgets:common.jsToggleDisabledMessage", {
+          defaultValue: JS_TOGGLE_DISABLED_MESSAGE,
+        })
       : !isDynamic
-        ? JS_TOGGLE_SWITCH_JS_MESSAGE
+        ? i18n.t("widgets:common.jsToggleSwitchJsMessage", {
+            defaultValue: JS_TOGGLE_SWITCH_JS_MESSAGE,
+          })
         : "";
 
     try {
@@ -957,7 +971,7 @@ const PropertyControl = memo((props: Props) => {
                       resetEditing();
                     }
                   }}
-                  placeholder="Enter label"
+                  placeholder={createMessage(PROPERTY_CONTROL_EDIT_PLACEHOLDER)}
                   value={editedName}
                 />
               </div>
@@ -1042,14 +1056,19 @@ const PropertyControl = memo((props: Props) => {
                 )}
                 {isPropertyDeviatedFromTheme && (
                   <>
-                    <Tooltip content="Value deviated from theme">
+                    <Tooltip
+                      content={createMessage(PROPERTY_VALUE_DEVIATED_FROM_THEME)}
+                    >
                       <StyledDeviated className="w-2 h-2 rounded-full" />
                     </Tooltip>
                     <button
                       className="hidden ml-auto focus:ring-2 group-hover:block reset-button"
                       onClick={resetPropertyValueToTheme}
                     >
-                      <Tooltip content="Reset value" placement="topRight">
+                      <Tooltip
+                        content={createMessage(PROPERTY_RESET_VALUE)}
+                        placement="topRight"
+                      >
                         <ResetIcon className="w-5 h-5" />
                       </Tooltip>
                     </button>

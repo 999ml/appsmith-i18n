@@ -4,7 +4,11 @@ import styled from "styled-components";
 import { useDispatch } from "react-redux";
 
 import { clearLogs } from "actions/debuggerActions";
-import { CLEAR_LOG_TOOLTIP, createMessage } from "ee/constants/messages";
+import {
+  CLEAR_LOG_TOOLTIP,
+  DEBUGGER_SEARCH_FILTER_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 import {
   Button,
   Icon,
@@ -101,7 +105,7 @@ function FilterHeader(props: FilterHeaderProps) {
           className="debugger-search"
           data-testid="t--debugger-search"
           onChange={props.onChange}
-          placeholder="Filter"
+          placeholder={createMessage(DEBUGGER_SEARCH_FILTER_PLACEHOLDER)}
           ref={searchRef}
           value={props.value}
         />

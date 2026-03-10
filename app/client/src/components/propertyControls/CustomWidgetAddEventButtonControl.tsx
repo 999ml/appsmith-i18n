@@ -152,7 +152,9 @@ class ButtonControl extends BaseControl<
                     this.onCancel();
                   }
                 }}
-                placeholder="Event Name"
+                placeholder={createMessage(
+                  CUSTOM_WIDGET_FEATURE.addEvent.namePlaceholder,
+                )}
                 size="md"
                 value={this.state.eventName}
               />

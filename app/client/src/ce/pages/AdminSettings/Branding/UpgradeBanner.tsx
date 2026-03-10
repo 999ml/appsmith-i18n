@@ -4,6 +4,7 @@ import { ContentBox } from "pages/AdminSettings/components";
 import {
   ADMIN_BRANDING_SETTINGS_SUBTITLE_UPGRADE,
   ADMIN_BRANDING_SETTINGS_TITLE_UPGRADE,
+  UPGRADE,
   createMessage,
 } from "ee/constants/messages";
 import useOnUpgrade from "utils/hooks/useOnUpgrade";
@@ -50,7 +51,7 @@ const UpgradeBanner = () => {
         </main>
         <aside>
           <Button data-testid="t--button-upgrade" onClick={onUpgrade} size="md">
-            Upgrade
+            {createMessage(UPGRADE)}
           </Button>
         </aside>
       </ContentBox>

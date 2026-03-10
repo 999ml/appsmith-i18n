@@ -1,7 +1,14 @@
 import React from "react";
 import styled from "styled-components";
 import NoSearchDataImage from "assets/images/no_search_data.png";
-import { NO_SEARCH_DATA_TEXT } from "ee/constants/messages";
+import {
+  createMessage,
+  NO_SEARCH_DATA_TEXT,
+  OMNIBAR_DISCORD_SERVER,
+  OMNIBAR_JOIN_DISCORD_PREFIX,
+  OMNIBAR_JOIN_DISCORD_SUFFIX,
+  OMNIBAR_NO_DATA_IMAGE_ALT,
+} from "ee/constants/messages";
 import { getTypographyByKey } from "@appsmith/ads-old";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import { isAirgapped } from "ee/utils/airgapHelpers";
@@ -53,11 +60,11 @@ function ResultsNotFound() {
 
   return (
     <Container>
-      <img alt="No data" src={NoSearchDataImage} />
-      <div className="no-data-title">{NO_SEARCH_DATA_TEXT()}</div>
+      <img alt={createMessage(OMNIBAR_NO_DATA_IMAGE_ALT)} src={NoSearchDataImage} />
+      <div className="no-data-title">{createMessage(NO_SEARCH_DATA_TEXT)}</div>
       {!isAirgappedInstance && (
         <span className="discord">
-          🤖 Join our{"  "}
+          🤖 {createMessage(OMNIBAR_JOIN_DISCORD_PREFIX)}{" "}
           <span
             className="discord-link"
             onClick={() => {
@@ -66,9 +73,9 @@ function ResultsNotFound() {
             }}
           >
             <StyledDiscordIcon color="red" height={22} width={24} />
-            Discord Server
+            {createMessage(OMNIBAR_DISCORD_SERVER)}
           </span>{" "}
-          for more help.
+          {createMessage(OMNIBAR_JOIN_DISCORD_SUFFIX)}
         </span>
       )}
     </Container>

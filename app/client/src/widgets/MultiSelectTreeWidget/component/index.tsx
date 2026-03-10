@@ -29,6 +29,11 @@ import { Colors } from "constants/Colors";
 import type { LabelPosition } from "components/constants";
 import useDropdown from "widgets/useDropdown";
 import LabelWithTooltip from "widgets/components/LabelWithTooltip";
+import {
+  createMessage,
+  DROPDOWN_FILTER_PLACEHOLDER,
+  DROPDOWN_NO_RESULTS,
+} from "ee/constants/messages";
 
 export interface TreeSelectProps
   extends Required<
@@ -208,7 +213,7 @@ function MultiTreeSelectComponent({
             leftIcon="search"
             onChange={onQueryChange}
             onKeyDown={onKeyDown}
-            placeholder="Filter..."
+            placeholder={createMessage(DROPDOWN_FILTER_PLACEHOLDER)}
             rightElement={clearButton as JSX.Element}
             small
             type="text"
@@ -297,7 +302,9 @@ function MultiTreeSelectComponent({
           maxTagPlaceholder={(e) => `+${e.length} more`}
           multiple
           notFoundContent={
-            <NoDataFoundContainer>No Results Found</NoDataFoundContainer>
+            <NoDataFoundContainer>
+              {createMessage(DROPDOWN_NO_RESULTS)}
+            </NoDataFoundContainer>
           }
           onChange={onChange}
           onClear={onClear}

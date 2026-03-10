@@ -4,6 +4,11 @@ import React from "react";
 import type { PreviewsProps } from ".";
 import PreviewBox from "./PreviewBox";
 import { Icon } from "@appsmith/ads";
+import {
+  ADMIN_SETTINGS_BRANDING_LOGO_ALT,
+  ADMIN_SETTINGS_BRANDING_PREVIEW_APP,
+  createMessage,
+} from "ee/constants/messages";
 
 const AppPreview = (props: PreviewsProps) => {
   const { logo, shades } = props;
@@ -14,14 +19,14 @@ const AppPreview = (props: PreviewsProps) => {
       style={{
         backgroundColor: shades?.background,
       }}
-      title="App"
+      title={createMessage(ADMIN_SETTINGS_BRANDING_PREVIEW_APP)}
     >
       <div className="w-full h-full bg-white">
         <div className="flex flex-col">
           <ContentBox className="flex items-center gap-1 px-3 py-2  border-b rounded-none">
             <Icon className="p-1" name="apps-line" size="md" />
             <img
-              alt="Branding Logo"
+              alt={createMessage(ADMIN_SETTINGS_BRANDING_LOGO_ALT)}
               className="block h-4 t--branding-logo"
               src={logo as string}
             />

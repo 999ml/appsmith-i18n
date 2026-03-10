@@ -2,6 +2,7 @@
   "form": [
     {
       "sectionName": "Email Configuration",
+      "sectionNameKey": "SMTP_DS_SECTION_EMAIL_CONFIGURATION",
       "id": 1,
       "children": [
         {
@@ -9,19 +10,24 @@
           "children": [
             {
               "label": "Host address",
+              "labelKey": "SMTP_DS_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "SMTP_DS_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
-              "placeholderText": "myapp.abcde.smtp.net"
+              "placeholderText": "myapp.abcde.smtp.net",
+              "placeholderTextKey": "SMTP_DS_HOST_ADDRESS_PLACEHOLDER"
             },
             {
               "label": "Port",
+              "labelKey": "SMTP_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "initialValue": ["25"],
               "controlType": "KEYVALUE_ARRAY",
-              "placeholderText": "25"
+              "placeholderText": "25",
+              "placeholderTextKey": "SMTP_DS_PORT_PLACEHOLDER"
             }
           ]
         }
@@ -29,6 +35,7 @@
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "SMTP_DS_SECTION_AUTHENTICATION",
       "id": 2,
       "children": [
         {
@@ -36,16 +43,20 @@
           "children": [
             {
               "label": "Username",
+              "labelKey": "USERNAME",
               "configProperty": "datasourceConfiguration.authentication.username",
               "controlType": "INPUT_TEXT",
-              "placeholderText": "Username"
+              "placeholderText": "Username",
+              "placeholderTextKey": "SMTP_DS_USERNAME_PLACEHOLDER"
             },
             {
               "label": "Password",
+              "labelKey": "PASSWORD",
               "configProperty": "datasourceConfiguration.authentication.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
               "placeholderText": "Password",
+              "placeholderTextKey": "SMTP_DS_PASSWORD_PLACEHOLDER",
               "encrypted": true
             }
           ]

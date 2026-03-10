@@ -3,6 +3,7 @@ import styled from "styled-components";
 import React, { useState } from "react";
 import { BaseButton } from "widgets/ButtonWidget/component";
 import { AddNewRowActions } from "../../Constants";
+import i18n from "../../../../../i18n";
 
 const Container = styled.div`
   display: flex;
@@ -40,10 +41,25 @@ export interface AddNewRowBannerType {
 function AddNewRowBannerComponent(props: AddNewRowBannerType) {
   const [isDiscardLoading, setIsDiscardLoading] = useState(false);
   const [isSaveLoading, setIsSaveLoading] = useState(false);
+  const title = i18n.t("widgets:TABLE_WIDGET_V2.header.addNewRowBannerTitle", {
+    defaultValue: "Add New Row",
+  });
+  const discardLabel = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.addNewRowBannerDiscard",
+    {
+      defaultValue: "Discard",
+    },
+  );
+  const saveRowLabel = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.addNewRowBannerSaveRow",
+    {
+      defaultValue: "Save row",
+    },
+  );
 
   return (
     <Container>
-      <Title>Add New Row</Title>
+      <Title>{title}</Title>
       <ActionContainer>
         <BaseButton
           borderRadius={props.borderRadius}
@@ -59,7 +75,7 @@ function AddNewRowBannerComponent(props: AddNewRowBannerType) {
               setIsDiscardLoading(false),
             );
           }}
-          text="Discard"
+          text={discardLabel}
         />
         <BaseButton
           borderRadius={props.borderRadius}
@@ -76,7 +92,7 @@ function AddNewRowBannerComponent(props: AddNewRowBannerType) {
               setIsSaveLoading(false),
             );
           }}
-          text="Save row"
+          text={saveRowLabel}
         />
       </ActionContainer>
     </Container>

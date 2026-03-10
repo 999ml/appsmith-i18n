@@ -83,7 +83,9 @@ export default function Events() {
                     }}
                     isReadOnly
                     mode={EditorModes.TEXT_WITH_BINDING}
-                    placeholder="No action"
+                    placeholder={createMessage(
+                      CUSTOM_WIDGET_FEATURE.referrences.events.noActionPlaceholder,
+                    )}
                     positionCursorInsideBinding
                     showCustomToolTipForHighlightedText={false}
                     showLightningMenu={false}

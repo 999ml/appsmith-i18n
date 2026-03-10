@@ -21,6 +21,10 @@ import {
   ADMIN_BRANDING_COLOR_TOOLTIP_DISABLED,
   ADMIN_BRANDING_COLOR_TOOLTIP,
   createMessage,
+  FAVICON,
+  LOGO,
+  SUBMIT,
+  THEME_EDITOR_SECTION_COLOR,
 } from "ee/constants/messages";
 import { ColorInput } from "pages/AdminSettings/FormGroup/ColorInput";
 import { ImageInput } from "pages/AdminSettings/FormGroup/ImageInput";
@@ -74,7 +78,7 @@ function SettingsForm(props: SettingsFormProps) {
           kind="body-m"
           renderAs="label"
         >
-          Logo
+          {createMessage(LOGO)}
         </StyledText>
         <Controller
           control={control}
@@ -108,7 +112,7 @@ function SettingsForm(props: SettingsFormProps) {
           kind="body-m"
           renderAs="label"
         >
-          Favicon
+          {createMessage(FAVICON)}
         </StyledText>
         <Controller
           control={control}
@@ -143,7 +147,7 @@ function SettingsForm(props: SettingsFormProps) {
             kind="body-m"
             renderAs="label"
           >
-            Color
+            {createMessage(THEME_EDITOR_SECTION_COLOR)}
           </StyledText>
           <Tooltip content={createMessage(ADMIN_BRANDING_COLOR_TOOLTIP)}>
             <Icon className="help-icon" name="question-line" size="md" />
@@ -185,7 +189,7 @@ function SettingsForm(props: SettingsFormProps) {
         size="md"
         type="submit"
       >
-        Submit
+        {createMessage(SUBMIT)}
       </Button>
     </Wrapper>
   );

@@ -64,7 +64,7 @@ class PrimaryColumnDropdownControl extends BaseControl<ControlProps> {
       <div className="w-full h-full" ref={this.containerRef}>
         <Select
           onSelect={this.onItemSelect}
-          placeholder="No selection."
+          placeholder={this.props.placeholderText || "No selection."}
           value={selected ? selected.value : undefined}
         >
           {options.map((option) => (

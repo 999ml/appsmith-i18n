@@ -28,6 +28,17 @@ import {
   createMessage,
   MEMBERS_TAB_TITLE,
   NO_SEARCH_DATA_TEXT,
+  WORKSPACE_SETTINGS_MEMBERS_COLUMN_ACTIONS,
+  WORKSPACE_SETTINGS_MEMBERS_COLUMN_RESOURCE,
+  WORKSPACE_SETTINGS_MEMBERS_COLUMN_ROLE,
+  WORKSPACE_SETTINGS_MEMBERS_NO_ACCESS,
+  WORKSPACE_SETTINGS_MEMBERS_RESOURCE_WORKSPACE,
+  WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR,
+  WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR_DESC,
+  WORKSPACE_DEFAULT_ROLE_DEVELOPER,
+  WORKSPACE_DEFAULT_ROLE_DEVELOPER_DESC,
+  WORKSPACE_DEFAULT_ROLE_VIEWER,
+  WORKSPACE_DEFAULT_ROLE_VIEWER_DESC,
 } from "ee/constants/messages";
 import { APPLICATIONS_URL } from "constants/routes";
 import { isPermitted, PERMISSION_TYPE } from "ee/utils/permissionHelpers";
@@ -325,8 +336,10 @@ export default function MemberSettings(props: PageProps) {
 
   const columns = [
     {
-      Header: createMessage(() =>
-        MEMBERS_TAB_TITLE(filteredData?.length, !isGACEnabled),
+      Header: createMessage(
+        MEMBERS_TAB_TITLE,
+        filteredData?.length,
+        !isGACEnabled,
       ),
       accessor: "users",
       // TODO: Fix this the next time the file is edited
@@ -355,7 +368,7 @@ export default function MemberSettings(props: PageProps) {
       },
     },
     {
-      Header: "Resource",
+      Header: createMessage(WORKSPACE_SETTINGS_MEMBERS_COLUMN_RESOURCE),
       accessor: "resource",
       // TODO: Fix this the next time the file is edited
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -364,14 +377,14 @@ export default function MemberSettings(props: PageProps) {
           <RowWrapper>
             <div className="resource-name">
               {cellProps.cell.row.original.roles?.[0]?.entityType ||
-                "Workspace"}
+                createMessage(WORKSPACE_SETTINGS_MEMBERS_RESOURCE_WORKSPACE)}
             </div>
           </RowWrapper>
         );
       },
     },
     {
-      Header: "Role",
+      Header: createMessage(WORKSPACE_SETTINGS_MEMBERS_COLUMN_ROLE),
       accessor: "permissionGroupName",
       // TODO: Fix this the next time the file is edited
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -382,10 +395,38 @@ export default function MemberSettings(props: PageProps) {
           ? // TODO: Fix this the next time the file is edited
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             allRoles.map((role: any) => {
+              const rawRoleName = role.name?.split(" - ")[0] || "";
+              const normalized = rawRoleName.trim().toLowerCase();
+              const localized =
+                normalized === "administrator"
+                  ? {
+                      value: createMessage(
+                        WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR,
+                      ),
+                      description: createMessage(
+                        WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR_DESC,
+                      ),
+                    }
+                  : normalized === "developer"
+                    ? {
+                        value: createMessage(WORKSPACE_DEFAULT_ROLE_DEVELOPER),
+                        description: createMessage(
+                          WORKSPACE_DEFAULT_ROLE_DEVELOPER_DESC,
+                        ),
+                      }
+                    : normalized === "viewer" || normalized === "app viewer"
+                      ? {
+                          value: createMessage(WORKSPACE_DEFAULT_ROLE_VIEWER),
+                          description: createMessage(
+                            WORKSPACE_DEFAULT_ROLE_VIEWER_DESC,
+                          ),
+                        }
+                      : null;
+
               return {
                 key: role.id,
-                value: role.name?.split(" - ")[0],
-                description: role.description,
+                value: localized?.value || rawRoleName,
+                description: localized?.description || role.description,
               };
             })
           : [];
@@ -448,7 +489,7 @@ export default function MemberSettings(props: PageProps) {
       },
     },
     {
-      Header: "Actions",
+      Header: createMessage(WORKSPACE_SETTINGS_MEMBERS_COLUMN_ACTIONS),
       accessor: "actions",
       // TODO: Fix this the next time the file is edited
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -561,7 +602,7 @@ export default function MemberSettings(props: PageProps) {
                   )}
                   {!isOwner && !role && (
                     <Text className="user-role" renderAs="p">
-                      No Access
+                      {createMessage(WORKSPACE_SETTINGS_MEMBERS_NO_ACCESS)}
                     </Text>
                   )}
                   {!isOwner && (

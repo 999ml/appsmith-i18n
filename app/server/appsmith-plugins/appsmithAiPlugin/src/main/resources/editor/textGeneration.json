@@ -11,7 +11,9 @@
       "children": [
         {
           "label": "Try out these examples",
-          "Description": "Try out these examples",
+          "labelKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_LABEL",
+          "description": "Try out these examples",
+          "descriptionKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_DESCRIPTION",
           "subtitle": "",
           "configProperty": "",
           "controlType": "FORM_TEMPLATE",
@@ -19,18 +21,21 @@
           "options": [
             {
               "label": "Email Response",
+              "labelKey": "APPSMITH_AI_QUERY_TEXT_GENERATE_TEMPLATE_EMAIL_RESPONSE",
               "value": {
                 "actionConfiguration.formData.textGeneration.input.data": "Write an 100 word apologetic email response to a delay in order shipment due to operational reasons and assure them that the order will be delivered today"
               }
             },
             {
               "label": "Product description",
+              "labelKey": "APPSMITH_AI_QUERY_TEXT_GENERATE_TEMPLATE_PRODUCT_DESCRIPTION",
               "value": {
                 "actionConfiguration.formData.textGeneration.input.data": "Write a creative product description for an electric car named RevaX, with the keywords- fast charging, 200 miles per single charge, compact, eco-friendly, economical. This is targeted towards a climate concious tech/EV enthusiast who enjoys driving. Also describe the benefits of this product in less than 80 words"
               }
             },
             {
               "label": "Candidate response",
+              "labelKey": "APPSMITH_AI_QUERY_TEXT_GENERATE_TEMPLATE_CANDIDATE_RESPONSE",
               "value": {
                 "actionConfiguration.formData.textGeneration.input.data": "Write a personalised email rejecting Bob’s application for the Software Engineering position at Acme corp due to gaps in technical skills. Make sure the email has a polite tone but contains less than 150 words."
               }
@@ -45,11 +50,15 @@
       "children": [
         {
           "label": "Prompt",
-          "Description": "Provide a prompt for AI to generate text",
+          "labelKey": "APPSMITH_AI_QUERY_TEXT_GENERATE_PROMPT_LABEL",
+          "description": "Provide a prompt for AI to generate text",
+          "descriptionKey": "APPSMITH_AI_QUERY_TEXT_GENERATE_PROMPT_DESCRIPTION",
           "subtitle": "Provide a prompt for AI to generate text",
+          "subtitleKey": "APPSMITH_AI_QUERY_TEXT_GENERATE_PROMPT_SUBTITLE",
           "configProperty": "actionConfiguration.formData.textGeneration.input.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "initialValue": "",
           "isRequired": true
         }
@@ -61,8 +70,11 @@
       "children": [
         {
           "label": "Use context from files",
+          "labelKey": "APPSMITH_AI_QUERY_USE_FILE_CONTEXT_LABEL",
           "tooltipText": "Enhance the AI response by providing custom context. Using this option will generate accurate responses that are grounded in file contents.",
+          "tooltipTextKey": "APPSMITH_AI_QUERY_USE_FILE_CONTEXT_TOOLTIP",
           "subtitle": "Select files for enhanced AI responses based on file contents. Upload files on the datasource (Data > your Appsmith AI Datasource > Edit > Upload files)",
+          "subtitleKey": "APPSMITH_AI_QUERY_USE_FILE_CONTEXT_SUBTITLE",
           "isRequired": false,
           "propertyName": "fileIds",
           "configProperty": "actionConfiguration.formData.fileIds.data",
@@ -71,6 +83,7 @@
           "options": [],
           "isMultiSelect": true,
           "placeholderText": "Select files",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_SELECT_FILES_PLACEHOLDER",
           "fetchOptionsConditionally": true,
           "conditionals": {
             "enable": "{{true}}",

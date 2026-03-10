@@ -22,6 +22,7 @@ import { SIDEBAR_ID } from "constants/Explorer";
 import styled from "styled-components";
 import moment from "moment";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
+import { createMessage, DRAG_TO_RESIZE } from "ee/constants/messages";
 
 const StyledResizer = styled.div<{ resizing: boolean }>`
   ${(props) =>
@@ -157,7 +158,7 @@ export const EntityExplorerSidebar = memo(({ children }: Props) => {
           })}
         >
           <Tooltip
-            content="Drag to resize"
+            content={createMessage(DRAG_TO_RESIZE)}
             mouseEnterDelay={0.2}
             placement="right"
             visible={tooltipIsOpen && !resizer.resizing}

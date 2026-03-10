@@ -148,6 +148,7 @@ export default [
         dependencies: ["primaryColumns"],
         label: "Primary key column",
         controlType: "PRIMARY_COLUMNS_DROPDOWN",
+        placeholderText: "No selection.",
         isBindProperty: true,
         isTriggerProperty: false,
         validation: { type: ValidationTypes.TEXT },

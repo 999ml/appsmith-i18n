@@ -29,7 +29,7 @@ const StyledInput = styled.input`
 `;
 
 const SearchBox = (props: SearchBoxProps) => {
-  const { isEnabled, updateCenter } = props;
+  const { isEnabled, placeholder, updateCenter } = props;
   const searchBoxRef = useRef<HTMLInputElement>(null);
   const searchBoxObjRef = useRef<google.maps.places.SearchBox>();
 
@@ -63,7 +63,7 @@ const SearchBox = (props: SearchBoxProps) => {
 
   return (
     <StyledInput
-      placeholder="Enter location to search"
+      placeholder={placeholder}
       ref={searchBoxRef}
       type="text"
     />

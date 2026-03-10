@@ -39,6 +39,7 @@ function Select(props: SelectProps) {
     maxTagPlaceholder,
     placeholder = "Please select an option",
     showSearch = false,
+    searchPlaceholder,
     size = "md",
     virtual = false,
     ...rest
@@ -96,7 +97,7 @@ function Select(props: SelectProps) {
             {showSearch && (
               <SearchInput
                 onChange={setSearchValue}
-                placeholder="Type to search..."
+                placeholder={searchPlaceholder || "Type to search..."}
                 ref={searchRef}
                 size="md"
                 value={searchValue}

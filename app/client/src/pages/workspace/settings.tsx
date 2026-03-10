@@ -13,6 +13,7 @@ import {
   DOCUMENTATION,
   INVITE_USERS_PLACEHOLDER,
   SEARCH_USERS,
+  WORKSPACE_SETTINGS_ADD_USERS_BUTTON,
 } from "ee/constants/messages";
 import FormDialogComponent from "components/editorComponents/form/FormDialogComponent";
 import { debounce } from "lodash";
@@ -130,7 +131,7 @@ export default function Settings() {
         <StyledStickyHeader isMobile={isMobile}>
           <BackButton />
           <SettingsPageHeader
-            buttonText="Add users"
+            buttonText={createMessage(WORKSPACE_SETTINGS_ADD_USERS_BUTTON)}
             onButtonClick={onButtonClick}
             onSearch={onSearch}
             pageMenuItems={pageMenuItems}

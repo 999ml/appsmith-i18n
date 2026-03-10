@@ -9,7 +9,9 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "OPEN_AI_QUERY_COMMAND_LABEL",
               "description": "Choose the method you would like to use",
+              "descriptionKey": "OPEN_AI_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
               "isRequired": true,
@@ -17,14 +19,17 @@
               "options": [
                 {
                   "label": "Chat",
+                  "labelKey": "OPEN_AI_QUERY_COMMAND_CHAT",
                   "value": "CHAT"
                 },
                 {
                   "label": "Embeddings",
+                  "labelKey": "OPEN_AI_QUERY_COMMAND_EMBEDDINGS",
                   "value": "EMBEDDINGS"
                 },
                 {
                   "label": "Vision",
+                  "labelKey": "OPEN_AI_QUERY_COMMAND_VISION",
                   "value": "VISION"
                 }
               ]

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import mammoth from "mammoth/mammoth.browser";
 import styled from "styled-components";
 import Interweave from "interweave";
+import { useI18n } from "hooks/useI18n";
 
 const StyledViewer = styled.div`
   width: 100%;
@@ -13,6 +14,7 @@ const StyledViewer = styled.div`
 export default function DocViewer(props: { blob?: Blob }) {
   const [state, setState] = useState({ isLoading: false, isError: false });
   const [htmlContent, setHtmlContent] = useState("");
+  const { translate } = useI18n();
 
   // when DocViewer gets new Blob of uploaded file convert it to html for preview
   useEffect(() => {
@@ -45,9 +47,11 @@ export default function DocViewer(props: { blob?: Blob }) {
     <StyledViewer>
       <Interweave content={htmlContent} />
       {state.isLoading ? (
-        <div>Loading...</div>
+        <div>{translate("common:loading", { defaultValue: "Loading..." })}</div>
       ) : state.isError ? (
-        <div>Failed to read docx content</div>
+        <div>
+          {translate("errors:docx_read_failed", { defaultValue: "Failed to read docx content" })}
+        </div>
       ) : (
         <div />
       )}

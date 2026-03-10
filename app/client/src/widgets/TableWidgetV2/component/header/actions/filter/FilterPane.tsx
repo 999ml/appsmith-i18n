@@ -21,6 +21,7 @@ import { ReduxActionTypes } from "ee/constants/ReduxActionConstants";
 import type { WidgetProps } from "widgets/BaseWidget";
 import { importSvg } from "@appsmith/ads-old";
 import { CANVAS_ART_BOARD } from "constants/componentClassNameConstants";
+import i18n from "../../../../../../i18n";
 
 const DragHandleIcon = importSvg(
   async () => import("assets/icons/ads/app-icons/draghandler.svg"),
@@ -114,7 +115,11 @@ class TableFilterPane extends Component<Props> {
           renderDragBlock={
             <DragBlock>
               <DragHandleIcon />
-              <span>Move</span>
+              <span>
+                {i18n.t("widgets:TABLE_WIDGET_V2.header.filter.move", {
+                  defaultValue: "Move",
+                })}
+              </span>
             </DragBlock>
           }
           renderDragBlockPositions={{

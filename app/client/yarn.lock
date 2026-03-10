@@ -46,6 +46,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@appsmith/ads-old@workspace:packages/design-system/ads-old"
   dependencies:
+    "@uppy/locales": ^1.16.0
     identity-obj-proxy: 3.0.0
   languageName: unknown
   linkType: soft
@@ -74,6 +75,7 @@ __metadata:
     "@xstyled/system": ^3.8.1
     csstype: ^3.1.2
     date-fns: ^2.29.3
+    i18next: ^25.6.0
     overlayscrollbars: ^2.7.2
     overlayscrollbars-react: ^0.5.6
     rc-select: ^14.4.3
@@ -2539,12 +2541,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.1.2, @babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.10.2, @babel/runtime@npm:^7.11.1, @babel/runtime@npm:^7.11.2, @babel/runtime@npm:^7.12.1, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.13.10, @babel/runtime@npm:^7.16.0, @babel/runtime@npm:^7.16.3, @babel/runtime@npm:^7.17.8, @babel/runtime@npm:^7.18.0, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.20.7, @babel/runtime@npm:^7.21.0, @babel/runtime@npm:^7.26.10, @babel/runtime@npm:^7.3.1, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.6.3, @babel/runtime@npm:^7.8.4, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
-  version: 7.26.10
-  resolution: "@babel/runtime@npm:7.26.10"
-  dependencies:
-    regenerator-runtime: ^0.14.0
-  checksum: 22d2e0abb86e90de489ab16bb578db6fe2b63a88696db431198b24963749820c723f1982298cdbbea187f7b2b80fb4d98a514faf114ddb2fdc14a4b96277b955
+"@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.1.2, @babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.10.2, @babel/runtime@npm:^7.11.1, @babel/runtime@npm:^7.11.2, @babel/runtime@npm:^7.12.1, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.13.10, @babel/runtime@npm:^7.16.0, @babel/runtime@npm:^7.16.3, @babel/runtime@npm:^7.17.8, @babel/runtime@npm:^7.18.0, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.20.7, @babel/runtime@npm:^7.21.0, @babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.26.10, @babel/runtime@npm:^7.27.6, @babel/runtime@npm:^7.3.1, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.6.3, @babel/runtime@npm:^7.8.4, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
+  version: 7.28.4
+  resolution: "@babel/runtime@npm:7.28.4"
+  checksum: 934b0a0460f7d06637d93fcd1a44ac49adc33518d17253b5a0b55ff4cb90a45d8fe78bf034b448911dbec7aff2a90b918697559f78d21c99ff8dbadae9565b55
   languageName: node
   linkType: hard
 
@@ -12730,6 +12730,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@uppy/locales@npm:^1.16.0":
+  version: 1.22.0
+  resolution: "@uppy/locales@npm:1.22.0"
+  checksum: e481243f663130defcc1ee3c3385500ee210e5ced9b29192e4a3de94bb9c1e39287ce923c88347f296f0404d7148f3673e3f5cf0e21c229bf8c397fdf6ad38e7
+  languageName: node
+  linkType: hard
+
 "@uppy/onedrive@npm:^1.1.22":
   version: 1.1.22
   resolution: "@uppy/onedrive@npm:1.1.22"
@@ -13736,6 +13743,7 @@ __metadata:
     "@uppy/dashboard": ^1.16.0
     "@uppy/google-drive": ^1.5.22
     "@uppy/image-editor": ^0.2.4
+    "@uppy/locales": ^1.16.0
     "@uppy/onedrive": ^1.1.22
     "@uppy/react": ^1.11.2
     "@uppy/url": ^1.5.16
@@ -13822,6 +13830,9 @@ __metadata:
     history: ^4.10.1
     html-webpack-plugin: ^5.5.0
     husky: ^8.0.0
+    i18next: ^25.6.0
+    i18next-browser-languagedetector: ^8.2.0
+    i18next-http-backend: ^3.0.2
     identity-obj-proxy: ^3.0.0
     interweave: ^12.7.2
     interweave-autolink: ^4.4.2
@@ -13898,6 +13909,7 @@ __metadata:
     react-google-recaptcha: ^2.1.0
     react-helmet: ^5.2.1
     react-hook-form: ^7.28.0
+    react-i18next: ^16.1.6
     react-is: ^16.12.0
     react-json-view: ^1.21.3
     react-media-recorder: ^1.6.1
@@ -13952,6 +13964,7 @@ __metadata:
     terser-webpack-plugin: ^5.2.5
     tinycolor2: ^1.4.2
     tinymce: 6.8.5
+    tinymce-i18n: ^25.11.17
     toposort: ^2.0.2
     ts-jest: ^29.1.0
     ts-jest-mock-import-meta: ^0.12.0
@@ -16614,6 +16627,15 @@ __metadata:
   version: 1.5.7
   resolution: "cropperjs@npm:1.5.7"
   checksum: e3b90ed6e51595e7181696a8c1a9fe5dab3f88fb33bda612fc0e4ec76fa51237c1581063dbacb8010265b71095bb94d9600c9c74e776ece4c34012d29ef4632c
+  languageName: node
+  linkType: hard
+
+"cross-fetch@npm:4.0.0":
+  version: 4.0.0
+  resolution: "cross-fetch@npm:4.0.0"
+  dependencies:
+    node-fetch: ^2.6.12
+  checksum: ecca4f37ffa0e8283e7a8a590926b66713a7ef7892757aa36c2d20ffa27b0ac5c60dcf453119c809abe5923fc0bae3702a4d896bfb406ef1077b0d0018213e24
   languageName: node
   linkType: hard
 
@@ -21388,6 +21410,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"html-parse-stringify@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "html-parse-stringify@npm:3.0.1"
+  dependencies:
+    void-elements: 3.1.0
+  checksum: 334fdebd4b5c355dba8e95284cead6f62bf865a2359da2759b039db58c805646350016d2017875718bc3c4b9bf81a0d11be5ee0cf4774a3a5a7b97cde21cfd67
+  languageName: node
+  linkType: hard
+
 "html-tags@npm:^3.1.0":
   version: 3.2.0
   resolution: "html-tags@npm:3.2.0"
@@ -21679,6 +21710,38 @@ __metadata:
   version: 1.0.4
   resolution: "hyphenate-style-name@npm:1.0.4"
   checksum: 4f5bf4b055089754924babebaa23c17845937bcca6aee95d5d015f8fa1e6814279002bd6a9e541e3fac2cd02519fc76305396727066c57c8e21a7e73e7a12137
+  languageName: node
+  linkType: hard
+
+"i18next-browser-languagedetector@npm:^8.2.0":
+  version: 8.2.0
+  resolution: "i18next-browser-languagedetector@npm:8.2.0"
+  dependencies:
+    "@babel/runtime": ^7.23.2
+  checksum: 02fda84fdfd443d7a888c3eaf99550e4f75692453392dffecc1b6f4b8df112672bdc9675f84347d8b9e23ee488aa4e17691abf1ef5847191c3f6ddd4d833524d
+  languageName: node
+  linkType: hard
+
+"i18next-http-backend@npm:^3.0.2":
+  version: 3.0.2
+  resolution: "i18next-http-backend@npm:3.0.2"
+  dependencies:
+    cross-fetch: 4.0.0
+  checksum: 08522b4cadf000991b54513259b2b619cd2d58747dbf3af7c0f668895bcd18ab2ca1ead7581d0f2d5a222f039dc262ff52e6a74fd2d9d021c8218aa2fc42a18d
+  languageName: node
+  linkType: hard
+
+"i18next@npm:^25.6.0":
+  version: 25.6.0
+  resolution: "i18next@npm:25.6.0"
+  dependencies:
+    "@babel/runtime": ^7.27.6
+  peerDependencies:
+    typescript: ^5
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 533d04943a78c117d5bda0f925cfc4a7792e51afe3574a2a99b808fb272cd0b6af5f868e1eccfb329dbf26f48470774f33980e71e37665611b17315f150b0de1
   languageName: node
   linkType: hard
 
@@ -29913,6 +29976,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-i18next@npm:^16.1.6":
+  version: 16.1.6
+  resolution: "react-i18next@npm:16.1.6"
+  dependencies:
+    "@babel/runtime": ^7.27.6
+    html-parse-stringify: ^3.0.1
+  peerDependencies:
+    i18next: ">= 25.5.2"
+    react: ">= 16.8.0"
+    typescript: ^5
+  peerDependenciesMeta:
+    react-dom:
+      optional: true
+    react-native:
+      optional: true
+    typescript:
+      optional: true
+  checksum: 6f29ed68135f79d5c340b64cf9819ad2d99fd8b365602714a9d0a986bbf1abc2926be5ae22ddbb4c4f0eae7bf156d4c892057f75396bf2d8d31ff9cc00fceb4d
+  languageName: node
+  linkType: hard
+
 "react-is@npm:18.1.0":
   version: 18.1.0
   resolution: "react-is@npm:18.1.0"
@@ -30775,13 +30859,6 @@ __metadata:
   version: 0.13.11
   resolution: "regenerator-runtime@npm:0.13.11"
   checksum: 27481628d22a1c4e3ff551096a683b424242a216fee44685467307f14d58020af1e19660bf2e26064de946bad7eff28950eae9f8209d55723e2d9351e632bbb4
-  languageName: node
-  linkType: hard
-
-"regenerator-runtime@npm:^0.14.0":
-  version: 0.14.0
-  resolution: "regenerator-runtime@npm:0.14.0"
-  checksum: 1c977ad82a82a4412e4f639d65d22be376d3ebdd30da2c003eeafdaaacd03fc00c2320f18120007ee700900979284fc78a9f00da7fb593f6e6eeebc673fba9a3
   languageName: node
   linkType: hard
 
@@ -33601,6 +33678,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tinymce-i18n@npm:^25.11.17":
+  version: 25.11.17
+  resolution: "tinymce-i18n@npm:25.11.17"
+  checksum: 92b53bd2c18266b4893ccab583675827791d8b17317530559fccdcc5ea2a77b0105a2b171a015d8007b11af5d973540d8b3a4169921383d9879e583ca9f0c584
+  languageName: node
+  linkType: hard
+
 "tinymce@npm:6.8.5":
   version: 6.8.5
   resolution: "tinymce@npm:6.8.5"
@@ -35003,6 +35087,13 @@ __metadata:
   version: 1.1.2
   resolution: "vm-browserify@npm:1.1.2"
   checksum: 10a1c50aab54ff8b4c9042c15fc64aefccce8d2fb90c0640403242db0ee7fb269f9b102bdb69cfb435d7ef3180d61fd4fb004a043a12709abaf9056cfd7e039d
+  languageName: node
+  linkType: hard
+
+"void-elements@npm:3.1.0":
+  version: 3.1.0
+  resolution: "void-elements@npm:3.1.0"
+  checksum: 0390f818107fa8fce55bb0a5c3f661056001c1d5a2a48c28d582d4d847347c2ab5b7f8272314cac58acf62345126b6b09bea623a185935f6b1c3bbce0dfd7f7f
   languageName: node
   linkType: hard
 

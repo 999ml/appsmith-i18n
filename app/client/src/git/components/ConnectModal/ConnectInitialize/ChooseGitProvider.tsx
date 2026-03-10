@@ -25,11 +25,19 @@ import noop from "lodash/noop";
 import {
   CHOOSE_A_GIT_PROVIDER_STEP,
   CHOOSE_GIT_PROVIDER_QUESTION,
+  GIT_CREATE_EMPTY_REPO_ALT,
   HOW_TO_CREATE_EMPTY_REPO,
   IMPORT_ARTIFACT_IF_NOT_EMPTY,
   IS_EMPTY_REPO_QUESTION,
   I_HAVE_EXISTING_ARTIFACT_REPO,
   NEED_EMPTY_REPO_MESSAGE,
+  GIT_IMPORT_VIA_GIT_LINK,
+  GIT_PROVIDER_BITBUCKET,
+  GIT_PROVIDER_GITHUB,
+  GIT_PROVIDER_GITLAB,
+  GIT_PROVIDER_OTHERS,
+  NO,
+  YES,
   createMessage,
 } from "ee/constants/messages";
 import log from "loglevel";
@@ -97,7 +105,7 @@ function ChooseGitProvider({
 
   const importCalloutLinks = useMemo(() => {
     return !isMobile && onOpenImport && typeof onOpenImport === "function"
-      ? [{ children: "Import via git", onClick: onOpenImport }]
+      ? [{ children: createMessage(GIT_IMPORT_VIA_GIT_LINK), onClick: onOpenImport }]
       : [];
   }, [onOpenImport, isMobile]);
 
@@ -125,25 +133,25 @@ function ChooseGitProvider({
                   data-testid="t--git-connect-provider-radio-github"
                   value="github"
                 >
-                  Github
+                  {createMessage(GIT_PROVIDER_GITHUB)}
                 </Radio>
                 <Radio
                   data-testid="t--git-connect-provider-radio-gitlab"
                   value="gitlab"
                 >
-                  Gitlab
+                  {createMessage(GIT_PROVIDER_GITLAB)}
                 </Radio>
                 <Radio
                   data-testid="t--git-connect-provider-radio-bitbucket"
                   value="bitbucket"
                 >
-                  Bitbucket
+                  {createMessage(GIT_PROVIDER_BITBUCKET)}
                 </Radio>
                 <Radio
                   data-testid="t--git-connect-provider-radio-others"
                   value="others"
                 >
-                  Others
+                  {createMessage(GIT_PROVIDER_OTHERS)}
                 </Radio>
               </RadioGroup>
             </FieldControl>
@@ -165,10 +173,10 @@ function ChooseGitProvider({
                     data-testid="t--git-connect-empty-repo-yes"
                     value="yes"
                   >
-                    Yes
+                    {createMessage(YES)}
                   </Radio>
                   <Radio data-testid="t--git-connect-empty-repo-no" value="no">
-                    No
+                    {createMessage(NO)}
                   </Radio>
                 </RadioGroup>
               </FieldControl>
@@ -184,7 +192,10 @@ function ChooseGitProvider({
                 </CollapsibleHeader>
                 <CollapsibleContent>
                   <DemoImage
-                    alt={`Create an empty repo in ${value?.gitProvider}`}
+                    alt={createMessage(
+                      GIT_CREATE_EMPTY_REPO_ALT,
+                      value?.gitProvider || "",
+                    )}
                     src={
                       GIT_DEMO_GIF.create_repo[value?.gitProvider || "github"]
                     }

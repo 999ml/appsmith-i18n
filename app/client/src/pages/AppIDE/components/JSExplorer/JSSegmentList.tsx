@@ -60,6 +60,7 @@ export const ListJSObjects = () => {
         <SearchAndAdd
           onAdd={openAddJS}
           onSearch={setSearchTerm}
+          placeholder={createMessage(EDITOR_PANE_TEXTS.search_placeholder)}
           showAddButton={canCreateActions}
         />
       ) : null}

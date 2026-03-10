@@ -7,6 +7,7 @@ import { getTypographyByKey } from "@appsmith/ads-old";
 import ReactJson from "react-json-view";
 import { Colors } from "constants/Colors";
 import LogAdditionalInfo from "./LogAdditionalInfo";
+import { createMessage, DEBUGGER_DOWNSTREAM_ERROR } from "ee/constants/messages";
 
 const StyledCollapse = styled(Collapse)<StyledCollapseProps>`
   padding-top: ${(props) =>
@@ -89,7 +90,7 @@ export default function LogCollapseData(props: any) {
                   text={
                     props.pluginErrorDetails.downstreamErrorCode
                       ? props.pluginErrorDetails.downstreamErrorCode
-                      : "DownstreamError"
+                      : createMessage(DEBUGGER_DOWNSTREAM_ERROR)
                   }
                 />
                 <span data-testid="t--debugger-downStreamErrorMsg">

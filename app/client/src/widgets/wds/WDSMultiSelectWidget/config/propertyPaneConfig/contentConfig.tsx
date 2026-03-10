@@ -15,6 +15,7 @@ import {
 import { labelKeyValidation } from "./validations/labelKeyValidation";
 import { Flex } from "@appsmith/ads";
 import { SAMPLE_DATA } from "../../widget/constants";
+import i18n from "i18next";
 import { EvaluationSubstitutionType } from "constants/EvaluationConstants";
 
 export const propertyPaneContentConfig = [
@@ -150,8 +151,13 @@ export const propertyPaneContentConfig = [
         dependencies: ["options"],
         helperText: (
           <Flex marginTop="spaces-2">
-            Make sure the default values are present in the source data to have
-            them selected by default in the UI.
+            {i18n.t(
+              "widgets:common.defaultOptionValues.helperText",
+              {
+                defaultValue:
+                  "Make sure the default values are present in the source data to have them selected by default in the UI.",
+              },
+            )}
           </Flex>
         ),
       },

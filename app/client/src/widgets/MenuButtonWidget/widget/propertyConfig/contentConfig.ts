@@ -90,6 +90,9 @@ export default [
         controlType: "OPEN_CONFIG_PANEL",
         buttonConfig: {
           label: "Configure",
+          labelKey: "MENU_BUTTON_WIDGET.configureButton",
+          ns: "widgets",
+          defaultLabel: "Configure",
           icon: "settings-v3",
         },
         label: "Configure menu items",

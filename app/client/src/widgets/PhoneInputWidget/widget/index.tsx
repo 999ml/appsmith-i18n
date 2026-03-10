@@ -9,7 +9,7 @@ import { createMessage, FIELD_REQUIRED_ERROR } from "ee/constants/messages";
 import type { DerivedPropertiesMap } from "WidgetProvider/factory/types";
 import {
   getCountryCode,
-  ISDCodeDropdownOptions,
+  getISDCodeDropdownOptions,
 } from "../component/ISDCodeDropdown";
 import { AutocompleteDataType } from "utils/autocomplete/AutocompleteDataType";
 import _ from "lodash";
@@ -201,7 +201,7 @@ class PhoneInputWidget extends BaseInputWidget<
               dropdownHeight: "156px",
               controlType: "DROP_DOWN",
               searchPlaceholderText: "Search by code or country name",
-              options: ISDCodeDropdownOptions,
+              options: () => getISDCodeDropdownOptions(),
               virtual: true,
               isJSConvertible: true,
               isBindProperty: true,

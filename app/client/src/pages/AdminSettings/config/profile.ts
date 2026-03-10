@@ -5,6 +5,7 @@ import {
   SettingTypes,
 } from "ee/pages/AdminSettings/config/types";
 import { Profile } from "../Profile";
+import { ACCOUNT, createMessage } from "ee/constants/messages";
 
 export const config: AdminConfigType = {
   icon: "account-circle-line",
@@ -12,6 +13,6 @@ export const config: AdminConfigType = {
   categoryType: CategoryType.PROFILE,
   controlType: SettingTypes.PAGE,
   component: Profile,
-  title: "Account",
+  title: createMessage(ACCOUNT),
   canSave: false,
 } as AdminConfigType;

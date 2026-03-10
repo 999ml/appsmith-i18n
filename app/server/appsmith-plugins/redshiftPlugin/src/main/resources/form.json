@@ -2,20 +2,24 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "REDSHIFT_DS_SECTION_CONNECTION",
       "id": 1,
       "children": [
         {
           "label": "Connection mode",
+          "labelKey": "REDSHIFT_DS_CONNECTION_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.mode",
           "controlType": "SEGMENTED_CONTROL",
           "initialValue": "READ_WRITE",
           "options": [
             {
               "label": "Read / Write",
+              "labelKey": "REDSHIFT_DS_CONNECTION_MODE_READ_WRITE",
               "value": "READ_WRITE"
             },
             {
               "label": "Read only",
+              "labelKey": "REDSHIFT_DS_CONNECTION_MODE_READ_ONLY",
               "value": "READ_ONLY"
             }
           ]
@@ -25,33 +29,41 @@
           "children": [
             {
               "label": "Host address",
+              "labelKey": "REDSHIFT_DS_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "REDSHIFT_DS_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
-              "placeholderText": "myapp.abcde.redshift.net"
+              "placeholderText": "myapp.abcde.redshift.net",
+              "placeholderTextKey": "REDSHIFT_DS_HOST_ADDRESS_PLACEHOLDER"
             },
             {
               "label": "Port",
+              "labelKey": "REDSHIFT_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "initialValue": ["5439"],
               "controlType": "KEYVALUE_ARRAY",
-              "placeholderText": "5439"
+              "placeholderText": "5439",
+              "placeholderTextKey": "REDSHIFT_DS_PORT_PLACEHOLDER"
             }
           ]
         },
         {
           "label": "Database name",
+          "labelKey": "REDSHIFT_DS_DATABASE_NAME_LABEL",
           "configProperty": "datasourceConfiguration.authentication.databaseName",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Database name",
+          "placeholderTextKey": "REDSHIFT_DS_DATABASE_NAME_PLACEHOLDER",
           "initialValue": "admin"
         }
       ]
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "REDSHIFT_DS_SECTION_AUTHENTICATION",
       "id": 2,
       "children": [
         {
@@ -59,16 +71,20 @@
           "children": [
             {
               "label": "Username",
+              "labelKey": "USERNAME",
               "configProperty": "datasourceConfiguration.authentication.username",
               "controlType": "INPUT_TEXT",
-              "placeholderText": "Username"
+              "placeholderText": "Username",
+              "placeholderTextKey": "REDSHIFT_DS_USERNAME_PLACEHOLDER"
             },
             {
               "label": "Password",
+              "labelKey": "PASSWORD",
               "configProperty": "datasourceConfiguration.authentication.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
               "placeholderText": "Password",
+              "placeholderTextKey": "REDSHIFT_DS_PASSWORD_PLACEHOLDER",
               "encrypted": true
             }
           ]
@@ -78,39 +94,48 @@
     {
       "id": 3,
       "sectionName": "SSL (optional)",
+      "sectionNameKey": "REDSHIFT_DS_SECTION_SSL_OPTIONAL",
       "hidden": true,
       "children": [
         {
           "label": "SSL mode",
+          "labelKey": "REDSHIFT_DS_SSL_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.authType",
           "controlType": "DROP_DOWN",
           "options": [
             {
               "label": "No SSL",
+              "labelKey": "REDSHIFT_DS_SSL_MODE_NO_SSL",
               "value": "NO_SSL"
             },
             {
               "label": "Allow",
+              "labelKey": "REDSHIFT_DS_SSL_MODE_ALLOW",
               "value": "ALLOW"
             },
             {
               "label": "Prefer",
+              "labelKey": "REDSHIFT_DS_SSL_MODE_PREFER",
               "value": "PREFER"
             },
             {
               "label": "Require",
+              "labelKey": "REDSHIFT_DS_SSL_MODE_REQUIRE",
               "value": "REQUIRE"
             },
             {
               "label": "Disable",
+              "labelKey": "REDSHIFT_DS_SSL_MODE_DISABLE",
               "value": "DISABLE"
             },
             {
               "label": "Verify-CA",
+              "labelKey": "REDSHIFT_DS_SSL_MODE_VERIFY_CA",
               "value": "VERIFY_CA"
             },
             {
               "label": "Verify-Full",
+              "labelKey": "REDSHIFT_DS_SSL_MODE_VERIFY_FULL",
               "value": "VERIFY_FULL"
             }
           ]
@@ -120,11 +145,13 @@
           "children": [
             {
               "label": "Key File",
+              "labelKey": "REDSHIFT_DS_SSL_KEY_FILE_LABEL",
               "configProperty": "datasourceConfiguration.connection.ssl.keyFile",
               "controlType": "FILE_PICKER"
             },
             {
               "label": "Certificate",
+              "labelKey": "REDSHIFT_DS_SSL_CERTIFICATE_LABEL",
               "configProperty": "datasourceConfiguration.connection.ssl.certificateFile",
               "controlType": "FILE_PICKER"
             }
@@ -135,20 +162,24 @@
           "children": [
             {
               "label": "CA Certificate",
+              "labelKey": "REDSHIFT_DS_SSL_CA_CERTIFICATE_LABEL",
               "configProperty": "datasourceConfiguration.connection.ssl.caCertificateFile",
               "controlType": "FILE_PICKER"
             },
             {
               "label": "PEM Certificate",
+              "labelKey": "REDSHIFT_DS_SSL_PEM_CERTIFICATE_LABEL",
               "configProperty": "datasourceConfiguration.connection.ssl.pemCertificate.file",
               "controlType": "FILE_PICKER"
             },
             {
               "label": "PEM Passphrase",
+              "labelKey": "REDSHIFT_DS_SSL_PEM_PASSPHRASE_LABEL",
               "configProperty": "datasourceConfiguration.connection.ssl.pemCertificate.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
-              "placeholderText": "PEM Passphrase"
+              "placeholderText": "PEM Passphrase",
+              "placeholderTextKey": "REDSHIFT_DS_SSL_PEM_PASSPHRASE_PLACEHOLDER"
             }
           ]
         }

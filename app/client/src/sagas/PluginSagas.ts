@@ -8,6 +8,7 @@ import type { PluginFormPayload } from "api/PluginApi";
 import PluginsApi from "api/PluginApi";
 import { validateResponse } from "sagas/ErrorSagas";
 import { getCurrentWorkspaceId } from "ee/selectors/selectedWorkspaceSelectors";
+import { i18nReady } from "i18n";
 import {
   getActions,
   getDatasources,
@@ -49,6 +50,10 @@ import type {
 } from "utils/DynamicBindingUtils";
 import type { ActionDataState } from "ee/reducers/entityReducers/actionsReducer";
 import { getFromServerWhenNoPrefetchedResult } from "./helper";
+
+function* ensureI18nReady() {
+  yield call(() => i18nReady);
+}
 
 function* fetchPluginsSaga(
   action: ReduxAction<
@@ -93,6 +98,7 @@ function* fetchPluginFormConfigsSaga(action?: {
   const pluginFormConfigs = action?.payload?.pluginFormConfigs;
 
   try {
+    yield call(ensureI18nReady);
     const datasources: Datasource[] = yield select(getDatasources);
     const plugins: Plugin[] = yield select(getPlugins);
     // Add plugins of all the datasources of their workspace
@@ -177,7 +183,7 @@ function* fetchPluginFormConfigsSaga(action?: {
       const plugin = plugins.find((plugin) => plugin.id === pluginId);
 
       if (plugin && plugin.type === PluginType.JS) {
-        settingConfigs[pluginId] = defaultActionSettings[plugin.type];
+        settingConfigs[pluginId] = defaultActionSettings[plugin.type]();
         editorConfigs[pluginId] = defaultActionEditorConfigs[plugin.type];
         formConfigs[pluginId] = [];
         dependencies[pluginId] = defaultActionDependenciesConfig[plugin.type];
@@ -195,7 +201,7 @@ function* fetchPluginFormConfigsSaga(action?: {
 
           // Action settings form if not available use default
           if (plugin && !pluginFormData[index].setting) {
-            settingConfigs[pluginId] = defaultActionSettings[plugin.type];
+            settingConfigs[pluginId] = defaultActionSettings[plugin.type]();
           } else {
             settingConfigs[pluginId] = pluginFormData[index].setting;
           }
@@ -239,6 +245,7 @@ function* fetchPluginFormConfigsSaga(action?: {
 
 export function* checkAndGetPluginFormConfigsSaga(pluginId: string) {
   try {
+    yield call(ensureI18nReady);
     const plugin: Plugin = yield select(getPlugin, pluginId);
     const formConfig: Record<string, unknown> = yield select(
       getPluginForm,
@@ -252,7 +259,7 @@ export function* checkAndGetPluginFormConfigsSaga(pluginId: string) {
       yield validateResponse(formConfigResponse);
 
       if (!formConfigResponse.data.setting) {
-        formConfigResponse.data.setting = defaultActionSettings[plugin.type];
+        formConfigResponse.data.setting = defaultActionSettings[plugin.type]();
       }
 
       if (!formConfigResponse.data.editor) {

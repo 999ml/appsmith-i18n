@@ -9,3 +9,8 @@ declare module "*.png" {
   const value: any;
   export default value;
 }
+
+declare module "@uppy/locales/lib/*" {
+  const locale: any;
+  export default locale;
+}

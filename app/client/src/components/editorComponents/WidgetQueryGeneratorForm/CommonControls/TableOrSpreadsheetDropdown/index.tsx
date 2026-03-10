@@ -12,8 +12,7 @@ import { DropdownOption } from "../DatasourceDropdown/DropdownOption";
 import type { DefaultOptionType } from "rc-select/lib/Select";
 import { ColumnSelectorModal } from "../ColumnSelectorModal";
 import { WidgetQueryGeneratorFormContext } from "components/editorComponents/WidgetQueryGeneratorForm/index";
-import { createMessage } from "ee/constants/messages";
-import { NO_PRIMARY_KEYS_MESSAGE, PRIMARY_KEYS_MESSAGE } from "../../constants";
+import { createMessage, NO_PRIMARY_KEYS_MESSAGE, PRIMARY_KEYS_MESSAGE, DROPDOWN_SEARCH_PLACEHOLDER, NO_SEARCH_DATA_TEXT } from "ee/constants/messages";
 
 function TableOrSpreadsheetDropdown() {
   const {
@@ -46,6 +45,8 @@ function TableOrSpreadsheetDropdown() {
           isDisabled={disabled}
           isLoading={isLoading}
           isValid={!error}
+          notFoundContent={createMessage(NO_SEARCH_DATA_TEXT)}
+          placeholder={labelText}
           onSelect={(value: string, selectedOption: DefaultOptionType) => {
             const option = options.find(
               (d: DefaultOptionType) => d.id === selectedOption.key,
@@ -56,6 +57,7 @@ function TableOrSpreadsheetDropdown() {
             }
           }}
           showSearch
+          searchPlaceholder={createMessage(DROPDOWN_SEARCH_PLACEHOLDER)}
           value={selected}
           virtual={false}
         >

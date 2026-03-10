@@ -3,6 +3,7 @@ import {
   ONBOARDING_CHECKLIST_HEADER,
   SIGNPOSTING_TOOLTIP,
   SIGNPOSTING_LAST_STEP_TOOLTIP,
+  SIGNPOSTING_PROGRESS_TITLE,
   SIGNPOSTING_SUCCESS_POPUP,
 } from "ee/constants/messages";
 import React, { useEffect } from "react";
@@ -88,7 +89,7 @@ function TooltipContent(props: { showSignpostingTooltip: boolean }) {
   }
 
   if (completedTasks > 0) {
-    title = `✅ ${completedTasks}/5 done.`;
+    title = createMessage(SIGNPOSTING_PROGRESS_TITLE, completedTasks, 5);
   }
 
   if (!datasources.length && !actions.length) {

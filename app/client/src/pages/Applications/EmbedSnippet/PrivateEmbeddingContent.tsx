@@ -1,6 +1,10 @@
 import React from "react";
 import { Text, Link, Button, Icon } from "@appsmith/ads";
-import { createMessage, IN_APP_EMBED_SETTING } from "ee/constants/messages";
+import {
+  createMessage,
+  IN_APP_EMBED_SETTING,
+  SHARE_SETTINGS,
+} from "ee/constants/messages";
 import { isPermitted, PERMISSION_TYPE } from "ee/utils/permissionHelpers";
 import {
   RAMP_NAME,
@@ -193,7 +197,7 @@ function SnippetTabContent({
             onClick={changeTab}
             size="sm"
           >
-            Share settings
+            {createMessage(SHARE_SETTINGS)}
           </Button>
         )}
       </div>

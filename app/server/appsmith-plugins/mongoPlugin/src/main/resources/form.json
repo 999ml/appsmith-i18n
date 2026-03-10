@@ -2,9 +2,11 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "MONGO_DS_SECTION_CONNECTION",
       "children": [
         {
           "label": "Use mongo connection string URI key",
+          "labelKey": "MONGO_DS_USE_CONNECTION_STRING_URI_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].key",
           "controlType": "INPUT_TEXT",
           "initialValue": "Use mongo connection string URI",
@@ -12,22 +14,26 @@
         },
         {
           "label": "Use mongo connection string URI",
+          "labelKey": "MONGO_DS_USE_CONNECTION_STRING_URI_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].value",
           "controlType": "DROP_DOWN",
           "initialValue": "No",
           "options": [
             {
               "label": "Yes",
+              "labelKey": "YES",
               "value": "Yes"
             },
             {
               "label": "No",
+              "labelKey": "NO",
               "value": "No"
             }
           ]
         },
         {
           "label": "Connection string URI key",
+          "labelKey": "MONGO_DS_CONNECTION_STRING_URI_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].key",
           "controlType": "INPUT_TEXT",
           "initialValue": "Connection string URI",
@@ -35,6 +41,7 @@
         },
         {
           "label": "Connection string URI",
+          "labelKey": "MONGO_DS_CONNECTION_STRING_URI_LABEL",
           "placeholderText": "mongodb+srv://<username>:<password>@test-db.swrsq.mongodb.net/myDatabase",
           "configProperty": "datasourceConfiguration.properties[1].value",
           "controlType": "INPUT_TEXT",
@@ -46,16 +53,19 @@
         },
         {
           "label": "Connection mode",
+          "labelKey": "MONGO_DS_CONNECTION_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.mode",
           "controlType": "SEGMENTED_CONTROL",
           "initialValue": "READ_WRITE",
           "options": [
             {
               "label": "Read / Write",
+              "labelKey": "MONGO_DS_CONNECTION_MODE_READ_WRITE",
               "value": "READ_WRITE"
             },
             {
               "label": "Read only",
+              "labelKey": "MONGO_DS_CONNECTION_MODE_READ_ONLY",
               "value": "READ_ONLY"
             }
           ],
@@ -67,16 +77,19 @@
         },
         {
           "label": "Connection type",
+          "labelKey": "MONGO_DS_CONNECTION_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.connection.type",
           "initialValue": "DIRECT",
           "controlType": "DROP_DOWN",
           "options": [
             {
               "label": "Direct connection",
+              "labelKey": "MONGO_DS_CONNECTION_TYPE_DIRECT",
               "value": "DIRECT"
             },
             {
               "label": "Replica set",
+              "labelKey": "MONGO_DS_CONNECTION_TYPE_REPLICA_SET",
               "value": "REPLICA_SET"
             }
           ],
@@ -91,9 +104,11 @@
           "children": [
             {
               "label": "Host address",
+              "labelKey": "MONGO_DS_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "MONGO_DS_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
               "placeholderText": "myapp.abcde.mongodb.net",
               "hidden": {
@@ -104,6 +119,7 @@
             },
             {
               "label": "Port",
+              "labelKey": "MONGO_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "controlType": "KEYVALUE_ARRAY",
@@ -119,7 +135,9 @@
         },
         {
           "label": "Default database name",
+          "labelKey": "MONGO_DS_DEFAULT_DATABASE_NAME_LABEL",
           "placeholderText": "(optional)",
+          "placeholderTextKey": "OPTIONAL_PLACEHOLDER",
           "configProperty": "datasourceConfiguration.connection.defaultDatabaseName",
           "controlType": "INPUT_TEXT",
           "hidden": {
@@ -132,6 +150,7 @@
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "MONGO_DS_SECTION_AUTHENTICATION",
       "hidden": {
         "path": "datasourceConfiguration.properties[0].value",
         "comparison": "EQUALS",
@@ -140,13 +159,16 @@
       "children": [
         {
           "label": "Database name",
+          "labelKey": "MONGO_DS_AUTH_DATABASE_NAME_LABEL",
           "configProperty": "datasourceConfiguration.authentication.databaseName",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Database name",
+          "placeholderTextKey": "MONGO_DS_AUTH_DATABASE_NAME_PLACEHOLDER",
           "initialValue": "admin"
         },
         {
           "label": "Authentication type",
+          "labelKey": "MONGO_DS_AUTH_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authType",
           "controlType": "DROP_DOWN",
           "initialValue": "SCRAM_SHA_1",
@@ -170,16 +192,20 @@
           "children": [
             {
               "label": "Username",
+              "labelKey": "USERNAME",
               "configProperty": "datasourceConfiguration.authentication.username",
               "controlType": "INPUT_TEXT",
-              "placeholderText": "Username"
+              "placeholderText": "Username",
+              "placeholderTextKey": "USERNAME"
             },
             {
               "label": "Password",
+              "labelKey": "PASSWORD",
               "configProperty": "datasourceConfiguration.authentication.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
               "placeholderText": "Password",
+              "placeholderTextKey": "PASSWORD",
               "encrypted": true
             }
           ]
@@ -188,6 +214,7 @@
     },
     {
       "sectionName": "SSL (optional)",
+      "sectionNameKey": "MONGO_DS_SECTION_SSL_OPTIONAL",
       "hidden": {
         "path": "datasourceConfiguration.properties[0].value",
         "comparison": "EQUALS",
@@ -196,20 +223,24 @@
       "children": [
         {
           "label": "SSL mode",
+          "labelKey": "MONGO_DS_SSL_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.authType",
           "controlType": "DROP_DOWN",
           "initialValue": "DEFAULT",
           "options": [
             {
               "label": "Default",
+              "labelKey": "DEFAULT",
               "value": "DEFAULT"
             },
             {
               "label": "Enabled",
+              "labelKey": "ENABLED",
               "value": "ENABLED"
             },
             {
               "label": "Disabled",
+              "labelKey": "DISABLED",
               "value": "DISABLED"
             }
           ]

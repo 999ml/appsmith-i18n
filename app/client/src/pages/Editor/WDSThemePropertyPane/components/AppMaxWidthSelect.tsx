@@ -1,6 +1,12 @@
 import { APP_MAX_WIDTH, type AppMaxWidth } from "@appsmith/wds-theming";
 import { Option, Select } from "@appsmith/ads";
 import React from "react";
+import {
+  createMessage,
+  THEME_WDS_MAX_WIDTH_LARGE,
+  THEME_WDS_MAX_WIDTH_MEDIUM,
+  THEME_WDS_MAX_WIDTH_UNLIMITED,
+} from "ee/constants/messages";
 
 interface AppMaxWidthSelectProps {
   value: AppMaxWidth;
@@ -10,11 +16,11 @@ interface AppMaxWidthSelectProps {
 const resolveOptionLabelText = (option: AppMaxWidth) => {
   switch (option) {
     case APP_MAX_WIDTH.Unlimited:
-      return "Unlimited";
+      return createMessage(THEME_WDS_MAX_WIDTH_UNLIMITED);
     case APP_MAX_WIDTH.Large:
-      return "Large";
+      return createMessage(THEME_WDS_MAX_WIDTH_LARGE);
     case APP_MAX_WIDTH.Medium:
-      return "Medium";
+      return createMessage(THEME_WDS_MAX_WIDTH_MEDIUM);
     default: {
       const exhaustiveCheck: never = option;
 

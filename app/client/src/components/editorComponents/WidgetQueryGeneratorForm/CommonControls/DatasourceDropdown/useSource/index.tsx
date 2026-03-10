@@ -137,7 +137,7 @@ export function useSource(searchText: string) {
     if (source) {
       return (
         <DropdownOption
-          label={source?.label?.replace("sample ", "")}
+          label={source?.data?.displayLabel || source?.label}
           leftIcon={source?.icon}
         />
       );
@@ -174,7 +174,7 @@ export function useSource(searchText: string) {
       );
 
       if (!selectedQuery) {
-        return `Chat query is required`;
+        return createMessage(DATASOURCE_DROPDOWN_OPTIONS.CHAT_QUERY_REQUIRED);
       }
     }
 

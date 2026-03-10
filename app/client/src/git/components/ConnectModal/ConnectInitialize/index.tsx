@@ -16,7 +16,19 @@ import type { GitApiError } from "git/store/types";
 import type { ConnectFormDataState } from "./types";
 import type { GitImportRequestParams } from "git/requests/gitImportRequest.types";
 import { GitErrorCodes } from "git/constants/enums";
-import { CONNECT_GIT, IMPORT_GIT } from "git/ee/constants/messages";
+import {
+  ADD_DEPLOY_KEY_STEP,
+  CHOOSE_A_GIT_PROVIDER_STEP,
+  CONFIGURE_GIT,
+  CONNECT_GIT_TEXT,
+  createMessage,
+  GENERATE_SSH_KEY_STEP,
+  GIT_CONNECT_WAITING,
+  GIT_IMPORT_CTA,
+  GIT_IMPORT_MODAL_TITLE,
+  GIT_IMPORT_WAITING,
+  PREVIOUS_STEP,
+} from "ee/constants/messages";
 
 const OFFSET = 200;
 const OUTER_PADDING = 32;
@@ -38,22 +50,7 @@ const StyledModalFooter = styled(ModalFooter)<StyledModalFooterProps>`
   flex-direction: ${(p) => (!p.loading ? "row-reverse" : "row")};
 `;
 
-const steps = [
-  {
-    key: GIT_CONNECT_STEPS.CHOOSE_PROVIDER,
-    text: CONNECT_GIT.CHOOSE_PROVIDER_STEP_TITLE,
-  },
-  {
-    key: GIT_CONNECT_STEPS.GENERATE_SSH_KEY,
-    text: CONNECT_GIT.GENERATE_SSH_KEY_STEP_TITLE,
-  },
-  {
-    key: GIT_CONNECT_STEPS.ADD_DEPLOY_KEY,
-    text: CONNECT_GIT.ADD_DEPLOY_KEY_STEP_TITLE,
-  },
-];
-
-const possibleSteps = steps.map((s) => s.key);
+const possibleSteps = Object.values(GIT_CONNECT_STEPS);
 
 interface StyledModalFooterProps {
   loading?: boolean;
@@ -84,12 +81,27 @@ function ConnectInitialize({
   onSubmit = noop,
   sshPublicKey = null,
 }: ConnectInitializeProps) {
+  const steps = [
+    {
+      key: GIT_CONNECT_STEPS.CHOOSE_PROVIDER,
+      text: createMessage(CHOOSE_A_GIT_PROVIDER_STEP),
+    },
+    {
+      key: GIT_CONNECT_STEPS.GENERATE_SSH_KEY,
+      text: createMessage(GENERATE_SSH_KEY_STEP),
+    },
+    {
+      key: GIT_CONNECT_STEPS.ADD_DEPLOY_KEY,
+      text: createMessage(ADD_DEPLOY_KEY_STEP),
+    },
+  ];
+
   const nextStepText = {
-    [GIT_CONNECT_STEPS.CHOOSE_PROVIDER]: CONNECT_GIT.CHOOSE_PROVIDER_CTA,
-    [GIT_CONNECT_STEPS.GENERATE_SSH_KEY]: CONNECT_GIT.GENERATE_SSH_KEY_CTA,
+    [GIT_CONNECT_STEPS.CHOOSE_PROVIDER]: createMessage(CONFIGURE_GIT),
+    [GIT_CONNECT_STEPS.GENERATE_SSH_KEY]: createMessage(GENERATE_SSH_KEY_STEP),
     [GIT_CONNECT_STEPS.ADD_DEPLOY_KEY]: isImport
-      ? IMPORT_GIT.IMPORT_CTA
-      : CONNECT_GIT.CONNECT_CTA,
+      ? createMessage(GIT_IMPORT_CTA)
+      : createMessage(CONNECT_GIT_TEXT),
   };
 
   const [formData, setFormData] = useState<ConnectFormDataState>({
@@ -198,7 +210,9 @@ function ConnectInitialize({
   return (
     <>
       <ModalHeader>
-        {isImport ? IMPORT_GIT.MODAL_TITLE : CONNECT_GIT.MODAL_TITLE}
+        {isImport
+          ? createMessage(GIT_IMPORT_MODAL_TITLE)
+          : createMessage(CONFIGURE_GIT)}
       </ModalHeader>
       <StyledModalBody>
         {possibleSteps.includes(activeStep) && (
@@ -237,7 +251,11 @@ function ConnectInitialize({
         {isSubmitLoading && (
           <Statusbar
             completed={!isSubmitLoading}
-            message={isImport ? IMPORT_GIT.WAIT_TEXT : CONNECT_GIT.WAIT_TEXT}
+            message={
+              isImport
+                ? createMessage(GIT_IMPORT_WAITING)
+                : createMessage(GIT_CONNECT_WAITING)
+            }
           />
         )}
         {!isSubmitLoading && (
@@ -264,7 +282,7 @@ function ConnectInitialize({
               size="md"
               startIcon="arrow-left-s-line"
             >
-              {CONNECT_GIT.PREV_STEP}
+              {createMessage(PREVIOUS_STEP)}
             </Button>
           )}
       </StyledModalFooter>

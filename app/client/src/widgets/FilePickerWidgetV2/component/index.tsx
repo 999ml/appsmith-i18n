@@ -2,12 +2,13 @@ import React from "react";
 import type { ComponentProps } from "widgets/BaseComponent";
 import { BaseButton } from "widgets/ButtonWidget/component";
 import { Colors } from "constants/Colors";
+import { createMessage, FILE_PICKER_FILES_SELECTED } from "ee/constants/messages";
 
 function FilePickerComponent(props: FilePickerComponentProps) {
   let computedLabel = props.label;
 
   if (props.files && props.files.length) {
-    computedLabel = `${props.files.length} files selected`;
+    computedLabel = createMessage(FILE_PICKER_FILES_SELECTED, props.files.length);
   }
 
   return (

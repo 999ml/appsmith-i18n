@@ -11,12 +11,15 @@
       "children": [
         {
           "label": "Row Index",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROW_INDEX_LABEL",
           "tooltipText": "The rowIndex property of the row object returned by the fetch query",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_ROW_INDEX_TOOLTIP",
           "propertyName": "rows_delete_rowIndex",
           "configProperty": "actionConfiguration.formData.rowIndex.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "isRequired": true,
-          "placeholderText": "{{Table1.selectedRow.rowIndex}}"
+          "placeholderText": "{{Table1.selectedRow.rowIndex}}",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_ROW_INDEX_PLACEHOLDER"
         }
       ]
     }

@@ -3,6 +3,7 @@ import type { EditorTheme } from "components/editorComponents/CodeEditor/EditorC
 import RequestDropdownField from "components/editorComponents/form/fields/RequestDropdownField";
 import { replayHighlightClass } from "globalStyles/portals";
 import EmbeddedDatasourcePathField from "./components/EmbeddedDatasourcePathField";
+import { API_URL_PLACEHOLDER, PAGINATION_METHOD, createMessage } from "ee/constants/messages";
 import { Flex } from "@appsmith/ads";
 import * as Styled from "./styles";
 
@@ -23,7 +24,7 @@ export function InfoFields(props: {
           disabled={!props.changePermitted}
           name="actionConfiguration.httpMethod"
           options={props.options}
-          placeholder="Method"
+          placeholder={createMessage(PAGINATION_METHOD)}
         >
           <div />
         </RequestDropdownField>
@@ -34,7 +35,7 @@ export function InfoFields(props: {
           codeEditorVisibleOverflow
           formName={props.formName}
           name="actionConfiguration.path"
-          placeholder="https://mock-api.appsmith.com/users"
+          placeholder={createMessage(API_URL_PLACEHOLDER)}
           pluginId={props.pluginId}
           theme={props.theme}
         />

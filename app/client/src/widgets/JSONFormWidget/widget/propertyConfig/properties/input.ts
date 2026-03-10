@@ -1,10 +1,10 @@
 import { AutocompleteDataType } from "utils/autocomplete/AutocompleteDataType";
-import { CurrencyDropdownOptions } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
+import { getCurrencyDropdownOptions } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
 import { FieldType, INPUT_TYPES } from "widgets/JSONFormWidget/constants";
 import type { HiddenFnParams } from "../helper";
 import { getAutocompleteProperties, getSchemaItem } from "../helper";
 import type { InputFieldProps } from "widgets/JSONFormWidget/fields/InputField";
-import { ISDCodeDropdownOptions } from "widgets/PhoneInputWidget/component/ISDCodeDropdown";
+import { getISDCodeDropdownOptions } from "widgets/PhoneInputWidget/component/ISDCodeDropdown";
 import type { JSONFormWidgetProps } from "../..";
 import type { ValidationResponse } from "constants/WidgetValidation";
 import { ValidationTypes } from "constants/WidgetValidation";
@@ -292,7 +292,7 @@ const PROPERTIES = {
         controlType: "DROP_DOWN",
         virtual: true,
         searchPlaceholderText: "Search by code or country name",
-        options: ISDCodeDropdownOptions,
+        options: () => getISDCodeDropdownOptions(),
         hidden: (...args: HiddenFnParams) =>
           getSchemaItem(...args).fieldTypeNotMatches(
             FieldType.PHONE_NUMBER_INPUT,
@@ -310,7 +310,7 @@ const PROPERTIES = {
         controlType: "DROP_DOWN",
         virtual: true,
         searchPlaceholderText: "Search by code or name",
-        options: CurrencyDropdownOptions,
+        options: () => getCurrencyDropdownOptions(),
         hidden: (...args: HiddenFnParams) =>
           getSchemaItem(...args).fieldTypeNotMatches(FieldType.CURRENCY_INPUT),
         dependencies: ["schema"],

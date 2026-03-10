@@ -4,6 +4,7 @@ import {
   formatFileSize,
   isHidden,
   isKVArray,
+  translateFormControlConfig,
 } from "components/formControls/utils";
 import log from "loglevel";
 import { ComparisonOperationsEnum } from "components/formControls/BaseControl";
@@ -49,6 +50,7 @@ const renderKVArray = (
   datasource: Datasource,
 ) => {
   try {
+    const translatedChildren = children.map(translateFormControlConfig);
     // setup config for each child
     const firstConfigProperty =
       `datasourceStorages.${currentEnvironment}.` +
@@ -63,7 +65,7 @@ const renderKVArray = (
         value: any;
         label: string;
       }>
-    > = children.reduce(
+    > = translatedChildren.reduce(
       (
         acc,
         { configProperty, label }: { configProperty: string; label: string },
@@ -154,12 +156,13 @@ export default function DatasourceFormRenderer({
           );
         } else {
           try {
+            const translatedSection = translateFormControlConfig(section);
             const {
               configProperty,
               controlType,
               label,
               subtitle = "",
-            } = section;
+            } = translatedSection;
             const customConfigProperty =
               `datasourceStorages.${currentEnvironment}.` + configProperty;
             const reactKey = datasource.id + "_" + label;

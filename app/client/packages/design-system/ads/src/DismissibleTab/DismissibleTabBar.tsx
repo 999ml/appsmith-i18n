@@ -7,6 +7,7 @@ import { ScrollArea } from "../ScrollArea";
 
 import * as Styled from "./DismissibleTabBar.styles";
 import type { DismissibleTabBarProps } from "./DismissibleTabBar.types";
+import i18next from "i18next";
 
 export const SCROLL_AREA_OPTIONS = {
   overflow: {
@@ -118,7 +119,9 @@ export const DismissibleTabBar = ({
               kind="tertiary"
               onClick={handleAdd}
               startIcon="add-line"
-              title="Add new tab"
+              title={i18next.t("messages:IDE_TABS_ADD_NEW_TAB_TOOLTIP", {
+                defaultValue: "Add new tab",
+              })}
             />
           )}
         </Styled.PlusButtonContainer>

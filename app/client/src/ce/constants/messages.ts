@@ -1,9 +1,126 @@
 import type { PageErrorMessageProps } from "pages/common/ErrorPages/Components/PageErrorMessage";
+import i18n from "i18next";
+import { objectKeys } from "@appsmith/utils";
 
-export // TODO: Fix this the next time the file is edited
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function createMessage(format: (...strArgs: any[]) => string, ...args: any[]) {
-  return format(...args);
+export function createMessage(
+  format: ((...strArgs: unknown[]) => string) & { __i18nKey?: string },
+  ...args: unknown[]
+) {
+  const defaultValue = format(...args);
+
+  const keyCandidate = format.__i18nKey || format.name || "";
+
+  if (!keyCandidate) {
+    return defaultValue;
+  }
+
+  const options: Record<string, unknown> = {};
+
+  for (let i = 0; i < args.length; i++) {
+    options[String(i)] = args[i];
+  }
+
+  const storeData = (i18n as unknown as Record<string, any>)?.services
+    ?.resourceStore?.data as Record<string, any> | undefined;
+
+  const keySeparator =
+    (i18n as unknown as Record<string, any>)?.options?.keySeparator ?? ".";
+
+  const hasResource = (lng: string, ns: string, keyPath: string) => {
+    if (!lng) return false;
+    const nsData = storeData?.[lng]?.[ns];
+    if (!nsData) return false;
+
+    const parts =
+      keySeparator && typeof keySeparator === "string"
+        ? keyPath.split(keySeparator)
+        : [keyPath];
+
+    let current: any = nsData;
+    for (const part of parts) {
+      if (current == null) return false;
+      current = current[part];
+    }
+
+    return current != null;
+  };
+
+  const languageCandidates: string[] = Array.isArray(
+    (i18n as unknown as Record<string, any>)?.languages,
+  )
+    ? ((i18n as unknown as Record<string, any>).languages as string[])
+    : [String(i18n.resolvedLanguage || i18n.language || "")];
+
+  const existsInCurrentMessages = languageCandidates.some((lng) =>
+    hasResource(lng, "messages", keyCandidate),
+  );
+  const existsInCurrentWidgets = languageCandidates.some((lng) =>
+    hasResource(lng, "widgets", keyCandidate),
+  );
+
+  const ns = existsInCurrentMessages
+    ? "messages"
+    : existsInCurrentWidgets
+      ? "widgets"
+      : i18n.exists(`widgets:${keyCandidate}`)
+        ? "widgets"
+        : "messages";
+
+  return i18n.t(`${ns}:${keyCandidate}`, { defaultValue, ...options });
+}
+
+function attachI18nKeys(obj: unknown, prefix: string) {
+  if (!obj || typeof obj !== "object") {
+    return;
+  }
+
+  const queue: Array<{ o: unknown; p: string }> = [{ o: obj, p: prefix }];
+
+  while (queue.length) {
+    const current = queue.shift();
+
+    if (!current) {
+      continue;
+    }
+
+    const { o, p } = current;
+
+    if (Array.isArray(o)) {
+      o.forEach((v, idx) => {
+        const keyPath = `${p}.${idx}`;
+
+        if (typeof v === "function") {
+          try {
+            Object.defineProperty(v, "__i18nKey", {
+              value: keyPath,
+              configurable: true,
+            });
+          } catch {}
+        } else if (v && typeof v === "object") {
+          queue.push({ o: v, p: keyPath });
+        }
+      });
+      continue;
+    }
+
+    const record = o as Record<string, unknown>;
+
+    for (const k of objectKeys(record)) {
+      const v = record[k];
+      const keyPath = `${p}.${k}`;
+
+      if (typeof v === "function") {
+        try {
+          Object.defineProperty(v, "__i18nKey", {
+            value: keyPath,
+            configurable: true,
+          });
+        } catch {}
+      } else if (v && typeof v === "object") {
+        queue.push({ o: v, p: keyPath });
+      }
+    }
+  }
 }
 
 /*
@@ -11,9 +128,18 @@ function createMessage(format: (...strArgs: any[]) => string, ...args: any[]) {
  */
 export const APPSMITH_DISPLAY_VERSION = (edition: string, version: string) =>
   `Appsmith ${edition} ${version}`;
+export const RELEASED_TIME_AGO = (timeAgo: string) => `Released ${timeAgo}`;
+export const PRODUCT_UPDATES_MODAL_TITLE = () => "Product updates";
+export const PENDING_UPDATES_COUNT = (count: number) =>
+  `${count} pending update(s)`;
+export const ALL_PAGES_WITH_COUNT = (count: number) => `All Pages (${count})`;
+export const PAGE_VISIBILITY_HIDE = () => "Hide";
+export const PAGE_VISIBILITY_SHOW = () => "Show";
 export const INTERCOM_CONSENT_MESSAGE = () =>
   `Can we have your email for better support?`;
 export const YES = () => `Yes`;
+export const NO = () => "No";
+export const PLUS_KEY = () => "Plus";
 export const ARE_YOU_SURE = () => `Are you sure?`;
 export const CHAT_WITH_US = () => `Chat with us`;
 export const ERROR_ADD_API_INVALID_URL = () =>
@@ -26,6 +152,7 @@ export const ERROR_EMPTY_APPLICATION_NAME = () =>
   `Application name can't be empty`;
 export const API_PATH_START_WITH_SLASH_ERROR = () => `Path cannot start with /`;
 export const FIELD_REQUIRED_ERROR = () => `This field is required`;
+export const FORM_FIELD_ENCRYPTED_BADGE = () => "Encrypted";
 export const INPUT_DEFAULT_TEXT_MAX_CHAR_ERROR = (max: number) =>
   `Default text length must be less than or equal to ${max} characters`;
 export const INPUT_TEXT_MAX_CHAR_ERROR = (max: number) =>
@@ -59,6 +186,8 @@ export const LOGIN_PAGE_PASSWORD_INPUT_LABEL = () => `Password`;
 export const LOGIN_PAGE_EMAIL_INPUT_PLACEHOLDER = () => `Enter your email`;
 export const LOGIN_PAGE_PASSWORD_INPUT_PLACEHOLDER = () =>
   `Enter your password`;
+export const USERNAME = () => "Username";
+export const PASSWORD = () => "Password";
 export const LOGIN_PAGE_INVALID_CREDS_ERROR = () =>
   `It looks like you may have entered incorrect/invalid credentials. Please try again or reset password using the button below.`;
 export const LOGIN_PAGE_INVALID_CREDS_FORGOT_PASSWORD_LINK = () =>
@@ -180,6 +309,15 @@ export const INVITE_USERS_ROLE_SELECT_LABEL = () => `Role`;
 export const INVITE_USERS_EMAIL_LIST_LABEL = () => `User emails`;
 export const INVITE_USERS_ADD_EMAIL_LIST_FIELD = () => `Add more`;
 export const INVITE_USERS_MESSAGE = () => `Invite users`;
+export const WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR = () => "Administrator";
+export const WORKSPACE_DEFAULT_ROLE_DEVELOPER = () => "Developer";
+export const WORKSPACE_DEFAULT_ROLE_VIEWER = () => "App Viewer";
+export const WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR_DESC = () =>
+  "Can modify all workspace settings including editing applications, inviting other users to the workspace and exporting applications from the workspace";
+export const WORKSPACE_DEFAULT_ROLE_DEVELOPER_DESC = () =>
+  "Can edit and view applications along with inviting other users to the workspace";
+export const WORKSPACE_DEFAULT_ROLE_VIEWER_DESC = () =>
+  "Can view applications and invite other users to view applications";
 export const INVITE_USERS_PLACEHOLDER = () => `Enter email address(es)`;
 export const INVITE_USERS_SUBMIT_BUTTON_TEXT = () => `Invite users`;
 export const INVITE_USERS_SUBMIT_SUCCESS = (
@@ -205,6 +343,28 @@ export const USERS_HAVE_ACCESS_TO_ALL_APPS = () =>
 export const USERS_HAVE_ACCESS_TO_ONLY_THIS_APP = () =>
   "Users will only have access to this application";
 export const NO_USERS_INVITED = () => "You haven't invited any users yet";
+export const WORKSPACE_SETTINGS_PAGE_TITLE = () => "Workspace Settings";
+export const WORKSPACE_SETTINGS_TAB_GENERAL = () => "General Settings";
+export const WORKSPACE_SETTINGS_TAB_MEMBERS = () => "Members";
+export const WORKSPACE_SETTINGS_ADD_USERS_BUTTON = () => "Add users";
+export const WORKSPACE_SETTINGS_MANAGE_USERS = () => "Manage users";
+export const WORKSPACE_SETTINGS_WORKSPACE_NAME_LABEL = () => "Workspace name";
+export const WORKSPACE_SETTINGS_WORKSPACE_NAME_PLACEHOLDER = () =>
+  "Workspace name";
+export const WORKSPACE_SETTINGS_UPLOAD_LOGO_LABEL = () => "Upload logo";
+export const WORKSPACE_LOGO_UPLOADED_SUCCESSFULLY = () =>
+  "Logo uploaded successfully";
+export const WORKSPACE_LOGO_REMOVED_SUCCESSFULLY = () =>
+  "Logo removed successfully";
+export const WORKSPACE_SETTINGS_WEBSITE_LABEL = () => "Website";
+export const WORKSPACE_SETTINGS_WEBSITE_PLACEHOLDER = () => "Your website";
+export const WORKSPACE_SETTINGS_EMAIL_LABEL = () => "Email";
+export const WORKSPACE_SETTINGS_EMAIL_PLACEHOLDER = () => "Email";
+export const WORKSPACE_SETTINGS_MEMBERS_COLUMN_RESOURCE = () => "Resource";
+export const WORKSPACE_SETTINGS_MEMBERS_RESOURCE_WORKSPACE = () => "Workspace";
+export const WORKSPACE_SETTINGS_MEMBERS_COLUMN_ROLE = () => "Role";
+export const WORKSPACE_SETTINGS_MEMBERS_COLUMN_ACTIONS = () => "Actions";
+export const WORKSPACE_SETTINGS_MEMBERS_NO_ACCESS = () => "No Access";
 export const BUSINESS_EDITION_TEXT = () => "business plan";
 export const ENTERPRISE_EDITION_TEXT = () => "enterprise plan";
 export const PARTNER_PROGRAM_CALLOUT = (
@@ -249,6 +409,19 @@ export const AUTOFIT_COLUMN = () => `Autofit column`;
 
 export const DATE_WIDGET_DEFAULT_VALIDATION_ERROR = () => "Date out of range";
 
+export const DATE_PICKER_SELECT_DATE = () => "Select Date";
+export const DATE_PICKER_INVALID_DATE = () => "Invalid date";
+export const DATE_PICKER_OUT_OF_RANGE = () => "Date out of range";
+export const DATE_PICKER_TODAY = () => "Today";
+export const DATE_PICKER_CLEAR = () => "Clear";
+export const DATE_PICKER_SHORTCUT_TODAY = () => "Today";
+export const DATE_PICKER_SHORTCUT_YESTERDAY = () => "Yesterday";
+export const DATE_PICKER_SHORTCUT_1_WEEK_AGO = () => "1 week ago";
+export const DATE_PICKER_SHORTCUT_1_MONTH_AGO = () => "1 month ago";
+export const DATE_PICKER_SHORTCUT_3_MONTHS_AGO = () => "3 months ago";
+export const DATE_PICKER_SHORTCUT_6_MONTHS_AGO = () => "6 months ago";
+export const DATE_PICKER_SHORTCUT_1_YEAR_AGO = () => "1 year ago";
+
 export const TIMEZONE = () => `Timezone`;
 export const ENABLE_TIME = () => `Enable Time`;
 
@@ -256,6 +429,7 @@ export const EDIT_APP = () => `Edit app`;
 export const FORK_APP = () => `Fork app`;
 export const SIGN_IN = () => `Sign in`;
 export const SHARE_APP = () => `Share app`;
+export const WORKSPACE_SHARE_BUTTON_LABEL = () => "Share";
 export const ALL_APPS = () => `All apps`;
 export const KNOW_MORE = () => "Know more";
 
@@ -272,6 +446,9 @@ export const EDITOR_HEADER = {
 // Homepage
 export const CREATE_NEW_APPLICATION = () => `Create new`;
 export const SEARCH_APPS = () => `Search for apps...`;
+export const APPLICATIONS_EDITED_BY_TEXT = (name: string, time: string) =>
+  `${name} edited ${time}`;
+export const APPLICATIONS_EDITED_TIME_TEXT = (time: string) => `Edited ${time}`;
 export const GETTING_STARTED = () => `Getting started`;
 export const WORKSPACES_HEADING = () => `Workspaces`;
 export const CREATE_A_NEW_WORKSPACE = () => `Create a new workspace`;
@@ -387,10 +564,160 @@ export const ENABLE = () => "Enable";
 export const UPGRADE = () => "Upgrade";
 export const EDIT = () => "Edit";
 export const CONFIGURE = () => "Configure";
+export const RUN = () => "Run";
+export const SAVE = () => "Save";
+export const TEST = () => "Test";
+export const PRETTIFY_CODE = () => "Prettify code";
+export const NO_FUNCTION_AVAILABLE = () => "No function available";
+export const RUN_JS_FUNCTION_HOTKEY_LABEL = () => "Run Js Function";
+export const JS_EDITOR_CODE_PLACEHOLDER = () => "Let's write some code!";
+export const QUERY_DEBUGGER_TAB_DATASOURCE = () => "Datasource";
+export const NO_VISUALIZATION_ALT = () => "No visualization";
+export const RESPONSE_VISUALIZATION_WILL_SHOW_HERE = () =>
+  "The response visualization will be shown here";
+export const VISUALIZATION_FAILED_TRY_AGAIN = () =>
+  "Visualization failed. Please try again.";
+export const VISUALIZATION_PROMPT_PLACEHOLDER = () =>
+  "Describe the data visualisation you want";
+export const VISUALIZATION_SUGGESTION_TABLE_LABEL = () => "Table";
+export const VISUALIZATION_SUGGESTION_TABLE_PROMPT = () => "Create a table";
+export const VISUALIZATION_SUGGESTION_CHART_LABEL = () => "Chart";
+export const VISUALIZATION_SUGGESTION_CHART_PROMPT = () => "Create a chart";
+export const VISUALIZATION_SUGGESTION_LIST_LABEL = () => "List";
+export const VISUALIZATION_SUGGESTION_LIST_PROMPT = () => "Create a list";
+export const VISUALIZATION_SUGGESTION_FORM_LABEL = () => "Form";
+export const VISUALIZATION_SUGGESTION_FORM_PROMPT = () => "Create a form";
+export const VIEW_AS = () => "View as";
+export const RESPONSE_FORMAT_CHANGE_ARIA_LABEL = (currentFormat: string) =>
+  `Change response format. Current format: ${currentFormat}`;
+export const RESPONSE_META_STATUS = () => "Status:";
+export const RESPONSE_META_TIME = () => "Time:";
+export const RESPONSE_META_SIZE = () => "Size:";
+export const RESPONSE_META_RESULT = () => "Result:";
+export const RESPONSE_META_RECORD_COUNT = (count: number) =>
+  `${count} Record${count > 1 ? "s" : ""}`;
+export const RESPONSE_TOOLTIP_TIME_TO_RUN = () => "Time to run";
+export const RESPONSE_TOOLTIP_RESPONSE_SIZE = () => "Response size";
+export const RESPONSE_TOOLTIP_STATUS = () => "Status";
+export const RESPONSE_ERROR_LABEL = () => "Error";
+export const RESPONSE_ERROR_REQUEST_FAILED = () =>
+  "Request has failed to execute";
+export const GRAPHQL_QUERY = () => "Query";
+export const GRAPHQL_QUERY_VARIABLES = () => "Query variables";
+export const GRAPHQL_TAKE_WIDGET_INPUTS_PLACEHOLDER = () =>
+  "\\\\Take widget inputs using {{ }}";
+export const GRAPHQL_PAGINATION_SELECT_VARIABLE_PLACEHOLDER = () =>
+  "Select a variable";
+export const GRAPHQL_PAGINATION_ADD_VARIABLES_PLACEHOLDER = () =>
+  "Add variables in query to select here";
+export const GRAPHQL_PAGINATION_NO_VARIABLE_DISABLED_LABEL = () =>
+  "No such variable exists in the query. Please click on the dropdown to select one of the variables defined in the query";
+export const GRAPHQL_PAGINATION_NO_VARIABLE_ERROR = () =>
+  "No such variable exist in query";
+export const GRAPHQL_PAGINATION_LIMIT_OFFSET_LABEL = () =>
+  "Paginate using limit and offset";
+export const GRAPHQL_PAGINATION_CURSOR_LABEL = () => "Paginate using cursor";
+export const GRAPHQL_PAGINATION_LIMIT_OFFSET_HELP_TEXT = () =>
+  "Specify a specific limit (number of results) and offset (the number of records that needed to be skipped).";
+export const GRAPHQL_PAGINATION_CURSOR_HELP_TEXT = () =>
+  "Specify the previous and next cursor variables along with a limit value.";
+export const GRAPHQL_PAGINATION_REFER_DOCUMENTATION = () =>
+  "Refer documentation";
+export const GRAPHQL_PAGINATION_FOR_MORE_INFORMATION = () =>
+  "for more information";
+export const GRAPHQL_PAGINATION_CONFIGURE_PREVIOUS_PAGE = () =>
+  "Configure previous page";
+export const GRAPHQL_PAGINATION_CONFIGURE_NEXT_PAGE = () =>
+  "Configure next page";
+export const GRAPHQL_PAGINATION_LIMIT_VALUE_LABEL = () => "Limit value";
+export const GRAPHQL_PAGINATION_LIMIT_VARIABLE_LABEL = () => "Limit variable";
+export const GRAPHQL_PAGINATION_LIMIT_VALUE_TOOLTIP = () =>
+  "Override the value of the limit variable selected i.e. the no of rows returned";
+export const GRAPHQL_PAGINATION_LIMIT_VARIABLE_TOOLTIP = () =>
+  "Select the limit variable from the query";
+export const GRAPHQL_PAGINATION_OFFSET_VALUE_LABEL = () => "Offset value";
+export const GRAPHQL_PAGINATION_OFFSET_VARIABLE_LABEL = () => "Offset variable";
+export const GRAPHQL_PAGINATION_OFFSET_VALUE_TOOLTIP = () =>
+  "Override the value of the offset variable selected ie the no of rows omitted from the beginning";
+export const GRAPHQL_PAGINATION_OFFSET_VARIABLE_TOOLTIP = () =>
+  "Select the offset variable from the query";
+export const GRAPHQL_PAGINATION_LIMIT_VARIABLE_VALUE_LABEL = () =>
+  "Limit variable value";
+export const GRAPHQL_PAGINATION_LIMIT_VARIABLE_NAME_LABEL = () =>
+  "Limit variable name";
+export const GRAPHQL_PAGINATION_LIMIT_VARIABLE_VALUE_TOOLTIP = () =>
+  "Override the value for the next no of rows to be fetched";
+export const GRAPHQL_PAGINATION_LIMIT_VARIABLE_NAME_TOOLTIP = () =>
+  "Select the variable from the query that holds the first/next limit value";
+export const GRAPHQL_PAGINATION_PREVIOUS_LIMIT_VALUE_TOOLTIP = () =>
+  "Override the value for the previous no of rows to be fetched";
+export const GRAPHQL_PAGINATION_PREVIOUS_LIMIT_VARIABLE_TOOLTIP = () =>
+  "Select the variable from the query that holds the last/previous limit value";
+export const GRAPHQL_PAGINATION_NEXT_LIMIT_VALUE_TOOLTIP = () =>
+  "Override the value for the next no of rows to be fetched";
+export const GRAPHQL_PAGINATION_NEXT_LIMIT_VARIABLE_TOOLTIP = () =>
+  "Select the variable from the query that holds the first/next limit value";
+export const GRAPHQL_PAGINATION_START_CURSOR_VALUE_LABEL = () =>
+  "Start cursor value";
+export const GRAPHQL_PAGINATION_START_CURSOR_VARIABLE_LABEL = () =>
+  "Start cursor variable";
+export const GRAPHQL_PAGINATION_START_CURSOR_VALUE_TOOLTIP = () =>
+  "Binding the widget action to the previous page activity";
+export const GRAPHQL_PAGINATION_START_CURSOR_VARIABLE_TOOLTIP = () =>
+  "Select the variable which holds the before cursor";
+export const GRAPHQL_PAGINATION_END_CURSOR_VALUE_LABEL = () =>
+  "End cursor value";
+export const GRAPHQL_PAGINATION_END_CURSOR_VARIABLE_LABEL = () =>
+  "End cursor variable";
+export const GRAPHQL_PAGINATION_END_CURSOR_VALUE_TOOLTIP = () =>
+  "Binding the widget action to the next page activity";
+export const GRAPHQL_PAGINATION_END_CURSOR_VARIABLE_TOOLTIP = () =>
+  "Select the variable which holds the after cursor";
+export const GRAPHQL_PAGINATION_ENABLE_SEPARATE_LIMIT_LABEL = () =>
+  "Enable separate value for first limit variable";
+export const DATASOURCE_CONFIG_KEY_LABEL = () => "Key";
+export const DATASOURCE_CONFIG_VALUE_LABEL = () => "Value";
+export const KEY_VALUE_ARRAY_ADD_MORE = () => "Add more";
+export const KEY_VALUE_ARRAY_KEY_LABEL = () => "Key";
+export const KEY_VALUE_ARRAY_VALUE_LABEL = () => "Value";
+export const KEY_VALUE_ARRAY_KEY_PLACEHOLDER = (index: number) =>
+  `Key ${index}`;
+export const KEY_VALUE_ARRAY_VALUE_PLACEHOLDER = (index: number) =>
+  `Value ${index}`;
+export const KEY_VALUE_ARRAY_VALUE_WITH_TYPE_PLACEHOLDER = (type: string) =>
+  `Value (Type: ${type})`;
+export const KEY_VALUE_ARRAY_VALUE_OPTIONAL_PLACEHOLDER = () =>
+  "Value (optional)";
+export const KEY_VALUE_ARRAY_OPTIONAL_SUFFIX = () => "(optional)";
+export const KEY_VALUE_ARRAY_TYPE_OPTIONAL_SUFFIX = (type: string) =>
+  `${type} (optional)`;
+export const API_BODY_TYPE_SELECT_PLACEHOLDER = () => "Select Body Type";
+export const API_URL_PLACEHOLDER = () => "https://mock-api.appsmith.com/users";
+export const INHERITED_ATTRIBUTES = (attributeName: string, count: number) =>
+  `Inherited ${attributeName}${count > 1 ? "s" : ""}`;
+export const PAGINATION_NONE = () => "None";
+export const PAGINATION_METHOD = () => "Method";
+export const PAGINATION_PAGE_NO_LABEL = () => "Paginate with table page number";
+export const PAGINATION_URL_LABEL = () => "Paginate with response URL";
+export const PAGINATION_STEP_CONFIGURE_TABLE = () =>
+  "1. Configure table for pagination";
+export const PAGINATION_STEP_CONFIGURE_REQUEST_PARAMETERS = () =>
+  "2. Configure request parameters";
+export const PAGINATION_MAP_PARAMETER_TO_TABLE_PAGENO = () =>
+  "1. Map appropriate parameter or header in your request to UsersTable’s page number property";
+export const PAGINATION_EXAMPLE_PREFIX = () => "Example - Map key";
+export const PAGINATION_EXAMPLE_SUFFIX = () => "or similar to value";
+export const CONFIGURE_NEXT_AND_PREVIOUS_URL = () =>
+  "Configure next and previous URL";
+export const PREVIOUS_URL = () => "Previous URL";
+export const NEXT_URL = () => "Next URL";
+export const CONFIGURE_TABLE_FOR_PAGINATION = () =>
+  "Configure table for pagination";
 export const UNEXPECTED_ERROR = () => "An unexpected error occurred";
 export const EXPECTED_ERROR = () => "An error occurred";
 export const NO_DATASOURCE_FOR_QUERY = () =>
   `Seems like you don’t have any Datasources to create a query`;
+export const DATASOURCE_NAME_PLACEHOLDER = () => "Datasource name";
 export const ACTION_EDITOR_REFRESH = () => "Refresh";
 export const INVALID_FORM_CONFIGURATION = () => "Invalid form configuration";
 export const ACTION_RUN_BUTTON_MESSAGE_FIRST_HALF = () => "🙌 Click on";
@@ -451,6 +778,110 @@ export const REST_API_AUTHORIZATION_FAILED = () =>
 export const REST_API_AUTHORIZATION_APPSMITH_ERROR = () =>
   "Something went wrong.";
 
+export const REST_API_DS_SECTION_GENERAL = () => "General";
+export const REST_API_DS_URL_LABEL = () => "URL";
+export const REST_API_DS_URL_PLACEHOLDER = () => "https://example.com";
+export const REST_API_DS_HEADERS_LABEL = () => "Headers";
+export const REST_API_DS_QUERY_PARAMS_LABEL = () => "Query parameters";
+export const REST_API_DS_AUTHENTICATION_SECTION_TITLE = () => "Authentication";
+export const REST_API_DS_AUTHENTICATION_TYPE_LABEL = () =>
+  "Authentication type";
+export const REST_API_DS_AUTHENTICATION_TYPE_NONE = () => "None";
+export const REST_API_DS_AUTHENTICATION_TYPE_BASIC = () => "Basic";
+export const REST_API_DS_AUTHENTICATION_TYPE_OAUTH2 = () => "OAuth 2.0";
+export const REST_API_DS_AUTHENTICATION_TYPE_API_KEY = () => "API key";
+export const REST_API_DS_AUTHENTICATION_TYPE_BEARER_TOKEN = () =>
+  "Bearer token";
+
+export const REST_API_DS_SEND_SIGNATURE_HEADER_LABEL = () =>
+  "Send Appsmith signature header";
+export const REST_API_DS_SESSION_SIGNATURE_KEY_LABEL = () =>
+  "Session details signature key";
+
+export const REST_API_DS_USE_SELF_SIGNED_CERTIFICATE_LABEL = () =>
+  "Use Self-Signed Certificate";
+export const REST_API_DS_UPLOAD_CERTIFICATE_LABEL = () => "Upload Certificate";
+
+export const REST_API_DS_GRANT_TYPE_LABEL = () => "Grant type";
+export const REST_API_DS_GRANT_TYPE_CLIENT_CREDENTIALS = () =>
+  "Client Credentials";
+export const REST_API_DS_GRANT_TYPE_AUTHORIZATION_CODE = () =>
+  "Authorization Code";
+
+export const REST_API_DS_ADD_ACCESS_TOKEN_TO_LABEL = () =>
+  "Add Access Token To";
+export const REST_API_DS_ADD_ACCESS_TOKEN_TO_REQUEST_HEADER = () =>
+  "Request Header";
+export const REST_API_DS_ADD_ACCESS_TOKEN_TO_REQUEST_URL = () => "Request URL";
+
+export const REST_API_DS_ACCESS_TOKEN_URL_LABEL = () => "Access token URL";
+export const REST_API_DS_ACCESS_TOKEN_URL_PLACEHOLDER = () =>
+  "https://example.com/login/oauth/access_token";
+
+export const REST_API_DS_CLIENT_ID_LABEL = () => "Client ID";
+export const REST_API_DS_CLIENT_SECRET_LABEL = () => "Client secret";
+
+export const REST_API_DS_SCOPES_LABEL = () => "Scope(s)";
+export const REST_API_DS_SCOPES_PLACEHOLDER = () => "e.g. read, write";
+
+export const REST_API_DS_CLIENT_AUTHENTICATION_LABEL = () =>
+  "Client Authentication";
+export const REST_API_DS_CLIENT_AUTHENTICATION_BASIC_AUTH = () =>
+  "Send as Basic Auth header";
+export const REST_API_DS_CLIENT_AUTHENTICATION_BODY = () =>
+  "Send client credentials in body";
+
+export const REST_API_DS_ADVANCED_SETTINGS_TITLE = () => "Advanced Settings";
+export const REST_API_DS_USE_SELF_SIGNED_CERT_FOR_AUTH_REQUESTS_LABEL = () =>
+  "Use Self-Signed Certificate for Authorization requests";
+
+export const REST_API_DS_AUDIENCES_LABEL = () => "Audience(s)";
+export const REST_API_DS_AUDIENCES_PLACEHOLDER = () =>
+  "https://example.com/oauth/audience";
+export const REST_API_DS_RESOURCES_LABEL = () => "Resource(s)";
+export const REST_API_DS_RESOURCES_PLACEHOLDER = () =>
+  "https://example.com/oauth/resource";
+
+export const REST_API_DS_AUTHORIZATION_URL_LABEL = () => "Authorization URL";
+export const REST_API_DS_AUTHORIZATION_URL_PLACEHOLDER = () =>
+  "https://example.com/login/oauth/authorize";
+
+export const REST_API_DS_REDIRECT_URL_LABEL = () => "Redirect URL";
+export const REST_API_DS_REDIRECT_URL_SUBTITLE = () =>
+  "Url that the oauth server should redirect to";
+
+export const REST_API_DS_CUSTOM_AUTH_PARAMS_LABEL = () =>
+  "Custom Authentication Parameters";
+export const REST_API_DS_AUTHORIZATION_EXPIRES_IN_LABEL = () =>
+  "Authorization expires in (seconds)";
+export const REST_API_DS_AUTHORIZATION_EXPIRES_IN_PLACEHOLDER = () => "3600";
+
+export const REST_API_DS_API_KEY_KEY_LABEL = () => "Key";
+export const REST_API_DS_API_KEY_KEY_PLACEHOLDER = () => "api_key";
+export const REST_API_DS_API_KEY_VALUE_LABEL = () => "Value";
+export const REST_API_DS_API_KEY_VALUE_PLACEHOLDER = () => "value";
+export const REST_API_DS_API_KEY_ADD_TO_LABEL = () => "Add To";
+export const REST_API_DS_API_KEY_ADD_TO_QUERY_PARAMS = () => "Query Params";
+export const REST_API_DS_API_KEY_ADD_TO_HEADER = () => "Header";
+
+export const REST_API_DS_BEARER_TOKEN_LABEL = () => "Bearer token";
+export const REST_API_DS_BEARER_TOKEN_PLACEHOLDER = () => "Bearer token";
+
+export const REST_API_DS_HEADER_PREFIX_LABEL = () => "Header prefix";
+export const REST_API_DS_HEADER_PREFIX_PLACEHOLDER = () => "eg: Bearer ";
+
+export const REST_API_DS_YES = () => "Yes";
+export const REST_API_DS_NO = () => "No";
+
+export const REST_API_DS_SEND_SCOPE_WITH_REFRESH_TOKEN_LABEL = () =>
+  "Send scope with refresh token";
+export const REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_LABEL = () =>
+  "Send client credentials with (on refresh token):";
+export const REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_BODY = () =>
+  "Body";
+export const REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_HEADER =
+  () => "Header";
+
 export const OAUTH_AUTHORIZATION_SUCCESSFUL = "Authorization was successful!";
 export const OAUTH_AUTHORIZATION_FAILED =
   "Authorization failed. Please check your details or try again.";
@@ -476,8 +907,46 @@ export const OMNIBAR_PLACEHOLDER = () =>
 export const OMNIBAR_PLACEHOLDER_NAV = () => "Search widgets and queries";
 export const CREATE_NEW_OMNIBAR_PLACEHOLDER = () =>
   "Create a new query, API or JS Object";
+export const OMNIBAR_CATEGORY_NAVIGATE = () => "Navigate";
+export const OMNIBAR_CATEGORY_CREATE_NEW = () => "Create new";
+export const OMNIBAR_FILTER_ALL_QUERIES = () => "All Queries";
+export const OMNIBAR_FILTER_ALL_WIDGETS = () => "All Widgets";
+export const OMNIBAR_FILTER_JS_OBJECTS = () => "JS Objects";
 export const HELPBAR_PLACEHOLDER = () => "Search";
 export const NO_SEARCH_DATA_TEXT = () => "No results found";
+export const OMNIBAR_PRESS = () => "Press";
+export const OMNIBAR_TO_NAVIGATE_TO = () => "to navigate to";
+export const OMNIBAR_NO_DATA_IMAGE_ALT = () => "No data";
+export const OMNIBAR_JOIN_DISCORD_PREFIX = () => "Join our";
+export const OMNIBAR_DISCORD_SERVER = () => "Discord Server";
+export const OMNIBAR_JOIN_DISCORD_SUFFIX = () => "for more help.";
+
+const setI18nKey = (fn: unknown, key: string) => {
+  if (typeof fn !== "function") return;
+  try {
+    Object.defineProperty(fn, "__i18nKey", {
+      value: key,
+      configurable: true,
+    });
+  } catch {}
+};
+
+setI18nKey(OMNIBAR_PLACEHOLDER, "OMNIBAR_PLACEHOLDER");
+setI18nKey(OMNIBAR_PLACEHOLDER_NAV, "OMNIBAR_PLACEHOLDER_NAV");
+setI18nKey(CREATE_NEW_OMNIBAR_PLACEHOLDER, "CREATE_NEW_OMNIBAR_PLACEHOLDER");
+setI18nKey(OMNIBAR_CATEGORY_NAVIGATE, "OMNIBAR_CATEGORY_NAVIGATE");
+setI18nKey(OMNIBAR_CATEGORY_CREATE_NEW, "OMNIBAR_CATEGORY_CREATE_NEW");
+setI18nKey(OMNIBAR_FILTER_ALL_QUERIES, "OMNIBAR_FILTER_ALL_QUERIES");
+setI18nKey(OMNIBAR_FILTER_ALL_WIDGETS, "OMNIBAR_FILTER_ALL_WIDGETS");
+setI18nKey(OMNIBAR_FILTER_JS_OBJECTS, "OMNIBAR_FILTER_JS_OBJECTS");
+setI18nKey(HELPBAR_PLACEHOLDER, "HELPBAR_PLACEHOLDER");
+setI18nKey(NO_SEARCH_DATA_TEXT, "NO_SEARCH_DATA_TEXT");
+setI18nKey(OMNIBAR_PRESS, "OMNIBAR_PRESS");
+setI18nKey(OMNIBAR_TO_NAVIGATE_TO, "OMNIBAR_TO_NAVIGATE_TO");
+setI18nKey(OMNIBAR_NO_DATA_IMAGE_ALT, "OMNIBAR_NO_DATA_IMAGE_ALT");
+setI18nKey(OMNIBAR_JOIN_DISCORD_PREFIX, "OMNIBAR_JOIN_DISCORD_PREFIX");
+setI18nKey(OMNIBAR_DISCORD_SERVER, "OMNIBAR_DISCORD_SERVER");
+setI18nKey(OMNIBAR_JOIN_DISCORD_SUFFIX, "OMNIBAR_JOIN_DISCORD_SUFFIX");
 
 export const WIDGET_BIND_HELP = () =>
   "Having trouble taking inputs from widgets?";
@@ -588,6 +1057,32 @@ export const DEBUGGER_RESPONSE = () => "Response";
 export const DEBUGGER_HEADERS = () => "Headers";
 export const DEBUGGER_LOGS = () => "Logs";
 export const DEBUGGER_STATE = () => "State";
+export const DEBUGGER_SEARCH_FILTER_PLACEHOLDER = () => "Filter";
+export const STATE_INSPECTOR_SEARCH_PLACEHOLDER = () => "Search entities";
+export const STATE_INSPECTOR_GROUP_QUERIES = () => "Queries";
+export const STATE_INSPECTOR_GROUP_UI_ELEMENTS = () => "UI elements";
+export const STATE_INSPECTOR_GROUP_GLOBALS = () => "Globals";
+export const STATE_INSPECTOR_GROUP_JS_OBJECTS = () => "JS objects";
+export const DEBUGGER_TRIGGER_BUTTON_LABEL = () => "Debug";
+export const DEBUGGER_TRIGGER_TOOLTIP_VIEW_DETAILS_SINGULAR = (count: number) =>
+  `View details for ${count} error`;
+export const DEBUGGER_TRIGGER_TOOLTIP_VIEW_DETAILS_PLURAL = (count: number) =>
+  `View details for ${count} errors`;
+export const DEBUGGER_TRIGGER_TOOLTIP_NO_ERRORS = () => "No errors";
+export const DEBUGGER_RUN_HISTORY_TAB_TITLE = () => "Run History";
+export const DEBUGGER_INVALID_LOG = (details: string) =>
+  `Invalid log: ${details}`;
+export const DEBUGGER_ERROR_PARSING_LOG = (details: string) =>
+  `Error in parsing log: ${details}`;
+export const DEBUGGER_DOWNSTREAM_ERROR = () => "Downstream error";
+
+export const IDE_EDITOR_TABS_NEW_QUERY = () => "New Query";
+export const IDE_EDITOR_TABS_NEW_JS = () => "New JS";
+export const IDE_TABS_ADD_NEW_TAB_TOOLTIP = () => "Add new tab";
+export const GIF_PLAYER_CLICK_TO_PLAY = () => "Click to play";
+export const SELECT_SHEET_PLACEHOLDER = () => "Select sheet";
+export const PREMIUM_FEATURE_TAG_SR_LABEL = () => "Premium feature";
+export const IDE_ENTITY_GROUPS_LOAD_MORE = () => "Load more...";
 
 export const INSPECT_ENTITY = () => "Inspect entity";
 export const INSPECT_ENTITY_BLANK_STATE = () => "Select an entity to inspect";
@@ -619,6 +1114,9 @@ export const SHOW_ALERT = () => `Show alert`;
 export const SHOW_MODAL = () => `Show modal`;
 export const CLOSE_MODAL = () => `Close modal`;
 export const CLOSE = () => `Close`;
+export const FILE_PICKER_SELECT_FILES = () => "Select Files";
+export const FILE_PICKER_FILES_SELECTED = (count: number) =>
+  `${count} files selected`;
 export const STORE_VALUE = () => `Store value`;
 export const REMOVE_VALUE = () => `Remove value`;
 export const CLEAR_STORE = () => `Clear store`;
@@ -633,6 +1131,83 @@ export const WATCH_GEO_LOCATION = () => `Watch geolocation`;
 export const STOP_WATCH_GEO_LOCATION = () => `Stop watching geolocation`;
 export const POST_MESSAGE = () => `Post message`;
 export const LOGOUT_USER = () => `Logout user`;
+
+export const ACTION_CREATOR_CALLBACKS = () => "Callbacks";
+export const ACTION_CREATOR_NO_ACTIONS = () => "No actions";
+export const ACTION_CREATOR_ACTIONS_COUNT = (count: number) =>
+  `${count} actions`;
+export const ACTION_CREATOR_ON_SUCCESS = () => "On success";
+export const ACTION_CREATOR_ON_FAILURE = () => "On failure";
+export const ACTION_CREATOR_SUCCESS_TOOLTIP = () =>
+  "Show a message, chain other actions, or both when the parent action block runs successfully. All nested actions run at the same time.";
+export const ACTION_CREATOR_FAILURE_TOOLTIP = () =>
+  "Show a message, chain actions, or both when the parent action block fails to run. All nested actions run at the same time.";
+export const ACTION_CREATOR_CONFIGURE_ACTION = () => "Configure action";
+export const ACTION_CREATOR_ACTION = () => "Action";
+export const ACTION_CREATOR_SELECT_AN_ACTION = () => "Select an action";
+export const ACTION_CREATOR_SELECT_PAGE = () => "Select page";
+export const ACTION_CREATOR_ADD_MESSAGE = () => "Add message";
+export const ACTION_CREATOR_ADD_KEY = () => "Add key";
+export const ACTION_CREATOR_ADD_TEXT = () => "Add text";
+export const ACTION_CREATOR_ADD_DATA_TO_DOWNLOAD = () => "Add data to download";
+export const ACTION_CREATOR_SELECT_MODAL = () => "Select modal";
+export const ACTION_CREATOR_SELECT_WIDGET = () => "Select widget";
+export const ACTION_CREATOR_ADD_INTERVAL = () => "Add interval";
+export const ACTION_CREATOR_ADD_ID = () => "Add Id";
+export const ACTION_CREATOR_ADD_CALLBACK = () => "Add callback";
+export const ACTION_CREATOR_ADD_REDIRECT_URL = () => "Add redirect url";
+export const ACTION_CREATOR_PAGE_NAME = () => "Page name";
+export const ACTION_CREATOR_URL = () => "URL";
+export const ACTION_CREATOR_ON_SUCCESS_CAMEL = () => "onSuccess";
+export const ACTION_CREATOR_ON_FAILURE_CAMEL = () => "onFailure";
+export const ACTION_CREATOR_NEW_MODAL = () => "New Modal";
+export const ACTION_CREATOR_NEW_QUERY = () => "New query";
+export const ACTION_CREATOR_NEW_JS_OBJECT = () => "New JS Object";
+export const ACTION_CREATOR_SELECT_ACTION = () => "Select Action";
+export const ACTION_CREATOR_SELECT_FILE_TYPE_OPTIONAL = () =>
+  "Select file type (optional)";
+export const ACTION_CREATOR_FILE_TYPE_PLAIN_TEXT = () => "Plain text";
+export const ACTION_CREATOR_FILE_TYPE_HTML = () => "HTML";
+export const ACTION_CREATOR_FILE_TYPE_CSV = () => "CSV";
+export const ACTION_CREATOR_FILE_TYPE_JSON = () => "JSON";
+export const ACTION_CREATOR_FILE_TYPE_JPEG = () => "JPEG";
+export const ACTION_CREATOR_FILE_TYPE_PNG = () => "PNG";
+export const ACTION_CREATOR_FILE_TYPE_SVG = () => "SVG";
+export const ACTION_CREATOR_NAV_TARGET_SAME_WINDOW = () => "Same window";
+export const ACTION_CREATOR_NAV_TARGET_NEW_WINDOW = () => "New window";
+export const ACTION_CREATOR_MESSAGE = () => "Message";
+export const ACTION_CREATOR_TYPE = () => "Type";
+export const ACTION_CREATOR_SELECT_TYPE = () => "Select type";
+export const ACTION_CREATOR_ALERT_TYPE_INFO = () => "Info";
+export const ACTION_CREATOR_ALERT_TYPE_SUCCESS = () => "Success";
+export const ACTION_CREATOR_ALERT_TYPE_ERROR = () => "Error";
+export const ACTION_CREATOR_ALERT_TYPE_WARNING = () => "Warning";
+export const ACTION_CREATOR_ENTER_URL = () => "Enter URL";
+export const ACTION_CREATOR_QUERY_PARAMS = () => "Query params";
+export const ACTION_CREATOR_TARGET = () => "Target";
+export const ACTION_CREATOR_PARAMS = () => "Params";
+export const ACTION_CREATOR_KEY = () => "Key";
+export const ACTION_CREATOR_VALUE = () => "Value";
+export const ACTION_CREATOR_DATA_TO_DOWNLOAD = () => "Data to download";
+export const ACTION_CREATOR_FILE_NAME_WITH_EXTENSION = () =>
+  "File name with extension";
+export const ACTION_CREATOR_TEXT_TO_COPY_TO_CLIPBOARD = () =>
+  "Text to be copied to clipboard";
+export const ACTION_CREATOR_CALLBACK_FUNCTION = () => "Callback function";
+export const ACTION_CREATOR_DELAY_MS = () => "Delay (ms)";
+export const ACTION_CREATOR_ID = () => "Id";
+export const ACTION_CREATOR_MODAL_NAME = () => "Modal name";
+export const ACTION_CREATOR_WIDGET = () => "Widget";
+export const ACTION_CREATOR_RESET_CHILDREN = () => "Reset Children";
+export const ACTION_CREATOR_CHOOSE_PAGE = () => "Choose page";
+export const ACTION_CREATOR_ALLOWED_ORIGINS = () => "Allowed origins";
+export const ACTION_CREATOR_WINDOW = () => "Window";
+export const ACTION_CREATOR_TOOLTIP_POST_MESSAGE_DATA = () =>
+  "Data to be sent to the target iframe";
+export const ACTION_CREATOR_TOOLTIP_ALLOWED_ORIGINS = () =>
+  "Restricts domains to which the message can be sent";
+export const ACTION_CREATOR_TOOLTIP_SOURCE_TARGET = () =>
+  "Specifies the target iframe widget name or parent window";
 
 //js actions
 export const JS_ACTION_COPY_SUCCESS = (actionName: string, pageName: string) =>
@@ -652,6 +1227,8 @@ export const PARSE_JS_FUNCTION_ERROR = (message: string) =>
 
 export const EXECUTING_FUNCTION = () => `Executing function`;
 export const UPDATING_JS_COLLECTION = () => `Updating...`;
+export const JS_RESPONSE_FUNCTION_EXECUTION_FAILED_CALLOUT = () =>
+  "Function failed to execute. Check logs for more information.";
 export const EMPTY_JS_OBJECT = () =>
   `Nothing to show, write some code to get response`;
 export const EXPORT_DEFAULT_BEGINNING = () =>
@@ -680,6 +1257,73 @@ export const NO_JS_FUNCTION_TO_RUN = (JSObjectName: string) =>
 export const NO_JS_FUNCTION_RETURN_VALUE = (JSFunctionName: string) =>
   `${JSFunctionName} did not return any data. Did you add a return statement?`;
 export const MORE_ON_QUERY_SETTINGS = () => "More on query settings";
+
+export const RUN_BEHAVIOR_AUTOMATIC_LABEL = () => "Automatic";
+export const RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL = () => "On page load";
+export const RUN_BEHAVIOR_MANUAL_LABEL = () => "Manual";
+export const RUN_BEHAVIOR_ON_PAGE_UNLOAD_LABEL = () => "On page unload";
+export const RUN_BEHAVIOR_AUTOMATIC_QUERY_SUBTEXT = () =>
+  "Query runs on page load or when a variable it depends on changes";
+export const RUN_BEHAVIOR_ON_PAGE_LOAD_QUERY_SUBTEXT = () =>
+  "Query runs when the page loads or when manually triggered";
+export const RUN_BEHAVIOR_MANUAL_QUERY_SUBTEXT = () =>
+  "Query only runs when called in an event or JS with .run()";
+export const RUN_BEHAVIOR_ON_PAGE_UNLOAD_SUBTEXT = () =>
+  "Query runs when the page unloads or when manually triggered";
+export const RUN_BEHAVIOR_JS_AUTOMATIC_SUBTEXT = () =>
+  "JS function runs on page load or when a variable it depends on changes";
+export const RUN_BEHAVIOR_JS_ON_PAGE_LOAD_SUBTEXT = () =>
+  "JS function runs when the page loads or when manually triggered";
+export const RUN_BEHAVIOR_JS_MANUAL_SUBTEXT = () =>
+  "JS function only runs when called in an event or JS with functionName()";
+
+export const JS_OBJECT_SETTINGS_CONFIRM_BEFORE_CALLING_PREFIX = () =>
+  "Confirm before calling ";
+export const JS_OBJECT_SETTINGS_CONFIRM_BEFORE_CALLING_INFO = () =>
+  "Ask for confirmation before executing function.";
+export const JS_OBJECT_SETTINGS_FUNCTION_NAME = () => "Function name";
+export const JS_OBJECT_SETTINGS_RUN_ON_PAGE_LOAD = () => "Run on page load";
+export const JS_OBJECT_SETTINGS_RUN_ON_PAGE_LOAD_INFO = () =>
+  "Allow function run when page loads";
+
+export const API_SETTINGS_RUN_BEHAVIOR_LABEL = () => "Run behavior";
+export const API_SETTINGS_CONFIRM_BEFORE_RUNNING_API_LABEL = () =>
+  "Request confirmation before running this API";
+export const API_SETTINGS_CONFIRM_BEFORE_RUNNING_TOOLTIP = () =>
+  "Ask confirmation from the user each time before refreshing data";
+export const API_SETTINGS_ENCODE_QUERY_PARAMS_LABEL = () =>
+  "Encode query params";
+export const API_SETTINGS_ENCODE_QUERY_PARAMS_TOOLTIP = () =>
+  "Encode query params for all APIs. Also encode form body when Content-Type header is set to x-www-form-encoded";
+export const API_SETTINGS_SMART_JSON_SUBSTITUTION_LABEL = () =>
+  "Smart JSON substitution";
+export const API_SETTINGS_SMART_JSON_SUBSTITUTION_TOOLTIP = () =>
+  "Turning on this property fixes the JSON substitution of bindings in API body by adding/removing quotes intelligently and reduces developer errors";
+export const API_SETTINGS_PROTOCOL_LABEL = () => "Protocol";
+export const API_SETTINGS_API_TIMEOUT_LABEL = () =>
+  "API timeout (in milliseconds)";
+export const API_SETTINGS_API_TIMEOUT_SUBTITLE = () =>
+  "Maximum time after which the API will return";
+
+export const QUERY_SETTINGS_RUN_BEHAVIOR_LABEL = () => "Run behavior";
+export const QUERY_SETTINGS_CONFIRM_BEFORE_RUNNING_LABEL = () =>
+  "Request confirmation before running this query";
+export const QUERY_SETTINGS_CONFIRM_BEFORE_RUNNING_TOOLTIP = () =>
+  "Ask confirmation from the user each time before refreshing data";
+export const QUERY_SETTINGS_QUERY_TIMEOUT_LABEL = () =>
+  "Query timeout (in milliseconds)";
+export const QUERY_SETTINGS_QUERY_TIMEOUT_SUBTITLE = () =>
+  "Maximum time after which the query will return";
+
+export const GOOGLE_SHEETS_SETTINGS_RUN_BEHAVIOR_LABEL = () => "Run behavior";
+export const GOOGLE_SHEETS_SETTINGS_CONFIRM_BEFORE_RUNNING_LABEL = () =>
+  "Request confirmation before running this API";
+export const GOOGLE_SHEETS_SETTINGS_CONFIRM_BEFORE_RUNNING_TOOLTIP = () =>
+  "Ask confirmation from the user each time before refreshing data";
+export const GOOGLE_SHEETS_SETTINGS_API_TIMEOUT_LABEL = () =>
+  "API timeout (in milliseconds)";
+export const GOOGLE_SHEETS_SETTINGS_API_TIMEOUT_SUBTITLE = () =>
+  "Maximum time after which the API will return";
 
 export const REMOVE_CONFIRM_BEFORE_CALLING_HEADING = () =>
   `Remove 'Confirm before calling' `;
@@ -789,6 +1433,25 @@ export const GENERATE_PAGE_FORM_TITLE = () =>
   "Generate a page based on your data";
 export const GENERATE_PAGE_FORM_SUB_TITLE = () =>
   "Use your datasource's schema to generate a simple CRUD page.";
+export const GEN_CRUD_GENERATE_PAGE_BUTTON = () => "Generate page";
+export const GEN_CRUD_SELECT_TABLE_FROM_PREFIX = (tableName: string) =>
+  `Select ${tableName} from`;
+export const GEN_CRUD_EDIT_DATASOURCE_BUTTON = () => "Edit datasource";
+export const GEN_CRUD_NO_TABLES_FOUND_ERROR = (tableName: string) =>
+  `Couldn't find any ${tableName}. Please select another datasource`;
+export const GEN_CRUD_FETCH_STRUCTURE_FAILED_ERROR = () =>
+  "Failed fetching datasource structure. Please check your datasource configuration";
+export const GEN_CRUD_NO_COLUMNS_FOUND_ERROR = () =>
+  "Couldn't find any columns. Please select table with columns.";
+export const GEN_CRUD_SELECT_SEARCHABLE_COLUMN_ROW = (
+  columnName: string,
+  tableName: string,
+) => `Select a searchable ${columnName} from the selected ${tableName}`;
+export const GEN_CRUD_SEARCHABLE_COLUMN_TOOLTIP = () =>
+  "Only string values are allowed for searchable column";
+export const GEN_CRUD_OPTIONAL = () => "* Optional";
+export const GEN_CRUD_OPTIONAL_NO_SEARCHABLE_COLUMN = (columnName: string) =>
+  `* Optional (No searchable ${columnName} to select)`;
 
 export const GEN_CRUD_SUCCESS_MESSAGE = () =>
   "Hurray! Your application is ready for use.";
@@ -811,11 +1474,21 @@ export const NO_CONNECTIONS = () => "No connections to show here";
 export const BACK_TO_CANVAS = () => "Back to canvas";
 export const SUGGESTED_WIDGET_DESCRIPTION = () =>
   "This will add a new widget to the canvas.";
+export const SELECT_FIELD = (fieldName: string) => `Select ${fieldName} field`;
+export const SELECT_FIELD_FROM_DATASOURCE = (
+  fieldName: string,
+  datasourceName: string,
+) => `Select ${fieldName} from ${datasourceName}`;
+export const SELECT_SHEET_FROM_TABLE = (spreadsheetName: string) =>
+  `Select sheet from ${spreadsheetName}`;
+export const POSITIVE_NUMBER_MESSAGE = () => "Please enter a positive number";
+export const LOAD_MORE_OPTIONS_LABEL = (count: number) => `Load ${count} more`;
 export const ADD_NEW_WIDGET = () => "Add a widget";
 export const SUGGESTED_WIDGETS = () => "Suggested widgets";
 export const SUGGESTED_WIDGET_TOOLTIP = () => "Add to canvas";
 export const WELCOME_TOUR_STICKY_BUTTON_TEXT = () => "Next mission";
 export const BINDING_SECTION_LABEL = () => "Bindings";
+export const BIND_DATA_DISPLAY_ON_UI = () => "Display on UI";
 export const ADD_NEW_WIDGET_SUB_HEADING = () =>
   "Select how you want to display data.";
 export const CONNECT_EXISTING_WIDGET_LABEL = () => "Select a widget";
@@ -939,6 +1612,8 @@ export const RETRY = () => "Retry";
 export const CREATE_NEW_BRANCH = () => "Create new branch";
 export const ERROR_WHILE_PULLING_CHANGES = () => "ERROR WHILE PULLING CHANGES";
 export const SUBMIT = () => "Submit";
+export const LOGO = () => "Logo";
+export const FAVICON = () => "Favicon";
 export const GIT_USER_UPDATED_SUCCESSFULLY = () =>
   "Git user updated successfully";
 export const REMOTE_URL_INPUT_PLACEHOLDER = () =>
@@ -1012,6 +1687,12 @@ export const CONFIRM_SSH_KEY = () =>
   "Please make sure your SSH key has write access.";
 export const READ_DOCUMENTATION = () => "Read documentation";
 export const LEARN_MORE = () => "Learn more";
+
+export const CUSTOM_FUSION_CHART_DEPRECATION_MESSAGE = () =>
+  "Custom Fusion Charts will stop being supported on March 1st 2024. Change the chart type to E-charts Custom to switch.";
+
+export const MAP_CHART_LIBRARY_SWITCH_MESSAGE = () =>
+  "Map chart widget switched from using Fusion chart library to Echarts. Please verify that the chart is displaying properly";
 
 export const I_UNDERSTAND = () => "I understand";
 export const GIT_NO_UPDATED_TOOLTIP = () => "No new updates to push";
@@ -1114,11 +1795,34 @@ export const COPY_SSH_URL_MESSAGE = () =>
 export const REMOTE_URL_INPUT_LABEL = () => "Remote SSH URL";
 export const HOW_TO_COPY_REMOTE_URL = () =>
   "How to copy & paste SSH remote URL";
+export const GIT_PROVIDER_GITHUB = () => "GitHub";
+export const GIT_PROVIDER_GITLAB = () => "GitLab";
+export const GIT_PROVIDER_BITBUCKET = () => "Bitbucket";
+export const GIT_PROVIDER_OTHERS = () => "Others";
+export const GIT_IMPORT_MODAL_TITLE = () => "Import via Git";
+export const GIT_IMPORT_CTA = () => "Import";
+export const GIT_IMPORT_VIA_GIT_LINK = () => "Import via git";
+export const GIT_CREATE_EMPTY_REPO_ALT = (providerName: string) =>
+  `Create an empty repo in ${providerName}`;
+export const GIT_COPY_REMOTE_URL_ALT = (providerName: string) =>
+  `Copy and paste remote url from ${providerName}`;
 export const ERROR_SSH_KEY_MISCONF_TITLE = () => "SSH key misconfiguration";
 export const ERROR_SSH_KEY_MISCONF_MESSAGE = () =>
   "It seems that your SSH key hasn't been added to your repository. To proceed, please revisit the steps below and configure your SSH key correctly.";
 export const ADD_DEPLOY_KEY_STEP_TITLE = () =>
   "Add deploy key & give write access";
+export const GIT_SSH_KEY_TYPE_ECDSA = () => "ECDSA 256";
+export const GIT_SSH_KEY_TYPE_RSA = () => "RSA 4096";
+export const GIT_SSH_KEY_GENERATED_SUCCESS_TOAST = () =>
+  "SSH Key generated successfully";
+export const GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_PREFIX = () =>
+  "Copy below SSH key and paste it in your";
+export const GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_REPO_SETTINGS = () =>
+  "repository settings.";
+export const GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_SUFFIX = () =>
+  "Now, give write access to it.";
+export const GIT_ADD_DEPLOY_KEY_ALT = (providerName: string) =>
+  `Add deploy key in ${providerName}`;
 export const HOW_TO_ADD_DEPLOY_KEY = () =>
   "How to paste SSH Key in repo and give write access?";
 export const CONSENT_ADDED_DEPLOY_KEY = () =>
@@ -1222,6 +1926,41 @@ export const ACTION_OPERATION_DESCRIPTION = () =>
   `Create a new query, API or JS Object`;
 export const TABLE_WIDGET_VALIDATION_ASSIST_PROMPT = () =>
   `Access the current cell using `;
+export const LIST_WIDGET_VALIDATION_ASSIST_PROMPT = () =>
+  `Access the current listData using `;
+export const MENU_BUTTON_DYNAMIC_ITEMS_ASSIST_PROMPT = () =>
+  `Access the current item using `;
+export const JSON_FORM_VALIDATION_ASSIST_PROMPT = () =>
+  `Access the current form using `;
+export const TABLE_CUSTOM_SORT_ACCESS_DATA_USING = () => `Access data using `;
+export const TABLE_CUSTOM_SORT_ORIGINAL_DATA_IS_AVAILABLE_INSIDE = () =>
+  `Original data is available inside `;
+
+export const SLASH_COMMAND_LOAD_MORE = (count: number) => `Load ${count} more`;
+export const SLASH_COMMAND_ADD_BINDING = () => `Add a binding`;
+export const SLASH_COMMAND_NEW_DATASOURCE = () => `New datasource`;
+export const SLASH_COMMAND_NEW_QUERY_FOR = (datasourceName: string) =>
+  `New ${datasourceName} query`;
+export const SLASH_COMMAND_BIND_DATA_HEADER = () => `Bind data`;
+export const SLASH_COMMAND_CREATE_A_QUERY_HEADER = () => `Create a query`;
+
+export const BINDING_PROMPT_QUICK_COMMANDS = (symbolToken: string) =>
+  `Type ${symbolToken} to access quick commands`;
+export const BINDING_PROMPT_VARIABLES = (symbolToken: string) =>
+  `Type ${symbolToken} to see a list of variables`;
+
+export const AUTOCOMPLETE_HEADER_BEST_MATCH = () => `Best match`;
+export const AUTOCOMPLETE_HEADER_SEARCH_RESULTS = () => `Search results`;
+
+export const EVALUATED_VALUE = () => `Evaluated value`;
+export const EVALUATED_VALUE_COPIED = () =>
+  `Evaluated value copied to clipboard`;
+export const EXPECTED_STRUCTURE = () => `Expected structure`;
+export const EXPECTED_STRUCTURE_EXAMPLE = () => `Expected structure - example`;
+export const VIEW_SOURCE = () => `View source`;
+export const SEE_ERROR = (shortcut: string) => `See error (${shortcut})`;
+export const VALUE_DOES_NOT_EVALUATE_TO_TYPE = (expectedType: string) =>
+  `This value does not evaluate to type "${expectedType}".`;
 
 export const TRIGGER_ACTION_VALIDATION_ERROR = (
   functionName: string,
@@ -1266,6 +2005,10 @@ export const ONBOARDING_CHECKLIST_HEADER = () => "👋 Welcome to Appsmith!";
 export const ONBOARDING_CHECKLIST_BODY = () =>
   "Let’s get you started on your first application, explore Appsmith yourself or follow our guide below to discover what Appsmith can do.";
 export const ONBOARDING_CHECKLIST_COMPLETE_TEXT = () => "complete";
+export const ONBOARDING_CHECKLIST_COMPLETION_INFO = (
+  completedCount: number,
+  totalCount: number,
+) => `${completedCount} of ${totalCount} steps complete`;
 
 export const SIGNPOSTING_POPUP_SUBTITLE = () =>
   "Here’s what you need to do to build your first app:";
@@ -1440,7 +2183,10 @@ export const WELCOME_FORM_NEWLETTER_LABEL = () =>
 export const WELCOME_FORM_SUBMIT_LABEL = () => "Make your first app";
 
 //help tooltips
+export const ACCOUNT = () => "Account";
 export const ACCOUNT_TOOLTIP = () => "Your account";
+export const EDIT_PROFILE = () => "Edit profile";
+export const SIGN_OUT = () => "Sign out";
 export const RENAME_APPLICATION_TOOLTIP = () => "Rename application";
 export const LOGO_TOOLTIP = () => "Back to homepage";
 export const ADD_PAGE_TOOLTIP = () => "Add a new page";
@@ -1448,6 +2194,7 @@ export const ADD_DATASOURCE_TOOLTIP = () =>
   "Add datasource or create new query";
 export const ADD_WIDGET_TOOLTIP = () => "Find and add a widget";
 export const HELP_RESOURCE_TOOLTIP = () => "Help and resources";
+export const HELP_AND_RESOURCES = () => "Help & Resources";
 export const COPY_ELEMENT = () => "Copy element";
 export const SHOW_TEMPLATES = () => "Add a query";
 export const LAYOUT_DROPDOWN_TOOLTIP = () =>
@@ -1455,6 +2202,7 @@ export const LAYOUT_DROPDOWN_TOOLTIP = () =>
 export const DEPLOY_BUTTON_TOOLTIP = () =>
   "Deploy the current version of the application";
 export const SHARE_BUTTON_TOOLTIP = () => "Invite your team to Appsmith";
+export const SHARE_SETTINGS = () => "Share settings";
 export const SHARE_BUTTON_TOOLTIP_WITH_USER = (length: number) => () =>
   `Shared with ${length} other`;
 export const DEBUGGER_TOOLTIP = () => "Open Debugger";
@@ -1478,6 +2226,23 @@ export const SETTINGS_TOOLTIP = () => "Settings";
 
 //settings
 export const ADMIN_SETTINGS = () => "Admin settings";
+export const ADMIN_SETTINGS_SECTION_PROFILE = () => "Profile";
+export const ADMIN_SETTINGS_SECTION_ORGANISATION = () => "Organisation";
+export const ADMIN_SETTINGS_SECTION_USER_MANAGEMENT = () => "User management";
+export const ADMIN_SETTINGS_SECTION_INSTANCE = () => "Instance";
+export const ADMIN_SETTINGS_PROFILE_SUBHEADER = () =>
+  "Set your profile and git settings";
+export const ADMIN_SETTINGS_GIT_AUTHOR_SECTION = () => "Git author";
+export const ADMIN_SETTINGS_INVALID_GIT_AUTHOR_DETAILS = () =>
+  "Please enter valid git author details";
+export const ADMIN_SETTINGS_COPIED_TO_CLIPBOARD = () => "Copied to clipboard";
+export const ADMIN_SETTINGS_COPIED_TO_CLIPBOARD_WITH_LABEL = (label: string) =>
+  `${label} copied to clipboard`;
+export const ADMIN_SETTINGS_ENABLE = () => "Enable";
+export const ADMIN_SETTINGS_ENABLE_WITH_LABEL = (label: string) =>
+  `Enable ${label}`;
+export const ADMIN_SETTINGS_SELECT_OPTION_PLACEHOLDER = () =>
+  "Select an option";
 export const HELP = () => "Help";
 export const RESTART_BANNER_BODY = () =>
   "Hang in there. This should be done soon.";
@@ -1616,10 +2381,29 @@ export const WELCOME_FORM_PASSWORDS_NOT_MATCHING_ERROR_MESSAGE = () =>
 
 export const QUERY_CONFIRMATION_MODAL_MESSAGE = () =>
   `Are you sure you want to run `;
+export const REQUEST_CONFIRMATION_MODAL_TITLE = () => "Confirmation dialog";
 export const ENTITY_EXPLORER_TITLE = () => "NAVIGATION";
 export const MULTI_SELECT_PROPERTY_PANE_MESSAGE = () =>
   `Select a widget to see it's properties`;
 export const WIDGET_MULTI_SELECT = () => "Multiple selected";
+export const SIGNPOSTING_PROGRESS_TITLE = (
+  doneCount: number,
+  totalCount: number,
+) => `✅ ${doneCount}/${totalCount} done.`;
+export const MULTISELECT_CONTEXT_MENU_COPY_HELP = (modKey: string) =>
+  `Click or ${modKey} C & ${modKey} V`;
+export const MULTISELECT_CONTEXT_MENU_CUT_HELP = (modKey: string) =>
+  `Click or ${modKey} X & ${modKey} V`;
+export const MULTISELECT_CONTEXT_MENU_DELETE_HELP = () => "Click or Del";
+export const MULTISELECT_CONTEXT_MENU_GROUP_HELP = (modKey: string) =>
+  `Click or ${modKey} G to group`;
+export const CANVAS_PROPERTY_PANE_TITLE = () => "Properties";
+export const CANVAS_SIZE_LABEL = () => "Canvas size";
+export const CANVAS_SIZE_OPTION_FLUID_WIDTH = () => "Fluid width";
+export const CANVAS_SIZE_OPTION_DESKTOP = () => "Desktop";
+export const CANVAS_SIZE_OPTION_TABLET_LANDSCAPE = () => "Tablet (Landscape)";
+export const CANVAS_SIZE_OPTION_TABLET_PORTRAIT = () => "Tablet (Portrait)";
+export const CANVAS_SIZE_OPTION_MOBILE_DEVICE = () => "Mobile device";
 export const WIDGET_DEPRECATION_MESSAGE = (widgetName: string) =>
   `Drag the latest ${widgetName} to unlock new features and prevent end-of-life headaches for this widget.`;
 
@@ -1628,16 +2412,49 @@ export const CLOSE_ENTITY_EXPLORER_MESSAGE = () => `Close sidebar`;
 export const JS_TOGGLE_DISABLED_MESSAGE = "Clear the field to toggle back";
 export const JS_TOGGLE_SWITCH_JS_MESSAGE =
   "Switch to JS mode to customize your data using javascript";
-export const PROPERTY_PANE_EMPTY_SEARCH_RESULT_MESSAGE =
+export const PROPERTY_PANE_EMPTY_SEARCH_RESULT_MESSAGE = () =>
   "No properties found based on your search";
-export const PROPERTY_SEARCH_INPUT_PLACEHOLDER =
+export const PROPERTY_SEARCH_INPUT_PLACEHOLDER = () =>
   "Search for controls, labels etc";
 export const PROPERTY_PANE_TITLE_RENAME_DISABLED = () =>
   "This widget cannot be renamed";
+export const ICON_SELECT_INPUT_PLACEHOLDER = () => "Search for icons";
+export const ICON_SELECT_NONE = () => "(none)";
+export const DROPDOWN_SEARCH_PLACEHOLDER = () => "Type to search...";
+export const DROPDOWN_NO_RESULTS = () => "No Results Found";
+export const DROPDOWN_FILTER_PLACEHOLDER = () => "Filter...";
+export const SELECT_ALL = () => "Select all";
 export const EXPLORER_BETA_ENTITY = () => "BETA";
 export const BINDING_WIDGET_WALKTHROUGH_TITLE = () => "Widget properties";
 export const BINDING_WIDGET_WALKTHROUGH_DESC = () =>
   `We’ve set the table data property for you. You can change it at anytime. The properties pane is a central hub for configuring widgets, allowing you to easily modify settings.`;
+
+export const PROPERTY_PANE_TAB_CONTENT = () => "Content";
+export const PROPERTY_PANE_TAB_STYLE = () => "Style";
+export const PROPERTY_PANE_ACTION_COPY_WIDGET = () => "Copy widget";
+export const PROPERTY_PANE_ACTION_DELETE_WIDGET = () => "Delete widget";
+export const PROPERTY_VALUE_DEVIATED_FROM_THEME = () =>
+  "Value deviated from theme";
+export const PROPERTY_RESET_VALUE = () => "Reset value";
+export const PROPERTY_CONTROL_EDIT_PLACEHOLDER = () => "Enter label";
+
+export const PROPERTY_PANE_CONNECTIONS_INCOMING_MENU_TITLE = () =>
+  "Incoming connections";
+export const PROPERTY_PANE_CONNECTIONS_OUTGOING_MENU_TITLE = () =>
+  "Outgoing connections";
+export const PROPERTY_PANE_CONNECTIONS_SEE_INCOMING_TOOLTIP = () =>
+  "See incoming connections";
+export const PROPERTY_PANE_CONNECTIONS_SEE_OUTGOING_TOOLTIP = () =>
+  "See outgoing connections";
+export const PROPERTY_PANE_CONNECTIONS_NO_INCOMING_TOOLTIP = () =>
+  "No incoming connections";
+export const PROPERTY_PANE_CONNECTIONS_NO_OUTGOING_TOOLTIP = () =>
+  "No outgoing connections";
+export const PROPERTY_PANE_CONNECTIONS_ENTITY_COUNT = (count: number) =>
+  `${count} ${count > 1 ? "entities" : "entity"}`;
+export const PROPERTY_PANE_CONNECTIONS_NO_ENTITY = () => "No entity";
+export const PROPERTY_PANE_CONNECTIONS_FROM_DATASOURCE = (name: string) =>
+  ` from ${name}`;
 
 // API Pane
 export const API_PANE_NO_BODY = () => "This request does not have a body";
@@ -1718,8 +2535,192 @@ export const ADMIN_BRANDING_COLOR_TOOLTIP_FONT = () =>
   `Used as text color for the buttons.`;
 export const ADMIN_BRANDING_COLOR_TOOLTIP_DISABLED = () =>
   `Used as background color for disabled buttons.`;
+export const ADMIN_BRANDING_COLOR_LABEL_PRIMARY = () => "Primary";
+export const ADMIN_BRANDING_COLOR_LABEL_BACKGROUND = () => "Background";
+export const ADMIN_BRANDING_COLOR_LABEL_FONT = () => "Font";
+export const ADMIN_BRANDING_COLOR_LABEL_HOVER = () => "Hover";
+export const ADMIN_BRANDING_COLOR_LABEL_DISABLED = () => "Disabled";
 export const ADMIN_BRANDING_UPGRADE_INTERCOM_MESSAGE = () =>
   `I would like to enable Custom Branding for my workspace and am interested in Appsmith Business.`;
+
+export const ADMIN_SETTINGS_BRANDING_TITLE = () => "Branding";
+export const ADMIN_SETTINGS_BRANDING_PREVIEW_HOME = () => "Home";
+export const ADMIN_SETTINGS_BRANDING_PREVIEW_EMAIL = () => "E-mail";
+export const ADMIN_SETTINGS_BRANDING_PREVIEW_BROWSER_TAB = () => "Browser tab";
+export const ADMIN_SETTINGS_BRANDING_PREVIEW_LOGIN_SCREEN = () =>
+  "Login screen";
+export const ADMIN_SETTINGS_BRANDING_PREVIEW_404_PAGE = () => "404 page";
+export const ADMIN_SETTINGS_BRANDING_PREVIEW_APP = () => "App";
+export const ADMIN_SETTINGS_BRANDING_LOGO_ALT = () => "Branding Logo";
+export const ADMIN_SETTINGS_BRANDING_FAVICON_ALT = () => "Branding Logo";
+export const ADMIN_SETTINGS_BRANDING_APPLICATION_NAME = () =>
+  "Application name";
+export const ADMIN_SETTINGS_BRANDING_PREVIEW_EMAIL_BODY = () =>
+  "This is a sample email body.";
+
+export const ADMIN_SETTINGS_GENERAL_SUBTEXT = () =>
+  "Set your organisational general settings";
+export const ADMIN_SETTINGS_GENERAL_ANON_USAGE_LABEL = () =>
+  "Anonymous usage data";
+export const ADMIN_SETTINGS_GENERAL_ANON_USAGE_TEXT = () =>
+  "Share anonymous usage data to help improve the product";
+export const ADMIN_SETTINGS_GENERAL_WATERMARK_LABEL = () =>
+  "Appsmith watermark";
+export const ADMIN_SETTINGS_GENERAL_WATERMARK_TEXT = () =>
+  "Hide Appsmith watermark";
+
+export const ADMIN_SETTINGS_HOW_TO_CONFIGURE = () => "How to configure?";
+export const ADMIN_SETTINGS_EMAIL_TITLE = () => "Email";
+export const ADMIN_SETTINGS_SMTP_HOST_LABEL = () => "SMTP host";
+export const ADMIN_SETTINGS_SMTP_HOST_PLACEHOLDER = () =>
+  "email-smtp.us-east-2.amazonaws.com";
+export const ADMIN_SETTINGS_SMTP_PORT_LABEL = () => "SMTP port";
+export const ADMIN_SETTINGS_SMTP_PORT_PLACEHOLDER = () => "25";
+export const ADMIN_SETTINGS_FROM_ADDRESS_LABEL = () => "From address";
+export const ADMIN_SETTINGS_FROM_ADDRESS_PLACEHOLDER = () =>
+  "admin@appsmith.com";
+export const ADMIN_SETTINGS_REPLY_TO_ADDRESS_LABEL = () => "Reply-to address";
+export const ADMIN_SETTINGS_REPLY_TO_ADDRESS_PLACEHOLDER = () =>
+  "admin@appsmith.com";
+export const ADMIN_SETTINGS_TLS_PROTECTED_CONNECTION_LABEL = () =>
+  "TLS protected connection";
+export const ADMIN_SETTINGS_SMTP_USERNAME_LABEL = () => "SMTP username";
+export const ADMIN_SETTINGS_SMTP_PASSWORD_LABEL = () => "SMTP password";
+export const ADMIN_SETTINGS_SEND_TEST_EMAIL = () => "Send test email";
+export const ADMIN_SETTINGS_EMAIL_PORT_VALIDATION_ERROR = () =>
+  "Please enter a valid port";
+export const ADMIN_SETTINGS_EMAIL_VALIDATION_ERROR = () =>
+  "Please enter a valid email id";
+export const ADMIN_SETTINGS_EMAIL_FROM_SUBTEXT = () =>
+  "* You will need to verify your from email address to begin sending emails";
+export const ADMIN_SETTINGS_EMAIL_REPLY_TO_SUBTEXT = () =>
+  "* You will need to verify your to email address to begin receiving emails";
+
+export const ADMIN_SETTINGS_VERSION_TITLE = () => "Version";
+export const ADMIN_SETTINGS_CURRENT_VERSION_LABEL = () => "Current version";
+export const ADMIN_SETTINGS_RELEASE_NOTES_LABEL = () => "Release notes";
+
+export const ADMIN_SETTINGS_USER_SETTINGS_TITLE = () => "User settings";
+export const ADMIN_SETTINGS_USER_SESSION_LIMIT_LABEL = () =>
+  "User session limit";
+export const ADMIN_SETTINGS_USER_SESSION_LIMIT_TEXT = () =>
+  "Limit users to a single active session";
+export const ADMIN_SETTINGS_PROGRAMMATIC_ACCESS_CONTROL_LABEL = () =>
+  "Programmatic access control";
+export const ADMIN_SETTINGS_PROGRAMMATIC_ACCESS_CONTROL_TEXT = () =>
+  "Access roles and user groups in code for conditional business logic";
+export const ADMIN_SETTINGS_SESSION_TIMEOUT_LABEL = () => "Session Timeout";
+export const ADMIN_SETTINGS_SESSION_TIMEOUT_SUBTEXT = () =>
+  "* Default duration is 30 days. To change, enter the new duration in DD:HH:MM format";
+export const ADMIN_SETTINGS_SESSION_TIMEOUT_HELP_TEXT = () =>
+  "Users' session will automatically end if there's no activity for the specified duration, requiring them to log in again for security. The duration can be set between 1 minute and 30 days.";
+
+export const ADMIN_SETTINGS_PROVISIONING_TITLE = () => "Provisioning";
+export const ADMIN_SETTINGS_ACCESS_CONTROL_TITLE = () => "Access Control";
+
+export const ADMIN_SETTINGS_FORM_LOGIN_TITLE = () => "Form login";
+export const ADMIN_SETTINGS_FORM_LOGIN_LABEL = () => "Form login";
+export const ADMIN_SETTINGS_FORM_SIGNUP_LABEL = () => "Form signup";
+export const ADMIN_SETTINGS_EMAIL_VERIFICATION_LABEL = () =>
+  "Email verification";
+export const ADMIN_SETTINGS_ALLOW_ONLY_INVITED_USERS_TO_SIGNUP = () =>
+  "Allow only invited users to signup";
+export const ADMIN_SETTINGS_ALLOW_ALL_USERS_TO_SIGNUP = () =>
+  "Allow all users to signup";
+export const ADMIN_SETTINGS_FORM_EMAIL_VERIFICATION_SMTP_REQUIRED = () =>
+  "To enable email verification for form login, you must enable SMTP server from email settings";
+export const ADMIN_SETTINGS_SMTP_SETTINGS_CALLOUT = () =>
+  "Please ensure that your SMTP settings are correctly configured to ensure that the verification emails can be delivered";
+export const ADMIN_SETTINGS_SMTP_INVALID_CALLOUT = () =>
+  "Valid SMTP settings not found. Signup with email verification will not work without SMTP configuration";
+
+export const ADMIN_SETTINGS_GOOGLE_AUTH_TITLE = () => "Google authentication";
+export const ADMIN_SETTINGS_GITHUB_AUTH_TITLE = () => "GitHub authentication";
+export const ADMIN_SETTINGS_AUTH_PROVIDER_GOOGLE = () => "Google";
+export const ADMIN_SETTINGS_AUTH_PROVIDER_GITHUB = () => "GitHub";
+export const ADMIN_SETTINGS_AUTH_PROVIDER_SAML = () => "SAML 2.0";
+export const ADMIN_SETTINGS_AUTH_PROVIDER_OIDC = () => "OIDC";
+export const ADMIN_SETTINGS_JAVASCRIPT_ORIGIN_URL_LABEL = () =>
+  "JavaScript origin URL";
+export const ADMIN_SETTINGS_REDIRECT_URL_LABEL = () => "Redirect URL";
+export const ADMIN_SETTINGS_CLIENT_ID_LABEL = () => "Client ID";
+export const ADMIN_SETTINGS_CLIENT_SECRET_LABEL = () => "Client secret";
+export const ADMIN_SETTINGS_ALLOWED_DOMAINS_LABEL = () => "Allowed domains";
+export const ADMIN_SETTINGS_ALLOWED_DOMAINS_PLACEHOLDER = () =>
+  "domain1.com, domain2.com";
+export const ADMIN_SETTINGS_HOMEPAGE_URL_LABEL = () => "Homepage URL";
+export const ADMIN_SETTINGS_JS_ORIGIN_URL_TOOLTIP = () =>
+  "This URL will be used while configuring the Google OAuth Client ID's authorized JavaScript origins";
+export const ADMIN_SETTINGS_REDIRECT_URL_TOOLTIP = () =>
+  "This URL will be used while configuring the Google OAuth Client ID's authorized redirect URIs";
+export const ADMIN_SETTINGS_GITHUB_HOMEPAGE_URL_TOOLTIP = () =>
+  "This URL will be used while configuring the GitHub OAuth Client ID's homepage URL";
+export const ADMIN_SETTINGS_GITHUB_REDIRECT_URL_TOOLTIP = () =>
+  "This URL will be used while configuring the GitHub OAuth Client ID's Authorization callback URL";
+export const ADMIN_SETTINGS_PASTE_URL_IN_GOOGLE_CONSOLE = () =>
+  "Paste this URL in your Google developer console.";
+export const ADMIN_SETTINGS_PASTE_URL_IN_GITHUB_SETTINGS = () =>
+  "Paste this URL in your GitHub developer settings.";
+
+export const ADMIN_SETTINGS_AUTHENTICATION_TITLE = () => "Authentication";
+
+export const ADMIN_SETTINGS_CONFIGURATION_TITLE = () => "Configuration";
+export const ADMIN_SETTINGS_APPSMITH_DB_URL_LABEL = () => "Appsmith DB URL";
+export const ADMIN_SETTINGS_APPSMITH_DB_URL_SUBTEXT = () =>
+  "* Persistence database URL for Appsmith instance. Change this to an external database for clustering";
+export const ADMIN_SETTINGS_REDIS_URL_LABEL = () => "Redis URL";
+export const ADMIN_SETTINGS_REDIS_URL_SUBTEXT = () =>
+  "* Appsmith internally uses Redis for session storage. Change this to an external redis for clustering";
+export const ADMIN_SETTINGS_CONNECTION_POOL_SIZE_LABEL = () =>
+  "Connection pool size";
+export const ADMIN_SETTINGS_CONNECTION_POOL_SIZE_SUBTEXT = () =>
+  "You can establish a maximum of 5 to 50 connections.";
+export const ADMIN_SETTINGS_CONNECTION_POOL_SIZE_PLACEHOLDER = () => "12";
+export const ADMIN_SETTINGS_CONNECTION_POOL_SIZE_TOO_HIGH = () =>
+  "Please enter valid pool size less than or equal to 50.";
+export const ADMIN_SETTINGS_CONNECTION_POOL_SIZE_TOO_LOW = () =>
+  "Please enter valid pool size more than or equal to 5.";
+export const ADMIN_SETTINGS_EMBED_SETTINGS_LABEL = () => "Embed settings";
+export const ADMIN_SETTINGS_EMBED_NOT_RECOMMENDED_BADGE = () =>
+  "Not recommended";
+export const ADMIN_SETTINGS_EMBED_TOOLTIP_TEXT = () =>
+  "Lets all domains, including malicious ones, embed your Appsmith apps.";
+export const ADMIN_SETTINGS_EMBED_TOOLTIP_LINK_TEXT = () =>
+  "Find out why it's risky";
+export const ADMIN_SETTINGS_ALLOW_EMBEDDING_EVERYWHERE_LABEL = () =>
+  "Allow embedding everywhere";
+export const ADMIN_SETTINGS_LIMIT_EMBEDDING_LABEL = () =>
+  "Limit embedding to certain URLs";
+export const ADMIN_SETTINGS_LIMIT_EMBEDDING_NODE_LABEL = () =>
+  "You can add one or more URLs";
+export const ADMIN_SETTINGS_DISABLE_EMBEDDING_EVERYWHERE_LABEL = () =>
+  "Disable embedding everywhere";
+export const ADMIN_SETTINGS_EMBED_SETTINGS_EMPTY_VALIDATION = () =>
+  "This field cannot be empty";
+
+export const ADMIN_SETTINGS_INSTANCE_SETTINGS_TITLE = () => "Instance settings";
+export const ADMIN_SETTINGS_INSTANCE_NAME_LABEL = () => "Instance name";
+export const ADMIN_SETTINGS_INSTANCE_NAME_PLACEHOLDER = () => "appsmith/prod";
+export const ADMIN_SETTINGS_ADMIN_EMAIL_LABEL = () => "Admin email";
+export const ADMIN_SETTINGS_ADMIN_EMAIL_SUBTEXT = () =>
+  "* Emails of the users who can modify instance settings";
+export const ADMIN_SETTINGS_ADMIN_EMAIL_PLACEHOLDER = () => "Jane@example.com";
+export const ADMIN_SETTINGS_ADMIN_EMAIL_VALIDATION_ERROR = () =>
+  "Please enter valid email id(s)";
+export const ADMIN_SETTINGS_GOOGLE_MAPS_API_KEY_LABEL = () =>
+  "Google Maps API key";
+export const ADMIN_SETTINGS_GOOGLE_MAPS_SUBTEXT = () =>
+  "How to configure google maps?";
+export const ADMIN_SETTINGS_CUSTOM_DOMAIN_LABEL = () => "Custom domain";
+export const ADMIN_SETTINGS_CUSTOM_DOMAIN_SUBTEXT = () =>
+  "* Custom domain for your Appsmith instance";
+export const ADMIN_SETTINGS_ALLOW_ATOMIC_PUSHES_LABEL = () =>
+  "Allow atomic pushes";
+export const ADMIN_SETTINGS_ALLOW_ATOMIC_PUSHES_TEXT = () =>
+  "Git operations on this organization should attempt to perform pushes atomically";
+
+export const ADMIN_SETTINGS_UPLOAD_FILE = () => "Upload file";
+export const ADMIN_SETTINGS_IMAGE_PREVIEW_ALT = () => "Preview";
 
 // Guided tour
 // -- STEPS ---
@@ -1906,6 +2907,7 @@ export const SAVE_OR_DISCARD_DATASOURCE_WARNING = () =>
 
 export const APP_SETTINGS_PANE_HEADER = () => "Settings";
 export const APP_SETTINGS_CLOSE_TOOLTIP = () => "Close settings panel";
+export const APP_SETTINGS_PANE_TITLE = () => "App Settings";
 
 export const GENERAL_SETTINGS_SECTION_HEADER = () => "General";
 export const GENERAL_SETTINGS_SECTION_CONTENT_HEADER = () => "General settings";
@@ -1922,14 +2924,66 @@ export const THEME_SETTINGS_SECTION_CONTENT_HEADER = () => "Theme settings";
 export const THEME_SETTINGS_SECTION_HEADER_DESC = () =>
   "Set theme, color and font";
 
+export const THEME_PROPERTIES_SUBTITLE = () => "Theme properties";
+export const RESET_WIDGET_STYLES = () => "Reset widget styles";
+export const CHANGE_THEME = () => "Change theme";
+
+export const THEME_EDITOR_SECTION_FONT = () => "Font";
+export const THEME_EDITOR_SECTION_COLOR = () => "Color";
+export const THEME_EDITOR_SECTION_BORDER = () => "Border";
+export const THEME_EDITOR_SECTION_SHADOW = () => "Shadow";
+
+export const THEME_COLOR_PRIMARY = () => "Primary color";
+export const THEME_COLOR_BACKGROUND = () => "Background color";
+
+export const THEME_SUBSECTION_APP_FONT = () => "App font";
+export const THEME_SUBSECTION_APP_BORDER_RADIUS = () => "App border radius";
+export const THEME_SUBSECTION_APP_BOX_SHADOW = () => "App box shadow";
+
+export const THEME_SELECTOR_BACK = () => "Back";
+export const THEME_SELECTOR_APPLIED_THEME = () => "Applied theme";
+export const THEME_SELECTOR_YOUR_THEMES = () => "Your themes";
+export const THEME_SELECTOR_FEATURED_THEMES = () => "Featured themes";
+
+export const THEME_CARD_BUTTON_LABEL = () => "Button";
+export const THEME_CARD_APPLY_THEME = () => "Apply theme";
+
+export const THEME_WDS_SECTION_COLOR = () => "Color";
+export const THEME_WDS_SECTION_DIMENSIONS = () => "Dimensions";
+export const THEME_WDS_SECTION_CORNERS = () => "Corners";
+export const THEME_WDS_SECTION_LAYOUT = () => "Layout";
+export const THEME_WDS_COLOR_INPUT_PLACEHOLDER = () =>
+  "Enter color name or hex";
+export const THEME_WDS_DENSITY_LABEL = () => "Density";
+export const THEME_WDS_SIZING_LABEL = () => "Sizing";
+export const THEME_WDS_MAX_APP_WIDTH_LABEL = () => "Max app width";
+
+export const THEME_WDS_OPTION_LIGHT = () => "Light";
+export const THEME_WDS_OPTION_DARK = () => "Dark";
+export const THEME_WDS_OPTION_TIGHT = () => "Tight";
+export const THEME_WDS_OPTION_REGULAR_DENSITY = () => "Regular";
+export const THEME_WDS_OPTION_LOOSE = () => "Loose";
+export const THEME_WDS_OPTION_SMALL = () => "Small";
+export const THEME_WDS_OPTION_REGULAR_SIZING = () => "Regular";
+export const THEME_WDS_OPTION_BIG = () => "Big";
+export const THEME_WDS_OPTION_SHARP = () => "Sharp";
+export const THEME_WDS_OPTION_ROUNDED = () => "Rounded";
+export const THEME_WDS_OPTION_PILL = () => "Pill";
+export const THEME_WDS_MAX_WIDTH_UNLIMITED = () => "Unlimited";
+export const THEME_WDS_MAX_WIDTH_LARGE = () => "Large";
+export const THEME_WDS_MAX_WIDTH_MEDIUM = () => "Medium";
+
 export const PAGE_SETTINGS_SECTION_HEADER = () => "Page settings";
 export const PAGE_SETTINGS_SECTION_CONTENT_HEADER = () => "settings";
+export const PAGE_SETTINGS_SECTION_TITLE = (pageName: string) =>
+  `${pageName} settings`;
 export const PAGE_SETTINGS_PAGE_NAME_LABEL = () => "Page name";
 export const PAGE_SETTINGS_NAME_EMPTY_MESSAGE = () =>
   "Page name cannot be empty";
 export const PAGE_SETTINGS_NAME_SPECIAL_CHARACTER_ERROR = () =>
   "Only alphanumeric or '-' are allowed";
 export const PAGE_SETTINGS_PAGE_URL_LABEL = () => "Change page URL";
+export const PAGE_SETTINGS_PAGE_URL_PLACEHOLDER = () => "Page URL";
 export const PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_1 = () => "Please";
 export const PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_2 = () => "update";
 export const PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_3 = () =>
@@ -2022,10 +3076,17 @@ export const APP_NAVIGATION_SETTING = {
   sectionHeaderDesc: () => "Customize the navigation bar",
   showNavbarLabel: () => "Show navbar",
   orientationLabel: () => "Orientation",
+  orientationTopOption: () => "Top",
+  orientationSideOption: () => "Side",
   navStyleLabel: () => "Variant",
+  navStyleStackedOption: () => "Stacked",
+  navStyleInlineOption: () => "Inline",
+  navStyleSidebarOption: () => "Sidebar",
   positionLabel: () => "Position",
   itemStyleLabel: () => "Item style",
   colorStyleLabel: () => "Background color",
+  colorStyleLightOption: () => "Light",
+  colorStyleThemeOption: () => "Theme",
   logoLabel: () => "Logo",
   logoConfigurationLabel: () => "Logo configuration",
   showSignInLabel: () => "Show sign in",
@@ -2044,6 +3105,12 @@ export const CLOSE_SIDEBAR_MESSAGE = () => `Close sidebar`;
 export const NEW_QUERY_BUTTON_TEXT = () => "New query";
 export const NEW_API_BUTTON_TEXT = () => "New API";
 export const NEW_AI_BUTTON_TEXT = () => "New AI Query";
+export const ACTION_TYPE_QUERY = () => "query";
+export const ACTION_TYPE_API = () => "API";
+export const ACTION_TYPE_AI_QUERY = () => "AI query";
+export const CREATE_IN_PAGE_MENU_TITLE = (entityType: string) =>
+  `Create ${entityType} in`;
+export const PAGE_SELECTION_CURRENT_TAG = () => "Current";
 export const GENERATE_NEW_PAGE_BUTTON_TEXT = () => "Generate new page";
 export const RECONNECT_BUTTON_TEXT = () => "Reconnect";
 export const SAVE_BUTTON_TEXT = () => "Save";
@@ -2140,15 +3207,27 @@ export const SNAPSHOT_TIME_TILL_EXPIRATION_MESSAGE = (
 ) => `Snapshot of your previous layout expires in ${timeTillExpiration}`;
 export const DISCARD = () => "Discard";
 // Alert options and labels for showMessage types
-export const ALERT_STYLE_OPTIONS = [
-  { label: "Info", value: "'info'", id: "info" },
+export const getAlertStyleOptions = () => [
   {
-    label: "Success",
+    label: createMessage(ACTION_CREATOR_ALERT_TYPE_INFO),
+    value: "'info'",
+    id: "info",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_ALERT_TYPE_SUCCESS),
     value: "'success'",
     id: "success",
   },
-  { label: "Error", value: "'error'", id: "error" },
-  { label: "Warning", value: "'warning'", id: "warning" },
+  {
+    label: createMessage(ACTION_CREATOR_ALERT_TYPE_ERROR),
+    value: "'error'",
+    id: "error",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_ALERT_TYPE_WARNING),
+    value: "'warning'",
+    id: "warning",
+  },
 ];
 
 export const customJSLibraryMessages = {
@@ -2159,10 +3238,20 @@ export const customJSLibraryMessages = {
   INSTALLATION_FAILED: () => "Installation failed",
   INSTALLED_ALREADY: (accessor: string) =>
     `This library is already installed. You could access it via ${accessor}.`,
+  AVAILABLE_AS_LABEL: () => "Available as",
+  COPIED_TO_CLIPBOARD: () => "Copied to clipboard",
   UNINSTALL_FAILED: (name: string) =>
     `Couldn't uninstall ${name}. Please try again after sometime.`,
   UNINSTALL_SUCCESS: (accessor: string) =>
     `${accessor} is uninstalled successfully.`,
+  VALID_URL_ERROR: () => "Please enter a valid URL",
+  LIBRARY_URL_LABEL: () => "Library URL",
+  INSTALL_BUTTON_LABEL: () => "Install",
+  EXPLORE_LIBRARIES_ON: () => "Explore libraries on",
+  HERE: () => "here",
+  TOOLTIP_INSTALLED: () => "Successfully installed",
+  TOOLTIP_DOWNLOAD_FAILED: () => "Download failed, please try again.",
+  TOOLTIP_INSTALL: () => "Install",
   LEARN_MORE_DESC: () => "Learn more about Custom JS libraries",
   UNSUPPORTED_LIB: () => `Library is unsupported`,
   UNSUPPORTED_LIB_DESC: () =>
@@ -2247,6 +3336,10 @@ export const DATASOURCE_DROPDOWN_OPTIONS = {
   SELECT_A_DATASOURCE: () => "Select a datasource",
   CONNECT_DATA: () => "Connect data",
   OTHER_ACTIONS: () => "Other actions",
+  SAMPLE_PREFIX: () => "Sample ",
+  CONNECT_NEW_DATASOURCE: () => "Connect new datasource",
+  SAMPLE_DATA: () => "Sample data",
+  CHAT_QUERY_REQUIRED: () => "Selected query not found",
 };
 
 export const COMMUNITY_TEMPLATES = {
@@ -2358,6 +3451,15 @@ export const DATASOURCE_LIST_BLANK_DESCRIPTION = () =>
   "Connect a datasource to write your first query";
 export const DATASOURCE_BLANK_STATE_MESSAGE = () => "No datasources to display";
 export const DATASOURCE_BLANK_STATE_CTA = () => "Bring your data";
+export const DATASOURCE_GROUP_DATABASES = () => "Databases";
+export const DATASOURCE_GROUP_APIS = () => "APIs";
+export const DATASOURCE_GROUP_SAAS = () => "SaaS integrations";
+export const DATASOURCE_GROUP_AI = () => "AI integrations";
+export const DATASOURCE_GROUP_OTHERS = () => "Others";
+export const DATASOURCE_USAGE_NO_QUERIES = (ideType: string) =>
+  `No queries in this ${ideType}`;
+export const DATASOURCE_USAGE_QUERY_COUNT = (count: number, ideType: string) =>
+  `${count} queries in this ${ideType}`;
 
 // Create New Apps Intermediary step
 export const CREATE_NEW_APPS_STEP_TITLE = () => "How would you like to start?";
@@ -2380,6 +3482,7 @@ export const EDITOR_PANE_TEXTS = {
   queries_tab: () => "Queries",
   js_tab: () => "JS",
   ui_tab: () => "UI",
+  search_placeholder: () => "Search",
   query_blank_state: () => "No queries to display",
   js_blank_state: () => "No JS objects to display",
   query_blank_state_description: () =>
@@ -2405,6 +3508,7 @@ export const EDITOR_PANE_TEXTS = {
   empty_search_result: (type: string) => `No ${type} match your search`,
   search_objects: {
     jsObject: () => "JS object",
+    query: () => "query",
     queries: () => "queries",
     datasources: () => "datasources",
   },
@@ -2435,6 +3539,8 @@ export const CUSTOM_WIDGET_FEATURE = {
     cancelCTA: () => "Cancel",
     addEventCTA: () => "Add Event",
     nameLabel: () => "Name",
+    namePlaceholder: () => "Event Name",
+    triggerHelpText: () => "When the event is triggered from custom widget",
     errors: {
       restricted: () => "Event name is restricted",
       duplicate: () => "Event name already exists",
@@ -2509,10 +3615,12 @@ export const CUSTOM_WIDGET_FEATURE = {
           "- `appsmith.triggerEvent()` also accepts context data as second arg",
       ],
       label: () => "Events",
+      noActionPlaceholder: () => "No action",
       emptyMessage: () =>
         "You haven’t created any events. Return to the app editor to add events to this custom widget.",
     },
     help: {
+      label: () => "Help",
       message: () =>
         "Learn how custom widgets work, and how to access data from the rest of your app within this widget.",
       buttonCTA: () => "Documentation",
@@ -2521,7 +3629,11 @@ export const CUSTOM_WIDGET_FEATURE = {
   debugger: {
     title: () => "Console",
     emptyMessage: () => "Errors and logs will appear here",
+    clearConsoleTooltip: () => "Clear console",
+    openConsoleTooltip: () => "Open console",
+    closeConsoleTooltip: () => "Close console",
     helpDropdown: {
+      documentation: () => "Documentation",
       stackoverflow: () => "Search StackOverflow",
     },
     noOnReadyWarning: (url: string) =>
@@ -2551,11 +3663,58 @@ export const HEADER_TITLES = {
   EDITOR: () => "Editor",
   SETTINGS: () => "Settings",
   LIBRARIES: () => "Libraries",
+  TRIGGER_SETTINGS: () => "Trigger Settings",
 };
+
+export const SIDEBAR_BUTTON_TITLES = {
+  EDITOR: () => "Editor",
+  DATASOURCES: () => "Datasources",
+  SETTINGS: () => "Settings",
+  LIBRARIES: () => "Libraries",
+  TRIGGER_SETTINGS: () => "Trigger Settings",
+};
+
+export const INSTALLED_LIBRARIES = () => "Installed Libraries";
+
+export const APPLICATION_ENTITY_NAME = () => "Application";
+
+export const ENTITY_NAME_CANNOT_BE_EMPTY = (entityName: string) =>
+  `${entityName} name can't be empty`;
+
+export const DRAG_TO_RESIZE = () => "Drag to resize";
+
+export const DEPLOY_THIS_APP = () => "deploy this app";
+
+export const EXPORT_APPLICATION = () => "Export application";
+
+export const DELETE_APPLICATION = () => "Delete application";
+
+export const APPLICATION_EXPORT_SUCCESS = (applicationName: string) =>
+  `Successfully exported ${applicationName}`;
+
+export const APPLICATION_DELETE_ERROR = () =>
+  "Error while deleting application";
+
+export const REPORT_A_BUG = () => "Report a bug";
 
 export const PASTE_FAILED = (str: string): string => `Paste failed! ${str}`;
 
 export const CREATE_A_NEW_ITEM = (item: string) => `Create a new ${item}`;
+
+export const IMPORT_FROM_CURL = () => "Import from cURL";
+export const NEW_CURL_IMPORT = () => "New cURL import";
+export const IMPORT_CURL_REQUEST = () => "Import a cURL request";
+export const CURL_IMPORT_PASTE_LABEL = () => "Paste cURL code here";
+export const CURL_IMPORT_HINT_TEXT = () =>
+  "Hint: Try typing in the following curl command and then click on the 'Import' button: curl -X GET https://mock-api.appsmith.com/users";
+export const NEW_QUERY_FROM_DATASOURCE = (datasourceName: string) =>
+  `New ${datasourceName} query`;
+export const DATASOURCE_QUERY_SHORT_TITLE = (datasourceName: string) =>
+  `${datasourceName} query`;
+export const CREATE_QUERY_IN_DATASOURCE = (datasourceName: string) =>
+  `Create a query in ${datasourceName}`;
+export const CREATE_NEW_DATASOURCE_IN_WORKSPACE = () =>
+  "Create a new datasource in the workspace";
 
 export const MAXIMIZE_BUTTON_TOOLTIP = () =>
   `Expand code editor to full-screen`;
@@ -2564,6 +3723,7 @@ export const SPLITPANE_ANNOUNCEMENT = {
   TITLE: () => "Code and UI, side-by-side",
   DESCRIPTION: () =>
     "Write queries and JS functions while you refer to the UI on the side! This is a beta version that we will continue to improve with your feedback.",
+  NUDGE_MESSAGE: () => "Write code and configure UI elements side by side",
 };
 
 export const CANVAS_VIEW_MODE_TOOLTIP = (shortcutKey: string) =>
@@ -2580,6 +3740,9 @@ export const EMPTY_CANVAS_HINTS = {
 export const BETA_TAG = () => `Beta`;
 
 export const BUTTON_WIDGET_DEFAULT_LABEL = () => "Do something";
+export const KEY_VALUE_ADD_OPTION = () => "Add option";
+export const KEY_VALUE_NAME_PLACEHOLDER = () => "Name";
+export const KEY_VALUE_VALUE_PLACEHOLDER = () => "Value";
 
 export const PAGE_ENTITY_NAME = "Page";
 
@@ -2722,3 +3885,60 @@ export const MULTI_ORG_FOOTER_CREATE_ORG_RIGHT_TEXT = () =>
   "Create an organization";
 
 export const PENDING_INVITATIONS = () => "Pending invitations";
+
+// One-click binding: Primary keys guidance
+export const PRIMARY_KEYS_MESSAGE = () =>
+  "Tables without primary keys are disabled as they are required for reliable data operations.";
+export const NO_PRIMARY_KEYS_MESSAGE = () => "No primary keys";
+
+export const EDIT_WIDGET = () => "Edit widget";
+export const BIND_TO_WIDGET = (widgetName: string) =>
+  `Bind to widget ${widgetName}`;
+export const BIND_TO = (widgetName: string) => `Bind to ${widgetName}`;
+
+attachI18nKeys(API_EDITOR_TAB_TITLES, "API_EDITOR_TAB_TITLES");
+attachI18nKeys(ADD_PAGE_FROM_TEMPLATE_MODAL, "ADD_PAGE_FROM_TEMPLATE_MODAL");
+attachI18nKeys(HEADER_TITLES, "HEADER_TITLES");
+attachI18nKeys(SIDEBAR_BUTTON_TITLES, "SIDEBAR_BUTTON_TITLES");
+attachI18nKeys(SPLITPANE_ANNOUNCEMENT, "SPLITPANE_ANNOUNCEMENT");
+attachI18nKeys(EMPTY_CANVAS_HINTS, "EMPTY_CANVAS_HINTS");
+attachI18nKeys(JS_EDITOR_SETTINGS, "JS_EDITOR_SETTINGS");
+attachI18nKeys(
+  CUSTOM_WIDGET_BUILDER_TAB_TITLE,
+  "CUSTOM_WIDGET_BUILDER_TAB_TITLE",
+);
+attachI18nKeys(REQUEST_NEW_INTEGRATIONS, "REQUEST_NEW_INTEGRATIONS");
+attachI18nKeys(PREMIUM_DATASOURCES, "PREMIUM_DATASOURCES");
+attachI18nKeys(COMMUNITY_TEMPLATES, "COMMUNITY_TEMPLATES");
+attachI18nKeys(PARTIAL_IMPORT_EXPORT, "PARTIAL_IMPORT_EXPORT");
+attachI18nKeys(CUSTOM_WIDGET_FEATURE, "CUSTOM_WIDGET_FEATURE");
+attachI18nKeys(DATASOURCE_DROPDOWN_OPTIONS, "DATASOURCE_DROPDOWN_OPTIONS");
+attachI18nKeys(EDITOR_PANE_TEXTS, "EDITOR_PANE_TEXTS");
+attachI18nKeys(EDITOR_HEADER, "EDITOR_HEADER");
+attachI18nKeys(SIGNPOSTING_SUCCESS_POPUP, "SIGNPOSTING_SUCCESS_POPUP");
+attachI18nKeys(SIGNPOSTING_TOOLTIP, "SIGNPOSTING_TOOLTIP");
+attachI18nKeys(
+  ONBOARDING_CHECKLIST_CONNECT_DATA_SOURCE,
+  "ONBOARDING_CHECKLIST_CONNECT_DATA_SOURCE",
+);
+attachI18nKeys(
+  ONBOARDING_CHECKLIST_CREATE_A_QUERY,
+  "ONBOARDING_CHECKLIST_CREATE_A_QUERY",
+);
+attachI18nKeys(
+  ONBOARDING_CHECKLIST_ADD_WIDGETS,
+  "ONBOARDING_CHECKLIST_ADD_WIDGETS",
+);
+attachI18nKeys(
+  ONBOARDING_CHECKLIST_CONNECT_DATA_TO_WIDGET,
+  "ONBOARDING_CHECKLIST_CONNECT_DATA_TO_WIDGET",
+);
+attachI18nKeys(
+  ONBOARDING_CHECKLIST_DEPLOY_APPLICATIONS,
+  "ONBOARDING_CHECKLIST_DEPLOY_APPLICATIONS",
+);
+attachI18nKeys(UPDATE_VIA_IMPORT_SETTING, "UPDATE_VIA_IMPORT_SETTING");
+attachI18nKeys(IN_APP_EMBED_SETTING, "IN_APP_EMBED_SETTING");
+attachI18nKeys(APP_NAVIGATION_SETTING, "APP_NAVIGATION_SETTING");
+attachI18nKeys(customJSLibraryMessages, "customJSLibraryMessages");
+attachI18nKeys(CLEAN_URL_UPDATE, "CLEAN_URL_UPDATE");

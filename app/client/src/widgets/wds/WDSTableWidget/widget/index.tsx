@@ -82,6 +82,7 @@ import * as config from "../config";
 import { getAnvilWidgetDOMId } from "layoutSystems/common/utils/LayoutElementPositionsObserver/utils";
 import type { CanvasWidgetsReduxState } from "ee/reducers/entityReducers/canvasWidgetsReducer";
 import { klonaRegularWithTelemetry } from "utils/helpers";
+import { useI18n } from "hooks/useI18n";
 
 const ReactTableComponent = lazy(async () =>
   retryPromise(async () => import("../component")),
@@ -931,7 +932,9 @@ export class WDSTableWidget extends BaseWidget<TableWidgetProps, WidgetState> {
     );
 
     return (
-      <Suspense fallback={<>Loading...</>}>
+      <Suspense
+        fallback={<LoadingFallback />}
+      >
         <ReactTableComponent
           accentColor={this.props.accentColor}
           allowAddNewRow={this.props.allowAddNewRow}
@@ -1647,4 +1650,9 @@ export class WDSTableWidget extends BaseWidget<TableWidgetProps, WidgetState> {
       super.updateOneClickBindingOptionsVisibility(true);
     }
   };
+}
+
+function LoadingFallback() {
+  const { translate } = useI18n();
+  return <>{translate("common:loading", { defaultValue: "Loading..." })}</>;
 }

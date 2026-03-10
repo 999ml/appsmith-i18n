@@ -23,6 +23,11 @@ import type { ControlProps } from "./BaseControl";
 import BaseControl from "./BaseControl";
 import { StyledDynamicInput } from "./StyledControls";
 import { JSToString, stringToJS } from "./utils";
+import {
+  createMessage,
+  TABLE_CUSTOM_SORT_ACCESS_DATA_USING,
+  TABLE_CUSTOM_SORT_ORIGINAL_DATA_IS_AVAILABLE_INSIDE,
+} from "ee/constants/messages";
 
 const PromptMessage = styled.span`
   line-height: 17px;
@@ -97,14 +102,14 @@ function InputText(props: InputTextProp) {
         positionCursorInsideBinding
         promptMessage={
           <PromptMessage>
-            Access data using{" "}
+            {createMessage(TABLE_CUSTOM_SORT_ACCESS_DATA_USING)}
             <span className="code-wrapper">
               <CurlyBraces>{"{{"}</CurlyBraces>
               tableData, column, order
               <CurlyBraces>{"}}"}</CurlyBraces>
             </span>
             <br />
-            Original data is available inside{" "}
+            {createMessage(TABLE_CUSTOM_SORT_ORIGINAL_DATA_IS_AVAILABLE_INSIDE)}
             <span className="code-wrapper">
               <CurlyBraces>__original__</CurlyBraces>
             </span>

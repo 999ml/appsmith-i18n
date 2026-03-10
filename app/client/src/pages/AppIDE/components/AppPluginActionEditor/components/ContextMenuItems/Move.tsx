@@ -9,7 +9,11 @@ import {
   MenuSubContent,
   MenuSubTrigger,
 } from "@appsmith/ads";
-import { CONTEXT_MOVE, createMessage } from "ee/constants/messages";
+import {
+  CONTEXT_MOVE,
+  CONTEXT_NO_PAGE,
+  createMessage,
+} from "ee/constants/messages";
 import { PageMenuItem } from "./PageMenuItem";
 import type { Action } from "entities/Action";
 
@@ -58,7 +62,7 @@ export const Move = ({ action, disabled }: Props) => {
             );
           })
         ) : (
-          <MenuItem key="no-pages">No pages</MenuItem>
+          <MenuItem key="no-pages">{createMessage(CONTEXT_NO_PAGE)}</MenuItem>
         )}
       </MenuSubContent>
     </MenuSub>

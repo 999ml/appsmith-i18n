@@ -21,13 +21,45 @@ import "tinymce/plugins/emoticons/js/emojis";
 import "tinymce/themes/silver";
 import "tinymce/skins/ui/oxide/skin.min.css";
 import "tinymce/models/dom";
-import "tinymce/plugins/help/js/i18n/keynav/en.js";
 import React, { useRef, useCallback, useEffect, useState } from "react";
 import styled, { createGlobalStyle } from "styled-components";
 import { Editor } from "@tinymce/tinymce-react";
 import type { LabelPosition } from "components/constants";
 import type { Alignment } from "@blueprintjs/core";
 import type { TextSize } from "constants/WidgetConstants";
+import { useI18n } from "hooks/useI18n";
+import "tinymce-i18n/langs6/zh-Hans.js";
+import "tinymce-i18n/langs6/fr_FR.js";
+import "tinymce-i18n/langs6/es.js";
+import "tinymce-i18n/langs6/de.js";
+import "tinymce-i18n/langs6/ja.js";
+import "tinymce-i18n/langs6/ko_KR.js";
+import "tinymce-i18n/langs6/pt_BR.js";
+import "tinymce-i18n/langs6/ru.js";
+import "tinymce-i18n/langs6/ar.js";
+
+const tmc = (window as any).tinymce;
+if (tmc && tmc.addI18n) {
+  tmc.addI18n("zh-Hans", {
+    "Text color": "文本颜色",
+    "Background color": "背景色",
+    "Text color {0}": "文本颜色 {0}",
+    "Background color {0}": "背景色 {0}",
+  });
+}
+if (tmc && (tmc as any).Resource) {
+  const Res = (tmc as any).Resource;
+  const originalLoad = Res.load.bind(Res);
+  Res.load = (name: string, url: string) => {
+    if (
+      name.indexOf("tinymce.html-i18n.help-keynav.") === 0 &&
+      url.indexOf("/js/i18n/keynav/") !== -1
+    ) {
+      return Promise.resolve("");
+    }
+    return originalLoad(name, url);
+  };
+}
 
 // @ts-expect-error: loader types not available
 import cssVariables from "!!raw-loader!theme/wds.css";
@@ -348,6 +380,21 @@ function RichtextEditorComponent(props: RichtextEditorComponentProps) {
 
   const [editorValue, setEditorValue] = useState<string>(props.value as string);
   const initialRender = useRef(true);
+  const { translate, getCurrentLanguage, isRTL } = useI18n();
+  const appLang = getCurrentLanguage();
+  const tinymceLang =
+    {
+      en: "en",
+      zh: "zh-Hans",
+      fr: "fr_FR",
+      es: "es",
+      de: "de",
+      ja: "ja",
+      ko: "ko_KR",
+      pt: "pt_BR",
+      ru: "ru",
+      ar: "ar",
+    }[appLang] || "en";
 
   const toolbarConfig =
     "insertfile undo redo | blocks | bold italic underline backcolor forecolor | lineheight | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | removeformat | table | print preview media | emoticons | code | help";
@@ -388,9 +435,7 @@ function RichtextEditorComponent(props: RichtextEditorComponentProps) {
     <StyledRTEditor
       borderRadius={props.borderRadius}
       boxShadow={props.boxShadow}
-      className={`container-${props.widgetId} ${
-        props.isDisabled ? "disabled" : ""
-      }`}
+      className={`container-${props.widgetId} ${props.isDisabled ? "disabled" : ""}`}
       compactMode={compactMode}
       data-testid="rte-container"
       isDisabled={props.isDisabled}
@@ -423,6 +468,8 @@ function RichtextEditorComponent(props: RichtextEditorComponentProps) {
           disabled={props.isDisabled}
           id={`rte-${props.widgetId}`}
           init={{
+            language: tinymceLang,
+            directionality: isRTL() ? "rtl" : "ltr",
             height: isDynamicHeightEnabled ? "auto" : "100%",
             menubar: false,
             toolbar_mode: "sliding",
@@ -443,7 +490,7 @@ function RichtextEditorComponent(props: RichtextEditorComponentProps) {
             plugins: [
               "advlist",
               "autolink",
-              "lists", // Required for InsertOrderedList and InsertUnorderedList commands
+              "lists",
               "link",
               "image",
               "charmap",
@@ -459,7 +506,7 @@ function RichtextEditorComponent(props: RichtextEditorComponentProps) {
               "help",
               "emoticons",
             ],
-            // Configure text patterns to use space key trigger for markdown-style formatting
+            help_tabs: ["shortcuts", "plugins", "versions"],
             text_patterns: [
               { start: "#", format: "h1" },
               { start: "##", format: "h2" },
@@ -472,14 +519,16 @@ function RichtextEditorComponent(props: RichtextEditorComponentProps) {
             contextmenu: "link useBrowserSpellcheck image table",
             setup: function (editor) {
               editor.ui.registry.addMenuItem("useBrowserSpellcheck", {
-                text: `Use "${
-                  isMacOs() ? "Control" : "Ctrl"
-                } + Right click" to access spellchecker`,
+                text: translate("widgets:rte.spellcheck.menu", {
+                  params: { key: isMacOs() ? "Control" : "Ctrl" },
+                  defaultValue: `Use "${isMacOs() ? "Control" : "Ctrl"} + Right click" to access spellchecker`,
+                }),
                 onAction: function () {
                   editor.notificationManager.open({
-                    text: `To access the spellchecker, hold the ${
-                      isMacOs() ? "Control" : "Ctrl"
-                    } key and right-click on the misspelt word.`,
+                    text: translate("widgets:rte.spellcheck.note", {
+                      params: { key: isMacOs() ? "Control" : "Ctrl" },
+                      defaultValue: `To access the spellchecker, hold the ${isMacOs() ? "Control" : "Ctrl"} key and right-click on the misspelt word.`,
+                    }),
                     type: "info",
                     timeout: 5000,
                   });
@@ -494,7 +543,7 @@ function RichtextEditorComponent(props: RichtextEditorComponentProps) {
               });
             },
           }}
-          key={`editor_${props.isToolbarHidden}_${props.isDisabled}`}
+          key={`editor_${props.isToolbarHidden}_${props.isDisabled}_${tinymceLang}_${isRTL() ? "rtl" : "ltr"}`}
           onEditorChange={handleEditorChange}
           toolbar={props.isToolbarHidden ? false : toolbarConfig}
           value={editorValue}

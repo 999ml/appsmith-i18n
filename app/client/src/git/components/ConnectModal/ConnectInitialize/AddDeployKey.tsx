@@ -28,6 +28,12 @@ import {
   COPY_SSH_KEY,
   ERROR_SSH_KEY_MISCONF_MESSAGE,
   ERROR_SSH_KEY_MISCONF_TITLE,
+  GIT_ADD_DEPLOY_KEY_ALT,
+  GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_PREFIX,
+  GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_REPO_SETTINGS,
+  GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_SUFFIX,
+  GIT_SSH_KEY_TYPE_ECDSA,
+  GIT_SSH_KEY_TYPE_RSA,
   HOW_TO_ADD_DEPLOY_KEY,
   READ_DOCS,
   createMessage,
@@ -275,19 +281,21 @@ function AddDeployKey({
         </WellTitleContainer>
 
         <WellText renderAs="p">
-          Copy below SSH key and paste it in your{" "}
+          {createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_PREFIX)}{" "}
           {!!repositorySettingsUrl && value?.gitProvider !== "others" ? (
             <StyledLink
               rel="noreferrer"
               target="_blank"
               to={repositorySettingsUrl}
             >
-              repository settings.
+              {createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_REPO_SETTINGS)}
             </StyledLink>
           ) : (
-            "repository settings."
-          )}{" "}
-          Now, give write access to it.
+            <span>
+              {createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_REPO_SETTINGS)}
+            </span>
+          )}
+          {createMessage(GIT_ADD_DEPLOY_KEY_INSTRUCTIONS_SUFFIX)}
         </WellText>
         <FieldContainer>
           <StyledSelect
@@ -296,8 +304,10 @@ function AddDeployKey({
             size="sm"
             value={keyType}
           >
-            <Option value="ECDSA">ECDSA 256</Option>
-            <Option value="RSA">RSA 4096</Option>
+            <Option value="ECDSA">
+              {createMessage(GIT_SSH_KEY_TYPE_ECDSA)}
+            </Option>
+            <Option value="RSA">{createMessage(GIT_SSH_KEY_TYPE_RSA)}</Option>
           </StyledSelect>
           {!isSSHKeyLoading ? (
             <DeployedKeyContainer>
@@ -328,7 +338,10 @@ function AddDeployKey({
             </CollapsibleHeader>
             <CollapsibleContent>
               <DemoImage
-                alt={`Add deploy key in ${value?.gitProvider}`}
+                alt={createMessage(
+                  GIT_ADD_DEPLOY_KEY_ALT,
+                  value?.gitProvider || "",
+                )}
                 src={GIT_DEMO_GIF.add_deploykey[value?.gitProvider || "github"]}
               />
             </CollapsibleContent>

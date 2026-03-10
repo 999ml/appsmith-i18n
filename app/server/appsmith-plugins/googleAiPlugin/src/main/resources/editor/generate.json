@@ -11,8 +11,11 @@
       "children": [
         {
           "label": "Models",
+          "labelKey": "GOOGLE_AI_QUERY_MODELS_LABEL",
           "tooltipText": "Select the model for content generation",
+          "tooltipTextKey": "GOOGLE_AI_QUERY_MODELS_TOOLTIP",
           "subtitle": "ID of the model to use.",
+          "subtitleKey": "GOOGLE_AI_QUERY_MODELS_SUBTITLE",
           "isRequired": true,
           "propertyName": "generate_content_model_id",
           "configProperty": "actionConfiguration.formData.generateContentModel.data",
@@ -20,6 +23,7 @@
           "initialValue": "",
           "options": [],
           "placeholderText": "All models will be fetched.",
+          "placeholderTextKey": "GOOGLE_AI_QUERY_MODELS_PLACEHOLDER",
           "fetchOptionsConditionally": true,
           "setFirstOptionAsDefault": true,
           "alternateViewTypes": ["json"],
@@ -44,44 +48,54 @@
       "children": [
         {
           "label": "Messages",
+          "labelKey": "GOOGLE_AI_QUERY_MESSAGES_LABEL",
           "tooltipText": "Ask a question",
+          "tooltipTextKey": "GOOGLE_AI_QUERY_MESSAGES_TOOLTIP",
           "subtitle": "A list of messages to generate the content",
+          "subtitleKey": "GOOGLE_AI_QUERY_MESSAGES_SUBTITLE",
           "propertyName": "messages",
           "isRequired": true,
           "configProperty": "actionConfiguration.formData.messages.data",
           "controlType": "ARRAY_FIELD",
           "addMoreButtonLabel": "Add message",
+          "addMoreButtonLabelKey": "GOOGLE_AI_QUERY_ADD_MESSAGE_BUTTON",
           "alternateViewTypes": ["json"],
           "schema": [
             {
               "label": "Role",
+              "labelKey": "GOOGLE_AI_QUERY_MESSAGE_ROLE_LABEL",
               "key": "role",
               "controlType": "DROP_DOWN",
               "initialValue": "user",
               "options": [
                 {
                   "label": "User",
+                  "labelKey": "GOOGLE_AI_QUERY_MESSAGE_ROLE_USER",
                   "value": "user"
                 }
               ]
             },
             {
               "label": "Type",
+              "labelKey": "GOOGLE_AI_QUERY_MESSAGE_TYPE_LABEL",
               "key": "type",
               "controlType": "DROP_DOWN",
               "initialValue": "text",
               "options": [
                 {
                   "label": "Text",
+                  "labelKey": "GOOGLE_AI_QUERY_MESSAGE_TYPE_TEXT",
                   "value": "text"
                 }
               ]
             },
             {
               "label": "Content",
+              "labelKey": "GOOGLE_AI_QUERY_MESSAGE_CONTENT_LABEL",
               "key": "content",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
-              "placeholderText": "{{ UserInput.text }}"
+              "placeholderText": "{{ UserInput.text }}",
+              "placeholderTextKey": "GOOGLE_AI_QUERY_MESSAGE_CONTENT_PLACEHOLDER"
             }
           ]
         }

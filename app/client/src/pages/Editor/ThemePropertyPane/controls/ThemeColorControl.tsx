@@ -7,6 +7,11 @@ import { Tooltip } from "@appsmith/ads";
 import ColorPickerComponent from "components/propertyControls/ColorPickerComponentV2";
 import { capitalizeFirstLetter } from "utils/helpers";
 import { objectKeys } from "@appsmith/utils";
+import {
+  createMessage,
+  THEME_COLOR_BACKGROUND,
+  THEME_COLOR_PRIMARY,
+} from "ee/constants/messages";
 
 interface ThemeColorControlProps {
   theme: AppTheme;
@@ -33,6 +38,17 @@ function ThemeColorControl(props: ThemeColorControlProps) {
   const userDefinedColors = theme.properties.colors;
   const [selectedColor, setSelectedColor] = useState<string>("primaryColor");
   const [isFullColorPicker, setFullColorPicker] = React.useState(false);
+
+  const getColorLabel = useCallback((colorKey: string) => {
+    switch (colorKey) {
+      case "primaryColor":
+        return createMessage(THEME_COLOR_PRIMARY);
+      case "backgroundColor":
+        return createMessage(THEME_COLOR_BACKGROUND);
+      default:
+        return capitalizeFirstLetter(startCase(colorKey));
+    }
+  }, []);
 
   const onColorClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -67,10 +83,7 @@ function ThemeColorControl(props: ThemeColorControlProps) {
       <div className="flex space-x-2">
         {objectKeys(theme.properties.colors).map((colorName, index) => {
           return (
-            <Tooltip
-              content={capitalizeFirstLetter(startCase(colorName as string))}
-              key={index}
-            >
+            <Tooltip content={getColorLabel(colorName as string)} key={index}>
               <ColorBox
                 background={userDefinedColors[colorName]}
                 className={selectedColor === colorName ? "selected" : ""}
@@ -84,7 +97,7 @@ function ThemeColorControl(props: ThemeColorControlProps) {
       </div>
       {selectedColor && (
         <div className="pt-1 space-y-1">
-          <h3>{capitalizeFirstLetter(startCase(selectedColor))}</h3>
+          <h3>{getColorLabel(selectedColor)}</h3>
           <ColorPickerComponent
             autoFocus={autoFocus}
             changeColor={onChangeColor}

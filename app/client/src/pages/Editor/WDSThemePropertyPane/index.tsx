@@ -13,6 +13,17 @@ import {
   StyledInputGroup,
 } from "components/propertyControls/ColorPickerComponentV2";
 import { SegmentedControl, Tooltip, Icon } from "@appsmith/ads";
+import {
+  createMessage,
+  THEME_WDS_COLOR_INPUT_PLACEHOLDER,
+  THEME_WDS_DENSITY_LABEL,
+  THEME_WDS_MAX_APP_WIDTH_LABEL,
+  THEME_WDS_SECTION_COLOR,
+  THEME_WDS_SECTION_CORNERS,
+  THEME_WDS_SECTION_DIMENSIONS,
+  THEME_WDS_SECTION_LAYOUT,
+  THEME_WDS_SIZING_LABEL,
+} from "ee/constants/messages";
 
 import styles from "./styles.module.css";
 
@@ -105,7 +116,11 @@ function WDSThemePropertyPane() {
   return (
     <main className={styles.main}>
       {/* COLORS */}
-      <SettingSection className="px-4 pb-3" isDefaultOpen title="Color">
+      <SettingSection
+        className="px-4 pb-3"
+        isDefaultOpen
+        title={createMessage(THEME_WDS_SECTION_COLOR)}
+      >
         <section className="space-y-2">
           <SegmentedControl
             data-testid="t--anvil-theme-settings-color-mode"
@@ -126,7 +141,7 @@ function WDSThemePropertyPane() {
             inputRef={inputRef}
             leftIcon={<LeftIcon color={accentColor} />}
             onChange={onColorInputChange}
-            placeholder={"Enter color name or hex"}
+            placeholder={createMessage(THEME_WDS_COLOR_INPUT_PLACEHOLDER)}
             type="text"
             value={accentColor}
           />
@@ -179,10 +194,10 @@ function WDSThemePropertyPane() {
       <SettingSection
         className="px-4 py-3 border-t"
         isDefaultOpen
-        title="Dimensions"
+        title={createMessage(THEME_WDS_SECTION_DIMENSIONS)}
       >
         <section className="space-y-2">
-          <SubText>Density</SubText>
+          <SubText>{createMessage(THEME_WDS_DENSITY_LABEL)}</SubText>
           <SegmentedControl
             data-testid="t--anvil-theme-settings-density"
             isFullWidth={false}
@@ -197,7 +212,7 @@ function WDSThemePropertyPane() {
           />
         </section>
         <section className="space-y-2">
-          <SubText>Sizing</SubText>
+          <SubText>{createMessage(THEME_WDS_SIZING_LABEL)}</SubText>
           <SegmentedControl
             data-testid="t--anvil-theme-settings-sizing"
             isFullWidth={false}
@@ -217,7 +232,7 @@ function WDSThemePropertyPane() {
       <SettingSection
         className="px-4 py-3 border-t "
         isDefaultOpen
-        title="Corners"
+        title={createMessage(THEME_WDS_SECTION_CORNERS)}
       >
         <section className="space-y-2">
           <SegmentedControl
@@ -239,10 +254,10 @@ function WDSThemePropertyPane() {
       <SettingSection
         className="px-4 py-3 border-t"
         isDefaultOpen
-        title="Layout"
+        title={createMessage(THEME_WDS_SECTION_LAYOUT)}
       >
         <section className="space-y-2">
-          <SubText>Max app width</SubText>
+          <SubText>{createMessage(THEME_WDS_MAX_APP_WIDTH_LABEL)}</SubText>
           <AppMaxWidthSelect
             onSelect={(value) => {
               updateTheme({

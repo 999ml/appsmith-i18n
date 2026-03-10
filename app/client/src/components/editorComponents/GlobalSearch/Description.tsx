@@ -5,6 +5,11 @@ import Highlight from "./Highlight";
 import { getItemTitle, SEARCH_ITEM_TYPES } from "./utils";
 import { getTypographyByKey } from "@appsmith/ads-old";
 import type { SearchItem } from "./utils";
+import {
+  createMessage,
+  OMNIBAR_PRESS,
+  OMNIBAR_TO_NAVIGATE_TO,
+} from "ee/constants/messages";
 
 interface Props {
   activeItem: SearchItem;
@@ -166,7 +171,8 @@ function HitEnterMessage({ item, query }: { item: SearchItem; query: string }) {
     <StyledHitEnterMessageContainer
       style={{ display: "flex", alignItems: "center" }}
     >
-      &#10024; Press <StyledKey>&#8629;</StyledKey> to navigate to
+      &#10024; {createMessage(OMNIBAR_PRESS)} <StyledKey>&#8629;</StyledKey>{" "}
+      {createMessage(OMNIBAR_TO_NAVIGATE_TO)}
       <StyledHighlightWrapper>
         <Highlight match={query} text={title} />
       </StyledHighlightWrapper>

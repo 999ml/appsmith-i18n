@@ -6,6 +6,11 @@ import { Tabs, TabsList, Tab, TabPanel } from "@appsmith/ads";
 import { getSelectedPropertyTabIndex } from "selectors/editorContextSelectors";
 import { setSelectedPropertyTabIndex } from "actions/editorContextActions";
 import type { DefaultRootState } from "react-redux";
+import {
+  createMessage,
+  PROPERTY_PANE_TAB_CONTENT,
+  PROPERTY_PANE_TAB_STYLE,
+} from "ee/constants/messages";
 
 interface PropertyPaneTabProps {
   styleComponent: JSX.Element | null;
@@ -53,8 +58,12 @@ export function PropertyPaneTab(props: PropertyPaneTabProps) {
   return (
     <StyledTabs onValueChange={onValueChange} value={tabs[selectedIndex]}>
       <TabsList>
-        {props.contentComponent && <Tab value={tabs[0]}>Content</Tab>}
-        {props.styleComponent && <Tab value={tabs[1]}>Style</Tab>}
+        {props.contentComponent && (
+          <Tab value={tabs[0]}>{createMessage(PROPERTY_PANE_TAB_CONTENT)}</Tab>
+        )}
+        {props.styleComponent && (
+          <Tab value={tabs[1]}>{createMessage(PROPERTY_PANE_TAB_STYLE)}</Tab>
+        )}
       </TabsList>
       {props.contentComponent && (
         <TabPanel value={tabs[0]}>{props.contentComponent}</TabPanel>

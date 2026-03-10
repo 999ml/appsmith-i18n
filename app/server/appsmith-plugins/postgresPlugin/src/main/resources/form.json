@@ -2,10 +2,12 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "POSTGRES_DS_SECTION_CONNECTION",
       "id": 1,
       "children": [
         {
           "label": "Connection method",
+          "labelKey": "POSTGRES_DS_CONNECTION_METHOD_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].key",
           "initialValue": "Connection method",
           "hidden": true,
@@ -13,32 +15,38 @@
         },
         {
           "label": "Connection method",
+          "labelKey": "POSTGRES_DS_CONNECTION_METHOD_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].value",
           "controlType": "SEGMENTED_CONTROL",
           "initialValue": "STANDARD",
           "options": [
             {
               "label": "Standard",
+              "labelKey": "POSTGRES_DS_CONNECTION_METHOD_STANDARD",
               "value": "STANDARD"
             },
             {
               "label": "SSH tunnel",
+              "labelKey": "POSTGRES_DS_CONNECTION_METHOD_SSH_TUNNEL",
               "value": "SSH"
             }
           ]
         },
         {
           "label": "Connection mode",
+          "labelKey": "POSTGRES_DS_CONNECTION_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.mode",
           "controlType": "SEGMENTED_CONTROL",
           "initialValue": "READ_WRITE",
           "options": [
             {
               "label": "Read / Write",
+              "labelKey": "POSTGRES_DS_CONNECTION_MODE_READ_WRITE",
               "value": "READ_WRITE"
             },
             {
               "label": "Read only",
+              "labelKey": "POSTGRES_DS_CONNECTION_MODE_READ_ONLY",
               "value": "READ_ONLY"
             }
           ]
@@ -48,19 +56,24 @@
           "children": [
             {
               "label": "Host address",
+              "labelKey": "POSTGRES_DS_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "POSTGRES_DS_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
-              "placeholderText": "myapp.abcde.postgres.net"
+              "placeholderText": "myapp.abcde.postgres.net",
+              "placeholderTextKey": "POSTGRES_DS_HOST_ADDRESS_PLACEHOLDER"
             },
             {
               "label": "Port",
+              "labelKey": "POSTGRES_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "initialValue": ["5432"],
               "controlType": "KEYVALUE_ARRAY",
-              "placeholderText": "5432"
+              "placeholderText": "5432",
+              "placeholderTextKey": "POSTGRES_DS_PORT_PLACEHOLDER"
             }
           ]
         },
@@ -69,19 +82,24 @@
           "children": [
             {
               "label": "SSH host address",
+              "labelKey": "POSTGRES_DS_SSH_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.sshProxy.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "POSTGRES_DS_SSH_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
-              "placeholderText": "myapp.abcde.sshHost.net"
+              "placeholderText": "myapp.abcde.sshHost.net",
+              "placeholderTextKey": "POSTGRES_DS_SSH_HOST_ADDRESS_PLACEHOLDER"
             },
             {
               "label": "SSH port",
+              "labelKey": "POSTGRES_DS_SSH_PORT_LABEL",
               "configProperty": "datasourceConfiguration.sshProxy.endpoints[*].port",
               "dataType": "NUMBER",
               "controlType": "KEYVALUE_ARRAY",
               "initialValue": ["22"],
-              "placeholderText": "22"
+              "placeholderText": "22",
+              "placeholderTextKey": "POSTGRES_DS_SSH_PORT_PLACEHOLDER"
             }
           ],
           "hidden": {
@@ -92,15 +110,18 @@
         },
         {
           "label": "Database name",
+          "labelKey": "POSTGRES_DS_DATABASE_NAME_LABEL",
           "configProperty": "datasourceConfiguration.authentication.databaseName",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Database name",
+          "placeholderTextKey": "POSTGRES_DS_DATABASE_NAME_PLACEHOLDER",
           "initialValue": "admin"
         }
       ]
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "POSTGRES_DS_SECTION_AUTHENTICATION",
       "id": 2,
       "children": [
         {
@@ -108,23 +129,29 @@
           "children": [
             {
               "label": "Username",
+              "labelKey": "USERNAME",
               "configProperty": "datasourceConfiguration.authentication.username",
               "controlType": "INPUT_TEXT",
-              "placeholderText": "Username"
+              "placeholderText": "Username",
+              "placeholderTextKey": "POSTGRES_DS_USERNAME_PLACEHOLDER"
             },
             {
               "label": "Password",
+              "labelKey": "PASSWORD",
               "configProperty": "datasourceConfiguration.authentication.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
               "placeholderText": "Password",
+              "placeholderTextKey": "POSTGRES_DS_PASSWORD_PLACEHOLDER",
               "encrypted": true
             },
             {
               "label": "SSH username",
+              "labelKey": "POSTGRES_DS_SSH_USERNAME_LABEL",
               "configProperty": "datasourceConfiguration.sshProxy.username",
               "controlType": "INPUT_TEXT",
               "placeholderText": "Username",
+              "placeholderTextKey": "POSTGRES_DS_SSH_USERNAME_PLACEHOLDER",
               "hidden": {
                 "path": "datasourceConfiguration.properties[1].value",
                 "comparison": "NOT_EQUALS",
@@ -133,6 +160,7 @@
             },
             {
               "label": "SSH key",
+              "labelKey": "POSTGRES_DS_SSH_KEY_LABEL",
               "configProperty": "datasourceConfiguration.sshProxy.privateKey.keyFile",
               "controlType": "FILE_PICKER",
               "encrypted": true,
@@ -149,55 +177,67 @@
     {
       "id": 3,
       "sectionName": "SSL (optional)",
+      "sectionNameKey": "POSTGRES_DS_SECTION_SSL_OPTIONAL",
       "children": [
         {
           "label": "SSL mode",
+          "labelKey": "POSTGRES_DS_SSL_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.authType",
           "controlType": "DROP_DOWN",
           "initialValue": "DEFAULT",
           "options": [
             {
               "label": "Default",
+              "labelKey": "POSTGRES_DS_SSL_MODE_DEFAULT",
               "value": "DEFAULT"
             },
             {
               "label": "Allow",
+              "labelKey": "POSTGRES_DS_SSL_MODE_ALLOW",
               "value": "ALLOW"
             },
             {
               "label": "Prefer",
+              "labelKey": "POSTGRES_DS_SSL_MODE_PREFER",
               "value": "PREFER"
             },
             {
               "label": "Require",
+              "labelKey": "POSTGRES_DS_SSL_MODE_REQUIRE",
               "value": "REQUIRE"
             },
             {
               "label": "Disable",
+              "labelKey": "POSTGRES_DS_SSL_MODE_DISABLE",
               "value": "DISABLE"
             },
             {
               "label": "Verify CA",
+              "labelKey": "POSTGRES_DS_SSL_MODE_VERIFY_CA",
               "value": "VERIFY_CA"
             },
             {
               "label": "Verify Full",
+              "labelKey": "POSTGRES_DS_SSL_MODE_VERIFY_FULL",
               "value": "VERIFY_FULL"
             }
           ]
         },
         {
           "label": "Certificate Type",
+          "labelKey": "POSTGRES_DS_CERTIFICATE_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.certificateType",
           "controlType": "DROP_DOWN",
           "initialValue": "-Select-",
           "options": [
             {
               "label": "Upload File",
+              "labelKey": "POSTGRES_DS_CERTIFICATE_TYPE_UPLOAD_FILE",
               "value": "FILE"
             },
             {
               "label": "Base64 String",
+              "labelKey": "POSTGRES_DS_CERTIFICATE_TYPE_BASE64_STRING",
               "value": "BASE64_STRING"
             }
           ],
@@ -230,6 +270,7 @@
               "children": [
                 {
                   "label": "Client CA Certificate File",
+                  "labelKey": "POSTGRES_DS_CLIENT_CA_CERTIFICATE_FILE_LABEL",
                   "configProperty": "datasourceConfiguration.connection.ssl.clientCACertificateFile",
                   "controlType": "FILE_PICKER",
                   "encrypted": true,
@@ -241,6 +282,7 @@
                 },
                 {
                   "label": "Client CA Certificate String",
+                  "labelKey": "POSTGRES_DS_CLIENT_CA_CERTIFICATE_STRING_LABEL",
                   "configProperty": "datasourceConfiguration.connection.ssl.clientCACertificateFile.base64Content",
                   "controlType": "INPUT_TEXT",
                   "dataType": "PASSWORD",
@@ -260,6 +302,7 @@
               "children": [
                 {
                   "label": "Server CA Certificate File",
+                  "labelKey": "POSTGRES_DS_SERVER_CA_CERTIFICATE_FILE_LABEL",
                   "configProperty": "datasourceConfiguration.connection.ssl.serverCACertificateFile",
                   "controlType": "FILE_PICKER",
                   "encrypted": true,
@@ -271,6 +314,7 @@
                 },
                 {
                   "label": "Server CA Certificate String",
+                  "labelKey": "POSTGRES_DS_SERVER_CA_CERTIFICATE_STRING_LABEL",
                   "configProperty": "datasourceConfiguration.connection.ssl.serverCACertificateFile.Base64Content",
                   "controlType": "INPUT_TEXT",
                   "dataType": "PASSWORD",
@@ -290,6 +334,7 @@
               "children": [
                 {
                   "label": "Client Key Certificate File",
+                  "labelKey": "POSTGRES_DS_CLIENT_KEY_CERTIFICATE_FILE_LABEL",
                   "configProperty": "datasourceConfiguration.connection.ssl.clientKeyCertificateFile",
                   "controlType": "FILE_PICKER",
                   "encrypted": true,
@@ -301,6 +346,7 @@
                 },
                 {
                   "label": "Client Key Certificate String",
+                  "labelKey": "POSTGRES_DS_CLIENT_KEY_CERTIFICATE_STRING_LABEL",
                   "configProperty": "datasourceConfiguration.connection.ssl.clientKeyCertificateFile.Base64Content",
                   "controlType": "INPUT_TEXT",
                   "dataType": "PASSWORD",

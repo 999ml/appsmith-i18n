@@ -6,6 +6,7 @@ import styled from "styled-components";
 import type { AppIconName } from "@appsmith/ads-old";
 import { AppIcon, Size } from "@appsmith/ads-old";
 import { getApplicationIcon } from "utils/AppsmithUtils";
+import { APPLICATIONS, createMessage } from "ee/constants/messages";
 
 const CircleAppIcon = styled(AppIcon)`
   display: flex;
@@ -32,7 +33,7 @@ const ApplicationSearchItem = (props: Props) => {
   return (
     <div className="mb-2">
       <Text className="!mb-2 !block" kind="body-s">
-        Applications
+        {createMessage(APPLICATIONS)}
       </Text>
       {applicationsList.map((application: ApplicationPayload) => (
         <SearchListItem

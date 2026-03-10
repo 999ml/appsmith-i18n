@@ -3,7 +3,13 @@ import { LOG_CATEGORY, Severity } from "entities/AppsmithConsole";
 import React from "react";
 import styled from "styled-components";
 import { getTypographyByKey } from "@appsmith/ads-old";
-import { createMessage, OPEN_THE_DEBUGGER, PRESS } from "ee/constants/messages";
+import {
+  createMessage,
+  DEBUGGER_ERROR_PARSING_LOG,
+  DEBUGGER_INVALID_LOG,
+  OPEN_THE_DEBUGGER,
+  PRESS,
+} from "ee/constants/messages";
 import type { DependencyMap } from "utils/DynamicBindingUtils";
 import { isChildPropertyPath } from "utils/DynamicBindingUtils";
 import {
@@ -67,7 +73,7 @@ const truncate = (input: string, suffix = "", truncLen = 100) => {
       return "";
     }
   } catch (error) {
-    return `Invalid log: ${JSON.stringify(error)}`;
+    return createMessage(DEBUGGER_INVALID_LOG, JSON.stringify(error));
   }
 };
 
@@ -116,7 +122,7 @@ export function createLogTitleString(data: any[]) {
       acc = `${acc} -`;
     }, "");
   } catch (error) {
-    return `Error in parsing log: ${JSON.stringify(error)}`;
+    return createMessage(DEBUGGER_ERROR_PARSING_LOG, JSON.stringify(error));
   }
 }
 

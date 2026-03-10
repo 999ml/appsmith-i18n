@@ -8,6 +8,7 @@ import isUndefined from "lodash/isUndefined";
 import { DraggableListControl } from "pages/Editor/PropertyPane/DraggableListControl";
 import { DraggableListCard } from "components/propertyControls/DraggableListCard";
 import { Button } from "@appsmith/ads";
+import i18n from "i18next";
 
 interface State {
   focusedIndex: number | null;
@@ -94,7 +95,9 @@ class MenuItemsControl extends BaseControl<ControlProps, State> {
             DraggableListCard({
               ...props,
               isDelete: true,
-              placeholder: "Menu item label",
+              placeholder: i18n.t("widgets:menu.item_label_placeholder", {
+                defaultValue: "Menu item label",
+              }),
             })
           }
           toggleVisibility={this.toggleVisibility}
@@ -109,7 +112,9 @@ class MenuItemsControl extends BaseControl<ControlProps, State> {
           onClick={this.addOption}
           startIcon="plus"
         >
-          Add new menu item
+          {i18n.t("widgets:menu.add_menu_item", {
+            defaultValue: "Add new menu item",
+          })}
         </Button>
       </div>
     );
@@ -179,7 +184,9 @@ class MenuItemsControl extends BaseControl<ControlProps, State> {
       [newMenuItemId]: {
         id: newMenuItemId,
         index: menuItemsArray.length,
-        label: "Menu Item",
+        label: i18n.t("widgets:menu.item_default_label", {
+          defaultValue: "Menu Item",
+        }),
         widgetId: generateReactKey(),
         isDisabled: false,
         isVisible: true,

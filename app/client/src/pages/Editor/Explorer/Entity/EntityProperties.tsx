@@ -16,6 +16,7 @@ import { getIDEViewMode } from "selectors/ideSelectors";
 import { EditorViewMode } from "IDE/Interfaces/EditorTypes";
 import { DEFAULT_EXPLORER_PANE_WIDTH } from "constants/AppConstants";
 import { BOTTOM_BAR_HEIGHT } from "components/BottomBar/constants";
+import { BINDING_SECTION_LABEL, createMessage } from "ee/constants/messages";
 
 const BindingContainerMaxHeight = 300;
 const EntityHeight = 36;
@@ -155,7 +156,7 @@ export function EntityProperties() {
     >
       <div className="h-auto overflow-y-auto overflow-x-hidden relative">
         <div className="sticky top-0 text-sm px-3 z-5 pt-2 pb-1 font-medium flex flex-row items-center justify-between w-[100%] bg-white">
-          Bindings
+          {createMessage(BINDING_SECTION_LABEL)}
           <Button
             className="t--entity-property-close"
             isIconButton

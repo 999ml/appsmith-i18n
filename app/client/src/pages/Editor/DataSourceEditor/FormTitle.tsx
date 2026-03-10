@@ -13,6 +13,7 @@ import {
   updateDatasourceName,
 } from "actions/datasourceActions";
 import { TEMP_DATASOURCE_ID } from "constants/Datasource";
+import { createMessage, DATASOURCE_NAME_PLACEHOLDER } from "ee/constants/messages";
 
 const Wrapper = styled.div`
   /* margin-left: 5px; */
@@ -149,7 +150,7 @@ function FormTitle(props: FormTitleProps) {
         isInvalid={isInvalidDatasourceName}
         maxLength={30}
         onTextChanged={handleDatasourceNameChange}
-        placeholder="Datasource name"
+        placeholder={createMessage(DATASOURCE_NAME_PLACEHOLDER)}
         type="text"
         underline
         updating={saveStatus.isSaving}

@@ -2,10 +2,12 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "DATABRICKS_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "Configuration method",
+          "labelKey": "DATABRICKS_DS_CONFIGURATION_METHOD_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].value",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -13,16 +15,19 @@
           "options": [
             {
               "label": "Use JDBC URL",
+              "labelKey": "DATABRICKS_DS_CONFIGURATION_METHOD_USE_JDBC_URL",
               "value": "JDBC_URL_CONFIGURATION"
             },
             {
               "label": "Use form properties",
+              "labelKey": "DATABRICKS_DS_CONFIGURATION_METHOD_USE_FORM_PROPERTIES",
               "value": "FORM_PROPERTIES_CONFIGURATION"
             }
           ]
         },
         {
           "label": "Host",
+          "labelKey": "DATABRICKS_DS_HOST_LABEL",
           "configProperty": "datasourceConfiguration.endpoints[0].host",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
@@ -36,6 +41,7 @@
         },
         {
           "label": "Port",
+          "labelKey": "DATABRICKS_DS_PORT_LABEL",
           "configProperty": "datasourceConfiguration.endpoints[0].port",
           "dataType": "NUMBER",
           "controlType": "INPUT_TEXT",
@@ -49,10 +55,12 @@
         },
         {
           "label": "HTTP Path",
+          "labelKey": "DATABRICKS_DS_HTTP_PATH_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].value",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
           "placeholderText": "/sql/1.0/warehouses/<id>",
+          "placeholderTextKey": "DATABRICKS_DS_HTTP_PATH_PLACEHOLDER",
           "hidden": {
             "path": "datasourceConfiguration.properties[0].value",
             "comparison": "NOT_EQUALS",
@@ -61,11 +69,13 @@
         },
         {
           "label": "Default catalog",
+          "labelKey": "DATABRICKS_DS_DEFAULT_CATALOG_LABEL",
           "configProperty": "datasourceConfiguration.properties[2].value",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
           "initialValue": "samples",
           "placeholderText": "samples",
+          "placeholderTextKey": "DATABRICKS_DS_DEFAULT_CATALOG_PLACEHOLDER",
           "hidden": {
             "path": "datasourceConfiguration.properties[0].value",
             "comparison": "NOT_EQUALS",
@@ -74,11 +84,13 @@
         },
         {
           "label": "Default schema",
+          "labelKey": "DATABRICKS_DS_DEFAULT_SCHEMA_LABEL",
           "configProperty": "datasourceConfiguration.properties[3].value",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
           "initialValue": "default",
           "placeholderText": "default",
+          "placeholderTextKey": "DATABRICKS_DS_DEFAULT_SCHEMA_PLACEHOLDER",
           "hidden": {
             "path": "datasourceConfiguration.properties[0].value",
             "comparison": "NOT_EQUALS",
@@ -87,19 +99,23 @@
         },
         {
           "label": "UserAgent Tag",
+          "labelKey": "DATABRICKS_DS_USERAGENT_TAG_LABEL",
           "configProperty": "datasourceConfiguration.properties[4].value",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
           "initialValue": "Appsmith",
           "placeholderText": "Appsmith",
+          "placeholderTextKey": "DATABRICKS_DS_USERAGENT_TAG_PLACEHOLDER",
           "hidden": true
         },
         {
           "label": "JDBC URL",
+          "labelKey": "DATABRICKS_DS_JDBC_URL_LABEL",
           "configProperty": "datasourceConfiguration.properties[5].value",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
           "placeholderText": "jdbc:databricks://<host>:<port>/<schema>;transportMode=http;ssl=1;AuthMech=3;httpPath=<path>;ConnCatalog=<catalog>",
+          "placeholderTextKey": "DATABRICKS_DS_JDBC_URL_PLACEHOLDER",
           "hidden": {
             "path": "datasourceConfiguration.properties[0].value",
             "comparison": "NOT_EQUALS",
@@ -108,6 +124,7 @@
         },
         {
           "label": "Authentication type",
+          "labelKey": "DATABRICKS_DS_AUTH_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "INPUT_TEXT",
           "initialValue": "bearerToken",
@@ -115,6 +132,7 @@
         },
         {
           "label": "Personal access token",
+          "labelKey": "DATABRICKS_DS_PERSONAL_ACCESS_TOKEN_LABEL",
           "configProperty": "datasourceConfiguration.authentication.bearerToken",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",

@@ -3,6 +3,7 @@ import type { ControlProps } from "components/formControls/BaseControl";
 import {
   getViewType,
   isHidden,
+  translateFormControlConfig,
   ViewTypes,
 } from "components/formControls/utils";
 import { useSelector, shallowEqual, useDispatch } from "react-redux";
@@ -215,15 +216,17 @@ function FormControl(props: FormControlProps) {
       return null;
     }
 
+    const translatedConfig = translateFormControlConfig(config);
+
     return FormControlFactory.createControl(
       {
-        ...config,
+        ...translatedConfig,
         datasourceId: dsId,
         workspaceId,
         actionId: actionValues?.id,
       },
       props.formName,
-      props?.multipleConfig,
+      props?.multipleConfig?.map(translateFormControlConfig),
     );
   };
 
@@ -252,10 +255,10 @@ function FormControl(props: FormControlProps) {
       changesViewType={
         !!(viewTypes.length > 0 && viewTypes.includes(ViewTypes.JSON))
       }
-      config={props.config}
+      config={translateFormControlConfig(props.config)}
       configErrors={configErrors}
       formName={props.formName}
-      multipleConfig={props?.multipleConfig}
+      multipleConfig={props?.multipleConfig?.map(translateFormControlConfig)}
     >
       <div
         className={`t--form-control-${props.config.controlType}`}

@@ -8,6 +8,13 @@ import { getDataTreeForActionCreator } from "sagas/selectors";
 import { useLocation } from "react-router";
 import { getIDETypeByUrl } from "ee/entities/IDE/utils";
 import { IDE_TYPE } from "ee/IDE/Interfaces/IDETypes";
+import {
+  ACTION_CREATOR_ON_FAILURE_CAMEL,
+  ACTION_CREATOR_ON_SUCCESS_CAMEL,
+  ACTION_CREATOR_PAGE_NAME,
+  ACTION_CREATOR_URL,
+  createMessage,
+} from "ee/constants/messages";
 
 function FieldGroup(props: FieldGroupProps) {
   const { isChainedAction = false, ...otherProps } = props;
@@ -18,14 +25,14 @@ function FieldGroup(props: FieldGroupProps) {
   const NAVIGATE_TO_TAB_SWITCHER: Array<SwitchType> = [
     {
       id: "page-name",
-      text: "Page name",
+      text: createMessage(ACTION_CREATOR_PAGE_NAME),
       action: () => {
         setActiveTabNavigateTo(NAVIGATE_TO_TAB_SWITCHER[0]);
       },
     },
     {
       id: "url",
-      text: "URL",
+      text: createMessage(ACTION_CREATOR_URL),
       action: () => {
         setActiveTabNavigateTo(NAVIGATE_TO_TAB_SWITCHER[1]);
       },
@@ -35,13 +42,13 @@ function FieldGroup(props: FieldGroupProps) {
   const apiAndQueryCallbackTabSwitches: SwitchType[] = [
     {
       id: "onSuccess",
-      text: "onSuccess",
+      text: createMessage(ACTION_CREATOR_ON_SUCCESS_CAMEL),
       action: () =>
         setActiveTabApiAndQueryCallback(apiAndQueryCallbackTabSwitches[0]),
     },
     {
       id: "onFailure",
-      text: "onFailure",
+      text: createMessage(ACTION_CREATOR_ON_FAILURE_CAMEL),
       action: () =>
         setActiveTabApiAndQueryCallback(apiAndQueryCallbackTabSwitches[1]),
     },

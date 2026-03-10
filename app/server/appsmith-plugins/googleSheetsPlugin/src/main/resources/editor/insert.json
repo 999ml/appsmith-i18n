@@ -14,7 +14,9 @@
       "children": [
         {
           "label": "Spreadsheet Name",
+          "labelKey": "GOOGLE_SHEETS_QUERY_SPREADSHEET_NAME_LABEL",
           "tooltipText": "The name of the sheet to be created",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_SPREADSHEET_NAME_TOOLTIP",
           "propertyName": "file_create_spreadsheetName",
           "configProperty": "actionConfiguration.formData.spreadsheetName.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
@@ -27,6 +29,7 @@
       "controlType": "SINGLE_COLUMN_ZONE",
       "identifier": "INSERT-Z2",
       "label": "Row objects",
+      "labelKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_LABEL",
       "description": "",
       "conditionals": {
         "show": "{{actionConfiguration.formData.entityType.data === 'ROWS' || actionConfiguration.formData.entityType.data === 'SPREADSHEET'}}"
@@ -34,7 +37,9 @@
       "children": [
         {
           "label": "Row object",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECT_LABEL",
           "tooltipText": "A single object to be inserted",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECT_INSERT_TOOLTIP",
           "propertyName": "create_rowObjectWithSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -43,11 +48,14 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === true && actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'INSERT_ONE'}}"
           },
-          "placeholderText": "{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}"
+          "placeholderText": "{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECT_PLACEHOLDER"
         },
         {
           "label": "Row object",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECT_LABEL",
           "tooltipText": "A single object to be inserted",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECT_INSERT_TOOLTIP",
           "propertyName": "create_rowObjectWithoutSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -56,11 +64,14 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === false && actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'INSERT_ONE'}}"
           },
-          "placeholderText": "{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}"
+          "placeholderText": "{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECT_PLACEHOLDER"
         },
         {
           "label": "Row object(s)",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_FIELD_LABEL",
           "tooltipText": "An array of objects to be inserted",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_INSERT_TOOLTIP",
           "propertyName": "create_rowObjectsWithSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -68,11 +79,14 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === true && ((actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'INSERT_MANY') || (actionConfiguration.formData.entityType.data === 'SPREADSHEET' && actionConfiguration.formData.command.data === 'INSERT_ONE'))}}"
           },
-          "placeholderText": "[{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}]"
+          "placeholderText": "[{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}]",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_PLACEHOLDER"
         },
         {
           "label": "Row object(s)",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_FIELD_LABEL",
           "tooltipText": "An array of objects to be inserted",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_INSERT_TOOLTIP",
           "propertyName": "create_rowObjectsWithoutSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -80,7 +94,8 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === false && ((actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'INSERT_MANY') || (actionConfiguration.formData.entityType.data === 'SPREADSHEET' && actionConfiguration.formData.command.data === 'INSERT_ONE'))}}"
           },
-          "placeholderText": "[{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}]"
+          "placeholderText": "[{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}]",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_PLACEHOLDER"
         }
       ]
     }

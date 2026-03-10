@@ -1,6 +1,7 @@
 import React, { useCallback } from "react";
 import styled from "styled-components";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 import { updateApplicationLayout } from "ee/actions/applicationActions";
 import type {
@@ -12,6 +13,14 @@ import {
   getCurrentApplicationLayout,
 } from "selectors/editorSelectors";
 import { Icon, SegmentedControl, Tooltip } from "@appsmith/ads";
+import {
+  CANVAS_SIZE_OPTION_DESKTOP,
+  CANVAS_SIZE_OPTION_FLUID_WIDTH,
+  CANVAS_SIZE_OPTION_MOBILE_DEVICE,
+  CANVAS_SIZE_OPTION_TABLET_LANDSCAPE,
+  CANVAS_SIZE_OPTION_TABLET_PORTRAIT,
+  createMessage,
+} from "ee/constants/messages";
 
 const StyledSegmentedControl = styled(SegmentedControl)`
   > .ads-v2-segmented-control__segments-container {
@@ -20,7 +29,7 @@ const StyledSegmentedControl = styled(SegmentedControl)`
 `;
 
 interface AppsmithLayoutConfigOption {
-  name: string;
+  name: () => string;
   type: SupportedLayouts;
   icon: string;
 }
@@ -31,53 +40,38 @@ export const AppsmithDefaultLayout: AppLayoutConfig = {
 
 const AppsmithLayouts: AppsmithLayoutConfigOption[] = [
   {
-    name: "Fluid width",
+    name: CANVAS_SIZE_OPTION_FLUID_WIDTH,
     type: "FLUID",
     icon: "fluid",
   },
   {
-    name: "Desktop",
+    name: CANVAS_SIZE_OPTION_DESKTOP,
     type: "DESKTOP",
     icon: "desktop",
   },
   {
-    name: "Tablet (Landscape)",
+    name: CANVAS_SIZE_OPTION_TABLET_LANDSCAPE,
     type: "TABLET_LARGE",
     icon: "tabletLandscape",
   },
   {
-    name: "Tablet (Portrait)",
+    name: CANVAS_SIZE_OPTION_TABLET_PORTRAIT,
     type: "TABLET",
     icon: "tablet",
   },
   {
-    name: "Mobile device",
+    name: CANVAS_SIZE_OPTION_MOBILE_DEVICE,
     type: "MOBILE",
     icon: "mobile",
   },
 ];
-
-const options = AppsmithLayouts.map((layout, index) => ({
-  label: (
-    <Tooltip
-      content={layout.name}
-      key={layout.name}
-      mouseEnterDelay={0}
-      placement={
-        index === AppsmithLayouts.length - 1 ? "bottomRight" : "bottom"
-      }
-    >
-      <Icon name={layout.icon} size="md" />
-    </Tooltip>
-  ),
-  value: layout.type,
-}));
 
 /**
  * OldName: MainContainerLayoutControl
  */
 export function MainContainerWidthToggles() {
   const dispatch = useDispatch();
+  useTranslation();
   const appId = useSelector(getCurrentApplicationId);
   const appLayout = useSelector(getCurrentApplicationLayout);
   /**
@@ -102,9 +96,23 @@ export function MainContainerWidthToggles() {
   return (
     <div className="pb-6 space-y-2 t--layout-control-wrapper">
       <StyledSegmentedControl
-        defaultValue={appLayout.type}
         onChange={updateAppLayout}
-        options={options}
+        options={AppsmithLayouts.map((layout, index) => ({
+          label: (
+            <Tooltip
+              content={createMessage(layout.name)}
+              key={layout.type}
+              mouseEnterDelay={0}
+              placement={
+                index === AppsmithLayouts.length - 1 ? "bottomRight" : "bottom"
+              }
+            >
+              <Icon name={layout.icon} size="md" />
+            </Tooltip>
+          ),
+          value: layout.type,
+        }))}
+        value={appLayout.type}
       />
     </div>
   );

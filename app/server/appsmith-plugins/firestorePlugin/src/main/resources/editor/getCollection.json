@@ -11,6 +11,7 @@
       "children": [
         {
           "label": "Collection Name",
+          "labelKey": "FIRESTORE_QUERY_COLLECTION_NAME_LABEL",
           "configProperty": "actionConfiguration.formData.path.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -25,6 +26,7 @@
       "children": [
         {
           "label": "Where",
+          "labelKey": "FIRESTORE_QUERY_WHERE_LABEL",
           "configProperty": "actionConfiguration.formData.where.data",
           "nestedLevels": 1,
           "controlType": "WHERE_CLAUSE",
@@ -34,6 +36,7 @@
           "logicalTypes": [
             {
               "label": "AND",
+              "labelKey": "LOGICAL_AND",
               "value": "AND"
             }
           ],
@@ -60,14 +63,17 @@
             },
             {
               "label": "in",
+              "labelKey": "COMPARISON_IN",
               "value": "IN"
             },
             {
               "label": "Contains",
+              "labelKey": "FIRESTORE_COMPARISON_ARRAY_CONTAINS",
               "value": "ARRAY_CONTAINS"
             },
             {
               "label": "Contains Any",
+              "labelKey": "FIRESTORE_COMPARISON_ARRAY_CONTAINS_ANY",
               "value": "ARRAY_CONTAINS_ANY"
             }
           ]
@@ -80,12 +86,14 @@
       "children": [
         {
           "label": "Order By",
+          "labelKey": "FIRESTORE_QUERY_ORDER_BY_LABEL",
           "configProperty": "actionConfiguration.formData.orderBy.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
           "isRequired": false,
           "initialValue": "",
-          "placeholderText": "[\"ascKey\", \"-descKey\"]"
+          "placeholderText": "[\"ascKey\", \"-descKey\"]",
+          "placeholderTextKey": "FIRESTORE_QUERY_ORDER_BY_PLACEHOLDER"
         }
       ]
     },
@@ -95,15 +103,17 @@
       "children": [
         {
           "label": "Start After",
+          "labelKey": "FIRESTORE_QUERY_START_AFTER_LABEL",
           "configProperty": "actionConfiguration.formData.next.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
           "isRequired": false,
           "initialValue": "",
-          "palceholderText": ""
+          "placeholderText": ""
         },
         {
           "label": "End Before",
+          "labelKey": "FIRESTORE_QUERY_END_BEFORE_LABEL",
           "configProperty": "actionConfiguration.formData.prev.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -118,11 +128,13 @@
       "children": [
         {
           "label": "Limit",
+          "labelKey": "FIRESTORE_QUERY_LIMIT_LABEL",
           "configProperty": "actionConfiguration.formData.limitDocuments.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
           "isRequired": false,
-          "palceholderText": "{{Table1.pageSize}}",
+          "placeholderText": "{{Table1.pageSize}}",
+          "placeholderTextKey": "FIRESTORE_QUERY_LIMIT_PLACEHOLDER",
           "initialValue": "10"
         }
       ]

@@ -9,6 +9,7 @@ import {
   FIELD_EXPECTING_OPTIONS,
   FIELD_SUPPORTING_FOCUS_EVENTS,
   FieldType,
+  inverseFieldType,
 } from "widgets/JSONFormWidget/constants";
 import type { JSONFormWidgetProps } from "../..";
 import { getParentPropertyPath } from "../../helper";
@@ -21,6 +22,7 @@ import {
   hiddenIfArrayItemIsObject,
   updateChildrenDisabledStateHook,
 } from "../helper";
+import i18n from "../../../../../i18n";
 
 // ARRAY and OBJECT have border radius but in their own property configs as they have a variation
 const FIELDS_WITHOUT_BORDER_RADIUS = [
@@ -146,7 +148,10 @@ const COMMON_PROPERTIES = {
         isBindProperty: false,
         isTriggerProperty: false,
         options: Object.values(FieldType).map((option) => ({
-          label: option,
+          label: i18n.t(
+            `widgets:JSON_FORM_WIDGET.fieldType.options.${inverseFieldType[option]}`,
+            { defaultValue: option },
+          ),
           value: option,
         })),
         dependencies: ["schema", "childStylesheet", "dynamicBindingPathList"],

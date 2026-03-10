@@ -35,6 +35,18 @@ import {
   Text,
   Tooltip,
 } from "@appsmith/ads";
+import {
+  createMessage,
+  PROPERTY_PANE_CONNECTIONS_ENTITY_COUNT,
+  PROPERTY_PANE_CONNECTIONS_FROM_DATASOURCE,
+  PROPERTY_PANE_CONNECTIONS_INCOMING_MENU_TITLE,
+  PROPERTY_PANE_CONNECTIONS_NO_ENTITY,
+  PROPERTY_PANE_CONNECTIONS_NO_INCOMING_TOOLTIP,
+  PROPERTY_PANE_CONNECTIONS_NO_OUTGOING_TOOLTIP,
+  PROPERTY_PANE_CONNECTIONS_OUTGOING_MENU_TITLE,
+  PROPERTY_PANE_CONNECTIONS_SEE_INCOMING_TOOLTIP,
+  PROPERTY_PANE_CONNECTIONS_SEE_OUTGOING_TOOLTIP,
+} from "ee/constants/messages";
 
 interface DropdownOption {
   label?: string;
@@ -202,7 +214,10 @@ function OptionNode(props: any) {
           <Text>
             {props.option.label}
             {entityInfo?.datasourceName &&
-              ` from ${entityInfo?.datasourceName}`}
+              createMessage(
+                PROPERTY_PANE_CONNECTIONS_FROM_DATASOURCE,
+                entityInfo?.datasourceName,
+              )}
           </Text>
         </OptionContentWrapper>
         {!!entityInfo?.hasError && (
@@ -214,10 +229,14 @@ function OptionNode(props: any) {
 }
 
 const TriggerNode = (props: TriggerNodeProps) => {
-  const ENTITY = props.entityCount > 1 ? "entities" : "entity";
-  const tooltipText = !!props.entityCount
-    ? `See ${props.connectionType.toLowerCase()} connections`
-    : `No ${props.connectionType.toLowerCase()} connections`;
+  const tooltipText =
+    !!props.entityCount
+      ? props.connectionType === "INCOMING"
+        ? createMessage(PROPERTY_PANE_CONNECTIONS_SEE_INCOMING_TOOLTIP)
+        : createMessage(PROPERTY_PANE_CONNECTIONS_SEE_OUTGOING_TOOLTIP)
+      : props.connectionType === "INCOMING"
+        ? createMessage(PROPERTY_PANE_CONNECTIONS_NO_INCOMING_TOOLTIP)
+        : createMessage(PROPERTY_PANE_CONNECTIONS_NO_OUTGOING_TOOLTIP);
 
   const onClick = () => {
     AnalyticsUtil.logEvent("ASSOCIATED_ENTITY_DROPDOWN_CLICK");
@@ -238,7 +257,12 @@ const TriggerNode = (props: TriggerNodeProps) => {
         size="sm"
         startIcon={props.iconAlignment === "LEFT" ? "right-arrow" : ""}
       >
-        {props.entityCount ? `${props.entityCount} ${ENTITY}` : "No entity"}
+        {props.entityCount
+          ? createMessage(
+              PROPERTY_PANE_CONNECTIONS_ENTITY_COUNT,
+              props.entityCount,
+            )
+          : createMessage(PROPERTY_PANE_CONNECTIONS_NO_ENTITY)}
       </Button>
     </Tooltip>
   );
@@ -313,7 +337,9 @@ function PropertyPaneConnections(props: PropertyPaneConnectionsProps) {
           </div>
         </MenuTrigger>
         <MenuContent align="start" style={{ width: "250px" }}>
-          <MenuItem className="menuitem-nohover">Incoming connections</MenuItem>
+          <MenuItem className="menuitem-nohover">
+            {createMessage(PROPERTY_PANE_CONNECTIONS_INCOMING_MENU_TITLE)}
+          </MenuItem>
           <MenuSeparator />
           {dependencies.dependencyOptions.map((option, key) => (
             <OptionNode key={key} option={option} />
@@ -336,7 +362,9 @@ function PropertyPaneConnections(props: PropertyPaneConnectionsProps) {
           </div>
         </MenuTrigger>
         <MenuContent align="end" style={{ width: "250px" }}>
-          <MenuItem className="menuitem-nohover">Outgoing connections</MenuItem>
+          <MenuItem className="menuitem-nohover">
+            {createMessage(PROPERTY_PANE_CONNECTIONS_OUTGOING_MENU_TITLE)}
+          </MenuItem>
           <MenuSeparator />
           {dependencies.inverseDependencyOptions.map((option, key) => (
             <OptionNode key={key} option={option} />

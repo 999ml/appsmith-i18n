@@ -11,7 +11,9 @@
       "children": [
         {
           "label": "Try out these examples",
-          "Description": "Try out these examples",
+          "labelKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_LABEL",
+          "description": "Try out these examples",
+          "descriptionKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_DESCRIPTION",
           "subtitle": "",
           "configProperty": "",
           "controlType": "FORM_TEMPLATE",
@@ -19,6 +21,7 @@
           "options": [
             {
               "label": "Product category",
+              "labelKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_TEMPLATE_PRODUCT_CATEGORY",
               "value": {
                 "actionConfiguration.formData.imageClassify.input.data": "https://i.imgur.com/Eiq5s0F.png",
                 "actionConfiguration.formData.imageClassify.instructions.data": "Identify the category of clothing. Apply only one category.",
@@ -27,6 +30,7 @@
             },
             {
               "label": "IT Asset Tagging",
+              "labelKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_TEMPLATE_IT_ASSET_TAGGING",
               "value": {
                 "actionConfiguration.formData.imageClassify.input.data": "https://i.imgur.com/EqfqRQY.png",
                 "actionConfiguration.formData.imageClassify.instructions.data": "Tag the IT hardware.",
@@ -43,29 +47,41 @@
       "children": [
         {
           "label": "Input",
-          "Description": "Provide an image URL or the base64 encoded image for AI to extract entities from",
+          "labelKey": "APPSMITH_AI_QUERY_IMAGE_INPUT_LABEL",
+          "description": "Provide an image URL or the base64 encoded image for AI to extract entities from",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_INPUT_DESCRIPTION",
           "subtitle": "Provide an image URL or the base64 encoded image for AI to extract entities from",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_INPUT_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageClassify.input.data",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "isRequired": true
         },
         {
           "label": "Labels",
-          "Description": "Provide labels as comma-separated string input for classification",
+          "labelKey": "APPSMITH_AI_QUERY_LABELS_LABEL",
+          "description": "Provide labels as comma-separated string input for classification",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_LABELS_DESCRIPTION",
           "subtitle": "Provide a comma separated list of labels to classify the Input on",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_LABELS_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageClassify.labels.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "placeholderText": "Write a list of comma separated text values or use {{ }} to reference a dynamic value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_COMMA_SEPARATED_PLACEHOLDER",
           "isRequired": true
         },
         {
           "label": "Additional Instructions",
-          "Description": "Provide additional instructions to tweak the classification",
+          "labelKey": "APPSMITH_AI_QUERY_ADDITIONAL_INSTRUCTIONS_LABEL",
+          "description": "Provide additional instructions to tweak the classification",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_INSTRUCTIONS_DESCRIPTION",
           "subtitle": "Provide additional instructions to tweak the classification",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_CLASSIFY_INSTRUCTIONS_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageClassify.instructions.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "isRequired": false,
           "initialValue": ""
         }

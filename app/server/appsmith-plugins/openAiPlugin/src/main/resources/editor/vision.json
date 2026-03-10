@@ -10,8 +10,11 @@
       "children": [
         {
           "label": "Models",
+          "labelKey": "OPEN_AI_QUERY_MODELS_LABEL",
           "tooltipText": "Select the model for response generation",
+          "tooltipTextKey": "OPEN_AI_QUERY_VISION_MODELS_TOOLTIP",
           "subtitle": "ID of the model to use.",
+          "subtitleKey": "OPEN_AI_QUERY_MODELS_SUBTITLE",
           "isRequired": true,
           "propertyName": "vision_model_id",
           "configProperty": "actionConfiguration.formData.visionModel.data",
@@ -19,6 +22,7 @@
           "initialValue": "",
           "options": [],
           "placeholderText": "All models will be fetched.",
+          "placeholderTextKey": "OPEN_AI_QUERY_MODELS_PLACEHOLDER",
           "fetchOptionsConditionally": true,
           "setFirstOptionAsDefault": true,
           "alternateViewTypes": ["json"],
@@ -39,7 +43,11 @@
           "label": "Max Tokens",
           "tooltipText": "The maximum number of tokens to generate in the chat completion.",
           "subtitle": "The maximum number of tokens to generate in the chat completion.",
-          "Description": "Put a positive integer value",
+          "labelKey": "OPEN_AI_QUERY_MAX_TOKENS_LABEL",
+          "tooltipTextKey": "OPEN_AI_QUERY_MAX_TOKENS_TOOLTIP",
+          "subtitleKey": "OPEN_AI_QUERY_MAX_TOKENS_SUBTITLE",
+          "description": "Put a positive integer value",
+          "descriptionKey": "OPEN_AI_QUERY_MAX_TOKENS_DESCRIPTION",
           "configProperty": "actionConfiguration.formData.maxTokens",
           "controlType": "INPUT_TEXT",
           "initialValue": "16",
@@ -53,56 +61,71 @@
       "children": [
         {
           "label": "System Messages",
+          "labelKey": "OPEN_AI_VISION_SYSTEM_MESSAGES_LABEL",
           "tooltipText": "Provide system instructions to the assistant",
+          "tooltipTextKey": "OPEN_AI_VISION_SYSTEM_MESSAGES_TOOLTIP",
           "subtitle": "A list of messages for Assistant as instructions",
+          "subtitleKey": "OPEN_AI_VISION_SYSTEM_MESSAGES_SUBTITLE",
           "propertyName": "systemMessages",
           "isRequired": false,
           "configProperty": "actionConfiguration.formData.systemMessages.data",
           "controlType": "ARRAY_FIELD",
           "alternateViewTypes": ["json"],
           "addMoreButtonLabel": "Add System Message",
+          "addMoreButtonLabelKey": "OPEN_AI_VISION_SYSTEM_MESSAGES_ADD_BUTTON",
           "schema": [
             {
               "label": "Content",
+              "labelKey": "OPEN_AI_VISION_MESSAGE_CONTENT_LABEL",
               "key": "content",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
               "placeholderText": "{{ UserInput.text }}",
+              "placeholderTextKey": "OPEN_AI_QUERY_MESSAGES_CONTENT_PLACEHOLDER",
               "initialValue": "As an OCR expert your skills are unparalleled. Respond with just the text in the image"
             }
           ]
         },
         {
           "label": "User Messages",
+          "labelKey": "OPEN_AI_VISION_USER_MESSAGES_LABEL",
           "tooltipText": "Provide User queries",
+          "tooltipTextKey": "OPEN_AI_VISION_USER_MESSAGES_TOOLTIP",
           "subtitle": "A list of user messages or images. You can pass a link to the image or the base64 encoded image directly in the request.",
+          "subtitleKey": "OPEN_AI_VISION_USER_MESSAGES_SUBTITLE",
           "propertyName": "userMessages",
           "isRequired": true,
           "configProperty": "actionConfiguration.formData.userMessages.data",
           "controlType": "ARRAY_FIELD",
           "alternateViewTypes": ["json"],
           "addMoreButtonLabel": "Add User message or Image",
+          "addMoreButtonLabelKey": "OPEN_AI_VISION_USER_MESSAGES_ADD_BUTTON",
           "schema": [
             {
               "label": "Type",
+              "labelKey": "OPEN_AI_VISION_USER_MESSAGE_TYPE_LABEL",
               "key": "type",
               "controlType": "DROP_DOWN",
               "initialValue": "text",
               "options": [
                 {
                   "label": "Text",
+                  "labelKey": "OPEN_AI_VISION_USER_MESSAGE_TYPE_TEXT",
                   "value": "text"
                 },
                 {
                   "label": "Image",
+                  "labelKey": "OPEN_AI_VISION_USER_MESSAGE_TYPE_IMAGE",
                   "value": "image"
                 }
               ]
             },
             {
               "label": "Content",
+              "labelKey": "OPEN_AI_VISION_MESSAGE_CONTENT_LABEL",
               "key": "content",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
-              "placeholderText": "{{Img1.image}} or {{Input1.text}}"
+              "placeholderText": "{{Img1.image}} or {{Input1.text}}",
+              "placeholderTextKey": "OPEN_AI_VISION_MESSAGES_CONTENT_PLACEHOLDER"
             }
           ]
         }
@@ -113,9 +136,13 @@
       "children": [
         {
           "label": "Temperature",
+          "labelKey": "OPEN_AI_QUERY_TEMPERATURE_LABEL",
           "tooltipText": "Put a value between 0 and 2",
-          "Description": "Put a value between 0 and 2",
+          "tooltipTextKey": "OPEN_AI_QUERY_TEMPERATURE_TOOLTIP",
+          "description": "Put a value between 0 and 2",
+          "descriptionKey": "OPEN_AI_QUERY_TEMPERATURE_DESCRIPTION",
           "subtitle": "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.",
+          "subtitleKey": "OPEN_AI_QUERY_TEMPERATURE_SUBTITLE",
           "configProperty": "actionConfiguration.formData.temperature",
           "controlType": "INPUT_TEXT",
           "dataType": "NUMBER",

@@ -1,5 +1,9 @@
 import { GlobeIcon } from "pages/Editor/Explorer/ExplorerIcons";
 import type { GetGroupHookType } from "../types";
+import {
+  createMessage,
+  STATE_INSPECTOR_GROUP_GLOBALS,
+} from "ee/constants/messages";
 
 export const useGetGlobalItemsForStateInspector: GetGroupHookType = () => {
   const appsmithObj = {
@@ -16,5 +20,5 @@ export const useGetGlobalItemsForStateInspector: GetGroupHookType = () => {
     },
   ];
 
-  return { group: "Globals", items: appsmithItems };
+  return { group: createMessage(STATE_INSPECTOR_GROUP_GLOBALS), items: appsmithItems };
 };

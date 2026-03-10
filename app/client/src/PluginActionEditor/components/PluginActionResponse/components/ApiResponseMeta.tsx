@@ -8,6 +8,14 @@ import styled from "styled-components";
 import type { ActionResponse } from "api/ActionAPI";
 import { Text as BlueprintText } from "@blueprintjs/core/lib/esm/components/text/text";
 import { formatBytes } from "../utils/formatBytes";
+import {
+  createMessage,
+  RESPONSE_META_RECORD_COUNT,
+  RESPONSE_META_RESULT,
+  RESPONSE_META_SIZE,
+  RESPONSE_META_STATUS,
+  RESPONSE_META_TIME,
+} from "ee/constants/messages";
 
 interface TextStyleProps {
   accent: "primary" | "secondary" | "error";
@@ -78,7 +86,7 @@ const ApiResponseMeta = (props: Props) => {
       <Flex>
         {actionResponse.statusCode && (
           <FlexContainer>
-            <Text type={TextType.P3}>Status: </Text>
+            <Text type={TextType.P3}>{createMessage(RESPONSE_META_STATUS)}</Text>
             <StatusCodeText
               accent="secondary"
               className="t--response-status-code"
@@ -91,13 +99,17 @@ const ApiResponseMeta = (props: Props) => {
         <ResponseMetaInfo>
           {actionResponse.duration && (
             <FlexContainer>
-              <Text type={TextType.P3}>Time: </Text>
+              <Text type={TextType.P3}>
+                {createMessage(RESPONSE_META_TIME)}
+              </Text>
               <Text type={TextType.H5}>{actionResponse.duration} ms</Text>
             </FlexContainer>
           )}
           {actionResponse.size && (
             <FlexContainer>
-              <Text type={TextType.P3}>Size: </Text>
+              <Text type={TextType.P3}>
+                {createMessage(RESPONSE_META_SIZE)}
+              </Text>
               <Text type={TextType.H5}>
                 {formatBytes(parseInt(actionResponse.size))}
               </Text>
@@ -106,11 +118,14 @@ const ApiResponseMeta = (props: Props) => {
           {!isEmpty(actionResponse?.body) &&
             Array.isArray(actionResponse?.body) && (
               <FlexContainer>
-                <Text type={TextType.P3}>Result: </Text>
+                <Text type={TextType.P3}>
+                  {createMessage(RESPONSE_META_RESULT)}
+                </Text>
                 <Text type={TextType.H5}>
-                  {`${actionResponse?.body.length} Record${
-                    actionResponse?.body.length > 1 ? "s" : ""
-                  }`}
+                  {createMessage(
+                    RESPONSE_META_RECORD_COUNT,
+                    actionResponse?.body.length,
+                  )}
                 </Text>
               </FlexContainer>
             )}

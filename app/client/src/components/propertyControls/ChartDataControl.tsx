@@ -19,6 +19,7 @@ import LazyCodeEditor from "components/editorComponents/LazyCodeEditor";
 import ColorPickerComponent from "./ColorPickerComponentV2";
 import { bindingHintHelper } from "components/editorComponents/CodeEditor/hintHelpers";
 import { slashCommandHintHelper } from "components/editorComponents/CodeEditor/commandsHelper";
+import { useI18n } from "hooks/useI18n";
 
 const Wrapper = styled.div`
   background-color: var(--ads-v2-color-bg-subtle);
@@ -125,11 +126,16 @@ function DataControlComponent(props: RenderComponentProps) {
     length,
     updateOption,
   } = props;
+  const { translate } = useI18n();
 
   return (
     <StyledOptionControlWrapper orientation={"VERTICAL"}>
       <ActionHolder>
-        <StyledLabel>Series title</StyledLabel>
+        <StyledLabel>
+          {translate("widgets:chart.series_title", {
+            defaultValue: "Series title",
+          })}
+        </StyledLabel>
         {length > 1 && (
           <StyledDeleteButton
             isIconButton
@@ -164,7 +170,9 @@ function DataControlComponent(props: RenderComponentProps) {
             },
           }}
           mode={EditorModes.TEXT_WITH_BINDING}
-          placeholder="Series Name"
+          placeholder={translate("widgets:chart.series_name", {
+            defaultValue: "Series Name",
+          })}
           positionCursorInsideBinding
           size={EditorSize.EXTENDED}
           tabBehaviour={TabBehaviour.INPUT}
@@ -173,7 +181,11 @@ function DataControlComponent(props: RenderComponentProps) {
       </StyledOptionControlWrapper>
       {!isPieChart && (
         <>
-          <StyledLabel>Series color</StyledLabel>
+          <StyledLabel>
+            {translate("widgets:chart.series_color", {
+              defaultValue: "Series color",
+            })}
+          </StyledLabel>
           <StyledOptionControlWrapper orientation={"HORIZONTAL"}>
             <ColorPickerComponent
               changeColor={(
@@ -188,13 +200,19 @@ function DataControlComponent(props: RenderComponentProps) {
                 updateOption(index, "color", value);
               }}
               color={item.color || ""}
-              placeholderText="enter color hexcode"
+              placeholderText={translate("widgets:chart.enter_color_hexcode", {
+                defaultValue: "enter color hexcode",
+              })}
               showApplicationColors
             />
           </StyledOptionControlWrapper>
         </>
       )}
-      <StyledLabel>Series data</StyledLabel>
+      <StyledLabel>
+        {translate("widgets:chart.series_data", {
+          defaultValue: "Series data",
+        })}
+      </StyledLabel>
       <StyledDynamicInput
         className={"t--property-control-chart-series-data-control"}
       >
@@ -228,6 +246,13 @@ function DataControlComponent(props: RenderComponentProps) {
       </StyledDynamicInput>
       <Box />
     </StyledOptionControlWrapper>
+  );
+}
+
+function AddSeriesText() {
+  const { translate } = useI18n();
+  return (
+    <>{translate("widgets:chart.add_series", { defaultValue: "Add series" })}</>
   );
 }
 
@@ -294,7 +319,7 @@ class ChartDataControl extends BaseControl<ControlProps> {
           size="sm"
           startIcon="plus"
         >
-          Add series
+          <AddSeriesText />
         </Button>
       </div>
     );

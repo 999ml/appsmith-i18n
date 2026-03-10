@@ -15,6 +15,11 @@ import { emitInteractionAnalyticsEvent } from "utils/AppsmithUtils";
 import { Tooltip } from "@appsmith/ads";
 import { ICONS, Icon } from "@appsmith/wds";
 import type { IconProps } from "@appsmith/wds";
+import {
+  createMessage,
+  ICON_SELECT_INPUT_PLACEHOLDER,
+  ICON_SELECT_NONE,
+} from "ee/constants/messages";
 
 const IconSelectContainerStyles = createGlobalStyle<{
   targetWidth: number | undefined;
@@ -223,6 +228,7 @@ class IconSelectControlV2 extends BaseControl<
           className="icon-select-container"
           inputProps={{
             inputRef: this.searchInput,
+            placeholder: createMessage(ICON_SELECT_INPUT_PLACEHOLDER),
           }}
           itemListRenderer={this.renderMenu}
           itemPredicate={this.filterIconName}
@@ -258,7 +264,9 @@ class IconSelectControlV2 extends BaseControl<
                 iconName !== undefined &&
                 iconName !== null && <Icon name={iconName} />}
             </span>
-            <span>{iconName || defaultIconName || NONE}</span>
+            <span>
+              {iconName || defaultIconName || createMessage(ICON_SELECT_NONE)}
+            </span>
           </StyledButton>
         </TypedSelect>
       </>
@@ -457,12 +465,25 @@ class IconSelectControlV2 extends BaseControl<
     }
 
     return (
-      <Tooltip content={icon} mouseEnterDelay={0}>
+      <Tooltip
+        content={
+          icon === NONE || icon === EMPTY
+            ? createMessage(ICON_SELECT_NONE)
+            : icon
+        }
+        mouseEnterDelay={0}
+      >
         <StyledMenuItem
           active={modifiers.active}
           key={icon}
           onClick={handleClick}
-          text={icon === NONE || icon === EMPTY ? NONE : <Icon name={icon} />}
+          text={
+            icon === NONE || icon === EMPTY ? (
+              createMessage(ICON_SELECT_NONE)
+            ) : (
+              <Icon name={icon} />
+            )
+          }
           textClassName={icon === NONE ? "bp3-icon-(none)" : ""}
         />
       </Tooltip>

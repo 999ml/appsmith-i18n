@@ -17,6 +17,7 @@ import { getCurrentApplicationId } from "selectors/editorSelectors";
 import type { NavigationMenuDataProps } from "./useNavigationMenuData";
 import type { MenuItemData } from "./NavigationMenuItem";
 import { useTheme } from "styled-components";
+import { createMessage, ENTITY_NAME_CANNOT_BE_EMPTY } from "ee/constants/messages";
 
 type EditorNameProps = CommonComponentProps & {
   applicationId?: string | undefined;
@@ -71,7 +72,7 @@ export function EditorName(props: EditorNameProps) {
 
   const inputValidation = (value: string) => {
     if (value.trim() === "") {
-      toast.show(`${editorName} name can't be empty`, {
+      toast.show(createMessage(ENTITY_NAME_CANNOT_BE_EMPTY, editorName), {
         kind: "error",
       });
     }

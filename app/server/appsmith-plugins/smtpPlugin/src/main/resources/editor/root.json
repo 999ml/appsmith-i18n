@@ -10,13 +10,16 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "SMTP_QUERY_COMMAND_LABEL",
               "description": "Choose method you would like to use to send an email",
+              "descriptionKey": "SMTP_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command",
               "controlType": "DROP_DOWN",
               "initialValue": "SEND",
               "options": [
                 {
                   "label": "Send email",
+                  "labelKey": "SMTP_QUERY_COMMAND_SEND_EMAIL",
                   "value": "SEND"
                 }
               ]

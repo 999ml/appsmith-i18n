@@ -1,5 +1,6 @@
 import { Button, Flex, Input } from "@appsmith/ads";
 import React from "react";
+import { createMessage, VISUALIZATION_PROMPT_PLACEHOLDER } from "ee/constants/messages";
 
 interface PromptInputProps {
   value: string;
@@ -23,7 +24,7 @@ export const PromptInput = (props: PromptInputProps) => {
             onSubmit();
           }
         }}
-        placeholder="Describe the data visualisation you want"
+        placeholder={createMessage(VISUALIZATION_PROMPT_PLACEHOLDER)}
         size="md"
         value={value}
       />

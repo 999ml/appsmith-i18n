@@ -521,6 +521,7 @@ class CheckboxGroupWidget extends BaseWidget<
             label: "Alignment",
             controlType: "DROP_DOWN",
             helpText: "Sets alignment between options.",
+            placeholderText: "Select alignment",
             options: [
               {
                 label: "None",

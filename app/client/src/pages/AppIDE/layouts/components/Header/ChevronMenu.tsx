@@ -5,6 +5,7 @@ import { setIsGitSyncModalOpen } from "actions/gitSyncActions";
 import { GitSyncModalTab } from "entities/GitSync";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import {
+  createMessage,
   CONNECT_TO_GIT_OPTION,
   CURRENT_DEPLOY_PREVIEW_OPTION,
 } from "ee/constants/messages";
@@ -39,7 +40,7 @@ function GitDeployMenuItems() {
       onClick={goToGitConnectionPopup}
       startIcon="git-branch"
     >
-      {CONNECT_TO_GIT_OPTION()}
+      {createMessage(CONNECT_TO_GIT_OPTION)}
     </MenuItem>
   );
 }
@@ -78,7 +79,7 @@ export const ChevronMenu = ({ deployLink }: ChevronMenuProps) => {
           onClick={handleClickOnLatestDeployed}
           startIcon="share-box-line"
         >
-          {CURRENT_DEPLOY_PREVIEW_OPTION()}
+          {createMessage(CURRENT_DEPLOY_PREVIEW_OPTION)}
         </MenuItem>
         <KBEditorMenuItem />
       </MenuContent>

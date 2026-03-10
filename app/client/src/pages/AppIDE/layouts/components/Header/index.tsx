@@ -18,6 +18,7 @@ import { EditInteractionKind, SavingState } from "@appsmith/ads-old";
 import styled from "styled-components";
 
 import {
+  APPLICATION_ENTITY_NAME,
   APPLICATION_INVITE,
   COMMUNITY_TEMPLATES,
   createMessage,
@@ -102,7 +103,12 @@ const HeaderTitleComponent = ({ appState }: HeaderTitleProps) => {
     case EditorState.LIBRARIES:
       return <IDEHeaderTitle key={appState} title={libraryHeaderTitle} />;
     case EditorState.TRIGGER_SETTINGS:
-      return <IDEHeaderTitle key={appState} title="Trigger Settings" />;
+      return (
+        <IDEHeaderTitle
+          key={appState}
+          title={createMessage(HEADER_TITLES.TRIGGER_SETTINGS)}
+        />
+      );
     default:
       return <EditorTitle key={appState} />;
   }
@@ -174,7 +180,7 @@ const Header = () => {
                 }
                 defaultValue={currentApplication?.name || ""}
                 editInteractionKind={EditInteractionKind.SINGLE}
-                editorName="Application"
+                editorName={createMessage(APPLICATION_ENTITY_NAME)}
                 fill
                 getNavigationMenu={useNavigationMenuData}
                 isError={isErroredSavingName}

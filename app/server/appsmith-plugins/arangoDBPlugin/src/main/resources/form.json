@@ -2,6 +2,7 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "ARANGODB_DS_SECTION_CONNECTION",
       "id": 1,
       "children": [
         {
@@ -9,14 +10,17 @@
           "children": [
             {
               "label": "Host address",
+              "labelKey": "ARANGODB_DS_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "ARANGODB_DS_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
               "placeholderText": "myapp.abcde.arango.net"
             },
             {
               "label": "Port",
+              "labelKey": "ARANGODB_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "initialValue": ["8529"],
@@ -27,15 +31,18 @@
         },
         {
           "label": "Database name",
+          "labelKey": "ARANGODB_DS_DATABASE_NAME_LABEL",
           "configProperty": "datasourceConfiguration.authentication.databaseName",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Database name",
+          "placeholderTextKey": "ARANGODB_DS_DATABASE_NAME_PLACEHOLDER",
           "initialValue": "_system"
         }
       ]
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "ARANGODB_DS_SECTION_AUTHENTICATION",
       "id": 2,
       "children": [
         {
@@ -43,16 +50,20 @@
           "children": [
             {
               "label": "Username",
+              "labelKey": "USERNAME",
               "configProperty": "datasourceConfiguration.authentication.username",
               "controlType": "INPUT_TEXT",
-              "placeholderText": "Username"
+              "placeholderText": "Username",
+              "placeholderTextKey": "USERNAME"
             },
             {
               "label": "Password",
+              "labelKey": "PASSWORD",
               "configProperty": "datasourceConfiguration.authentication.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
               "placeholderText": "Password",
+              "placeholderTextKey": "PASSWORD",
               "encrypted": true
             }
           ]
@@ -62,43 +73,52 @@
     {
       "id": 3,
       "sectionName": "SSL (optional)",
+      "sectionNameKey": "ARANGODB_DS_SECTION_SSL_OPTIONAL",
       "children": [
         {
           "label": "SSL mode",
+          "labelKey": "ARANGODB_DS_SSL_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.authType",
           "controlType": "DROP_DOWN",
           "initialValue": "DEFAULT",
           "options": [
             {
               "label": "Default",
+              "labelKey": "DEFAULT",
               "value": "DEFAULT"
             },
             {
               "label": "Enabled",
+              "labelKey": "ENABLED",
               "value": "ENABLED"
             },
             {
               "label": "Disabled",
+              "labelKey": "DISABLED",
               "value": "DISABLED"
             }
           ]
         },
         {
           "label": "Use CA Certificate",
+          "labelKey": "ARANGODB_DS_USE_CA_CERTIFICATE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.caCertificateType",
           "controlType": "DROP_DOWN",
           "initialValue": "NONE",
           "options": [
             {
               "label": "Disabled",
+              "labelKey": "DISABLED",
               "value": "NONE"
             },
             {
               "label": "Upload File",
+              "labelKey": "ARANGODB_DS_CA_CERTIFICATE_TYPE_UPLOAD_FILE",
               "value": "FILE"
             },
             {
               "label": "Base64 String",
+              "labelKey": "ARANGODB_DS_CA_CERTIFICATE_TYPE_BASE64_STRING",
               "value": "BASE64_STRING"
             }
           ],
@@ -110,6 +130,7 @@
         },
         {
           "label": "CA Certificate File",
+          "labelKey": "ARANGODB_DS_CA_CERTIFICATE_FILE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.caCertificateFile",
           "controlType": "FILE_PICKER",
           "encrypted": true,
@@ -121,6 +142,7 @@
         },
         {
           "label": "Base64 Encoded CA Certificate String",
+          "labelKey": "ARANGODB_DS_CA_CERTIFICATE_BASE64_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.caCertificateFile.base64Content",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",

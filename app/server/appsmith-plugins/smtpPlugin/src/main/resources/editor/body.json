@@ -12,10 +12,13 @@
         {
           "label": "Recepients",
           "subtitle": "Separate with comma",
+          "labelKey": "SMTP_BODY_RECIPIENTS_LABEL",
+          "subtitleKey": "SMTP_BODY_SEPARATE_WITH_COMMA_SUBTITLE",
           "configProperty": "actionConfiguration.formData.send.to",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
           "placeholderText": "email@example.com, email2@example.com",
+          "placeholderTextKey": "SMTP_BODY_EMAIL_LIST_PLACEHOLDER",
           "isRequired": true
         }
       ]
@@ -27,18 +30,24 @@
         {
           "label": "CC",
           "subtitle": "Separate with comma",
+          "labelKey": "SMTP_BODY_CC_LABEL",
+          "subtitleKey": "SMTP_BODY_SEPARATE_WITH_COMMA_SUBTITLE",
           "configProperty": "actionConfiguration.formData.send.cc",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
-          "placeholderText": "email@example.com, email2@example.com"
+          "placeholderText": "email@example.com, email2@example.com",
+          "placeholderTextKey": "SMTP_BODY_EMAIL_LIST_PLACEHOLDER"
         },
         {
           "label": "BCC",
           "subtitle": "Separate with comma",
+          "labelKey": "SMTP_BODY_BCC_LABEL",
+          "subtitleKey": "SMTP_BODY_SEPARATE_WITH_COMMA_SUBTITLE",
           "configProperty": "actionConfiguration.formData.send.bcc",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
-          "placeholderText": "email@example.com, email2@example.com"
+          "placeholderText": "email@example.com, email2@example.com",
+          "placeholderTextKey": "SMTP_BODY_EMAIL_LIST_PLACEHOLDER"
         }
       ]
     },
@@ -48,10 +57,12 @@
       "children": [
         {
           "label": "Subject",
+          "labelKey": "SMTP_BODY_SUBJECT_LABEL",
           "configProperty": "actionConfiguration.formData.send.subject",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
-          "placeholderText": "Awesome email subject"
+          "placeholderText": "Awesome email subject",
+          "placeholderTextKey": "SMTP_BODY_SUBJECT_PLACEHOLDER"
         }
       ]
     },
@@ -61,16 +72,19 @@
       "children": [
         {
           "label": "Body type",
+          "labelKey": "SMTP_BODY_BODY_TYPE_LABEL",
           "configProperty": "actionConfiguration.formData.send.bodyType",
           "controlType": "DROP_DOWN",
           "initialValue": "text/plain",
           "options": [
             {
               "label": "Plain text",
+              "labelKey": "SMTP_BODY_BODY_TYPE_PLAIN_TEXT",
               "value": "text/plain"
             },
             {
               "label": "HTML",
+              "labelKey": "SMTP_BODY_BODY_TYPE_HTML",
               "value": "text/html"
             }
           ],
@@ -84,17 +98,21 @@
       "children": [
         {
           "label": "Body",
+          "labelKey": "SMTP_BODY_BODY_LABEL",
           "configProperty": "actionConfiguration.body",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
-          "placeholderText": "Incredible body text"
+          "placeholderText": "Incredible body text",
+          "placeholderTextKey": "SMTP_BODY_BODY_PLACEHOLDER"
         },
         {
           "label": "Attachment(s)",
+          "labelKey": "SMTP_BODY_ATTACHMENTS_LABEL",
           "configProperty": "actionConfiguration.formData.send.attachments",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
-          "placeholderText": "{{Filepicker.files}}"
+          "placeholderText": "{{Filepicker.files}}",
+          "placeholderTextKey": "SMTP_BODY_ATTACHMENTS_PLACEHOLDER"
         }
       ]
     }

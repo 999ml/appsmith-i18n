@@ -38,6 +38,8 @@ import type { User } from "constants/userConstants";
 import {
   createMessage,
   DELETE_WORKSPACE_SUCCESSFUL,
+  WORKSPACE_LOGO_REMOVED_SUCCESSFULLY,
+  WORKSPACE_LOGO_UPLOADED_SUCCESSFULLY,
 } from "ee/constants/messages";
 import { toast } from "@appsmith/ads";
 import { failFastApiCalls } from "sagas/InitSagas";
@@ -380,7 +382,7 @@ export function* uploadWorkspaceLogoSaga(
             logoUrl: response.data.logoUrl,
           },
         });
-        toast.show("Logo uploaded successfully", {
+        toast.show(createMessage(WORKSPACE_LOGO_UPLOADED_SUCCESSFULLY), {
           kind: "success",
         });
       }
@@ -414,7 +416,7 @@ export function* deleteWorkspaceLogoSaga(action: ReduxAction<{ id: string }>) {
             logoUrl: response.data.logoUrl,
           },
         });
-        toast.show("Logo removed successfully", {
+        toast.show(createMessage(WORKSPACE_LOGO_REMOVED_SUCCESSFULLY), {
           kind: "success",
         });
       }

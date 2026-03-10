@@ -53,7 +53,8 @@ function UIEntitySidebar({
     () =>
       new Fuse(cards, {
         keys: [
-          { name: "displayName", weight: 0.8 },
+          { name: "displayName", weight: 0.6 },
+          { name: "type", weight: 0.2 },
           { name: "searchTags", weight: 0.1 },
           { name: "tags", weight: 0.1 },
         ],

@@ -8,6 +8,7 @@ import { ISDCodeOptions } from "constants/ISDCodes";
 import { Colors } from "constants/Colors";
 import { Classes } from "@blueprintjs/core";
 import { lightenColor } from "widgets/WidgetUtils";
+import i18n from "i18next";
 
 const DropdownTriggerIconWrapper = styled.div<{ disabled?: boolean }>`
   height: 100%;
@@ -80,19 +81,28 @@ export const PopoverStyles = createGlobalStyle<{
   `}
 `;
 
-const getISDCodeOptions = (): Array<DropdownOption> => {
+export const getISDCodeDropdownOptions = (): Array<DropdownOption> => {
+  const getCountryName = (code: string, fallback: string) => {
+    const keyCurrency = `widgets:CURRENCY_INPUT_WIDGET.countryNames.${code}`;
+    const byCurrency = i18n.t(keyCurrency, { defaultValue: fallback });
+    if (byCurrency && byCurrency !== keyCurrency) return byCurrency;
+    const keyPhone = `widgets:PHONE_INPUT_WIDGET.countryNames.${code}`;
+    const byPhone = i18n.t(keyPhone, { defaultValue: fallback });
+    if (byPhone && byPhone !== keyPhone) return byPhone;
+    return fallback;
+  };
+
   return ISDCodeOptions.map((item: ISDCodeProps) => {
+    const localizedName = getCountryName(item.code, item.name);
     return {
       leftElement: countryToFlag(item.code),
-      searchText: item.name,
-      label: `${item.name} (${item.dial_code})`,
+      searchText: localizedName,
+      label: `${localizedName} (${item.dial_code})`,
       value: item.code,
       id: item.dial_code,
     };
   });
 };
-
-export const ISDCodeDropdownOptions = getISDCodeOptions();
 
 export const getSelectedISDCode = (code?: string): DropdownOption => {
   let selectedCountry: ISDCodeProps | undefined = code
@@ -109,9 +119,21 @@ export const getSelectedISDCode = (code?: string): DropdownOption => {
     };
   }
 
+  const getCountryName = (code: string, fallback: string) => {
+    const keyCurrency = `widgets:CURRENCY_INPUT_WIDGET.countryNames.${code}`;
+    const byCurrency = i18n.t(keyCurrency, { defaultValue: fallback });
+    if (byCurrency && byCurrency !== keyCurrency) return byCurrency;
+    const keyPhone = `widgets:PHONE_INPUT_WIDGET.countryNames.${code}`;
+    const byPhone = i18n.t(keyPhone, { defaultValue: fallback });
+    if (byPhone && byPhone !== keyPhone) return byPhone;
+    return fallback;
+  };
+
+  const localizedName = getCountryName(selectedCountry.code, selectedCountry.name);
+
   return {
-    label: `${selectedCountry.name} (${selectedCountry.dial_code})`,
-    searchText: selectedCountry.name,
+    label: `${localizedName} (${selectedCountry.dial_code})`,
+    searchText: localizedName,
     value: selectedCountry.code,
     id: selectedCountry.dial_code,
   };
@@ -160,7 +182,16 @@ export default function ISDCodeDropdown(props: ISDCodeDropdownProps) {
         optionWidth="340px"
         options={props.options}
         portalClassName={`country-type-filter-dropdown-${props.widgetId}`}
-        searchPlaceholder="Search by ISD code or country"
+        searchPlaceholder={i18n.t("widgets:PHONE_INPUT_WIDGET.searchPlaceholder", {
+          defaultValue: "Search by ISD code or country",
+        })}
+        emptyStateTitle={i18n.t("widgets:PHONE_INPUT_WIDGET.emptySearchTitle", {
+          defaultValue: "No results found",
+        })}
+        emptyStateSubtitle={i18n.t(
+          "widgets:PHONE_INPUT_WIDGET.emptySearchSubtitle",
+          { defaultValue: "Try to search a different keyword" },
+        )}
         selected={props.selected}
         showLabelOnly
       />

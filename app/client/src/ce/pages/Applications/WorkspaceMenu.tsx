@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Button, Icon, Menu, MenuContent, MenuTrigger } from "@appsmith/ads";
 import {
@@ -77,6 +78,7 @@ function WorkspaceMenu({
   workspaceNameChange,
   workspaceToOpenMenu,
 }: WorkspaceMenuProps) {
+  const { t } = useTranslation();
   return (
     <Menu
       className="t--workspace-name"
@@ -126,7 +128,9 @@ function WorkspaceMenu({
                 onBlur={(value: string) => {
                   workspaceNameChange(value, workspace.id);
                 }}
-                placeholder="Workspace name"
+                placeholder={t("messages:workspace.namePlaceholder", {
+                  defaultValue: "Workspace name",
+                })}
                 savingState={
                   isSavingWorkspaceInfo
                     ? SavingState.STARTED
@@ -145,7 +149,7 @@ function WorkspaceMenu({
               }
             >
               <Icon name="settings-v3" size="md" />
-              Settings
+              {t("messages:workspace.settings", { defaultValue: "Settings" })}
             </CustomMenuItem>
           </>
         )}
@@ -159,7 +163,7 @@ function WorkspaceMenu({
             }
           >
             <Icon name="group-line" size="md" />
-            Members
+            {t("messages:workspace.members", { defaultValue: "Members" })}
           </CustomMenuItem>
         )}
         <ManageEnvironmentsMenu
@@ -176,7 +180,13 @@ function WorkspaceMenu({
             }}
           >
             <Icon name="logout" size="md" />
-            {!warnLeavingWorkspace ? "Leave workspace" : "Are you sure?"}
+            {!warnLeavingWorkspace
+              ? t("messages:workspace.leave", {
+                  defaultValue: "Leave workspace",
+                })
+              : t("messages:common.areYouSure", {
+                  defaultValue: "Are you sure?",
+                })}
           </CustomMenuItem>
         )}
         {canDeleteWorkspace && (
@@ -189,7 +199,13 @@ function WorkspaceMenu({
             }}
           >
             <Icon name="delete-bin-line" size="md" />
-            {!warnDeleteWorkspace ? "Delete workspace" : "Are you sure?"}
+            {!warnDeleteWorkspace
+              ? t("messages:workspace.delete", {
+                  defaultValue: "Delete workspace",
+                })
+              : t("messages:common.areYouSure", {
+                  defaultValue: "Are you sure?",
+                })}
           </CustomMenuItem>
         )}
       </MenuContent>

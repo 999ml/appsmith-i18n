@@ -2,10 +2,12 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "S3_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "S3 service provider key",
+          "labelKey": "S3_DS_SERVICE_PROVIDER_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].key",
           "controlType": "INPUT_TEXT",
           "initialValue": "s3Provider",
@@ -13,6 +15,7 @@
         },
         {
           "label": "S3 service provider",
+          "labelKey": "S3_DS_SERVICE_PROVIDER_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].value",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -21,40 +24,49 @@
           "options": [
             {
               "label": "Amazon S3",
+              "labelKey": "S3_DS_PROVIDER_AMAZON_S3",
               "value": "amazon-s3"
             },
             {
               "label": "Upcloud",
+              "labelKey": "S3_DS_PROVIDER_UPCLOUD",
               "value": "upcloud"
             },
             {
               "label": "Digital Ocean spaces",
+              "labelKey": "S3_DS_PROVIDER_DIGITAL_OCEAN_SPACES",
               "value": "digital-ocean-spaces"
             },
             {
               "label": "Wasabi",
+              "labelKey": "S3_DS_PROVIDER_WASABI",
               "value": "wasabi"
             },
             {
               "label": "DreamObjects",
+              "labelKey": "S3_DS_PROVIDER_DREAMOBJECTS",
               "value": "dream-objects"
             },
             {
               "label": "MinIO",
+              "labelKey": "S3_DS_PROVIDER_MINIO",
               "value": "minio"
             },
             {
               "label": "Google Cloud Storage",
+              "labelKey": "S3_DS_PROVIDER_GOOGLE_CLOUD_STORAGE",
               "value": "google-cloud-storage"
             },
             {
               "label": "Other",
+              "labelKey": "S3_DS_PROVIDER_OTHER",
               "value": "other"
             }
           ]
         },
         {
           "label": "Access key",
+          "labelKey": "S3_DS_ACCESS_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.username",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
@@ -62,6 +74,7 @@
         },
         {
           "label": "Secret key",
+          "labelKey": "S3_DS_SECRET_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.password",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",
@@ -71,11 +84,13 @@
         },
         {
           "label": "Endpoint URL (with or without protocol and port no)",
+          "labelKey": "S3_DS_ENDPOINT_URL_LABEL",
           "configProperty": "datasourceConfiguration.endpoints[0].host",
           "controlType": "INPUT_TEXT",
           "initialValue": "",
           "isRequired": true,
           "placeholderText": "https://user-storage.de-fra1.upcloudobjects.com",
+          "placeholderTextKey": "S3_DS_ENDPOINT_URL_PLACEHOLDER",
           "hidden": {
             "path": "datasourceConfiguration.properties[1].value",
             "comparison": "EQUALS",
@@ -84,6 +99,7 @@
         },
         {
           "label": "Custom endpoint URL key",
+          "labelKey": "S3_DS_CUSTOM_ENDPOINT_URL_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[2].key",
           "controlType": "INPUT_TEXT",
           "initialValue": "customRegion",
@@ -91,10 +107,12 @@
         },
         {
           "label": "Region",
+          "labelKey": "S3_DS_REGION_LABEL",
           "configProperty": "datasourceConfiguration.properties[2].value",
           "controlType": "INPUT_TEXT",
           "initialValue": "",
           "placeholderText": "de-fra1",
+          "placeholderTextKey": "S3_DS_REGION_PLACEHOLDER",
           "hidden": {
             "conditionType": "AND",
             "conditions": [
@@ -113,10 +131,12 @@
         },
         {
           "label": "Default Bucket",
+          "labelKey": "S3_DS_DEFAULT_BUCKET_LABEL",
           "configProperty": "datasourceConfiguration.properties[3].value",
           "controlType": "INPUT_TEXT",
           "initialValue": "",
           "placeholderText": "Enter default bucket name",
+          "placeholderTextKey": "S3_DS_DEFAULT_BUCKET_PLACEHOLDER",
           "isRequired": true,
           "hidden": {
             "path": "datasourceConfiguration.properties[1].value",

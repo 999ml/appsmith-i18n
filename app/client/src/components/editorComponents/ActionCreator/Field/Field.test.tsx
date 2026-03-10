@@ -202,7 +202,11 @@ describe("Field component", () => {
         value: value as string,
       };
       const expectedLabel = FIELD_CONFIG[field as FieldType].label(props);
-      const expectedDefaultText = FIELD_CONFIG[field as FieldType].defaultText;
+      const defaultTextConfig = FIELD_CONFIG[field as FieldType].defaultText;
+      const expectedDefaultText =
+        typeof defaultTextConfig === "function"
+          ? defaultTextConfig()
+          : defaultTextConfig;
 
       render(
         <ThemeProvider theme={lightTheme}>

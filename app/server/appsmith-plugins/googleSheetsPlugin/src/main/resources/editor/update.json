@@ -5,6 +5,7 @@
     "show": "{{(actionConfiguration.formData.command.data === 'UPDATE_ONE' || actionConfiguration.formData.command.data === 'UPDATE_MANY') && (!!actionConfiguration.formData.sheetName.data && actionConfiguration.formData.entityType.data === 'ROWS')}}"
   },
   "label": "Row objects",
+  "labelKey": "GOOGLE_SHEETS_QUERY_ROW_OBJECTS_LABEL",
   "description": "",
   "children": [
     {
@@ -13,7 +14,9 @@
       "children": [
         {
           "label": "Update row object",
+          "labelKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECT_LABEL",
           "tooltipText": "A single object to be updated based on it's rowIndex property",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECT_TOOLTIP",
           "propertyName": "update_rowObjectWithSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -22,11 +25,14 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === true && actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'UPDATE_ONE'}}"
           },
-          "placeholderText": "{{\n  { ...Table1.selectedRow, columnName: Input1.text }\n}}"
+          "placeholderText": "{{\n  { ...Table1.selectedRow, columnName: Input1.text }\n}}",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECT_PLACEHOLDER"
         },
         {
           "label": "Update row object",
+          "labelKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECT_LABEL",
           "tooltipText": "A single object to be updated based on it's rowIndex property",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECT_TOOLTIP",
           "propertyName": "update_rowObjectWithoutSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -35,11 +41,14 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === false && actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'UPDATE_ONE'}}"
           },
-          "placeholderText": "{{\n  { ...Table1.selectedRow, columnName: Input1.text }\n}}"
+          "placeholderText": "{{\n  { ...Table1.selectedRow, columnName: Input1.text }\n}}",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECT_PLACEHOLDER"
         },
         {
           "label": "Update row object(s)",
+          "labelKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECTS_LABEL",
           "tooltipText": "An array of objects to be updated based on their rowIndex property",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECTS_TOOLTIP",
           "propertyName": "update_rowObjectsWithSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -48,11 +57,14 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === true && actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'UPDATE_MANY'}}"
           },
-          "placeholderText": "{{\n  Table1.selectedRows.map((row) => {\n    return { ...row, columnName: Input1.text }\n  })\n}}"
+          "placeholderText": "{{\n  Table1.selectedRows.map((row) => {\n    return { ...row, columnName: Input1.text }\n  })\n}}",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECTS_PLACEHOLDER"
         },
         {
           "label": "Update row object(s)",
+          "labelKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECTS_LABEL",
           "tooltipText": "An array of objects to be updated based on their rowIndex property",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECTS_TOOLTIP",
           "propertyName": "update_rowObjectsWithoutSmartSubstitute",
           "configProperty": "actionConfiguration.formData.rowObjects.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
@@ -61,7 +73,8 @@
           "conditionals": {
             "show": "{{actionConfiguration.formData.smartSubstitution.data === false && actionConfiguration.formData.entityType.data === 'ROWS' && actionConfiguration.formData.command.data === 'UPDATE_MANY'}}"
           },
-          "placeholderText": "{{\n  Table1.selectedRows.map((row) => {\n    return { ...row, columnName: Input1.text }\n  })\n}}"
+          "placeholderText": "{{\n  Table1.selectedRows.map((row) => {\n    return { ...row, columnName: Input1.text }\n  })\n}}",
+          "placeholderTextKey": "GOOGLE_SHEETS_QUERY_UPDATE_ROW_OBJECTS_PLACEHOLDER"
         }
       ]
     }

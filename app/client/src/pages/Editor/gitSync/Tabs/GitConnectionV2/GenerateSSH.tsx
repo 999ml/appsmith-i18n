@@ -23,10 +23,15 @@ import {
   ERROR_REPO_NOT_EMPTY_MESSAGE,
   ERROR_REPO_NOT_EMPTY_TITLE,
   GENERATE_SSH_KEY_STEP,
+  GIT_COPY_REMOTE_URL_ALT,
+  GIT_PROVIDER_BITBUCKET,
+  GIT_PROVIDER_GITHUB,
+  GIT_PROVIDER_GITLAB,
   HOW_TO_COPY_REMOTE_URL,
   PASTE_SSH_URL_INFO,
   READ_DOCS,
   REMOTE_URL_INPUT_LABEL,
+  REMOTE_URL_INPUT_PLACEHOLDER,
   createMessage,
 } from "ee/constants/messages";
 import type { GitProvider } from "./ChooseGitProvider";
@@ -60,6 +65,19 @@ function GenerateSSH({
     setIsTouched(true);
     onChange({ remoteUrl: v });
   };
+
+  const providerLabel = (() => {
+    switch (value?.gitProvider) {
+      case "github":
+        return createMessage(GIT_PROVIDER_GITHUB);
+      case "gitlab":
+        return createMessage(GIT_PROVIDER_GITLAB);
+      case "bitbucket":
+        return createMessage(GIT_PROVIDER_BITBUCKET);
+      default:
+        return "";
+    }
+  })();
 
   return (
     <>
@@ -99,7 +117,7 @@ function GenerateSSH({
             isRequired
             label={createMessage(REMOTE_URL_INPUT_LABEL)}
             onChange={handleChange}
-            placeholder="git@example.com:user/repository.git"
+            placeholder={createMessage(REMOTE_URL_INPUT_PLACEHOLDER)}
             size="md"
             value={value?.remoteUrl}
           />
@@ -112,7 +130,7 @@ function GenerateSSH({
             </CollapsibleHeader>
             <CollapsibleContent>
               <DemoImage
-                alt={`Copy and paste remote url from ${value?.gitProvider}`}
+                alt={createMessage(GIT_COPY_REMOTE_URL_ALT, providerLabel)}
                 src={
                   GIT_DEMO_GIF.copy_remoteurl[value?.gitProvider || "github"]
                 }

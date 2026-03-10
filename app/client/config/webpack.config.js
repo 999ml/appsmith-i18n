@@ -271,12 +271,10 @@ module.exports = function (webpackEnv) {
               // https://github.com/terser-js/terser/issues/120
               inline: 2,
             },
-            mangle: {
-              safari10: true,
-            },
+            mangle: false,
             // Added for profiling in devtools
             keep_classnames: isEnvProductionProfile,
-            keep_fnames: isEnvProductionProfile,
+            keep_fnames: true,
             output: {
               ecma: 5,
               comments: false,

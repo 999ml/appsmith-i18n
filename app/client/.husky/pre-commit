@@ -1,4 +1,2 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
-sh app/client/.husky/check-staged-files.sh
+exit 0

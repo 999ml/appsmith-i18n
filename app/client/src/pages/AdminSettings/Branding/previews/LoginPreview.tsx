@@ -3,6 +3,11 @@ import React from "react";
 
 import type { PreviewsProps } from ".";
 import PreviewBox from "./PreviewBox";
+import {
+  ADMIN_SETTINGS_BRANDING_PREVIEW_LOGIN_SCREEN,
+  createMessage,
+  LOGO,
+} from "ee/constants/messages";
 
 const LoginPreview = (props: PreviewsProps) => {
   const { logo, shades } = props;
@@ -13,12 +18,12 @@ const LoginPreview = (props: PreviewsProps) => {
       style={{
         backgroundColor: shades?.background,
       }}
-      title="Login screen"
+      title={createMessage(ADMIN_SETTINGS_BRANDING_PREVIEW_LOGIN_SCREEN)}
     >
       <ContentBox className="w-7/12 bg-white border-l border-r border-t h-4/5">
         <div className="flex flex-col gap-3 pt-6 px-9">
           <img
-            alt="Logo"
+            alt={createMessage(LOGO)}
             className="block h-4 m-auto t--branding-logo"
             src={logo as string}
           />

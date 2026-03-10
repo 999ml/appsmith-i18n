@@ -83,7 +83,7 @@ describe("Checklist", () => {
     expect(wrapper.length).toBe(1);
     const completionInfo = screen.getAllByTestId("checklist-completion-info");
 
-    expect(completionInfo[0].innerHTML).toBe("0 of 5 ");
+    expect(completionInfo[0].textContent).toBe("0 of 5 steps complete");
     const datasourceButton = screen.getAllByTestId("checklist-datasource");
 
     expect(datasourceButton.length).toBe(1);

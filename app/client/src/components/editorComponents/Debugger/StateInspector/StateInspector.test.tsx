@@ -6,6 +6,10 @@ import { useStateInspectorItems, useGetDisplayData } from "./hooks";
 import { filterEntityGroupsBySearchTerm } from "IDE/utils";
 import { lightTheme } from "selectors/themeSelectors";
 import { ThemeProvider } from "styled-components";
+import {
+  STATE_INSPECTOR_SEARCH_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 
 jest.mock("./hooks");
 jest.mock("IDE/utils");
@@ -40,7 +44,9 @@ describe("StateInspector", () => {
         <StateInspector />
       </ThemeProvider>,
     );
-    const searchInput = screen.getByPlaceholderText("Search entities");
+    const searchInput = screen.getByPlaceholderText(
+      createMessage(STATE_INSPECTOR_SEARCH_PLACEHOLDER),
+    );
 
     fireEvent.change(searchInput, { target: { value: "Group 1" } });
     expect(screen.getByText("Group 1")).toBeInTheDocument();
@@ -135,7 +141,9 @@ describe("StateInspector", () => {
         <StateInspector />
       </ThemeProvider>,
     );
-    const searchInput = screen.getByPlaceholderText("Search entities");
+    const searchInput = screen.getByPlaceholderText(
+      createMessage(STATE_INSPECTOR_SEARCH_PLACEHOLDER),
+    );
 
     fireEvent.change(searchInput, { target: { value: "Nonexistent Group" } });
     expect(screen.queryByText("Group 1")).not.toBeInTheDocument();

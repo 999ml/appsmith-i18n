@@ -38,18 +38,21 @@ function tokenSearch(text: string, searchQuery: string) {
     contains: false,
   };
 
-  if (!text) return noMatch;
+  if (!text || !searchQuery) return noMatch;
 
-  // RegEx escaping taken from: https://github.com/tc39/proposal-regex-escaping/blob/main/polyfill.js
-  const escapedSearchQuery = searchQuery.replace(/[\\^$*+?.()|[\]{}]/g, "\\$&");
-  const regEx = new RegExp(`\\b${escapedSearchQuery}.*\\b`, "i");
-  let matchPosition = text.search(regEx);
+  // Locale-aware, case-insensitive substring search without word-boundary assumptions.
+  // This supports languages like Chinese/Japanese/Korean where \b word boundaries fail.
+  const normalizedText = text.toLocaleLowerCase();
+  const normalizedQuery = searchQuery.toLocaleLowerCase();
+  let matchPosition = normalizedText.indexOf(normalizedQuery);
 
   if (matchPosition < 0) {
     // if no match found, see if it matches by splitting the camel case properties such as 'onClick'
-    const caseBreakdown = text.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+    const caseBreakdown = text
+      .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+      .toLocaleLowerCase();
 
-    matchPosition = caseBreakdown.search(regEx);
+    matchPosition = caseBreakdown.indexOf(normalizedQuery);
   }
 
   if (matchPosition === 0) {

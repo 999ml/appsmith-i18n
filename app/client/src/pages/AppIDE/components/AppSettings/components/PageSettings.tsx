@@ -2,9 +2,11 @@ import { ApplicationVersion } from "ee/actions/applicationActions";
 import type { UpdatePageActionPayload } from "actions/pageActions";
 import { setPageAsDefault, updatePageAction } from "actions/pageActions";
 import {
+  createMessage,
   PAGE_SETTINGS_SHOW_PAGE_NAV,
   PAGE_SETTINGS_PAGE_NAME_LABEL,
   PAGE_SETTINGS_PAGE_URL_LABEL,
+  PAGE_SETTINGS_PAGE_URL_PLACEHOLDER,
   PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_1,
   PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_2,
   PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_3,
@@ -172,9 +174,9 @@ function PageSettings(props: { page: Page }) {
     let errorMessage = null;
 
     if (!value || value.trim().length === 0) {
-      errorMessage = PAGE_SETTINGS_NAME_EMPTY_MESSAGE();
+      errorMessage = createMessage(PAGE_SETTINGS_NAME_EMPTY_MESSAGE);
     } else if (value !== page.pageName && hasActionNameConflict(value)) {
-      errorMessage = PAGE_SETTINGS_ACTION_NAME_CONFLICT_ERROR(value);
+      errorMessage = createMessage(PAGE_SETTINGS_ACTION_NAME_CONFLICT_ERROR, value);
     }
 
     setPageNameError(errorMessage);
@@ -201,7 +203,7 @@ function PageSettings(props: { page: Page }) {
           errorMessage={pageNameError}
           id="t--page-settings-name"
           isDisabled={!canManagePages}
-          label={PAGE_SETTINGS_PAGE_NAME_LABEL()}
+          label={createMessage(PAGE_SETTINGS_PAGE_NAME_LABEL)}
           onBlur={savePageName}
           onChange={(value: string) => onPageNameChange(value)}
           onKeyPress={(ev: React.KeyboardEvent) => {
@@ -209,7 +211,7 @@ function PageSettings(props: { page: Page }) {
               savePageName();
             }
           }}
-          placeholder="Page name"
+          placeholder={createMessage(PAGE_SETTINGS_PAGE_NAME_LABEL)}
           size="md"
           type="text"
           value={pageName}
@@ -221,15 +223,15 @@ function PageSettings(props: { page: Page }) {
           className={`pt-1 text-[color:var(--appsmith-color-black-700)] text-[13px]`}
           style={{ lineHeight: "1.31" }}
         >
-          {PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_1()}{" "}
+          {createMessage(PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_1)}{" "}
           <ManualUpgrades inline>
             <a>
               <u className="text-[color:var(--appsmith-color-black-900)]">
-                {PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_2()}
+                {createMessage(PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_2)}
               </u>
             </a>
           </ManualUpgrades>{" "}
-          {PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_3()}
+          {createMessage(PAGE_SETTINGS_PAGE_URL_VERSION_UPDATE_3)}
         </div>
       )}
       <div
@@ -244,7 +246,7 @@ function PageSettings(props: { page: Page }) {
           id="t--page-settings-custom-slug"
           isDisabled={!canManagePages}
           isReadOnly={appNeedsUpdate}
-          label={PAGE_SETTINGS_PAGE_URL_LABEL()}
+          label={createMessage(PAGE_SETTINGS_PAGE_URL_LABEL)}
           onBlur={saveCustomSlug}
           onChange={(value: string) => onPageSlugChange(value)}
           onKeyPress={(ev: React.KeyboardEvent) => {
@@ -252,7 +254,7 @@ function PageSettings(props: { page: Page }) {
               saveCustomSlug();
             }
           }}
-          placeholder="Page URL"
+          placeholder={createMessage(PAGE_SETTINGS_PAGE_URL_PLACEHOLDER)}
           size="md"
           type="text"
           value={customSlug}
@@ -306,10 +308,10 @@ function PageSettings(props: { page: Page }) {
           }}
         >
           <PropertyHelpLabel
-            label={PAGE_SETTINGS_SHOW_PAGE_NAV()}
+            label={createMessage(PAGE_SETTINGS_SHOW_PAGE_NAV)}
             lineHeight="1.17"
             maxWidth="217px"
-            tooltip={PAGE_SETTINGS_SHOW_PAGE_NAV_TOOLTIP()}
+            tooltip={createMessage(PAGE_SETTINGS_SHOW_PAGE_NAV_TOOLTIP)}
           />
         </Switch>
       </div>
@@ -329,13 +331,13 @@ function PageSettings(props: { page: Page }) {
           }}
         >
           <PropertyHelpLabel
-            label={PAGE_SETTINGS_SET_AS_HOMEPAGE()}
+            label={createMessage(PAGE_SETTINGS_SET_AS_HOMEPAGE)}
             lineHeight="1.17"
             maxWidth="217px"
             tooltip={
               !!isDefault
-                ? PAGE_SETTINGS_SET_AS_HOMEPAGE_TOOLTIP()
-                : PAGE_SETTINGS_SET_AS_HOMEPAGE_TOOLTIP_NON_HOME_PAGE()
+                ? createMessage(PAGE_SETTINGS_SET_AS_HOMEPAGE_TOOLTIP)
+                : createMessage(PAGE_SETTINGS_SET_AS_HOMEPAGE_TOOLTIP_NON_HOME_PAGE)
             }
           />
         </Switch>

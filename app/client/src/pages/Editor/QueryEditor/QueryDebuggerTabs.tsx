@@ -8,6 +8,7 @@ import {
   DEBUGGER_ERRORS,
   DEBUGGER_LOGS,
   DEBUGGER_RESPONSE,
+  QUERY_DEBUGGER_TAB_DATASOURCE,
   createMessage,
 } from "ee/constants/messages";
 import DebuggerLogs from "components/editorComponents/Debugger/DebuggerLogs";
@@ -217,7 +218,7 @@ function QueryDebuggerTabs({
   if (showSchema && currentActionConfig && currentActionConfig.datasource) {
     responseTabs.unshift({
       key: DEBUGGER_TAB_KEYS.DATASOURCE_TAB,
-      title: "Datasource",
+      title: createMessage(QUERY_DEBUGGER_TAB_DATASOURCE),
       panelComponent: (
         <DatasourceTab
           currentActionId={currentActionConfig.id}

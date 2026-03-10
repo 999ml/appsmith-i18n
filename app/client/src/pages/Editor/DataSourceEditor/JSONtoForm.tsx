@@ -5,7 +5,11 @@ import FormControl from "../FormControl";
 import Collapsible from "./Collapsible";
 import type { ControlProps } from "components/formControls/BaseControl";
 import type { Datasource } from "entities/Datasource";
-import { isHidden, isKVArray } from "components/formControls/utils";
+import {
+  isHidden,
+  isKVArray,
+  translateFormControlConfig,
+} from "components/formControls/utils";
 import log from "loglevel";
 import type { FeatureFlags } from "ee/entities/FeatureFlag";
 
@@ -93,11 +97,13 @@ export class JSONtoForm<
     )
       return null;
 
+    const translatedSection = translateFormControlConfig(section);
+
     return (
       <Collapsible
         key={section.sectionName}
         showSectionHeader={index !== 0}
-        title={section.sectionName}
+        title={translatedSection.sectionName}
       >
         {this.renderEachConfig(section)}
       </Collapsible>

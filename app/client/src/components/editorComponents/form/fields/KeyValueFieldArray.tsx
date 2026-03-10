@@ -20,6 +20,16 @@ import {
 } from "PluginActionEditor/constants/CommonApiConstants";
 import { Button, Text } from "@appsmith/ads";
 import RequestDropdownField from "./RequestDropdownField";
+import {
+  KEY_VALUE_ARRAY_ADD_MORE,
+  KEY_VALUE_ARRAY_KEY_LABEL,
+  KEY_VALUE_ARRAY_KEY_PLACEHOLDER,
+  KEY_VALUE_ARRAY_OPTIONAL_SUFFIX,
+  KEY_VALUE_ARRAY_TYPE_OPTIONAL_SUFFIX,
+  KEY_VALUE_ARRAY_VALUE_LABEL,
+  KEY_VALUE_ARRAY_VALUE_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 
 interface CustomStack {
   removeTopPadding?: boolean;
@@ -118,10 +128,12 @@ function KeyValueRow(props: Props & WrappedFieldArrayProps) {
       {!props.hideHeader && (
         <FlexContainer>
           <Flex className="key-value" size={props.hasType ? 2 : 1}>
-            <Text kind="body-m">Key</Text>
+            <Text kind="body-m">{createMessage(KEY_VALUE_ARRAY_KEY_LABEL)}</Text>
           </Flex>
           <Flex className="key-value" size={3}>
-            <Text kind="body-m">Value</Text>
+            <Text kind="body-m">
+              {createMessage(KEY_VALUE_ARRAY_VALUE_LABEL)}
+            </Text>
           </Flex>
         </FlexContainer>
       )}
@@ -160,11 +172,11 @@ function KeyValueRow(props: Props & WrappedFieldArrayProps) {
                         border={CodeEditorBorder.ALL_SIDE}
                         className={`t--${field}.key.${index}`}
                         dataTreePath={`${props.dataTreePath}[${index}].key`}
-                        evaluatedPopUpLabel={"Key"}
+                        evaluatedPopUpLabel={createMessage(KEY_VALUE_ARRAY_KEY_LABEL)}
                         expected={expected}
                         hoverInteraction
                         name={`${field}.key`}
-                        placeholder={`Key ${index + 1}`}
+                        placeholder={createMessage(KEY_VALUE_ARRAY_KEY_PLACEHOLDER, index + 1)}
                         size={EditorSize.COMPACT_RETAIN_FORMATTING}
                         theme={props.theme}
                       />
@@ -186,11 +198,11 @@ function KeyValueRow(props: Props & WrappedFieldArrayProps) {
                       border={CodeEditorBorder.ALL_SIDE}
                       className={`t--${field}.key.${index}`}
                       dataTreePath={`${props.dataTreePath}[${index}].key`}
-                      evaluatedPopUpLabel={"Key"}
+                      evaluatedPopUpLabel={createMessage(KEY_VALUE_ARRAY_KEY_LABEL)}
                       expected={expected}
                       hoverInteraction
                       name={`${field}.key`}
-                      placeholder={`Key ${index + 1}`}
+                      placeholder={createMessage(KEY_VALUE_ARRAY_KEY_PLACEHOLDER, index + 1)}
                       size={EditorSize.COMPACT_RETAIN_FORMATTING}
                       theme={props.theme}
                     />
@@ -203,11 +215,11 @@ function KeyValueRow(props: Props & WrappedFieldArrayProps) {
                       border={CodeEditorBorder.ALL_SIDE}
                       className={`t--${field}.value.${index}`}
                       dataTreePath={`${props.dataTreePath}[${index}].value`}
-                      evaluatedPopUpLabel={"Value"}
+                      evaluatedPopUpLabel={createMessage(KEY_VALUE_ARRAY_VALUE_LABEL)}
                       expected={expected}
                       hoverInteraction
                       name={`${field}.value`}
-                      placeholder={`Value ${index + 1}`}
+                      placeholder={createMessage(KEY_VALUE_ARRAY_VALUE_PLACEHOLDER, index + 1)}
                       size={EditorSize.COMPACT_RETAIN_FORMATTING}
                       theme={props.theme}
                     />
@@ -225,7 +237,7 @@ function KeyValueRow(props: Props & WrappedFieldArrayProps) {
                           props.actionConfig[index].editable === undefined
                         )
                       }
-                      evaluatedPopUpLabel={"Value"}
+                      evaluatedPopUpLabel={createMessage(KEY_VALUE_ARRAY_VALUE_LABEL)}
                       expected={expected}
                       name={`${field}.value`}
                       placeholder={
@@ -235,8 +247,11 @@ function KeyValueRow(props: Props & WrappedFieldArrayProps) {
                               props.actionConfig[index].type
                             ? `${props.actionConfig[index].type}`
                             : props.actionConfig[index].type
-                              ? `${props.actionConfig[index].type} (optional)`
-                              : `(optional)`
+                              ? createMessage(
+                                  KEY_VALUE_ARRAY_TYPE_OPTIONAL_SUFFIX,
+                                  props.actionConfig[index].type,
+                                )
+                              : createMessage(KEY_VALUE_ARRAY_OPTIONAL_SUFFIX)
                       }
                       showLightningMenu={
                         props.actionConfig[index].editable ||
@@ -272,7 +287,7 @@ function KeyValueRow(props: Props & WrappedFieldArrayProps) {
         size="md"
         startIcon="add-more"
       >
-        Add more
+        {createMessage(KEY_VALUE_ARRAY_ADD_MORE)}
       </Button>
     </KeyValueStackContainer>
   );

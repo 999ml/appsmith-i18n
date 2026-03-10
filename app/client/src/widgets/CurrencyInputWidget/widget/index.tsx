@@ -8,7 +8,7 @@ import { ValidationTypes } from "constants/WidgetValidation";
 import { createMessage, FIELD_REQUIRED_ERROR } from "ee/constants/messages";
 import type { DerivedPropertiesMap } from "WidgetProvider/factory/types";
 import {
-  CurrencyDropdownOptions,
+  getCurrencyDropdownOptions,
   getCountryCodeFromCurrencyCode,
 } from "../component/CurrencyCodeDropdown";
 import { AutocompleteDataType } from "utils/autocomplete/AutocompleteDataType";
@@ -326,7 +326,7 @@ class CurrencyInputWidget extends BaseInputWidget<
               dropdownHeight: "156px",
               controlType: "DROP_DOWN",
               searchPlaceholderText: "Search by code or name",
-              options: CurrencyDropdownOptions,
+              options: () => getCurrencyDropdownOptions(),
               virtual: true,
               isJSConvertible: true,
               isBindProperty: true,

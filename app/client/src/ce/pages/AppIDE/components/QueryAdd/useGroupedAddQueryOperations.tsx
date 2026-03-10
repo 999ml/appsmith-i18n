@@ -125,8 +125,13 @@ export const useGroupedAddQueryOperations = () => {
   groups.map((group) => {
     const items = getListItems(group.operations);
     const lastItem = items[items.length - 1];
+    const lastOperation = group.operations[group.operations.length - 1];
 
-    if (group.title === "Datasources" && lastItem?.title === "New datasource") {
+    if (
+      group.className === "t--from-source-list" &&
+      lastItem &&
+      lastOperation?.focusEntityType === FocusEntity.DATASOURCE
+    ) {
       items.splice(items.length - 1);
 
       const addConfig = {

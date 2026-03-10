@@ -4,7 +4,8 @@ import type { CurrencyOptionProps } from "constants/Currency";
 import { CurrencyTypeOptions } from "constants/Currency";
 import type { DropdownOption } from "@design-system/widgets-old";
 import { Dropdown, Icon, IconSize } from "@design-system/widgets-old";
-import { countryToFlag } from "./utilities";
+import i18n from "i18next";
+import { countryToFlag, getLocale } from "./utilities";
 import { Colors } from "constants/Colors";
 import { Classes } from "@blueprintjs/core";
 import { lightenColor } from "widgets/WidgetUtils";
@@ -85,19 +86,65 @@ export const PopoverStyles = createGlobalStyle<{
   `}
 `;
 
-const getCurrencyOptions = (): Array<DropdownOption> => {
+export const getCurrencyDropdownOptions = (): Array<DropdownOption> => {
+  const locale = getLocale();
+  const getCurrencyName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.currencyNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      const DisplayNames = (Intl as unknown as { DisplayNames?: unknown })
+        .DisplayNames as
+        | (new (
+            locales: string,
+            options: { type: "currency" },
+          ) => { of?: (code: string) => string | undefined })
+        | undefined;
+      const dn = DisplayNames
+        ? new DisplayNames(locale, { type: "currency" })
+        : undefined;
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const getCountryName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.countryNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      const DisplayNames = (Intl as unknown as { DisplayNames?: unknown })
+        .DisplayNames as
+        | (new (
+            locales: string,
+            options: { type: "region" },
+          ) => { of?: (code: string) => string | undefined })
+        | undefined;
+      const dn = DisplayNames
+        ? new DisplayNames(locale, { type: "region" })
+        : undefined;
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
   return CurrencyTypeOptions.map((item: CurrencyOptionProps) => {
     return {
       leftElement: countryToFlag(item.code),
-      searchText: item.label,
-      label: `${item.currency} - ${item.currency_name}`,
+      searchText: getCountryName(item.code, item.label),
+      label: `${item.currency} - ${getCurrencyName(
+        item.currency,
+        item.currency_name,
+      )}`,
       value: item.code,
       id: item.symbol_native,
     };
   });
 };
-
-export const CurrencyDropdownOptions = getCurrencyOptions();
 
 export const getSelectedCurrency = (
   currencyCountryCode?: string,
@@ -119,9 +166,57 @@ export const getSelectedCurrency = (
     };
   }
 
+  const locale = getLocale();
+  const getCurrencyName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.currencyNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      const DisplayNames = (Intl as unknown as { DisplayNames?: unknown })
+        .DisplayNames as
+        | (new (
+            locales: string,
+            options: { type: "currency" },
+          ) => { of?: (code: string) => string | undefined })
+        | undefined;
+      const dn = DisplayNames
+        ? new DisplayNames(locale, { type: "currency" })
+        : undefined;
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const getCountryName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.countryNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      const DisplayNames = (Intl as unknown as { DisplayNames?: unknown })
+        .DisplayNames as
+        | (new (
+            locales: string,
+            options: { type: "region" },
+          ) => { of?: (code: string) => string | undefined })
+        | undefined;
+      const dn = DisplayNames
+        ? new DisplayNames(locale, { type: "region" })
+        : undefined;
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
   return {
-    label: `${selectedCurrency.currency} - ${selectedCurrency.currency_name}`,
-    searchText: selectedCurrency.label,
+    label: `${selectedCurrency.currency} - ${getCurrencyName(
+      selectedCurrency.currency,
+      selectedCurrency.currency_name,
+    )}`,
+    searchText: getCountryName(selectedCurrency.code, selectedCurrency.label),
     value: selectedCurrency.code,
     id: selectedCurrency.symbol_native,
   };
@@ -166,7 +261,18 @@ export default function CurrencyTypeDropdown(props: CurrencyDropdownProps) {
         optionWidth="340px"
         options={props.options}
         portalClassName={`country-type-filter-dropdown-${props.widgetId}`}
-        searchPlaceholder="Search by currency or country"
+        searchPlaceholder={i18n.t(
+          "widgets:CURRENCY_INPUT_WIDGET.searchPlaceholder",
+          { defaultValue: "Search by currency or country" },
+        )}
+        emptyStateTitle={i18n.t(
+          "widgets:CURRENCY_INPUT_WIDGET.emptySearchTitle",
+          { defaultValue: "No results found" },
+        )}
+        emptyStateSubtitle={i18n.t(
+          "widgets:CURRENCY_INPUT_WIDGET.emptySearchSubtitle",
+          { defaultValue: "Try to search a different keyword" },
+        )}
         selected={props.selected}
         showLabelOnly
       />

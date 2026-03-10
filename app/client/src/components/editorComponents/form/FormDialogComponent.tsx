@@ -6,6 +6,11 @@ import {
   ModalContent,
   ModalHeader,
 } from "@appsmith/ads";
+import {
+  APPLICATION_INVITE,
+  WORKSPACE_SHARE_BUTTON_LABEL,
+  createMessage,
+} from "ee/constants/messages";
 
 interface FormDialogComponentProps {
   isOpen?: boolean;
@@ -50,7 +55,7 @@ export function FormDialogComponent(props: FormDialogComponentProps) {
           size="md"
           startIcon={"share-line"}
         >
-          Share
+          {createMessage(WORKSPACE_SHARE_BUTTON_LABEL)}
         </Button>
       )}
       <Modal
@@ -60,7 +65,11 @@ export function FormDialogComponent(props: FormDialogComponentProps) {
         <ModalContent style={{ width: "640px" }}>
           <ModalHeader>
             <div className="text-ellipsis overflow-hidden whitespace-nowrap">
-              {props.title || `Invite users to ${props.workspace.name}`}
+              {props.title ||
+                createMessage(
+                  APPLICATION_INVITE,
+                  props.workspace?.name ? props.workspace.name : "",
+                )}
             </div>
           </ModalHeader>
           <ModalBody>

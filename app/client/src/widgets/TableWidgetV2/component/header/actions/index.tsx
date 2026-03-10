@@ -4,6 +4,7 @@ import { EventType } from "constants/AppsmithActionConstants/ActionConstants";
 import { Colors } from "constants/Colors";
 import React from "react";
 import styled from "styled-components";
+import i18n from "../../../../../i18n";
 import { lightenColor } from "widgets/WidgetUtils";
 import type { ReactTableColumnProps } from "../../Constants";
 import { useAppsmithTable } from "../../TableContext";
@@ -123,6 +124,41 @@ function Actions() {
     widgetName,
   } = useAppsmithTable();
 
+  const searchPlaceholder = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.searchPlaceholder",
+    {
+      defaultValue: "Search...",
+    },
+  );
+  const addNewRowTitle = i18n.t("widgets:TABLE_WIDGET_V2.header.addNewRow", {
+    defaultValue: "Add new row",
+  });
+  const addRowDisabledMessage = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.addRowDisabledMessage",
+    {
+      defaultValue: "Save or discard the unsaved row to add a new row",
+    },
+  );
+  const recordCount = i18n.t("widgets:TABLE_WIDGET_V2.header.recordCount", {
+    defaultValue: "{{count}} Records",
+    count: tableData?.length || 0,
+  });
+  const recordCountOutOf = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.recordCountOutOf",
+    {
+      defaultValue: "{{shown}} out of {{total}} Records",
+      shown: tableData?.length || 0,
+      total: totalRecordsCount || 0,
+    },
+  );
+  const pagePrefix = i18n.t("widgets:TABLE_WIDGET_V2.header.pagePrefix", {
+    defaultValue: "Page",
+  });
+  const pageSuffix = i18n.t("widgets:TABLE_WIDGET_V2.header.pageSuffix", {
+    defaultValue: "of {{count}}",
+    count: pageCount,
+  });
+
   const headerColumns = React.useMemo(
     () =>
       tableColumns.filter((column: ReactTableColumnProps) => {
@@ -141,7 +177,7 @@ function Actions() {
         >
           <SearchComponent
             onSearch={searchTableData}
-            placeholder="Search..."
+            placeholder={searchPlaceholder}
             value={searchKey}
           />
         </SearchComponentWrapper>
@@ -176,11 +212,11 @@ function Actions() {
                 borderRadius={borderRadius}
                 className="t--add-new-row"
                 disabled={!!editableCell?.column}
-                disabledMessage="Save or discard the unsaved row to add a new row"
+                disabledMessage={addRowDisabledMessage}
                 icon="add"
                 selectMenu={onAddNewRow}
                 selected={false}
-                title="Add new row"
+                title={addNewRowTitle}
                 width={12}
               />
             )}
@@ -191,8 +227,7 @@ function Actions() {
           // When infinite scroll is enabled, n Records or n out of k Records is displayed
           <PaginationWrapper>
             <TableHeaderContentWrapper className="show-page-items">
-              {tableData.length}{" "}
-              {totalRecordsCount ? `out of ${totalRecordsCount}` : ""} Records
+              {totalRecordsCount ? recordCountOutOf : recordCount}
             </TableHeaderContentWrapper>
           </PaginationWrapper>
         ) : serverSidePaginationEnabled ? (
@@ -200,7 +235,10 @@ function Actions() {
           <PaginationWrapper>
             {totalRecordsCount ? (
               <TableHeaderContentWrapper className="show-page-items">
-                {totalRecordsCount} Records
+                {i18n.t("widgets:TABLE_WIDGET_V2.header.recordCount", {
+                  defaultValue: "{{count}} Records",
+                  count: totalRecordsCount,
+                })}
               </TableHeaderContentWrapper>
             ) : null}
             <PaginationItemWrapper
@@ -216,7 +254,7 @@ function Actions() {
             </PaginationItemWrapper>
             {totalRecordsCount ? (
               <TableHeaderContentWrapper>
-                Page&nbsp;
+                {pagePrefix}&nbsp;
                 <PaginationItemWrapper
                   accentColor={accentColor}
                   borderRadius={borderRadius}
@@ -226,7 +264,7 @@ function Actions() {
                   {pageNo + 1}
                 </PaginationItemWrapper>
                 &nbsp;
-                <span>{`of ${pageCount}`}</span>
+                <span>{pageSuffix}</span>
               </TableHeaderContentWrapper>
             ) : (
               <PaginationItemWrapper
@@ -259,7 +297,7 @@ function Actions() {
           // When client side pagination is enabled, n Records is displayed with prev and next buttons
           <PaginationWrapper>
             <TableHeaderContentWrapper className="show-page-items">
-              {tableData?.length} Records
+              {recordCount}
             </TableHeaderContentWrapper>
             <PaginationItemWrapper
               accentColor={accentColor}
@@ -276,7 +314,7 @@ function Actions() {
               <Icon color={Colors.GRAY} icon="chevron-left" iconSize={16} />
             </PaginationItemWrapper>
             <TableHeaderContentWrapper>
-              Page{" "}
+              {pagePrefix}{" "}
               <PageNumberInput
                 accentColor={accentColor}
                 borderRadius={borderRadius}
@@ -285,7 +323,7 @@ function Actions() {
                 pageNo={pageNo + 1}
                 updatePageNo={updatePageNo}
               />{" "}
-              of {pageCount}
+              {pageSuffix}
             </TableHeaderContentWrapper>
             <PaginationItemWrapper
               accentColor={accentColor}

@@ -4,6 +4,7 @@ import { IconWrapper } from "constants/IconConstants";
 import { Colors } from "constants/Colors";
 import { TableIconWrapper } from "../../../TableStyledWrappers";
 import TableFilterPane from "./FilterPane";
+import i18n from "../../../../../../i18n";
 
 import type {
   ReactTableColumnProps,
@@ -89,6 +90,12 @@ function TableFilters(props: TableFilterProps) {
   const isTableFilterPaneVisible =
     tableFilterPaneState.isVisible &&
     tableFilterPaneState.widgetId === props.widgetId;
+  const filtersTitle = i18n.t("widgets:TABLE_WIDGET_V2.header.filters", {
+    defaultValue: "Filters",
+  });
+  const filterTitleWithCount = hasAnyFilters
+    ? `${filtersTitle} (${filters.length})`
+    : filtersTitle;
 
   return (
     <>
@@ -98,7 +105,7 @@ function TableFilters(props: TableFilterProps) {
         icon="filter"
         selectMenu={toggleFilterPane}
         selected={isTableFilterPaneVisible}
-        title={`Filters${hasAnyFilters ? ` (${filters.length})` : ""}`}
+        title={filterTitleWithCount}
         titleColor={hasAnyFilters ? Colors.CODE_GRAY : Colors.GRAY}
         width={16}
       />

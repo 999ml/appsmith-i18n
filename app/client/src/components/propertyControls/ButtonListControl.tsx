@@ -13,6 +13,7 @@ import {
   createMessage,
   BUTTON_WIDGET_DEFAULT_LABEL,
 } from "ee/constants/messages";
+import i18n from "i18next";
 
 interface State {
   focusedIndex: number | null;
@@ -108,7 +109,9 @@ class ButtonListControl extends BaseControl<
             DraggableListCard({
               ...props,
               isDelete: true,
-              placeholder: "Button label",
+              placeholder: i18n.t("widgets:buttons.button_label_placeholder", {
+                defaultValue: "Button label",
+              }),
             })
           }
           toggleVisibility={this.toggleVisibility}
@@ -126,7 +129,9 @@ class ButtonListControl extends BaseControl<
               onClick={() => this.addOption({ isSeparator: true })}
               size="sm"
             >
-              Add separator
+              {i18n.t("widgets:buttons.add_separator", {
+                defaultValue: "Add separator",
+              })}
             </Button>
           )}
           <Button
@@ -135,7 +140,9 @@ class ButtonListControl extends BaseControl<
             onClick={() => this.addOption({ isSeparator: false })}
             size="sm"
           >
-            Add button
+            {i18n.t("widgets:buttons.add_button", {
+              defaultValue: "Add button",
+            })}
           </Button>
         </Flex>
       </div>
@@ -207,7 +214,7 @@ class ButtonListControl extends BaseControl<
         id: newGroupButtonId,
         index: groupButtonsArray.length,
         label: isSeparator
-          ? "Separator"
+          ? i18n.t("widgets:buttons.separator", { defaultValue: "Separator" })
           : createMessage(BUTTON_WIDGET_DEFAULT_LABEL),
         widgetId: generateReactKey(),
         isDisabled: false,

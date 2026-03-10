@@ -2,6 +2,8 @@
 import "./preload-route-chunks";
 // Initialise eval worker instance
 import "utils/workerInstances";
+// Initialize i18n
+import { i18nReady } from "./i18n";
 
 import React from "react";
 import "./wdyr";
@@ -27,6 +29,7 @@ import GlobalStyles from "globalStyles";
 import AppErrorBoundary from "./AppErrorBoundry";
 import log from "loglevel";
 import { FaroErrorBoundary } from "@grafana/faro-react";
+import { useI18n } from "hooks/useI18n";
 
 runSagaMiddleware();
 
@@ -41,8 +44,17 @@ appInitializer();
 })();
 
 function App() {
+  const { translate } = useI18n();
   return (
-    <FaroErrorBoundary fallback={<div>An error has occured</div>}>
+    <FaroErrorBoundary
+      fallback={
+        <div>
+          {translate("errors:app_error_occurred", {
+            defaultValue: "An error has occurred",
+          })}
+        </div>
+      }
+    >
       <Provider store={store}>
         <LayersContext.Provider value={Layers}>
           <ThemedAppWithProps />
@@ -75,7 +87,15 @@ const mapStateToProps = (state: DefaultRootState) => ({
 
 const ThemedAppWithProps = connect(mapStateToProps)(ThemedApp);
 
-ReactDOM.render(<App />, document.getElementById("root"));
+const renderApp = () => {
+  ReactDOM.render(<App />, document.getElementById("root"));
+};
+
+i18nReady
+  .catch((e) => {
+    log.error("i18n initialization failed", e);
+  })
+  .finally(renderApp);
 
 // expose store when run in Cypress
 // TODO: Fix this the next time the file is edited

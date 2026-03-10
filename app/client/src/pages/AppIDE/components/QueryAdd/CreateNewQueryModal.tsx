@@ -8,7 +8,11 @@ import {
 } from "@appsmith/ads";
 import { useDispatch, useSelector } from "react-redux";
 
-import { CREATE_A_NEW_ITEM, createMessage } from "ee/constants/messages";
+import {
+  CREATE_A_NEW_ITEM,
+  createMessage,
+  EDITOR_PANE_TEXTS,
+} from "ee/constants/messages";
 import { useGroupedAddQueryOperations } from "ee/pages/AppIDE/components/QueryAdd/useGroupedAddQueryOperations";
 import { getShowCreateNewModal } from "selectors/ideSelectors";
 import { setShowQueryCreateNewModal } from "actions/ideActions";
@@ -35,7 +39,12 @@ const CreateNewQueryModal: React.FC = () => {
   return (
     <Modal onOpenChange={onCloseHandler} open={showCreateNewModal}>
       <ModalContent className="!w-[400px] action-creator-create-new-modal">
-        <ModalHeader>{createMessage(CREATE_A_NEW_ITEM, "query")}</ModalHeader>
+        <ModalHeader>
+          {createMessage(
+            CREATE_A_NEW_ITEM,
+            createMessage(EDITOR_PANE_TEXTS.search_objects.query),
+          )}
+        </ModalHeader>
         <ModalBody>
           <EntityGroupsList
             groups={itemGroups}

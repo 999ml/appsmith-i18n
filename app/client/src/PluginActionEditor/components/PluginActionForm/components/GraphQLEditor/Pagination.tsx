@@ -22,6 +22,48 @@ import {
 import { log } from "loglevel";
 import { PaginationSubComponent } from "components/formControls/utils";
 import { Select, Option, Checkbox, Text, Tooltip, Link } from "@appsmith/ads";
+import {
+  GRAPHQL_PAGINATION_ADD_VARIABLES_PLACEHOLDER,
+  GRAPHQL_PAGINATION_CONFIGURE_NEXT_PAGE,
+  GRAPHQL_PAGINATION_CONFIGURE_PREVIOUS_PAGE,
+  GRAPHQL_PAGINATION_CURSOR_HELP_TEXT,
+  GRAPHQL_PAGINATION_CURSOR_LABEL,
+  GRAPHQL_PAGINATION_END_CURSOR_VALUE_LABEL,
+  GRAPHQL_PAGINATION_END_CURSOR_VALUE_TOOLTIP,
+  GRAPHQL_PAGINATION_END_CURSOR_VARIABLE_LABEL,
+  GRAPHQL_PAGINATION_END_CURSOR_VARIABLE_TOOLTIP,
+  GRAPHQL_PAGINATION_ENABLE_SEPARATE_LIMIT_LABEL,
+  GRAPHQL_PAGINATION_FOR_MORE_INFORMATION,
+  GRAPHQL_PAGINATION_LIMIT_OFFSET_HELP_TEXT,
+  GRAPHQL_PAGINATION_LIMIT_OFFSET_LABEL,
+  GRAPHQL_PAGINATION_LIMIT_VALUE_LABEL,
+  GRAPHQL_PAGINATION_LIMIT_VALUE_TOOLTIP,
+  GRAPHQL_PAGINATION_LIMIT_VARIABLE_LABEL,
+  GRAPHQL_PAGINATION_LIMIT_VARIABLE_TOOLTIP,
+  GRAPHQL_PAGINATION_LIMIT_VARIABLE_VALUE_LABEL,
+  GRAPHQL_PAGINATION_LIMIT_VARIABLE_VALUE_TOOLTIP,
+  GRAPHQL_PAGINATION_LIMIT_VARIABLE_NAME_LABEL,
+  GRAPHQL_PAGINATION_LIMIT_VARIABLE_NAME_TOOLTIP,
+  GRAPHQL_PAGINATION_NEXT_LIMIT_VALUE_TOOLTIP,
+  GRAPHQL_PAGINATION_NEXT_LIMIT_VARIABLE_TOOLTIP,
+  GRAPHQL_PAGINATION_NO_VARIABLE_DISABLED_LABEL,
+  GRAPHQL_PAGINATION_NO_VARIABLE_ERROR,
+  GRAPHQL_PAGINATION_OFFSET_VALUE_LABEL,
+  GRAPHQL_PAGINATION_OFFSET_VALUE_TOOLTIP,
+  GRAPHQL_PAGINATION_OFFSET_VARIABLE_LABEL,
+  GRAPHQL_PAGINATION_OFFSET_VARIABLE_TOOLTIP,
+  GRAPHQL_PAGINATION_PREVIOUS_LIMIT_VALUE_TOOLTIP,
+  GRAPHQL_PAGINATION_PREVIOUS_LIMIT_VARIABLE_TOOLTIP,
+  GRAPHQL_PAGINATION_REFER_DOCUMENTATION,
+  GRAPHQL_PAGINATION_SELECT_VARIABLE_PLACEHOLDER,
+  GRAPHQL_PAGINATION_START_CURSOR_VALUE_LABEL,
+  GRAPHQL_PAGINATION_START_CURSOR_VALUE_TOOLTIP,
+  GRAPHQL_PAGINATION_START_CURSOR_VARIABLE_LABEL,
+  GRAPHQL_PAGINATION_START_CURSOR_VARIABLE_TOOLTIP,
+  PAGINATION_METHOD,
+  PAGINATION_NONE,
+  createMessage,
+} from "ee/constants/messages";
 
 const PAGINATION_PREFIX =
   "actionConfiguration.pluginSpecifiedTemplates[2].value";
@@ -222,8 +264,7 @@ function PaginationTypeBasedWrapper({
       ? variableOptions
       : [
           {
-            label:
-              "No such variable exists in the query. Please click on the dropdown to select one of the variables defined in the query",
+            label: createMessage(GRAPHQL_PAGINATION_NO_VARIABLE_DISABLED_LABEL),
             value: "",
             disabled: true,
             disabledTooltipText: true,
@@ -260,8 +301,8 @@ function PaginationTypeBasedWrapper({
           }
           placeholder={
             dropdownOptions.length > 0
-              ? "Select a variable"
-              : "Add variables in query to select here"
+              ? createMessage(GRAPHQL_PAGINATION_SELECT_VARIABLE_PLACEHOLDER)
+              : createMessage(GRAPHQL_PAGINATION_ADD_VARIABLES_PLACEHOLDER)
           }
           value={
             (selectedVariable.label && selectedVariable.value
@@ -294,7 +335,7 @@ function PaginationTypeBasedWrapper({
                   option.value === selectedVariable.value,
               )
                 ? undefined
-                : "No such variable exist in query"}
+                : createMessage(GRAPHQL_PAGINATION_NO_VARIABLE_ERROR)}
             </ErrorMsg>
           ))}
       </PaginationFieldWrapper>
@@ -406,26 +447,25 @@ function Pagination(props: PaginationProps) {
           name="actionConfiguration.paginationType"
           options={[
             {
-              label: "None",
+              label: createMessage(PAGINATION_NONE),
               value: PaginationType.NONE,
             },
             {
-              label: "Paginate using limit and offset",
+              label: createMessage(GRAPHQL_PAGINATION_LIMIT_OFFSET_LABEL),
               value: PaginationType.PAGE_NO,
             },
             {
-              label: "Paginate using cursor",
+              label: createMessage(GRAPHQL_PAGINATION_CURSOR_LABEL),
               value: PaginationType.CURSOR,
             },
           ]}
-          placeholder="Method"
+          placeholder={createMessage(PAGINATION_METHOD)}
           rows={3}
           selectedOptionElements={[
             null,
             <PaginationTypeView key={`${PaginationType.PAGE_NO}-element`}>
               <Text kind="body-m" renderAs={"p"}>
-                Specify a specific limit (number of results) and offset (the
-                number of records that needed to be skipped).
+                {createMessage(GRAPHQL_PAGINATION_LIMIT_OFFSET_HELP_TEXT)}
               </Text>
               <PaginationSection>
                 {/* Limit */}
@@ -461,13 +501,21 @@ function Pagination(props: PaginationProps) {
                     label: props.limitBased?.limit?.name,
                     value: props.limitBased?.limit?.name,
                   }}
-                  valueLabel="Limit value"
+                  valueLabel={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VALUE_LABEL,
+                  )}
                   valuePath={`${PAGINATION_PREFIX}.${LIMITBASED_PREFIX}.${PaginationSubComponent.Limit}.value`}
                   valuePlaceholder="{{Table1.pageSize}}"
-                  valueTooltip="Override the value of the limit variable selected i.e. the no of rows returned"
-                  variableLabel="Limit variable"
+                  valueTooltip={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VALUE_TOOLTIP,
+                  )}
+                  variableLabel={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VARIABLE_LABEL,
+                  )}
                   variableOptions={variableOptions}
-                  variableTooltip="Select the limit variable from the query"
+                  variableTooltip={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VARIABLE_TOOLTIP,
+                  )}
                 />
                 {/* Offset */}
                 <PaginationTypeBasedWrapper
@@ -502,33 +550,40 @@ function Pagination(props: PaginationProps) {
                     label: props.limitBased?.offset?.name,
                     value: props.limitBased?.offset?.name,
                   }}
-                  valueLabel="Offset value"
+                  valueLabel={createMessage(
+                    GRAPHQL_PAGINATION_OFFSET_VALUE_LABEL,
+                  )}
                   valuePath={`${PAGINATION_PREFIX}.${LIMITBASED_PREFIX}.${PaginationSubComponent.Offset}.value`}
                   valuePlaceholder="{{Table1.pageNo * Table1.pageSize}}"
-                  valueTooltip="Override the value of the offset variable selected ie the no of rows omitted from the beginning"
-                  variableLabel="Offset variable"
+                  valueTooltip={createMessage(
+                    GRAPHQL_PAGINATION_OFFSET_VALUE_TOOLTIP,
+                  )}
+                  variableLabel={createMessage(
+                    GRAPHQL_PAGINATION_OFFSET_VARIABLE_LABEL,
+                  )}
                   variableOptions={variableOptions}
-                  variableTooltip="Select the offset variable from the query"
+                  variableTooltip={createMessage(
+                    GRAPHQL_PAGINATION_OFFSET_VARIABLE_TOOLTIP,
+                  )}
                 />
               </PaginationSection>
             </PaginationTypeView>,
             <PaginationTypeView key={`${PaginationType.CURSOR}-element`}>
               <Text className="help-text" kind="body-m" renderAs={"p"}>
-                Specify the previous and next cursor variables along with a
-                limit value.{" "}
+                {createMessage(GRAPHQL_PAGINATION_CURSOR_HELP_TEXT)}{" "}
                 <Link
                   kind="primary"
                   style={{ display: "inline" }}
                   target={"_blank"}
                   to="https://graphql.org/learn/pagination/"
                 >
-                  Refer documentation
+                  {createMessage(GRAPHQL_PAGINATION_REFER_DOCUMENTATION)}
                 </Link>{" "}
-                for more information
+                {createMessage(GRAPHQL_PAGINATION_FOR_MORE_INFORMATION)}
               </Text>
               <PaginationSection>
                 <SubHeading kind="body-m" renderAs={"p"}>
-                  Configure previous page
+                  {createMessage(GRAPHQL_PAGINATION_CONFIGURE_PREVIOUS_PAGE)}
                 </SubHeading>
                 {/* Previous Limit value */}
                 <PaginationTypeBasedWrapper
@@ -564,13 +619,21 @@ function Pagination(props: PaginationProps) {
                     label: paginationPrev?.limit?.name,
                     value: paginationPrev?.limit?.name,
                   }}
-                  valueLabel="Limit variable value"
+                  valueLabel={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VARIABLE_VALUE_LABEL,
+                  )}
                   valuePath={`${PAGINATION_PREFIX}.${CURSORBASED_PREFIX}.${CURSOR_PREVIOUS_PREFIX}.${PaginationSubComponent.Limit}.value`}
                   valuePlaceholder="{{Table1.pageSize}}"
-                  valueTooltip="Override the value for the previous no of rows to be fetched"
-                  variableLabel="Limit variable name"
+                  valueTooltip={createMessage(
+                    GRAPHQL_PAGINATION_PREVIOUS_LIMIT_VALUE_TOOLTIP,
+                  )}
+                  variableLabel={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VARIABLE_NAME_LABEL,
+                  )}
                   variableOptions={variableOptions}
-                  variableTooltip="Select the variable from the query that holds the last/previous limit value"
+                  variableTooltip={createMessage(
+                    GRAPHQL_PAGINATION_PREVIOUS_LIMIT_VARIABLE_TOOLTIP,
+                  )}
                 />
                 {/* Previous Cursor Values */}
                 <PaginationTypeBasedWrapper
@@ -605,18 +668,26 @@ function Pagination(props: PaginationProps) {
                     label: paginationPrev?.cursor?.name,
                     value: paginationPrev?.cursor?.name,
                   }}
-                  valueLabel="Start cursor value"
+                  valueLabel={createMessage(
+                    GRAPHQL_PAGINATION_START_CURSOR_VALUE_LABEL,
+                  )}
                   valuePath={`${PAGINATION_PREFIX}.${CURSORBASED_PREFIX}.${CURSOR_PREVIOUS_PREFIX}.${PaginationSubComponent.Cursor}.value`}
                   valuePlaceholder="{{Api1.data.previousCursor}}"
-                  valueTooltip="Binding the widget action to the previous page activity"
-                  variableLabel="Start cursor variable"
+                  valueTooltip={createMessage(
+                    GRAPHQL_PAGINATION_START_CURSOR_VALUE_TOOLTIP,
+                  )}
+                  variableLabel={createMessage(
+                    GRAPHQL_PAGINATION_START_CURSOR_VARIABLE_LABEL,
+                  )}
                   variableOptions={variableOptions}
-                  variableTooltip="Select the variable which holds the before cursor"
+                  variableTooltip={createMessage(
+                    GRAPHQL_PAGINATION_START_CURSOR_VARIABLE_TOOLTIP,
+                  )}
                 />
               </PaginationSection>
               <PaginationSection>
                 <SubHeading kind="body-m" renderAs={"p"}>
-                  Configure next page
+                  {createMessage(GRAPHQL_PAGINATION_CONFIGURE_NEXT_PAGE)}
                 </SubHeading>
                 {/* Next Limit value */}
                 <PaginationTypeBasedWrapper
@@ -661,16 +732,26 @@ function Pagination(props: PaginationProps) {
                     value: paginationNext?.limit?.name,
                   }}
                   separateKeyFlag
-                  separateKeyLabel="Enable separate value for first limit variable"
+                  separateKeyLabel={createMessage(
+                    GRAPHQL_PAGINATION_ENABLE_SEPARATE_LIMIT_LABEL,
+                  )}
                   separateKeyPath={`${PAGINATION_PREFIX}.${CURSORBASED_PREFIX}.${CURSOR_NEXT_PREFIX}.${PaginationSubComponent.Limit}.isSeparate`}
                   separateValueFlag={!!paginationNext?.limit?.isSeparate}
-                  valueLabel="Limit variable value"
+                  valueLabel={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VARIABLE_VALUE_LABEL,
+                  )}
                   valuePath={`${PAGINATION_PREFIX}.${CURSORBASED_PREFIX}.${CURSOR_NEXT_PREFIX}.${PaginationSubComponent.Limit}.value`}
                   valuePlaceholder="{{Table1.pageSize}}"
-                  valueTooltip="Override the value for the next no of rows to be fetched"
-                  variableLabel="Limit variable name"
+                  valueTooltip={createMessage(
+                    GRAPHQL_PAGINATION_NEXT_LIMIT_VALUE_TOOLTIP,
+                  )}
+                  variableLabel={createMessage(
+                    GRAPHQL_PAGINATION_LIMIT_VARIABLE_NAME_LABEL,
+                  )}
                   variableOptions={variableOptions}
-                  variableTooltip="Select the variable from the query that holds the first/next limit value"
+                  variableTooltip={createMessage(
+                    GRAPHQL_PAGINATION_NEXT_LIMIT_VARIABLE_TOOLTIP,
+                  )}
                 />
                 {/* Next Cursor Values */}
                 <PaginationTypeBasedWrapper
@@ -705,13 +786,21 @@ function Pagination(props: PaginationProps) {
                     label: paginationNext?.cursor?.name,
                     value: paginationNext?.cursor?.name,
                   }}
-                  valueLabel="End cursor value"
+                  valueLabel={createMessage(
+                    GRAPHQL_PAGINATION_END_CURSOR_VALUE_LABEL,
+                  )}
                   valuePath={`${PAGINATION_PREFIX}.${CURSORBASED_PREFIX}.${CURSOR_NEXT_PREFIX}.${PaginationSubComponent.Cursor}.value`}
                   valuePlaceholder="{{Api1.data.nextCursor}}"
-                  valueTooltip="Binding the widget action to the next page activity"
-                  variableLabel="End cursor variable"
+                  valueTooltip={createMessage(
+                    GRAPHQL_PAGINATION_END_CURSOR_VALUE_TOOLTIP,
+                  )}
+                  variableLabel={createMessage(
+                    GRAPHQL_PAGINATION_END_CURSOR_VARIABLE_LABEL,
+                  )}
                   variableOptions={variableOptions}
-                  variableTooltip="Select the variable which holds the after cursor"
+                  variableTooltip={createMessage(
+                    GRAPHQL_PAGINATION_END_CURSOR_VARIABLE_TOOLTIP,
+                  )}
                 />
               </PaginationSection>
             </PaginationTypeView>,

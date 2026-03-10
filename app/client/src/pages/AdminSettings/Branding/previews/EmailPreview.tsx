@@ -3,6 +3,12 @@ import { Text } from "@appsmith/ads";
 import type { PreviewsProps } from ".";
 import PreviewBox from "./PreviewBox";
 import { ContentBox } from "pages/AdminSettings/components";
+import {
+  ADMIN_SETTINGS_BRANDING_LOGO_ALT,
+  ADMIN_SETTINGS_BRANDING_PREVIEW_EMAIL,
+  ADMIN_SETTINGS_BRANDING_PREVIEW_EMAIL_BODY,
+  createMessage,
+} from "ee/constants/messages";
 
 const EmailPreview = (props: PreviewsProps) => {
   const { logo, shades } = props;
@@ -13,12 +19,12 @@ const EmailPreview = (props: PreviewsProps) => {
       style={{
         backgroundColor: shades.background,
       }}
-      title="E-mail"
+      title={createMessage(ADMIN_SETTINGS_BRANDING_PREVIEW_EMAIL)}
     >
       <ContentBox className="w-7/12 bg-white border-l border-r border-t b h-4/5">
         <div className="flex flex-col gap-3 pt-6 px-9">
           <img
-            alt="Branding Logo"
+            alt={createMessage(ADMIN_SETTINGS_BRANDING_LOGO_ALT)}
             className="block h-4 m-auto t--branding-logo"
             src={logo as string}
           />
@@ -29,8 +35,7 @@ const EmailPreview = (props: PreviewsProps) => {
               fontSize: "8px",
             }}
           >
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nostrum
-            quas quos cumque sit hic unde deserunt
+            {createMessage(ADMIN_SETTINGS_BRANDING_PREVIEW_EMAIL_BODY)}
           </Text>
           <ContentBox
             className="flex items-center justify-center h-4 mt-2 t--branding-bg"

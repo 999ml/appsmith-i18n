@@ -3,10 +3,7 @@ import type {
   RecentEntity,
   SearchCategory,
 } from "components/editorComponents/GlobalSearch/utils";
-import {
-  filterCategories,
-  SEARCH_CATEGORY_ID,
-} from "components/editorComponents/GlobalSearch/utils";
+import { initCategory } from "components/editorComponents/GlobalSearch/utils";
 
 export const setGlobalSearchQuery = (query: string) => ({
   type: ReduxActionTypes.SET_GLOBAL_SEARCH_QUERY,
@@ -18,7 +15,7 @@ export const toggleShowGlobalSearchModal = () => ({
 });
 
 export const setGlobalSearchCategory = (
-  category: SearchCategory = filterCategories[SEARCH_CATEGORY_ID.INIT],
+  category: SearchCategory = initCategory,
 ) => ({
   type: ReduxActionTypes.SET_GLOBAL_SEARCH_CATEGORY,
   payload: category,

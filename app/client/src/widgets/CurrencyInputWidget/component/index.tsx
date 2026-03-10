@@ -1,6 +1,6 @@
 import React from "react";
 import CurrencyTypeDropdown, {
-  CurrencyDropdownOptions,
+  getCurrencyDropdownOptions,
 } from "./CurrencyCodeDropdown";
 import type { BaseInputComponentProps } from "widgets/BaseInputWidget/component";
 import BaseInputComponent from "widgets/BaseInputWidget/component";
@@ -69,7 +69,7 @@ class CurrencyInputComponent extends React.Component<CurrencyInputComponentProps
             borderRadius={this.props.borderRadius}
             isDisabled={this.props.disabled}
             onCurrencyTypeChange={this.props.onCurrencyTypeChange}
-            options={CurrencyDropdownOptions}
+            options={getCurrencyDropdownOptions()}
             selected={this.props.currencyCode}
             widgetId={this.props.widgetId}
           />

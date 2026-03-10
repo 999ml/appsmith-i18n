@@ -24,6 +24,36 @@ import {
   getIsFormLoginEnabled,
 } from "ee/selectors/organizationSelectors";
 import {
+  ADMIN_SETTINGS_ALLOW_ALL_USERS_TO_SIGNUP,
+  ADMIN_SETTINGS_ALLOW_ONLY_INVITED_USERS_TO_SIGNUP,
+  ADMIN_SETTINGS_ALLOWED_DOMAINS_LABEL,
+  ADMIN_SETTINGS_ALLOWED_DOMAINS_PLACEHOLDER,
+  ADMIN_SETTINGS_AUTHENTICATION_TITLE,
+  ADMIN_SETTINGS_CLIENT_ID_LABEL,
+  ADMIN_SETTINGS_CLIENT_SECRET_LABEL,
+  ADMIN_SETTINGS_EMAIL_VERIFICATION_LABEL,
+  ADMIN_SETTINGS_FORM_EMAIL_VERIFICATION_SMTP_REQUIRED,
+  ADMIN_SETTINGS_FORM_LOGIN_LABEL,
+  ADMIN_SETTINGS_FORM_LOGIN_TITLE,
+  ADMIN_SETTINGS_FORM_SIGNUP_LABEL,
+  ADMIN_SETTINGS_GITHUB_AUTH_TITLE,
+  ADMIN_SETTINGS_GOOGLE_AUTH_TITLE,
+  ADMIN_SETTINGS_GITHUB_HOMEPAGE_URL_TOOLTIP,
+  ADMIN_SETTINGS_GITHUB_REDIRECT_URL_TOOLTIP,
+  ADMIN_SETTINGS_HOMEPAGE_URL_LABEL,
+  ADMIN_SETTINGS_HOW_TO_CONFIGURE,
+  ADMIN_SETTINGS_JAVASCRIPT_ORIGIN_URL_LABEL,
+  ADMIN_SETTINGS_JS_ORIGIN_URL_TOOLTIP,
+  ADMIN_SETTINGS_PASTE_URL_IN_GITHUB_SETTINGS,
+  ADMIN_SETTINGS_PASTE_URL_IN_GOOGLE_CONSOLE,
+  ADMIN_SETTINGS_REDIRECT_URL_LABEL,
+  ADMIN_SETTINGS_REDIRECT_URL_TOOLTIP,
+  ADMIN_SETTINGS_SMTP_INVALID_CALLOUT,
+  ADMIN_SETTINGS_SMTP_SETTINGS_CALLOUT,
+  ADMIN_SETTINGS_AUTH_PROVIDER_GITHUB,
+  ADMIN_SETTINGS_AUTH_PROVIDER_GOOGLE,
+  ADMIN_SETTINGS_AUTH_PROVIDER_OIDC,
+  ADMIN_SETTINGS_AUTH_PROVIDER_SAML,
   FORM_LOGIN_DESC,
   GITHUB_AUTH_DESC,
   GOOGLE_AUTH_DESC,
@@ -46,7 +76,7 @@ export const FormAuth: AdminConfigType = {
   type: SettingCategories.FORM_AUTH,
   categoryType: CategoryType.USER_MANAGEMENT,
   controlType: SettingTypes.GROUP,
-  title: "Form login",
+  title: createMessage(ADMIN_SETTINGS_FORM_LOGIN_TITLE),
   subText: createMessage(FORM_LOGIN_DESC),
   canSave: true,
   settings: [
@@ -54,23 +84,23 @@ export const FormAuth: AdminConfigType = {
       id: "isFormLoginEnabled",
       category: SettingCategories.FORM_AUTH,
       controlType: SettingTypes.TOGGLE,
-      label: "form login",
+      label: createMessage(ADMIN_SETTINGS_FORM_LOGIN_LABEL),
     },
     {
       id: "isSignupDisabled",
       category: SettingCategories.FORM_AUTH,
       controlType: SettingTypes.TOGGLE,
-      label: "Form signup",
+      label: createMessage(ADMIN_SETTINGS_FORM_SIGNUP_LABEL),
       toggleText: (value: boolean) =>
         value
-          ? "Allow only invited users to signup"
-          : "Allow all users to signup",
+          ? createMessage(ADMIN_SETTINGS_ALLOW_ONLY_INVITED_USERS_TO_SIGNUP)
+          : createMessage(ADMIN_SETTINGS_ALLOW_ALL_USERS_TO_SIGNUP),
     },
     {
       id: "emailVerificationEnabled",
       category: SettingCategories.FORM_AUTH,
       controlType: SettingTypes.TOGGLE,
-      label: "email verification",
+      label: createMessage(ADMIN_SETTINGS_EMAIL_VERIFICATION_LABEL),
       isVisible: () => {
         return !isMultiOrgEnabled;
       },
@@ -91,8 +121,9 @@ export const FormAuth: AdminConfigType = {
       id: "APPSMITH_FORM_DISABLED_BANNER",
       category: SettingCategories.FORM_AUTH,
       controlType: SettingTypes.CALLOUT,
-      label:
-        "To enable email verification for form login, you must enable SMTP server from email settings",
+      label: createMessage(
+        ADMIN_SETTINGS_FORM_EMAIL_VERIFICATION_SMTP_REQUIRED,
+      ),
       url: EMAIL_SETUP_DOC,
       calloutType: "warning",
       isVisible: (settings) => {
@@ -112,8 +143,7 @@ export const FormAuth: AdminConfigType = {
       id: "APPSMITH_FORM_CALLOUT_BANNER",
       category: SettingCategories.FORM_AUTH,
       controlType: SettingTypes.CALLOUT,
-      label:
-        "Please ensure that your SMTP settings are correctly configured to ensure that the verification emails can be delivered",
+      label: createMessage(ADMIN_SETTINGS_SMTP_SETTINGS_CALLOUT),
       calloutType: "warning",
       isVisible: (settings) => {
         // Visible when mail is enabled and setting is true
@@ -130,8 +160,7 @@ export const FormAuth: AdminConfigType = {
       id: "APPSMITH_FORM_ERROR_BANNER",
       category: SettingCategories.FORM_AUTH,
       controlType: SettingTypes.CALLOUT,
-      label:
-        "Valid SMTP settings not found. Signup with email verification will not work without SMTP configuration",
+      label: createMessage(ADMIN_SETTINGS_SMTP_INVALID_CALLOUT),
       calloutType: "error",
       isVisible: (settings) => {
         // Visible when mail is disabled but settings is true
@@ -158,37 +187,35 @@ export const SingleOrgGoogleAuthSettings: Setting[] = [
     id: "APPSMITH_OAUTH2_GOOGLE_READ_MORE",
     category: SettingCategories.GOOGLE_AUTH,
     controlType: SettingTypes.CALLOUT,
-    label: "How to configure?",
+    label: createMessage(ADMIN_SETTINGS_HOW_TO_CONFIGURE),
     url: GOOGLE_SIGNUP_SETUP_DOC,
   },
   {
     id: "APPSMITH_OAUTH2_GOOGLE_JS_ORIGIN_URL",
     category: SettingCategories.GOOGLE_AUTH,
     controlType: SettingTypes.UNEDITABLEFIELD,
-    label: "JavaScript origin URL",
+    label: createMessage(ADMIN_SETTINGS_JAVASCRIPT_ORIGIN_URL_LABEL),
     fieldName: "js-origin-url-form",
     value: "",
-    tooltip:
-      "This URL will be used while configuring the Google OAuth Client ID's authorized JavaScript origins",
-    helpText: "Paste this URL in your Google developer console.",
+    tooltip: createMessage(ADMIN_SETTINGS_JS_ORIGIN_URL_TOOLTIP),
+    helpText: createMessage(ADMIN_SETTINGS_PASTE_URL_IN_GOOGLE_CONSOLE),
   },
   {
     id: "APPSMITH_OAUTH2_GOOGLE_REDIRECT_URL",
     category: SettingCategories.GOOGLE_AUTH,
     controlType: SettingTypes.UNEDITABLEFIELD,
-    label: "Redirect URL",
+    label: createMessage(ADMIN_SETTINGS_REDIRECT_URL_LABEL),
     fieldName: "redirect-url-form",
     value: "/login/oauth2/code/google",
-    tooltip:
-      "This URL will be used while configuring the Google OAuth Client ID's authorized redirect URIs",
-    helpText: "Paste this URL in your Google developer console.",
+    tooltip: createMessage(ADMIN_SETTINGS_REDIRECT_URL_TOOLTIP),
+    helpText: createMessage(ADMIN_SETTINGS_PASTE_URL_IN_GOOGLE_CONSOLE),
   },
   {
     id: "APPSMITH_OAUTH2_GOOGLE_CLIENT_ID",
     category: SettingCategories.GOOGLE_AUTH,
     controlType: SettingTypes.TEXTINPUT,
     controlSubType: SettingSubtype.TEXT,
-    label: "Client ID",
+    label: createMessage(ADMIN_SETTINGS_CLIENT_ID_LABEL),
     isRequired: true,
   },
   {
@@ -196,7 +223,7 @@ export const SingleOrgGoogleAuthSettings: Setting[] = [
     category: SettingCategories.GOOGLE_AUTH,
     controlType: SettingTypes.TEXTINPUT,
     controlSubType: SettingSubtype.TEXT,
-    label: "Client secret",
+    label: createMessage(ADMIN_SETTINGS_CLIENT_SECRET_LABEL),
     isRequired: true,
   },
   {
@@ -204,8 +231,8 @@ export const SingleOrgGoogleAuthSettings: Setting[] = [
     category: SettingCategories.GOOGLE_AUTH,
     controlType: SettingTypes.TEXTINPUT,
     controlSubType: SettingSubtype.TEXT,
-    label: "Allowed domains",
-    placeholder: "domain1.com, domain2.com",
+    label: createMessage(ADMIN_SETTINGS_ALLOWED_DOMAINS_LABEL),
+    placeholder: createMessage(ADMIN_SETTINGS_ALLOWED_DOMAINS_PLACEHOLDER),
   },
 ];
 
@@ -213,7 +240,7 @@ export const GoogleAuth: AdminConfigType = {
   type: SettingCategories.GOOGLE_AUTH,
   categoryType: CategoryType.USER_MANAGEMENT,
   controlType: SettingTypes.GROUP,
-  title: "Google authentication",
+  title: createMessage(ADMIN_SETTINGS_GOOGLE_AUTH_TITLE),
   subText: createMessage(GOOGLE_AUTH_DESC),
   canSave: true,
   settings: SingleOrgGoogleAuthSettings,
@@ -223,7 +250,7 @@ export const GithubAuth: AdminConfigType = {
   type: SettingCategories.GITHUB_AUTH,
   categoryType: CategoryType.USER_MANAGEMENT,
   controlType: SettingTypes.GROUP,
-  title: "GitHub authentication",
+  title: createMessage(ADMIN_SETTINGS_GITHUB_AUTH_TITLE),
   subText: createMessage(GITHUB_AUTH_DESC),
   canSave: true,
   settings: [
@@ -231,37 +258,35 @@ export const GithubAuth: AdminConfigType = {
       id: "APPSMITH_OAUTH2_GITHUB_READ_MORE",
       category: SettingCategories.GITHUB_AUTH,
       controlType: SettingTypes.CALLOUT,
-      label: "How to configure?",
+      label: createMessage(ADMIN_SETTINGS_HOW_TO_CONFIGURE),
       url: GITHUB_SIGNUP_SETUP_DOC,
     },
     {
       id: "APPSMITH_OAUTH2_GITHUB_HOMEPAGE_URL",
       category: SettingCategories.GITHUB_AUTH,
       controlType: SettingTypes.UNEDITABLEFIELD,
-      label: "Homepage URL",
+      label: createMessage(ADMIN_SETTINGS_HOMEPAGE_URL_LABEL),
       fieldName: "homepage-url-form",
       value: "",
-      tooltip:
-        "This URL will be used while configuring the GitHub OAuth Client ID's homepage URL",
-      helpText: "Paste this URL in your GitHub developer settings.",
+      tooltip: createMessage(ADMIN_SETTINGS_GITHUB_HOMEPAGE_URL_TOOLTIP),
+      helpText: createMessage(ADMIN_SETTINGS_PASTE_URL_IN_GITHUB_SETTINGS),
     },
     {
       id: "APPSMITH_OAUTH2_GITHUB_REDIRECT_URL",
       category: SettingCategories.GITHUB_AUTH,
       controlType: SettingTypes.UNEDITABLEFIELD,
-      label: "Redirect URL",
+      label: createMessage(ADMIN_SETTINGS_REDIRECT_URL_LABEL),
       fieldName: "callback-url-form",
       value: "/login/oauth2/code/github",
-      tooltip:
-        "This URL will be used while configuring the GitHub OAuth Client ID's Authorization callback URL",
-      helpText: "Paste this URL in your GitHub developer settings.",
+      tooltip: createMessage(ADMIN_SETTINGS_GITHUB_REDIRECT_URL_TOOLTIP),
+      helpText: createMessage(ADMIN_SETTINGS_PASTE_URL_IN_GITHUB_SETTINGS),
     },
     {
       id: "APPSMITH_OAUTH2_GITHUB_CLIENT_ID",
       category: SettingCategories.GITHUB_AUTH,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.TEXT,
-      label: "Client ID",
+      label: createMessage(ADMIN_SETTINGS_CLIENT_ID_LABEL),
       isRequired: true,
     },
     {
@@ -269,7 +294,7 @@ export const GithubAuth: AdminConfigType = {
       category: SettingCategories.GITHUB_AUTH,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.TEXT,
-      label: "Client secret",
+      label: createMessage(ADMIN_SETTINGS_CLIENT_SECRET_LABEL),
       isRequired: true,
     },
   ],
@@ -278,7 +303,7 @@ export const GithubAuth: AdminConfigType = {
 export const FormAuthCallout: AuthMethodType = {
   id: "APPSMITH_FORM_LOGIN_AUTH",
   category: SettingCategories.FORM_AUTH,
-  label: "Form login",
+  label: createMessage(ADMIN_SETTINGS_FORM_LOGIN_TITLE),
   subText: createMessage(FORM_LOGIN_DESC),
   image: Lock,
   icon: "lock-password-line",
@@ -288,7 +313,7 @@ export const FormAuthCallout: AuthMethodType = {
 export const GoogleAuthCallout: AuthMethodType = {
   id: "APPSMITH_GOOGLE_AUTH",
   category: SettingCategories.GOOGLE_AUTH,
-  label: "Google",
+  label: createMessage(ADMIN_SETTINGS_AUTH_PROVIDER_GOOGLE),
   subText: createMessage(GOOGLE_AUTH_DESC),
   image: Google,
   isFeatureEnabled: true,
@@ -297,7 +322,7 @@ export const GoogleAuthCallout: AuthMethodType = {
 export const GithubAuthCallout: AuthMethodType = {
   id: "APPSMITH_GITHUB_AUTH",
   category: SettingCategories.GITHUB_AUTH,
-  label: "GitHub",
+  label: createMessage(ADMIN_SETTINGS_AUTH_PROVIDER_GITHUB),
   subText: createMessage(GITHUB_AUTH_DESC),
   image: Github,
   isFeatureEnabled: true,
@@ -306,7 +331,7 @@ export const GithubAuthCallout: AuthMethodType = {
 export const SamlAuthCallout: AuthMethodType = {
   id: "APPSMITH_SAML_AUTH",
   category: SettingCategories.SAML_AUTH,
-  label: "SAML 2.0",
+  label: createMessage(ADMIN_SETTINGS_AUTH_PROVIDER_SAML),
   subText: createMessage(SAML_AUTH_DESC),
   image: SamlSso,
   isFeatureEnabled: isSAMLEnabled(featureFlags),
@@ -315,7 +340,7 @@ export const SamlAuthCallout: AuthMethodType = {
 export const OidcAuthCallout: AuthMethodType = {
   id: "APPSMITH_OIDC_AUTH",
   category: SettingCategories.OIDC_AUTH,
-  label: "OIDC",
+  label: createMessage(ADMIN_SETTINGS_AUTH_PROVIDER_OIDC),
   subText: createMessage(OIDC_AUTH_DESC),
   image: OIDC,
   isFeatureEnabled: isOIDCEnabled(featureFlags),
@@ -346,7 +371,7 @@ export const config: AdminConfigType = {
   type: SettingCategories.AUTHENTICATION,
   categoryType: CategoryType.USER_MANAGEMENT,
   controlType: SettingTypes.PAGE,
-  title: "Authentication",
+  title: createMessage(ADMIN_SETTINGS_AUTHENTICATION_TITLE),
   canSave: false,
   children: [FormAuth, GoogleAuth, GithubAuth],
   component: AuthMain,

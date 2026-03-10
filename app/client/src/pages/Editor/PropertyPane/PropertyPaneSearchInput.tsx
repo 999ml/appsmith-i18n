@@ -7,7 +7,10 @@ import {
   getShouldFocusPropertySearch,
 } from "selectors/propertyPaneSelectors";
 import { isCurrentFocusOnInput } from "utils/editorContextUtils";
-import { PROPERTY_SEARCH_INPUT_PLACEHOLDER } from "ee/constants/messages";
+import {
+  PROPERTY_SEARCH_INPUT_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 
 const Container = styled.div`
   position: sticky;
@@ -92,7 +95,7 @@ export function PropertyPaneSearchInput(props: PropertyPaneSearchInputProps) {
         <SearchInput
           className="propertyPaneSearch t--property-pane-search-input-wrapper"
           onChange={props.onTextChange}
-          placeholder={PROPERTY_SEARCH_INPUT_PLACEHOLDER}
+          placeholder={createMessage(PROPERTY_SEARCH_INPUT_PLACEHOLDER)}
           ref={inputRef}
           tabIndex={-1}
         />

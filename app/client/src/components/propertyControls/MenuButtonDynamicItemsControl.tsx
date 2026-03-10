@@ -22,6 +22,10 @@ import { getUniqueKeysFromSourceData } from "widgets/MenuButtonWidget/widget/hel
 import LazyCodeEditor from "components/editorComponents/LazyCodeEditor";
 import { bindingHintHelper } from "components/editorComponents/CodeEditor/hintHelpers";
 import { slashCommandHintHelper } from "components/editorComponents/CodeEditor/commandsHelper";
+import {
+  createMessage,
+  MENU_BUTTON_DYNAMIC_ITEMS_ASSIST_PROMPT,
+} from "ee/constants/messages";
 
 const PromptMessage = styled.span`
   line-height: 17px;
@@ -86,7 +90,7 @@ function InputText(props: InputTextProp) {
         positionCursorInsideBinding
         promptMessage={
           <PromptMessage>
-            Access the current item using{" "}
+            {createMessage(MENU_BUTTON_DYNAMIC_ITEMS_ASSIST_PROMPT)}
             <span className="code-wrapper">
               <CurlyBraces>{"{{"}</CurlyBraces>
               currentItem

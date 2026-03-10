@@ -9,33 +9,41 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "CONFIG_PROPERTY_COMMAND",
               "description": "Choose the method you would like to use",
+              "descriptionKey": "S3_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
               "initialValue": "LIST",
               "options": [
                 {
                   "label": "List files in bucket",
+                  "labelKey": "S3_QUERY_COMMAND_LIST",
                   "value": "LIST"
                 },
                 {
                   "label": "Create a new file",
+                  "labelKey": "S3_QUERY_COMMAND_CREATE",
                   "value": "UPLOAD_FILE_FROM_BODY"
                 },
                 {
                   "label": "Create multiple new files",
+                  "labelKey": "S3_QUERY_COMMAND_CREATE_MANY",
                   "value": "UPLOAD_MULTIPLE_FILES_FROM_BODY"
                 },
                 {
                   "label": "Read file",
+                  "labelKey": "S3_QUERY_COMMAND_READ",
                   "value": "READ_FILE"
                 },
                 {
                   "label": "Delete file",
+                  "labelKey": "S3_QUERY_COMMAND_DELETE",
                   "value": "DELETE_FILE"
                 },
                 {
                   "label": "Delete multiple files",
+                  "labelKey": "S3_QUERY_COMMAND_DELETE_MANY",
                   "value": "DELETE_MULTIPLE_FILES"
                 }
               ]

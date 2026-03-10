@@ -19,7 +19,12 @@ import {
 } from "./CustomizedDropdown/dropdownHelpers";
 import { ReduxActionTypes } from "ee/constants/ReduxActionConstants";
 import { ADMIN_SETTINGS_CATEGORY_PROFILE_PATH } from "constants/routes";
-import { ACCOUNT_TOOLTIP, createMessage } from "ee/constants/messages";
+import {
+  ACCOUNT_TOOLTIP,
+  createMessage,
+  EDIT_PROFILE,
+  SIGN_OUT,
+} from "ee/constants/messages";
 import type { NavigationSetting } from "constants/AppConstants";
 
 type TagProps = CommonComponentProps & {
@@ -111,7 +116,7 @@ export default function ProfileDropdown(props: TagProps) {
             }}
             startIcon="pencil-line"
           >
-            Edit profile
+            {createMessage(EDIT_PROFILE)}
           </MenuItem>
         )}
         <MenuItem
@@ -123,7 +128,7 @@ export default function ProfileDropdown(props: TagProps) {
           }
           startIcon="logout"
         >
-          Sign out
+          {createMessage(SIGN_OUT)}
         </MenuItem>
       </MenuContent>
     </Menu>

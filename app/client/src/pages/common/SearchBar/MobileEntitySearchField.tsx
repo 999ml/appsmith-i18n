@@ -1,5 +1,6 @@
 import { Button, Icon, SearchInput, Spinner, Text } from "@appsmith/ads";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import WorkspaceSearchItems from "pages/common/SearchBar/WorkspaceSearchItems";
 import ApplicationSearchItem from "pages/common/SearchBar/ApplicationSearchItem";
@@ -38,6 +39,7 @@ const MobileSearchInput = styled(SearchInput)`
 // TODO: Fix this the next time the file is edited
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function MobileEntitySearchField(props: any) {
+  const { t } = useTranslation();
   const {
     applicationsList,
     handleSearchInput,
@@ -65,7 +67,7 @@ function MobileEntitySearchField(props: any) {
           data-testid="t--application-search-input"
           defaultValue=""
           onChange={handleSearchInput}
-          placeholder={""}
+          placeholder={t("common:search", { defaultValue: "Search" })}
         />
         <Button
           className="!mr-2"
@@ -91,10 +93,15 @@ function MobileEntitySearchField(props: any) {
                 size="lg"
               />
               <Text className="!mb-1 !block" kind="heading-xs">
-                No search results found
+                {t("messages:search.noResultsTitle", {
+                  defaultValue: "No search results found",
+                })}
               </Text>
               <Text className="!mb-1 !block" kind="body-m">
-                Please try again with a <br /> different search query
+                {t("messages:search.noResultsTip", {
+                  defaultValue:
+                    "Please try again with a different search query",
+                })}
               </Text>
             </div>
           ) : (

@@ -12,6 +12,11 @@ import type {
 import { createCompletionHeader } from "./CodemirrorTernService";
 import { AutocompleteDataType } from "./AutocompleteDataType";
 import { ENTITY_TYPE } from "ee/entities/DataTree/types";
+import {
+  AUTOCOMPLETE_HEADER_BEST_MATCH,
+  AUTOCOMPLETE_HEADER_SEARCH_RESULTS,
+  createMessage,
+} from "ee/constants/messages";
 
 interface AutocompleteRule {
   computeScore(
@@ -465,9 +470,11 @@ export class AutocompleteSorter {
 
     return bestMatchEndIndex > 0
       ? [
-          createCompletionHeader("Best match"),
+          createCompletionHeader(createMessage(AUTOCOMPLETE_HEADER_BEST_MATCH)),
           ...sortedCompletions.slice(0, bestMatchEndIndex),
-          createCompletionHeader("Search results"),
+          createCompletionHeader(
+            createMessage(AUTOCOMPLETE_HEADER_SEARCH_RESULTS),
+          ),
           ...sortedCompletions.slice(bestMatchEndIndex),
         ]
       : sortedCompletions;

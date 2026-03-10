@@ -34,11 +34,19 @@ import { useIsMobileDevice } from "utils/hooks/useDeviceDetect";
 import {
   CHOOSE_A_GIT_PROVIDER_STEP,
   CHOOSE_GIT_PROVIDER_QUESTION,
+  GIT_CREATE_EMPTY_REPO_ALT,
+  GIT_IMPORT_VIA_GIT_LINK,
+  GIT_PROVIDER_BITBUCKET,
+  GIT_PROVIDER_GITHUB,
+  GIT_PROVIDER_GITLAB,
+  GIT_PROVIDER_OTHERS,
   HOW_TO_CREATE_EMPTY_REPO,
   IMPORT_APP_IF_NOT_EMPTY,
   IS_EMPTY_REPO_QUESTION,
   I_HAVE_EXISTING_REPO,
   NEED_EMPTY_REPO_MESSAGE,
+  NO,
+  YES,
   createMessage,
 } from "ee/constants/messages";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
@@ -54,6 +62,21 @@ const CheckboxTextContainer = styled.div`
 `;
 
 export type GitProvider = "github" | "gitlab" | "bitbucket" | "others";
+
+const getProviderLabel = (provider?: GitProvider) => {
+  switch (provider) {
+    case "github":
+      return createMessage(GIT_PROVIDER_GITHUB);
+    case "gitlab":
+      return createMessage(GIT_PROVIDER_GITLAB);
+    case "bitbucket":
+      return createMessage(GIT_PROVIDER_BITBUCKET);
+    case "others":
+      return createMessage(GIT_PROVIDER_OTHERS);
+    default:
+      return "";
+  }
+};
 
 interface ChooseGitProviderState {
   gitProvider?: GitProvider;
@@ -134,25 +157,25 @@ function ChooseGitProvider({
                   data-testid="t--git-provider-radio-github"
                   value="github"
                 >
-                  Github
+                  {createMessage(GIT_PROVIDER_GITHUB)}
                 </Radio>
                 <Radio
                   data-testid="t--git-provider-radio-gitlab"
                   value="gitlab"
                 >
-                  Gitlab
+                  {createMessage(GIT_PROVIDER_GITLAB)}
                 </Radio>
                 <Radio
                   data-testid="t--git-provider-radio-bitbucket"
                   value="bitbucket"
                 >
-                  Bitbucket
+                  {createMessage(GIT_PROVIDER_BITBUCKET)}
                 </Radio>
                 <Radio
                   data-testid="t--git-provider-radio-others"
                   value="others"
                 >
-                  Others
+                  {createMessage(GIT_PROVIDER_OTHERS)}
                 </Radio>
               </RadioGroup>
             </FieldControl>
@@ -174,10 +197,10 @@ function ChooseGitProvider({
                   value={value?.gitEmptyRepoExists}
                 >
                   <Radio data-testid="t--existing-empty-repo-yes" value="yes">
-                    Yes
+                    {createMessage(YES)}
                   </Radio>
                   <Radio data-testid="t--existing-empty-repo-no" value="no">
-                    No
+                    {createMessage(NO)}
                   </Radio>
                 </RadioGroup>
               </FieldControl>
@@ -193,7 +216,10 @@ function ChooseGitProvider({
                 </CollapsibleHeader>
                 <CollapsibleContent>
                   <DemoImage
-                    alt={`Create an empty repo in ${value?.gitProvider}}`}
+                    alt={createMessage(
+                      GIT_CREATE_EMPTY_REPO_ALT,
+                      getProviderLabel(value?.gitProvider),
+                    )}
                     src={
                       GIT_DEMO_GIF.create_repo[value?.gitProvider || "github"]
                     }
@@ -215,7 +241,12 @@ function ChooseGitProvider({
           kind="info"
           links={
             hasCreateNewApplicationPermission
-              ? [{ children: "Import via git", onClick: handleImport }]
+              ? [
+                  {
+                    children: createMessage(GIT_IMPORT_VIA_GIT_LINK),
+                    onClick: handleImport,
+                  },
+                ]
               : []
           }
         >

@@ -7,6 +7,29 @@ import type { WidgetProps } from "widgets/BaseWidget";
 import { ISO_DATE_FORMAT } from "constants/WidgetValidation";
 import { DatePicker } from "@appsmith/ads";
 import { isDynamicValue } from "utils/DynamicBindingUtils";
+import i18n from "../../i18n";
+import {
+  createMessage,
+  DATE_PICKER_TODAY,
+  DATE_PICKER_CLEAR,
+} from "ee/constants/messages";
+import {
+  enUS,
+  enGB,
+  zhCN,
+  fr,
+  de,
+  ja,
+  ko,
+  ru,
+  es,
+  it,
+  ptBR,
+  nl,
+  pl,
+  tr,
+  vi,
+} from "date-fns/locale";
 
 class DatePickerControl extends BaseControl<
   DatePickerControlProps,
@@ -35,10 +58,12 @@ class DatePickerControl extends BaseControl<
 
   componentDidMount() {
     window.addEventListener("keydown", this.handleKeydown);
+    i18n.on("languageChanged", this.onLanguageChanged);
   }
 
   componentWillUnmount() {
     window.removeEventListener("keydown", this.handleKeydown);
+    i18n.off("languageChanged", this.onLanguageChanged);
   }
 
   private handleKeydown = (e: KeyboardEvent) => {
@@ -59,6 +84,29 @@ class DatePickerControl extends BaseControl<
 
         break;
     }
+  };
+
+  private onLanguageChanged = () => {
+    this.forceUpdate();
+  };
+
+  private getDateFnsLocale = (lng: string) => {
+    const l = (lng || "en").toLowerCase();
+    if (l.startsWith("zh")) return zhCN;
+    if (l === "fr") return fr;
+    if (l === "de") return de;
+    if (l === "ja") return ja;
+    if (l === "ko") return ko;
+    if (l === "ru") return ru;
+    if (l === "es") return es;
+    if (l === "it") return it;
+    if (l === "pt-br" || l === "pt") return ptBR;
+    if (l === "nl") return nl;
+    if (l === "pl") return pl;
+    if (l === "tr") return tr;
+    if (l === "vi") return vi;
+    if (l === "en-gb") return enGB;
+    return enUS;
   };
 
   render() {
@@ -88,6 +136,7 @@ class DatePickerControl extends BaseControl<
           minDate={this.minDate}
           // @ts-expect-error types methods and component do not match
           onChange={this.onDateSelected}
+          locale={this.getDateFnsLocale(i18n.language)}
           parseDate={this.parseDate}
           placeholderText="YYYY-MM-DD HH:mm"
           portalId="date-picker-control"
@@ -95,6 +144,8 @@ class DatePickerControl extends BaseControl<
           showActionsBar
           showTimeInput
           tabIndex={-1}
+          todayText={createMessage(DATE_PICKER_TODAY)}
+          clearText={createMessage(DATE_PICKER_CLEAR)}
           timePrecision={TimePrecision.MINUTE}
         />
       </div>

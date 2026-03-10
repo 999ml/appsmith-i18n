@@ -9,6 +9,11 @@ import type { DSEventDetail } from "utils/AppsmithUtils";
 import { DSEventTypes, DS_EVENT } from "utils/AppsmithUtils";
 import { emitInteractionAnalyticsEvent } from "utils/AppsmithUtils";
 import { getValidationErrorForProperty } from "./utils";
+import {
+  createMessage,
+  NO_SEARCH_DATA_TEXT,
+  DROPDOWN_SEARCH_PLACEHOLDER,
+} from "ee/constants/messages";
 
 const FlagWrapper = styled.span`
   font-family: "Twemoji Country Flags";
@@ -124,12 +129,14 @@ class DropDownControl extends BaseControl<DropDownControlProps> {
           defaultValue={defaultSelected}
           isMultiSelect={this.props.isMultiSelect}
           isValid={!errors.length}
+          notFoundContent={createMessage(NO_SEARCH_DATA_TEXT)}
           onDeselect={this.onDeselect}
           onSelect={this.onSelect}
           optionFilterProp="label"
           optionLabelProp={this.props.hideSubText ? "label" : "children"}
           placeholder={this.props.placeholderText}
           showSearch={this.props.enableSearch}
+          searchPlaceholder={createMessage(DROPDOWN_SEARCH_PLACEHOLDER)}
           value={selected}
           virtual={this.props.virtual || false}
         >

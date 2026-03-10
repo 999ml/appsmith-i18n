@@ -10,7 +10,9 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "GOOGLE_AI_QUERY_COMMAND_LABEL",
               "description": "Choose the method you would like to use",
+              "descriptionKey": "GOOGLE_AI_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
               "isRequired": true,
@@ -18,6 +20,7 @@
               "options": [
                 {
                   "label": "Generate Content",
+                  "labelKey": "GOOGLE_AI_QUERY_COMMAND_GENERATE_CONTENT",
                   "value": "GENERATE_CONTENT"
                 }
               ]

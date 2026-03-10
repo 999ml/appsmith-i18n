@@ -23,6 +23,7 @@ import {
   generatePropertyPaneSearchConfig,
   getDefaultOnCanvasUIConfig,
   PropertyPaneConfigTypes,
+  i18nifyPropertyPaneLabels,
 } from "./helpers";
 import { FILL_WIDGET_MIN_WIDTH } from "constants/minWidthConstants";
 import type BaseWidget from "widgets/BaseWidget";
@@ -322,11 +323,13 @@ export class WidgetFactory {
 
     if (Array.isArray(propertyPaneConfig) && propertyPaneConfig.length > 0) {
       const enhance = flow([
-        enhancePropertyPaneConfig,
+        (cfg: PropertyPaneConfig[]) =>
+          enhancePropertyPaneConfig(cfg, features),
         convertFunctionsToString,
+        (cfg: PropertyPaneConfig[]) => i18nifyPropertyPaneLabels(cfg, type),
         addPropertyConfigIds,
       ]);
-      const enhancedPropertyPaneConfig = enhance(propertyPaneConfig, features);
+      const enhancedPropertyPaneConfig = enhance(propertyPaneConfig);
 
       return enhancedPropertyPaneConfig;
     }
@@ -370,17 +373,21 @@ export class WidgetFactory {
 
     if (propertyPaneContentConfig) {
       const enhance = flow([
-        enhancePropertyPaneConfig,
+        (cfg: PropertyPaneConfig[]) =>
+          enhancePropertyPaneConfig(
+            cfg,
+            features,
+            PropertyPaneConfigTypes.CONTENT,
+            type,
+          ),
         convertFunctionsToString,
+        (cfg: PropertyPaneConfig[]) => i18nifyPropertyPaneLabels(cfg, type),
         addPropertyConfigIds,
         addSearchConfigToPanelConfig,
       ]);
 
       const enhancedPropertyPaneContentConfig = enhance(
         propertyPaneContentConfig,
-        features,
-        PropertyPaneConfigTypes.CONTENT,
-        type,
       );
 
       return enhancedPropertyPaneContentConfig;
@@ -440,17 +447,19 @@ export class WidgetFactory {
 
     if (propertyPaneStyleConfig) {
       const enhance = flow([
-        enhancePropertyPaneConfig,
+        (cfg: PropertyPaneConfig[]) =>
+          enhancePropertyPaneConfig(
+            cfg,
+            features,
+            PropertyPaneConfigTypes.STYLE,
+          ),
         convertFunctionsToString,
+        (cfg: PropertyPaneConfig[]) => i18nifyPropertyPaneLabels(cfg, type),
         addPropertyConfigIds,
         addSearchConfigToPanelConfig,
       ]);
 
-      const enhancedPropertyPaneConfig = enhance(
-        propertyPaneStyleConfig,
-        features,
-        PropertyPaneConfigTypes.STYLE,
-      );
+      const enhancedPropertyPaneConfig = enhance(propertyPaneStyleConfig);
 
       return enhancedPropertyPaneConfig;
     } else {

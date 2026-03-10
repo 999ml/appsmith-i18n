@@ -18,7 +18,12 @@ import {
 import { Classes } from "@appsmith/ads-old";
 import type { CodeEditorExpected } from "components/editorComponents/CodeEditor";
 import { AutocompleteDataType } from "utils/autocomplete/AutocompleteDataType";
-import { createMessage, API_PANE_NO_BODY } from "ee/constants/messages";
+import {
+  API_BODY_TYPE_SELECT_PLACEHOLDER,
+  API_EDITOR_TAB_TITLES,
+  API_PANE_NO_BODY,
+  createMessage,
+} from "ee/constants/messages";
 import SelectField from "components/editorComponents/form/fields/SelectField";
 import { getFormValues } from "redux-form";
 import { API_EDITOR_FORM_NAME } from "ee/constants/forms";
@@ -95,7 +100,7 @@ function PostBodyData(props: Props) {
             <DynamicTextField
               border={CodeEditorBorder.ALL_SIDE}
               dataTreePath={`${dataTreePath}.body`}
-              evaluatedPopUpLabel={"Body"}
+              evaluatedPopUpLabel={createMessage(API_EDITOR_TAB_TITLES.BODY)}
               expected={expectedPostBody}
               mode={EditorModes.JSON_WITH_BINDING}
               name="actionConfiguration.body"
@@ -176,7 +181,7 @@ function PostBodyData(props: Props) {
       <SelectField
         name="actionConfiguration.formData.apiContentType"
         options={options}
-        placeholder="Select Body Type"
+        placeholder={createMessage(API_BODY_TYPE_SELECT_PLACEHOLDER)}
         showLabelOnly
         testId="t--api-body-tab-switch"
       />

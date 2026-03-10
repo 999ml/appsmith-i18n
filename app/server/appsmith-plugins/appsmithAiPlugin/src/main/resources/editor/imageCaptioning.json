@@ -11,7 +11,9 @@
       "children": [
         {
           "label": "Try out these examples",
-          "Description": "Try out these examples",
+          "labelKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_LABEL",
+          "description": "Try out these examples",
+          "descriptionKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_DESCRIPTION",
           "subtitle": "",
           "configProperty": "",
           "controlType": "FORM_TEMPLATE",
@@ -19,6 +21,7 @@
           "options": [
             {
               "label": "Product description",
+              "labelKey": "APPSMITH_AI_QUERY_IMAGE_CAPTION_TEMPLATE_PRODUCT_DESCRIPTION",
               "value": {
                 "actionConfiguration.formData.imageCaption.input.data": "https://i.imgur.com/Eiq5s0F.png",
                 "actionConfiguration.formData.imageCaption.instructions.data": "Write a 200 word product description"
@@ -34,20 +37,28 @@
       "children": [
         {
           "label": "Input",
-          "Description": "Provide an image URL or the base64 encoded image",
+          "labelKey": "APPSMITH_AI_QUERY_IMAGE_INPUT_LABEL",
+          "description": "Provide an image URL or the base64 encoded image",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_CAPTION_INPUT_DESCRIPTION",
           "subtitle": "Provide an image URL or the base64 encoded image",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_CAPTION_INPUT_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageCaption.input.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "isRequired": true
         },
         {
           "label": "Additional Instructions",
-          "Description": "Provide additional instructions to tweak the caption",
+          "labelKey": "APPSMITH_AI_QUERY_ADDITIONAL_INSTRUCTIONS_LABEL",
+          "description": "Provide additional instructions to tweak the caption",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_CAPTION_INSTRUCTIONS_DESCRIPTION",
           "subtitle": "Provide additional instructions to tweak the caption",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_CAPTION_INSTRUCTIONS_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageCaption.instructions.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "isRequired": false,
           "initialValue": ""
         }

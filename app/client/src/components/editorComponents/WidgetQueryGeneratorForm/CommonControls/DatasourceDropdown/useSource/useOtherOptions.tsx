@@ -44,7 +44,7 @@ function useOtherOptions(props: OtherOptionsProps) {
     options.push({
       icon: <Icon name="plus" size="md" />,
       id: "Connect new datasource",
-      label: "Connect new datasource",
+      label: createMessage(DATASOURCE_DROPDOWN_OPTIONS.CONNECT_NEW_DATASOURCE),
       value: "Connect new datasource",
       onSelect: () => {
         history.push(
@@ -73,7 +73,7 @@ function useOtherOptions(props: OtherOptionsProps) {
       options.push({
         icon: <Icon name="code" size="md" />,
         id: "Sample data",
-        label: "Sample data",
+        label: createMessage(DATASOURCE_DROPDOWN_OPTIONS.SAMPLE_DATA),
         value: "Sample data",
         onSelect: () => {
           addBinding(sampleData, false);

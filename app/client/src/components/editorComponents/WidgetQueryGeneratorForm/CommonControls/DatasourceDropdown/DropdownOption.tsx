@@ -2,6 +2,7 @@ import { Icon, MenuItem } from "@appsmith/ads";
 import React from "react";
 import styled from "styled-components";
 import { DEFAULT_QUERY_OPTIONS_COUNTS_TO_SHOW } from "../../constants";
+import { createMessage, LOAD_MORE_OPTIONS_LABEL } from "ee/constants/messages";
 
 const Container = styled.div`
   display: flex;
@@ -84,9 +85,10 @@ export function LoadMoreOptions(props: LoadmoreProps) {
           }}
         >
           <DropdownOption
-            label={`Load ${
-              props.count - DEFAULT_QUERY_OPTIONS_COUNTS_TO_SHOW
-            } more`}
+            label={createMessage(
+              LOAD_MORE_OPTIONS_LABEL,
+              props.count - DEFAULT_QUERY_OPTIONS_COUNTS_TO_SHOW,
+            )}
             leftIcon={<Icon name="context-menu" size="md" />}
           />
         </div>

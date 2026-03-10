@@ -6,43 +6,56 @@
       "children": [
         {
           "label": "Run behavior",
+          "labelKey": "ORACLE_QUERY_SETTING_RUN_BEHAVIOR_LABEL",
           "configProperty": "runBehaviour",
           "controlType": "DROP_DOWN",
           "initialValue": "MANUAL",
           "options": [
             {
               "label": "Automatic",
+              "labelKey": "ORACLE_QUERY_SETTING_RUN_BEHAVIOR_AUTOMATIC_LABEL",
               "subText": "Query runs on page load or when a variable it depends on changes",
+              "subTextKey": "ORACLE_QUERY_SETTING_RUN_BEHAVIOR_AUTOMATIC_SUBTEXT",
               "value": "AUTOMATIC"
             },
             {
               "label": "On page load",
+              "labelKey": "ORACLE_QUERY_SETTING_RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL",
               "subText": "Query runs when the page loads or when manually triggered",
+              "subTextKey": "ORACLE_QUERY_SETTING_RUN_BEHAVIOR_ON_PAGE_LOAD_SUBTEXT",
               "value": "ON_PAGE_LOAD"
             },
             {
               "label": "Manual",
+              "labelKey": "ORACLE_QUERY_SETTING_RUN_BEHAVIOR_MANUAL_LABEL",
               "subText": "Query only runs when called in an event or JS with .run()",
+              "subTextKey": "ORACLE_QUERY_SETTING_RUN_BEHAVIOR_MANUAL_SUBTEXT",
               "value": "MANUAL"
             }
           ]
         },
         {
           "label": "Request confirmation before running this query",
+          "labelKey": "ORACLE_QUERY_SETTING_CONFIRM_BEFORE_EXECUTE_LABEL",
           "configProperty": "confirmBeforeExecute",
           "controlType": "SWITCH",
-          "tooltipText": "Ask confirmation from the user each time before refreshing data"
+          "tooltipText": "Ask confirmation from the user each time before refreshing data",
+          "tooltipTextKey": "ORACLE_QUERY_SETTING_CONFIRM_BEFORE_EXECUTE_TOOLTIP"
         },
         {
           "label": "Use prepared statements",
+          "labelKey": "ORACLE_QUERY_SETTING_USE_PREPARED_STATEMENTS_LABEL",
           "tooltipText": "Prepared statements prevent SQL injections on your queries but do not support dynamic bindings outside values in your SQL",
+          "tooltipTextKey": "ORACLE_QUERY_SETTING_USE_PREPARED_STATEMENTS_TOOLTIP",
           "configProperty": "actionConfiguration.formData.preparedStatement.data",
           "controlType": "SWITCH",
           "initialValue": true
         },
         {
           "label": "Query timeout (in milliseconds)",
+          "labelKey": "ORACLE_QUERY_SETTING_QUERY_TIMEOUT_LABEL",
           "subtitle": "Maximum time after which the query will return",
+          "subtitleKey": "ORACLE_QUERY_SETTING_QUERY_TIMEOUT_SUBTITLE",
           "configProperty": "actionConfiguration.timeoutInMillisecond",
           "controlType": "INPUT_TEXT",
           "dataType": "NUMBER"

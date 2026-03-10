@@ -18,6 +18,7 @@ import {
 import { createMessage } from "ee/constants/messages";
 import { FieldOptionsType } from "components/editorComponents/WidgetQueryGeneratorForm/WidgetSpecificControls/OtherFields/Field/Dropdown/types";
 import { DROPDOWN_VARIANT } from "components/editorComponents/WidgetQueryGeneratorForm/CommonControls/DatasourceDropdown/types";
+import i18n from "../../../i18n";
 
 const MAX_NESTING_LEVEL = 5;
 
@@ -287,7 +288,10 @@ export const contentConfig = [
         controlType: "BUTTON",
         isJSConvertible: false,
         isBindProperty: false,
-        buttonLabel: "Generate form",
+        buttonLabel: i18n.t(
+          "widgets:JSON_FORM_WIDGET.generateFormButton.buttonLabel",
+          { defaultValue: "Generate form" },
+        ),
         onClick: onGenerateFormClick,
         isDisabled: generateFormCTADisabled,
         isTriggerProperty: false,

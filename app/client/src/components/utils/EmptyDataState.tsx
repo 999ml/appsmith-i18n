@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { useI18n } from "hooks/useI18n";
 
 import NoDataImage from "assets/images/no_data.png";
 
@@ -22,10 +23,13 @@ const TableColumnEmptyWrapper = styled.div`
 `;
 
 function EmptyDataState() {
+  const { translate } = useI18n();
   return (
     <TableColumnEmptyWrapper>
-      <img alt="No data" src={NoDataImage} />
-      <div className="no-data-title">No data found</div>
+      <img alt={translate("messages:empty.no_data_alt", { defaultValue: "No data" })} src={NoDataImage} />
+      <div className="no-data-title">
+        {translate("messages:empty.no_data_found", { defaultValue: "No data found" })}
+      </div>
     </TableColumnEmptyWrapper>
   );
 }

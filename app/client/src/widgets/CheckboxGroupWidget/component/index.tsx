@@ -9,10 +9,8 @@ import type { TextSize } from "constants/WidgetConstants";
 
 // TODO(abstraction-issue): this needs to be a common import from somewhere in the platform
 // Alternatively, they need to be replicated.
-import {
-  CheckboxLabel,
-  StyledCheckbox,
-} from "widgets/CheckboxWidget/component";
+import { CheckboxLabel, StyledCheckbox } from "widgets/CheckboxWidget/component";
+import { createMessage, SELECT_ALL } from "ee/constants/messages";
 import type { OptionProps, SelectAllState } from "../constants";
 import { SelectAllStates } from "../constants";
 import LabelWithTooltip, {
@@ -116,7 +114,7 @@ function SelectAll(props: SelectAllProps) {
           className="t--checkbox-widget-label"
           disabled={disabled}
         >
-          Select all
+          {createMessage(SELECT_ALL)}
         </CheckboxLabel>
       }
       onChange={onChange}

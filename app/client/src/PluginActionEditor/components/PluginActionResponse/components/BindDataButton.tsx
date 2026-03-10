@@ -11,6 +11,7 @@ import {
 } from "@appsmith/ads";
 import {
   ADD_NEW_WIDGET,
+  BIND_DATA_DISPLAY_ON_UI,
   CONNECT_EXISTING_WIDGET_LABEL,
   createMessage,
 } from "ee/constants/messages";
@@ -377,7 +378,7 @@ function BindDataButton(props: BindDataButtonProps) {
           size="sm"
           startIcon="binding-new"
         >
-          Display on UI
+          {createMessage(BIND_DATA_DISPLAY_ON_UI)}
         </Button>
       </MenuTrigger>
       <MenuContent

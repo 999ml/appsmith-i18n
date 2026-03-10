@@ -1,5 +1,9 @@
 import React, { useMemo } from "react";
 import { useHotkeys } from "@blueprintjs/core";
+import {
+  createMessage,
+  RUN_JS_FUNCTION_HOTKEY_LABEL,
+} from "ee/constants/messages";
 import { JS_OBJECT_HOTKEYS_CLASSNAME } from "./constants";
 
 interface Props {
@@ -13,7 +17,7 @@ function JSObjectHotKeys({ children, runActiveJSFunction }: Props) {
       {
         combo: "mod + enter",
         global: true,
-        label: "Run Js Function",
+        label: createMessage(RUN_JS_FUNCTION_HOTKEY_LABEL),
         onKeyDown: runActiveJSFunction,
         allowInInput: true,
       },

@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import i18next from "i18next";
 
 import { MenuItem } from "../../Menu";
 import { EntityContextMenu } from "./EntityContextMenu";
@@ -16,7 +17,9 @@ type Story = StoryObj<typeof EntityContextMenu>;
 
 export const Basic: Story = {
   args: {
-    tooltipContent: "More actions",
+    tooltipContent: i18next.t("messages:ENTITY_CONTEXT_MENU_MORE_ACTIONS", {
+      defaultValue: "More actions",
+    }),
     children: (
       <>
         <MenuItem onClick={console.log} startIcon="edit-line">

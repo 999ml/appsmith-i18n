@@ -4,6 +4,7 @@ import { connect } from "react-redux";
 import type { DefaultRootState } from "react-redux";
 import { getPluginTemplates } from "ee/selectors/entitiesSelector";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
+import i18n from "../../../../../i18n";
 
 const Container = styled.div`
   display: flex;
@@ -89,7 +90,12 @@ class TemplateMenu extends React.Component<Props> {
         }}
         tabIndex={0}
       >
-        <div>Click here to start with a blank state or select a template.</div>
+        <div>
+          {i18n.t("messages:templates.blank_or_select", {
+            defaultValue:
+              "Click here to start with a blank state or select a template.",
+          })}
+        </div>
         <div>
           {Object.entries(pluginTemplates).map((template) => {
             const templateKey = template[0];

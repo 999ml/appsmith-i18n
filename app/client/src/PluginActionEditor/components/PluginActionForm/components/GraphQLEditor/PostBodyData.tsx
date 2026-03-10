@@ -11,6 +11,12 @@ import DynamicTextField from "components/editorComponents/form/fields/DynamicTex
 import { Section, Zone } from "../ActionForm";
 import { AutocompleteDataType } from "utils/autocomplete/AutocompleteDataType";
 import FormLabel from "components/editorComponents/FormLabel";
+import {
+  createMessage,
+  GRAPHQL_QUERY,
+  GRAPHQL_QUERY_VARIABLES,
+  GRAPHQL_TAKE_WIDGET_INPUTS_PLACEHOLDER,
+} from "ee/constants/messages";
 
 const PostBodyContainer = styled.div`
   &&&& .CodeMirror {
@@ -46,11 +52,11 @@ function PostBodyData(props: Props) {
       <Section isFullWidth withoutPadding>
         <Zone layout="single_column">
           <div className="t--graphql-query-editor">
-            <StyledFormLabel>Query</StyledFormLabel>
+            <StyledFormLabel>{createMessage(GRAPHQL_QUERY)}</StyledFormLabel>
             <DynamicTextField
               border={CodeEditorBorder.ALL_SIDE}
               dataTreePath={`${actionName}.config.body`}
-              evaluatedPopUpLabel={"Query"}
+              evaluatedPopUpLabel={createMessage(GRAPHQL_QUERY)}
               mode={EditorModes.GRAPHQL_WITH_BINDING}
               name="actionConfiguration.body"
               placeholder={`{{\n\t{name: inputName.property, preference: dropdownName.property}\n}}`}
@@ -63,16 +69,20 @@ function PostBodyData(props: Props) {
         </Zone>
         <Zone layout="single_column">
           <div className="t--graphql-variable-editor">
-            <StyledFormLabel>Query variables</StyledFormLabel>
+            <StyledFormLabel>
+              {createMessage(GRAPHQL_QUERY_VARIABLES)}
+            </StyledFormLabel>
             <DynamicTextField
               border={CodeEditorBorder.ALL_SIDE}
               dataTreePath={`${props.actionName}.config.pluginSpecifiedTemplates[1].value`}
-              evaluatedPopUpLabel={"Query variables"}
+              evaluatedPopUpLabel={createMessage(GRAPHQL_QUERY_VARIABLES)}
               expected={EXPECTED_VARIABLE}
               height="100%"
               mode={EditorModes.JSON_WITH_BINDING}
               name="actionConfiguration.pluginSpecifiedTemplates[1].value"
-              placeholder={`${EXPECTED_VARIABLE.example}\n\n\\\\Take widget inputs using {{ }}`}
+              placeholder={`${EXPECTED_VARIABLE.example}\n\n${createMessage(
+                GRAPHQL_TAKE_WIDGET_INPUTS_PLACEHOLDER,
+              )}`}
               showLightningMenu={false}
               showLineNumbers
               size={EditorSize.EXTENDED}

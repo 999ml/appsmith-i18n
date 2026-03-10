@@ -5,10 +5,7 @@ import type {
   RecentEntity,
   SearchCategory,
 } from "components/editorComponents/GlobalSearch/utils";
-import {
-  filterCategories,
-  SEARCH_CATEGORY_ID,
-} from "components/editorComponents/GlobalSearch/utils";
+import { initCategory } from "components/editorComponents/GlobalSearch/utils";
 
 const initialState: GlobalSearchReduxState = {
   query: "", // used to prefill when opened via contextual help links
@@ -16,7 +13,7 @@ const initialState: GlobalSearchReduxState = {
   recentEntities: [],
   recentEntitiesRestored: false,
   filterContext: {
-    category: filterCategories[SEARCH_CATEGORY_ID.INIT],
+    category: initCategory,
   },
 };
 

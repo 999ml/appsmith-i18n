@@ -16,7 +16,7 @@ import { InlineCellEditor } from "./InlineCellEditor";
 import styled from "styled-components";
 import fastdom from "fastdom";
 import CurrencyTypeDropdown, {
-  CurrencyDropdownOptions,
+  getCurrencyDropdownOptions,
 } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
 import { getLocale } from "utils/helpers";
 import { getLocaleThousandSeparator } from "widgets/WidgetUtils";
@@ -197,9 +197,14 @@ function PlainTextCell(
     }
   }, [value, isCellEditMode]);
 
+  const locale = getLocale();
+  const currencyDropdownOptions = useMemo(() => {
+    return getCurrencyDropdownOptions();
+  }, [locale]);
+
   const currency = useMemo(
-    () => CurrencyDropdownOptions.find((d) => d.value === currencyCode),
-    [currencyCode],
+    () => currencyDropdownOptions.find((d) => d.value === currencyCode),
+    [currencyCode, currencyDropdownOptions],
   );
 
   const formattedValue = useMemo(() => {
@@ -210,7 +215,7 @@ function PlainTextCell(
         if (isNaN(floatVal)) {
           return value;
         } else {
-          let formattedValue = Intl.NumberFormat(getLocale(), {
+          let formattedValue = Intl.NumberFormat(locale, {
             style: "decimal",
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals,
@@ -258,7 +263,7 @@ function PlainTextCell(
         <CurrencyTypeDropdown
           accentColor={accentColor}
           allowCurrencyChange={false}
-          options={CurrencyDropdownOptions}
+          options={currencyDropdownOptions}
           selected={currencyCode}
           widgetId={widgetId}
         />

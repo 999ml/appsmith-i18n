@@ -14,6 +14,7 @@ import {
   CONTEXT_DELETE,
   CONFIRM_CONTEXT_DELETE,
   CONTEXT_MOVE,
+  CONTEXT_NO_PAGE,
   createMessage,
 } from "ee/constants/messages";
 import {
@@ -166,7 +167,9 @@ export function MoreActionsMenu(props: EntityContextMenuProps) {
                     );
                   })
               ) : (
-                <MenuItem key="no-pages">No pages</MenuItem>
+                <MenuItem key="no-pages">
+                  {createMessage(CONTEXT_NO_PAGE)}
+                </MenuItem>
               )}
             </MenuSubContent>
           </MenuSub>

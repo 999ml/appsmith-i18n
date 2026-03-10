@@ -11,8 +11,13 @@ import {
   Tooltip,
 } from "@appsmith/ads";
 import type { JSActionDropdownOption } from "../types";
-import { RUN_BUTTON_DEFAULTS, testLocators } from "../constants";
-import { createMessage, NO_JS_FUNCTION_TO_RUN } from "ee/constants/messages";
+import { testLocators } from "../constants";
+import {
+  createMessage,
+  NO_FUNCTION_AVAILABLE,
+  NO_JS_FUNCTION_TO_RUN,
+  RUN,
+} from "ee/constants/messages";
 import { JSFunctionItem } from "./JSFunctionItem";
 import { JS_FUNCTION_RUN_NAME_LENGTH } from "./constants";
 
@@ -57,9 +62,14 @@ export const JSFunctionRun = (props: Props) => {
             size="sm"
             startIcon="js-function"
           >
-            {truncate(props.selected.label, {
-              length: JS_FUNCTION_RUN_NAME_LENGTH,
-            })}
+            {truncate(
+              props.selected.data
+                ? props.selected.label
+                : createMessage(NO_FUNCTION_AVAILABLE),
+              {
+                length: JS_FUNCTION_RUN_NAME_LENGTH,
+              },
+            )}
           </Button>
         </MenuTrigger>
         {!!props.options.length && (
@@ -88,7 +98,7 @@ export const JSFunctionRun = (props: Props) => {
           onClick={props.onButtonClick}
           size="sm"
         >
-          {RUN_BUTTON_DEFAULTS.CTA_TEXT}
+          {createMessage(RUN)}
         </Button>
       </Tooltip>
     </Flex>

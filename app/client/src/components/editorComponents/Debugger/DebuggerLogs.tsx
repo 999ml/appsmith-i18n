@@ -49,22 +49,22 @@ interface Props {
 
 const LOGS_FILTER_OPTIONS = (theme: DefaultTheme) => [
   {
-    label: LOGS_FILTER_OPTION_ALL(),
+    label: createMessage(LOGS_FILTER_OPTION_ALL),
     value: "",
   },
   {
-    label: LOGS_FILTER_OPTION_ERROR(),
+    label: createMessage(LOGS_FILTER_OPTION_ERROR),
     value: Severity.ERROR,
     icon: "close-circle" as IconName,
     iconColor: get(theme, "colors.debugger.error.hoverIconColor"),
   },
   {
-    label: LOGS_FILTER_OPTION_CONSOLE(),
+    label: createMessage(LOGS_FILTER_OPTION_CONSOLE),
     value: LOG_CATEGORY.USER_GENERATED,
     icon: "user-2" as IconName,
   },
   {
-    label: LOGS_FILTER_OPTION_SYSTEM(),
+    label: createMessage(LOGS_FILTER_OPTION_SYSTEM),
     value: LOG_CATEGORY.PLATFORM_GENERATED,
     icon: "desktop" as IconName,
   },

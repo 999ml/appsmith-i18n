@@ -12,8 +12,26 @@ import {
   SettingTypes,
 } from "ee/pages/AdminSettings/config/types";
 import {
+  ADMIN_SETTINGS_EMAIL_FROM_SUBTEXT,
   ADMIN_SETTINGS_EMAIL_WARNING,
+  ADMIN_SETTINGS_EMAIL_PORT_VALIDATION_ERROR,
+  ADMIN_SETTINGS_EMAIL_REPLY_TO_SUBTEXT,
+  ADMIN_SETTINGS_EMAIL_TITLE,
+  ADMIN_SETTINGS_EMAIL_VALIDATION_ERROR,
+  ADMIN_SETTINGS_FROM_ADDRESS_LABEL,
+  ADMIN_SETTINGS_HOW_TO_CONFIGURE,
+  ADMIN_SETTINGS_REPLY_TO_ADDRESS_LABEL,
+  ADMIN_SETTINGS_SEND_TEST_EMAIL,
+  ADMIN_SETTINGS_SMTP_HOST_LABEL,
+  ADMIN_SETTINGS_SMTP_PASSWORD_LABEL,
+  ADMIN_SETTINGS_SMTP_PORT_LABEL,
+  ADMIN_SETTINGS_SMTP_PORT_PLACEHOLDER,
+  ADMIN_SETTINGS_SMTP_USERNAME_LABEL,
+  ADMIN_SETTINGS_TLS_PROTECTED_CONNECTION_LABEL,
+  ADMIN_SETTINGS_SMTP_HOST_PLACEHOLDER,
   createMessage,
+  ADMIN_SETTINGS_FROM_ADDRESS_PLACEHOLDER,
+  ADMIN_SETTINGS_REPLY_TO_ADDRESS_PLACEHOLDER,
 } from "ee/constants/messages";
 
 export const config: AdminConfigType = {
@@ -21,14 +39,14 @@ export const config: AdminConfigType = {
   type: SettingCategories.EMAIL,
   categoryType: CategoryType.ORGANIZATION,
   controlType: SettingTypes.GROUP,
-  title: "Email",
+  title: createMessage(ADMIN_SETTINGS_EMAIL_TITLE),
   canSave: true,
   settings: [
     {
       id: "APPSMITH_MAIL_READ_MORE",
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.CALLOUT,
-      label: "How to configure?",
+      label: createMessage(ADMIN_SETTINGS_HOW_TO_CONFIGURE),
       url: EMAIL_SETUP_DOC,
     },
     {
@@ -43,21 +61,21 @@ export const config: AdminConfigType = {
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.TEXT,
-      label: "SMTP host",
-      placeholder: "email-smtp.us-east-2.amazonaws.com",
+      label: createMessage(ADMIN_SETTINGS_SMTP_HOST_LABEL),
+      placeholder: createMessage(ADMIN_SETTINGS_SMTP_HOST_PLACEHOLDER),
     },
     {
       id: "APPSMITH_MAIL_PORT",
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.NUMBER,
-      placeholder: "25",
-      label: "SMTP port",
+      placeholder: createMessage(ADMIN_SETTINGS_SMTP_PORT_PLACEHOLDER),
+      label: createMessage(ADMIN_SETTINGS_SMTP_PORT_LABEL),
       validate: (value: string) => {
         const port = parseInt(value);
 
         if (value && (port < 0 || port > 65535)) {
-          return "Please enter a valid port";
+          return createMessage(ADMIN_SETTINGS_EMAIL_PORT_VALIDATION_ERROR);
         }
       },
     },
@@ -66,50 +84,48 @@ export const config: AdminConfigType = {
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.TEXT,
-      label: "From address",
-      placeholder: "admin@appsmith.com",
+      label: createMessage(ADMIN_SETTINGS_FROM_ADDRESS_LABEL),
+      placeholder: createMessage(ADMIN_SETTINGS_FROM_ADDRESS_PLACEHOLDER),
       validate: (value: string) => {
         if (value && !isEmail(value)) {
-          return "Please enter a valid email id";
+          return createMessage(ADMIN_SETTINGS_EMAIL_VALIDATION_ERROR);
         }
       },
-      subText:
-        "* You will need to verify your from email address to begin sending emails",
+      subText: createMessage(ADMIN_SETTINGS_EMAIL_FROM_SUBTEXT),
     },
     {
       id: "APPSMITH_REPLY_TO",
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.TEXT,
-      label: "Reply-to address",
-      placeholder: "admin@appsmith.com",
+      label: createMessage(ADMIN_SETTINGS_REPLY_TO_ADDRESS_LABEL),
+      placeholder: createMessage(ADMIN_SETTINGS_REPLY_TO_ADDRESS_PLACEHOLDER),
       validate: (value: string) => {
         if (value && !isEmail(value)) {
-          return "Please enter a valid email id";
+          return createMessage(ADMIN_SETTINGS_EMAIL_VALIDATION_ERROR);
         }
       },
-      subText:
-        "* You will need to verify your to email address to begin receiving emails",
+      subText: createMessage(ADMIN_SETTINGS_EMAIL_REPLY_TO_SUBTEXT),
     },
     {
       id: "APPSMITH_MAIL_SMTP_TLS_ENABLED",
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.TOGGLE,
-      label: "TLS protected connection",
+      label: createMessage(ADMIN_SETTINGS_TLS_PROTECTED_CONNECTION_LABEL),
     },
     {
       id: "APPSMITH_MAIL_USERNAME",
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.TEXT,
-      label: "SMTP username",
+      label: createMessage(ADMIN_SETTINGS_SMTP_USERNAME_LABEL),
     },
     {
       id: "APPSMITH_MAIL_PASSWORD",
       category: SettingCategories.EMAIL,
       controlType: SettingTypes.TEXTINPUT,
       controlSubType: SettingSubtype.PASSWORD,
-      label: "SMTP password",
+      label: createMessage(ADMIN_SETTINGS_SMTP_PASSWORD_LABEL),
     },
     {
       id: "APPSMITH_MAIL_TEST_EMAIL",
@@ -144,7 +160,7 @@ export const config: AdminConfigType = {
           !settings["APPSMITH_MAIL_FROM"]
         );
       },
-      text: "Send test email",
+      text: createMessage(ADMIN_SETTINGS_SEND_TEST_EMAIL),
     },
   ],
 };

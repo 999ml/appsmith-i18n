@@ -2,10 +2,12 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "AWS_LAMBDA_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "Authentication type",
+          "labelKey": "AWS_LAMBDA_DS_AUTH_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "DROP_DOWN",
           "initialValue": "accessKey",
@@ -13,16 +15,19 @@
           "options": [
             {
               "label": "AWS access key",
+              "labelKey": "AWS_LAMBDA_DS_AUTH_TYPE_ACCESS_KEY",
               "value": "accessKey"
             },
             {
               "label": "Instance role",
+              "labelKey": "AWS_LAMBDA_DS_AUTH_TYPE_INSTANCE_ROLE",
               "value": "instanceRole"
             }
           ]
         },
         {
           "label": "Access key",
+          "labelKey": "AWS_LAMBDA_DS_ACCESS_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.username",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
@@ -35,6 +40,7 @@
         },
         {
           "label": "Secret key",
+          "labelKey": "AWS_LAMBDA_DS_SECRET_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.password",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",
@@ -49,6 +55,7 @@
         },
         {
           "label": "Region",
+          "labelKey": "AWS_LAMBDA_DS_REGION_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].value",
           "controlType": "INPUT_TEXT",
           "initialValue": "",

@@ -1,6 +1,7 @@
 import { updateApplication } from "ee/actions/applicationActions";
 import type { UpdateApplicationPayload } from "ee/api/ApplicationApi";
 import {
+  createMessage,
   GENERAL_SETTINGS_APP_ICON_LABEL,
   GENERAL_SETTINGS_APP_NAME_LABEL,
   GENERAL_SETTINGS_NAME_EMPTY_MESSAGE,
@@ -106,12 +107,14 @@ function GeneralSettings() {
         <Input
           defaultValue={applicationName}
           errorMessage={
-            isAppNameValid ? undefined : GENERAL_SETTINGS_NAME_EMPTY_MESSAGE()
+            isAppNameValid
+              ? undefined
+              : createMessage(GENERAL_SETTINGS_NAME_EMPTY_MESSAGE)
           }
           // undefined sent implicitly - parameter "icon"
           id="t--general-settings-app-name"
           isValid={isAppNameValid}
-          label={GENERAL_SETTINGS_APP_NAME_LABEL()}
+          label={createMessage(GENERAL_SETTINGS_APP_NAME_LABEL)}
           onBlur={() => updateAppSettings()}
           onChange={onChange}
           onKeyPress={(ev: React.KeyboardEvent) => {
@@ -120,14 +123,16 @@ function GeneralSettings() {
               updateAppSettings();
             }
           }}
-          placeholder="App name"
+          placeholder={createMessage(GENERAL_SETTINGS_APP_NAME_LABEL)}
           size="md"
           type="text"
           value={applicationName}
         />
       </div>
 
-      <Text kind="action-m">{GENERAL_SETTINGS_APP_ICON_LABEL()}</Text>
+      <Text kind="action-m">
+        {createMessage(GENERAL_SETTINGS_APP_ICON_LABEL)}
+      </Text>
       <IconSelectorWrapper className="pt-1" id="t--general-settings-app-icon">
         <IconSelector
           className="icon-selector"

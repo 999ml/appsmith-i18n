@@ -2,10 +2,12 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "APPSMITH_AI_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "Description",
+          "labelKey": "APPSMITH_AI_DS_DESCRIPTION_LABEL",
           "configProperty": "datasourceConfiguration.description",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -13,6 +15,7 @@
         },
         {
           "label": "Endpoint URL (with or without protocol and port no)",
+          "labelKey": "APPSMITH_AI_DS_ENDPOINT_URL_LABEL",
           "configProperty": "datasourceConfiguration.url",
           "controlType": "INPUT_TEXT",
           "initialValue": "https://ai.appsmith.com",
@@ -21,6 +24,7 @@
         },
         {
           "label": "Files",
+          "labelKey": "APPSMITH_AI_DS_FILES_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].key",
           "initialValue": "Files",
           "hidden": true,
@@ -28,11 +32,15 @@
         },
         {
           "label": "Files",
+          "labelKey": "APPSMITH_AI_DS_FILES_LABEL",
           "subtitle": "Upload files and use them as context for generating text",
+          "subtitleKey": "APPSMITH_AI_DS_FILES_SUBTITLE",
           "buttonLabel": "Upload Files",
+          "buttonLabelKey": "APPSMITH_AI_DS_FILES_BUTTON_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].value",
           "controlType": "MULTIPLE_FILE_PICKER",
           "labelVisibleWithFiles": "To use files, create a new AI query with \"Generate text\" action and select files under \"Use file context\" section. Using file context on AI queries will generate accurate responses that are grounded in file contents.",
+          "labelVisibleWithFilesKey": "APPSMITH_AI_DS_FILES_LABEL_VISIBLE_WITH_FILES",
           "allowedFileTypes": [
             "application/pdf",
             "text/plain",

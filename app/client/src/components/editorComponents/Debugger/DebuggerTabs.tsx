@@ -17,6 +17,7 @@ import {
   createMessage,
   DEBUGGER_ERRORS,
   DEBUGGER_LOGS,
+  DEBUGGER_RUN_HISTORY_TAB_TITLE,
   DEBUGGER_STATE,
 } from "ee/constants/messages";
 import { DEBUGGER_TAB_KEYS } from "./constants";
@@ -93,7 +94,7 @@ function DebuggerTabs() {
     if (isAiAgentApp) {
       tabs.push({
         key: DEBUGGER_TAB_KEYS.RUN_HISTORY_TAB,
-        title: "Run History",
+        title: createMessage(DEBUGGER_RUN_HISTORY_TAB_TITLE),
         panelComponent: <RunHistoryTab />,
       });
     }

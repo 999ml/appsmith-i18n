@@ -4,13 +4,17 @@ import PageWrapper from "pages/common/PageWrapper";
 import DefaultWorkspacePage from "./defaultWorkspacePage";
 import Settings from "./settings";
 import { SentryRoute } from "components/SentryRoute";
+import {
+  createMessage,
+  WORKSPACE_SETTINGS_PAGE_TITLE,
+} from "ee/constants/messages";
 
 export function Workspace() {
   const { path } = useRouteMatch();
   const location = useLocation();
 
   return (
-    <PageWrapper displayName="Workspace Settings">
+    <PageWrapper displayName={createMessage(WORKSPACE_SETTINGS_PAGE_TITLE)}>
       <Switch location={location}>
         <SentryRoute
           component={Settings}

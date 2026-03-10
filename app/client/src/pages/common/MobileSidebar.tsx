@@ -12,18 +12,22 @@ import { ReduxActionTypes } from "ee/constants/ReduxActionConstants";
 import { useSelector } from "react-redux";
 import { getCurrentUser } from "selectors/usersSelectors";
 import {
+  ACCOUNT,
   ADMIN_SETTINGS,
   APPSMITH_DISPLAY_VERSION,
   createMessage,
   DOCUMENTATION,
+  JOIN_OUR_DISCORD,
+  RELEASED_TIME_AGO,
+  SIGN_OUT,
 } from "ee/constants/messages";
 import { getAppsmithConfigs } from "ee/configs";
-import { howMuchTimeBeforeText } from "utils/helpers";
 import { getOrganizationPermissions } from "ee/selectors/organizationSelectors";
 import { DISCORD_URL } from "constants/ThirdPartyConstants";
 import { useFeatureFlag } from "utils/hooks/useFeatureFlag";
 import { FEATURE_FLAG } from "ee/entities/FeatureFlag";
 import { getAdminSettingsPath } from "ee/utils/BusinessFeatures/adminSettingsHelpers";
+import moment from "moment";
 
 interface MobileSideBarProps {
   name: string;
@@ -87,7 +91,10 @@ export default function MobileSideBar(props: MobileSideBarProps) {
   const user = useSelector(getCurrentUser);
   const organizationPermissions = useSelector(getOrganizationPermissions);
   const { appVersion } = getAppsmithConfigs();
-  const howMuchTimeBefore = howMuchTimeBeforeText(appVersion.releaseDate);
+  const releaseDateMoment = moment(appVersion.releaseDate);
+  const releasedTimeAgo = releaseDateMoment.isValid()
+    ? releaseDateMoment.fromNow()
+    : "";
   const isFeatureEnabled = useFeatureFlag(FEATURE_FLAG.license_gac_enabled);
 
   return (
@@ -106,7 +113,7 @@ export default function MobileSideBar(props: MobileSideBarProps) {
         </UserNameSection>
       </ProfileSection>
       <Section>
-        <Text kind="heading-s">Account</Text>
+        <Text kind="heading-s">{createMessage(ACCOUNT)}</Text>
         {user?.isSuperUser && user?.isConfigurable && (
           <StyledMenuItem
             className="admin-settings-menu-option"
@@ -131,7 +138,7 @@ export default function MobileSideBar(props: MobileSideBarProps) {
               type: ReduxActionTypes.LOGOUT_USER_INIT,
             })
           }
-          text="Sign Out"
+          text={createMessage(SIGN_OUT)}
         />
       </Section>
       <Section>
@@ -140,7 +147,7 @@ export default function MobileSideBar(props: MobileSideBarProps) {
           onSelect={() => {
             window.open(DISCORD_URL, "_blank");
           }}
-          text={"Join our discord"}
+          text={createMessage(JOIN_OUR_DISCORD)}
         />
         <StyledMenuItem
           icon="book"
@@ -158,8 +165,8 @@ export default function MobileSideBar(props: MobileSideBarProps) {
             appVersion.id,
           )}
         </span>
-        {howMuchTimeBefore !== "" && (
-          <span>Released {howMuchTimeBefore} ago</span>
+        {releasedTimeAgo !== "" && (
+          <span>{createMessage(RELEASED_TIME_AGO, releasedTimeAgo)}</span>
         )}
       </LeftPaneVersionData>
     </MainContainer>

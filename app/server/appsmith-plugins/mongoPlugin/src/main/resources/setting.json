@@ -6,43 +6,56 @@
       "children": [
         {
           "label": "Run behavior",
+          "labelKey": "MONGO_QUERY_SETTING_RUN_BEHAVIOR_LABEL",
           "configProperty": "runBehaviour",
           "controlType": "DROP_DOWN",
           "initialValue": "MANUAL",
           "options": [
             {
               "label": "Automatic",
+              "labelKey": "MONGO_QUERY_SETTING_RUN_BEHAVIOR_AUTOMATIC_LABEL",
               "subText": "Query runs on page load or when a variable it depends on changes",
+              "subTextKey": "MONGO_QUERY_SETTING_RUN_BEHAVIOR_AUTOMATIC_SUBTEXT",
               "value": "AUTOMATIC"
             },
             {
               "label": "On page load",
+              "labelKey": "MONGO_QUERY_SETTING_RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL",
               "subText": "Query runs when the page loads or when manually triggered",
+              "subTextKey": "MONGO_QUERY_SETTING_RUN_BEHAVIOR_ON_PAGE_LOAD_SUBTEXT",
               "value": "ON_PAGE_LOAD"
             },
             {
               "label": "Manual",
+              "labelKey": "MONGO_QUERY_SETTING_RUN_BEHAVIOR_MANUAL_LABEL",
               "subText": "Query only runs when called in an event or JS with .run()",
+              "subTextKey": "MONGO_QUERY_SETTING_RUN_BEHAVIOR_MANUAL_SUBTEXT",
               "value": "MANUAL"
             }
           ]
         },
         {
           "label": "Request confirmation before running this query",
+          "labelKey": "MONGO_QUERY_SETTING_CONFIRM_BEFORE_EXECUTE_LABEL",
           "configProperty": "confirmBeforeExecute",
           "controlType": "SWITCH",
-          "tooltipText": "Ask confirmation from the user each time before refreshing data"
+          "tooltipText": "Ask confirmation from the user each time before refreshing data",
+          "tooltipTextKey": "MONGO_QUERY_SETTING_CONFIRM_BEFORE_EXECUTE_TOOLTIP"
         },
         {
           "label": "Smart BSON substitution",
+          "labelKey": "MONGO_QUERY_SETTING_SMART_BSON_SUBSTITUTION_LABEL",
           "tooltipText": "Turning on this property fixes the BSON substitution of bindings in the Mongo BSON document by adding/removing quotes intelligently and reduces developer errors",
+          "tooltipTextKey": "MONGO_QUERY_SETTING_SMART_BSON_SUBSTITUTION_TOOLTIP",
           "configProperty": "actionConfiguration.formData.smartSubstitution.data",
           "controlType": "SWITCH",
           "initialValue": true
         },
         {
           "label": "Query timeout (in milliseconds)",
+          "labelKey": "MONGO_QUERY_SETTING_QUERY_TIMEOUT_LABEL",
           "subtitle": "Maximum time after which the query will return",
+          "subtitleKey": "MONGO_QUERY_SETTING_QUERY_TIMEOUT_SUBTITLE",
           "configProperty": "actionConfiguration.timeoutInMillisecond",
           "controlType": "INPUT_TEXT",
           "dataType": "NUMBER"

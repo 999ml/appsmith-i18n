@@ -25,6 +25,10 @@ import {
 import LazyCodeEditor from "components/editorComponents/LazyCodeEditor";
 import { bindingHintHelper } from "components/editorComponents/CodeEditor/hintHelpers";
 import { slashCommandHintHelper } from "components/editorComponents/CodeEditor/commandsHelper";
+import {
+  createMessage,
+  JSON_FORM_VALIDATION_ASSIST_PROMPT,
+} from "ee/constants/messages";
 
 const PromptMessage = styled.span`
   line-height: 17px;
@@ -163,7 +167,7 @@ export function InputText(props: {
         positionCursorInsideBinding
         promptMessage={
           <PromptMessage>
-            Access the current form using{" "}
+            {createMessage(JSON_FORM_VALIDATION_ASSIST_PROMPT)}
             <span className="code-wrapper">
               <CurlyBraces>{"{{"}</CurlyBraces>
               sourceData.fieldName

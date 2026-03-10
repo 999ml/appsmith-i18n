@@ -10,8 +10,11 @@
       "children": [
         {
           "label": "Models",
+          "labelKey": "OPEN_AI_QUERY_MODELS_LABEL",
           "tooltipText": "Select the model for embedding generation",
+          "tooltipTextKey": "OPEN_AI_QUERY_EMBEDDINGS_MODELS_TOOLTIP",
           "subtitle": "ID of the model to use.",
+          "subtitleKey": "OPEN_AI_QUERY_MODELS_SUBTITLE",
           "isRequired": true,
           "propertyName": "embedding_model_id",
           "configProperty": "actionConfiguration.formData.embeddingsModel.data",
@@ -19,6 +22,7 @@
           "initialValue": "",
           "options": [],
           "placeholderText": "All models will be fetched.",
+          "placeholderTextKey": "OPEN_AI_QUERY_MODELS_PLACEHOLDER",
           "fetchOptionsConditionally": true,
           "setFirstOptionAsDefault": true,
           "alternateViewTypes": ["json"],
@@ -42,13 +46,17 @@
       "children": [
         {
           "label": "Input",
+          "labelKey": "OPEN_AI_EMBEDDINGS_INPUT_LABEL",
           "tooltipText": "Provide the string or array of strings",
+          "tooltipTextKey": "OPEN_AI_EMBEDDINGS_INPUT_TOOLTIP",
           "subtitle": "Input text to embed, encoded as a string or array of tokens. To embed multiple inputs in a single request, pass an array of strings or array of token arrays.",
+          "subtitleKey": "OPEN_AI_EMBEDDINGS_INPUT_SUBTITLE",
           "propertyName": "input",
           "configProperty": "actionConfiguration.formData.input",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "isRequired": true,
-          "placeholderText": "Hello World! OR ['hello', 'world']"
+          "placeholderText": "Hello World! OR ['hello', 'world']",
+          "placeholderTextKey": "OPEN_AI_EMBEDDINGS_INPUT_PLACEHOLDER"
         }
       ]
     },
@@ -57,8 +65,11 @@
       "children": [
         {
           "label": "Encoding Format",
+          "labelKey": "OPEN_AI_EMBEDDINGS_ENCODING_FORMAT_LABEL",
           "tooltipText": "Defaults to float",
+          "tooltipTextKey": "OPEN_AI_EMBEDDINGS_ENCODING_FORMAT_TOOLTIP",
           "subtitle": "The format to return the embeddings in. Can be either float or base64",
+          "subtitleKey": "OPEN_AI_EMBEDDINGS_ENCODING_FORMAT_SUBTITLE",
           "configProperty": "actionConfiguration.formData.encodingFormat",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -66,10 +77,12 @@
           "options": [
             {
               "label": "float",
+              "labelKey": "OPEN_AI_EMBEDDINGS_ENCODING_FORMAT_FLOAT",
               "value": "float"
             },
             {
               "label": "base64",
+              "labelKey": "OPEN_AI_EMBEDDINGS_ENCODING_FORMAT_BASE64",
               "value": "base64"
             }
           ]

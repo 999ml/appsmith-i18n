@@ -22,6 +22,11 @@ import _ from "lodash";
 import { Colors } from "constants/Colors";
 import type { LabelPosition } from "components/constants";
 import LabelWithTooltip from "widgets/components/LabelWithTooltip";
+import {
+  createMessage,
+  DROPDOWN_NO_RESULTS,
+  SELECT_ALL,
+} from "ee/constants/messages";
 
 const menuItemSelectedIcon = (props: { isSelected: boolean }) => {
   return <StyledCheckbox checked={props.isSelected} />;
@@ -143,7 +148,7 @@ function MultiSelectComponent({
             alignIndicator="left"
             checked={isSelectAll}
             className={`all-options ${isSelectAll ? "selected" : ""}`}
-            label="Select all"
+            label={createMessage(SELECT_ALL)}
             onChange={handleSelectAll}
           />
         ) : null}
@@ -230,7 +235,7 @@ function MultiSelectComponent({
         maxTagPlaceholder={(e) => `+${e.length} more`}
         menuItemSelectedIcon={menuItemSelectedIcon}
         mode="multiple"
-        notFoundContent="No Results Found"
+        notFoundContent={createMessage(DROPDOWN_NO_RESULTS)}
         onBlur={onBlur}
         onChange={onChange}
         onDropdownVisibleChange={onClose}

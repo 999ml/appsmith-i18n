@@ -27,6 +27,16 @@ import { getEntityNameAndPropertyPath } from "ee/workers/Evaluation/evaluationUt
 import { getPathNavigationUrl } from "selectors/navigationSelectors";
 import { Button, Icon, Link, toast, Tooltip } from "@appsmith/ads";
 import type { EvaluationError } from "utils/DynamicBindingUtils";
+import {
+  createMessage,
+  EVALUATED_VALUE,
+  EVALUATED_VALUE_COPIED,
+  EXPECTED_STRUCTURE,
+  EXPECTED_STRUCTURE_EXAMPLE,
+  SEE_ERROR,
+  VALUE_DOES_NOT_EVALUATE_TO_TYPE,
+  VIEW_SOURCE,
+} from "ee/constants/messages";
 import { DEBUGGER_TAB_KEYS } from "../Debugger/constants";
 import { appsmithTelemetry } from "instrumentation";
 
@@ -215,7 +225,7 @@ function copyContent(
   // TODO: Fix this the next time the file is edited
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   content: any,
-  onCopyContentText = `Evaluated value copied to clipboard`,
+  onCopyContentText = createMessage(EVALUATED_VALUE_COPIED),
 ) {
   const stringifiedContent = isString(content)
     ? content
@@ -376,7 +386,7 @@ const ControlledCurrentValueViewer = memo(
     const collapseStringsAfterLength = props.collapseStringsAfterLength || 20;
     /* Setting the default value; ensuring that earlier code keeps working. */
     const onCopyContentText =
-      props.onCopyContentText || `Evaluated value copied to clipboard`;
+      props.onCopyContentText || createMessage(EVALUATED_VALUE_COPIED);
     const codeWrapperRef = React.createRef<HTMLPreElement>();
     const { openEvaluatedValue, setOpenEvaluatedValue } = props;
     const toggleEvaluatedValue = () => {
@@ -445,7 +455,7 @@ const ControlledCurrentValueViewer = memo(
             data-testid="evaluated-value-popup-title"
             onClick={toggleEvaluatedValue}
           >
-            Evaluated value
+            {createMessage(EVALUATED_VALUE)}
             <CollapseToggle isOpen={openEvaluatedValue} />
           </StyledTitle>
         )}
@@ -538,7 +548,10 @@ function PopoverContent(props: PopoverContentProps) {
   const getErrorMessage = (error: Error) => {
     return error
       ? error.message
-      : `This value does not evaluate to type "${expected?.type}".`;
+      : createMessage(
+          VALUE_DOES_NOT_EVALUATE_TO_TYPE,
+          expected?.type || "",
+        );
   };
 
   return (
@@ -564,9 +577,11 @@ function PopoverContent(props: PopoverContentProps) {
 
           {errorNavigationUrl ? (
             <AsyncFunctionErrorView>
-              <Link onClick={openDebugger}>{`See error (${modText()} D)`}</Link>
+              <Link onClick={openDebugger}>
+                {createMessage(SEE_ERROR, `${modText()} D`)}
+              </Link>
               <Link target={"_self"} to={errorNavigationUrl}>
-                View source
+                {createMessage(VIEW_SOURCE)}
               </Link>
             </AsyncFunctionErrorView>
           ) : (
@@ -583,7 +598,7 @@ function PopoverContent(props: PopoverContentProps) {
       {props.expected && props.expected.type !== UNDEFINED_VALIDATION && (
         <>
           <StyledTitle onClick={toggleExpectedDataType}>
-            Expected structure
+            {createMessage(EXPECTED_STRUCTURE)}
             <CollapseToggle isOpen={openExpectedDataType} />
           </StyledTitle>
           <Collapse isOpen={openExpectedDataType}>
@@ -601,7 +616,7 @@ function PopoverContent(props: PopoverContentProps) {
       {props.expected && props.expected.type !== UNDEFINED_VALIDATION && (
         <>
           <StyledTitle onClick={toggleExpectedExample}>
-            Expected structure - example
+            {createMessage(EXPECTED_STRUCTURE_EXAMPLE)}
             <CollapseToggle isOpen={openExpectedExample} />
           </StyledTitle>
           <Collapse isOpen={openExpectedExample}>

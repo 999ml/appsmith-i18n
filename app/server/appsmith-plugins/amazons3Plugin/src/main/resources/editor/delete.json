@@ -10,6 +10,7 @@
       "children": [
         {
           "label": "Bucket name",
+          "labelKey": "S3_QUERY_BUCKET_NAME_LABEL",
           "configProperty": "actionConfiguration.formData.bucket.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -21,9 +22,11 @@
     {
       "controlType": "DOUBLE_COLUMN_ZONE",
       "description": "Optional",
+      "descriptionKey": "OPTIONAL",
       "children": [
         {
           "label": "File path",
+          "labelKey": "S3_QUERY_FILE_PATH_LABEL",
           "configProperty": "actionConfiguration.formData.path.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "initialValue": ""

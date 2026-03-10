@@ -13,17 +13,27 @@ import { inviteUsersToWorkspace } from "ee/pages/workspace/helpers";
 import { INVITE_USERS_TO_WORKSPACE_FORM } from "ee/constants/forms";
 import {
   createMessage,
+  INVITE_TAB,
   INVITE_USERS_SUBMIT_SUCCESS,
   INVITE_USER_SUBMIT_SUCCESS,
   INVITE_USERS_VALIDATION_EMAILS_EMPTY,
   INVITE_USERS_VALIDATION_EMAIL_LIST,
   INVITE_USERS_VALIDATION_ROLE_EMPTY,
+  INVITE_USERS_EMAIL_LIST_LABEL,
+  INVITE_USERS_PLACEHOLDER,
+  INVITE_USERS_ROLE_SELECT_PLACEHOLDER,
   USERS_HAVE_ACCESS_TO_ALL_APPS,
   BUSINESS_EDITION_TEXT,
   INVITE_USER_RAMP_TEXT,
   CUSTOM_ROLES_RAMP_TEXT,
   CUSTOM_ROLE_DISABLED_OPTION_TEXT,
   CUSTOM_ROLE_TEXT,
+  WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR,
+  WORKSPACE_DEFAULT_ROLE_DEVELOPER,
+  WORKSPACE_DEFAULT_ROLE_VIEWER,
+  WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR_DESC,
+  WORKSPACE_DEFAULT_ROLE_DEVELOPER_DESC,
+  WORKSPACE_DEFAULT_ROLE_VIEWER_DESC,
 } from "ee/constants/messages";
 import { isEmail } from "utils/formhelpers";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
@@ -352,7 +362,7 @@ function InviteUsersForm(props: any) {
     }
   }, [submitSucceeded]);
 
-  const styledRoles =
+  const baseRoles =
     props.options && props.options.length > 0
       ? props.options
       : // TODO: Fix this the next time the file is edited
@@ -360,10 +370,41 @@ function InviteUsersForm(props: any) {
         props.roles.map((role: any) => {
           return {
             key: role.id,
-            value: role.name?.split(" - ")[0],
+            value: role.name?.split(" - ")[0] || "",
             description: role.description,
           };
         });
+
+  const styledRoles = baseRoles.map((role: DefaultOptionType) => {
+    const rawRoleName = (role.value as string) || "";
+    const normalized = rawRoleName.trim().toLowerCase();
+
+    if (normalized === "administrator") {
+      return {
+        ...role,
+        value: createMessage(WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR),
+        description: createMessage(WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR_DESC),
+      };
+    }
+
+    if (normalized === "developer") {
+      return {
+        ...role,
+        value: createMessage(WORKSPACE_DEFAULT_ROLE_DEVELOPER),
+        description: createMessage(WORKSPACE_DEFAULT_ROLE_DEVELOPER_DESC),
+      };
+    }
+
+    if (normalized === "viewer" || normalized === "app viewer") {
+      return {
+        ...role,
+        value: createMessage(WORKSPACE_DEFAULT_ROLE_VIEWER),
+        description: createMessage(WORKSPACE_DEFAULT_ROLE_VIEWER_DESC),
+      };
+    }
+
+    return role;
+  });
 
   const onSelect = (value: string, option: DefaultOptionType) => {
     if (isMultiSelectDropdown) {
@@ -465,9 +506,9 @@ function InviteUsersForm(props: any) {
             customError={(err: string) => errorHandler(err)}
             data-testid="t--invite-email-input"
             intent="success"
-            label="Emails"
+            label={createMessage(INVITE_USERS_EMAIL_LIST_LABEL)}
             name="users"
-            placeholder={placeholder || "Enter email address(es)"}
+            placeholder={placeholder || createMessage(INVITE_USERS_PLACEHOLDER)}
             type="email"
           />
           {emailError && (
@@ -491,7 +532,7 @@ function InviteUsersForm(props: any) {
             onDeselect={onRemoveOptions}
             onSelect={onSelect}
             optionLabelProp="label"
-            placeholder="Select a role"
+            placeholder={createMessage(INVITE_USERS_ROLE_SELECT_PLACEHOLDER)}
             value={selectedOption}
           >
             {styledRoles.map((role: DefaultOptionType) => (
@@ -531,7 +572,7 @@ function InviteUsersForm(props: any) {
             size="md"
             type="submit"
           >
-            Invite
+            {createMessage(INVITE_TAB)}
           </Button>
         </div>
       </StyledInviteFieldGroup>

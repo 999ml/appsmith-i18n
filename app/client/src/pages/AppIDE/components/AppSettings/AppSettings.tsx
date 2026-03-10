@@ -22,6 +22,7 @@ import {
   IN_APP_EMBED_SETTING,
   PAGE_SETTINGS_SECTION_CONTENT_HEADER,
   PAGE_SETTINGS_SECTION_HEADER,
+  PAGE_SETTINGS_SECTION_TITLE,
   THEME_SETTINGS_SECTION_HEADER,
   THEME_SETTINGS_SECTION_HEADER_DESC,
   UPDATE_VIA_IMPORT_SETTING,
@@ -220,7 +221,9 @@ function AppSettings() {
           <SectionHeader key={config.name} {...config} />
         ))}
         <Divider orientation={"horizontal"} />
-        <PageSectionTitle>{PAGE_SETTINGS_SECTION_HEADER()}</PageSectionTitle>
+        <PageSectionTitle>
+          {createMessage(PAGE_SETTINGS_SECTION_HEADER)}
+        </PageSectionTitle>
         <DraggablePageList
           heightTobeReduced={heightTobeReduced + "px"}
           onPageSelect={(pageId: string) =>
@@ -240,7 +243,7 @@ function AppSettings() {
               return (
                 <div className="px-4">
                   <SectionTitle>
-                    {GENERAL_SETTINGS_SECTION_CONTENT_HEADER()}
+                    {createMessage(GENERAL_SETTINGS_SECTION_CONTENT_HEADER)}
                   </SectionTitle>
                   <GeneralSettings />
                 </div>
@@ -260,9 +263,10 @@ function AppSettings() {
                 selectedTab.page && (
                   <div className="px-4">
                     <SectionTitle>
-                      {selectedTab.page.pageName +
-                        " " +
-                        PAGE_SETTINGS_SECTION_CONTENT_HEADER()}
+                      {createMessage(
+                        PAGE_SETTINGS_SECTION_TITLE,
+                        selectedTab.page.pageName,
+                      )}
                     </SectionTitle>
                     <PageSettings page={selectedTab.page} />
                   </div>

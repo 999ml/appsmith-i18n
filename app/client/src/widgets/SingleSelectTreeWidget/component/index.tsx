@@ -28,6 +28,11 @@ import { Colors } from "constants/Colors";
 import type { LabelPosition } from "components/constants";
 import useDropdown from "widgets/useDropdown";
 import LabelWithTooltip from "widgets/components/LabelWithTooltip";
+import {
+  createMessage,
+  DROPDOWN_FILTER_PLACEHOLDER,
+  DROPDOWN_NO_RESULTS,
+} from "ee/constants/messages";
 import { isNil } from "lodash";
 
 export interface TreeSelectProps
@@ -215,7 +220,7 @@ function SingleSelectTreeComponent({
             leftIcon="search"
             onChange={onQueryChange}
             onKeyDown={onKeyDown}
-            placeholder="Filter..."
+            placeholder={createMessage(DROPDOWN_FILTER_PLACEHOLDER)}
             rightElement={clearButton as JSX.Element}
             small
             type="text"
@@ -308,7 +313,9 @@ function SingleSelectTreeComponent({
           maxTagCount={"responsive"}
           maxTagPlaceholder={(e) => `+${e.length} more`}
           notFoundContent={
-            <NoDataFoundContainer>No Results Found</NoDataFoundContainer>
+            <NoDataFoundContainer>
+              {createMessage(DROPDOWN_NO_RESULTS)}
+            </NoDataFoundContainer>
           }
           onChange={onSelectionChange}
           onClear={onClear}

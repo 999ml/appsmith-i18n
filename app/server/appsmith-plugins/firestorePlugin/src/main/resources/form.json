@@ -2,17 +2,21 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "FIRESTORE_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "Database URL",
+          "labelKey": "FIRESTORE_DS_DATABASE_URL_LABEL",
           "configProperty": "datasourceConfiguration.url",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
-          "placeholderText": "https://your-project-id.firebaseio.com"
+          "placeholderText": "https://your-project-id.firebaseio.com",
+          "placeholderTextKey": "FIRESTORE_DS_DATABASE_URL_PLACEHOLDER"
         },
         {
           "label": "Project Id",
+          "labelKey": "FIRESTORE_DS_PROJECT_ID_LABEL",
           "configProperty": "datasourceConfiguration.authentication.username",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
@@ -20,6 +24,7 @@
         },
         {
           "label": "Service account credentials",
+          "labelKey": "FIRESTORE_DS_SERVICE_ACCOUNT_CREDENTIALS_LABEL",
           "configProperty": "datasourceConfiguration.authentication.password",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",

@@ -53,6 +53,7 @@ import { objectKeys } from "@appsmith/utils";
 import type { MetaWidgetsReduxState } from "reducers/entityReducers/metaWidgetsReducer";
 import { ActionRunBehaviour } from "PluginActionEditor/types/PluginActionTypes";
 import { getWidgetConfigsVersion } from "WidgetProvider/factory/widgetConfigVersion";
+import i18n from "i18next";
 
 const getIsDraggingOrResizing = (state: DefaultRootState) =>
   state.ui.widgetDragResize.isResizing || state.ui.widgetDragResize.isDragging;
@@ -447,13 +448,17 @@ export const getWidgetCards = createSelector(
         config.type,
       );
 
+      const localizedDisplayName = i18n.t(`widgets:widgetNames.${type}`, {
+        defaultValue: displayName,
+      });
+
       return {
         key,
         type,
         rows,
         columns,
         detachFromLayout,
-        displayName,
+        displayName: localizedDisplayName,
         displayOrder,
         icon: iconSVG,
         thumbnail: thumbnailSVG,

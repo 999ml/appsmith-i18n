@@ -16,7 +16,8 @@ import {
 } from "../../../widget/propertyUtils";
 import { AutocompleteDataType } from "utils/autocomplete/AutocompleteDataType";
 import { composePropertyUpdateHook } from "widgets/WidgetUtils";
-import { CurrencyDropdownOptions } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
+import { CurrencyTypeOptions } from "constants/Currency";
+import { getCurrencyDropdownOptions } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
 
 export default {
   sectionName: "Data",
@@ -389,7 +390,7 @@ export default {
       dropdownHeight: "156px",
       controlType: "DROP_DOWN",
       searchPlaceholderText: "Search by code or name",
-      options: CurrencyDropdownOptions,
+      options: () => getCurrencyDropdownOptions(),
       virtual: true,
       isJSConvertible: true,
       isBindProperty: true,
@@ -399,7 +400,7 @@ export default {
         params: {
           default: "USD",
           required: true,
-          allowedValues: CurrencyDropdownOptions.map((option) => option.value),
+          allowedValues: CurrencyTypeOptions.map((option) => option.currency),
         },
       },
       hidden: (props: TableWidgetProps, propertyPath: string) => {

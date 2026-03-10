@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 import { isActionRunning } from "PluginActionEditor/store";
 import PluginActionSettings from "PluginActionEditor/components/PluginActionSettings";
 import { PluginActionContextMenu } from "PluginActionEditor/components/PluginActionContextMenu";
+import { createMessage, RUN } from "ee/constants/messages";
 
 interface PluginActionToolbarProps {
   runOptions?: React.ReactNode;
@@ -49,7 +50,7 @@ export const PluginActionToolbar = (props: PluginActionToolbarProps) => {
             onClick={onRunClick}
             size="sm"
           >
-            Run
+            {createMessage(RUN)}
           </Button>
         </Tooltip>
         <PluginActionSettings />

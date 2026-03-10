@@ -1,6 +1,10 @@
 import React, { useMemo } from "react";
 import { useHotkeys, type HotkeyConfig } from "@blueprintjs/core";
 import type { SearchItem, SelectEvent } from "./utils";
+import {
+  createMessage,
+  OMNIBAR_CATEGORY_NAVIGATE,
+} from "ee/constants/messages";
 
 interface Props {
   modalOpen: boolean;
@@ -56,7 +60,7 @@ const GlobalSearchHotKeys: React.FC<Props> = ({
           hideWhenModalClosed: true,
           allowInInput: true,
           group: "Omnibar",
-          label: "Navigate",
+          label: createMessage(OMNIBAR_CATEGORY_NAVIGATE),
           global: false,
         },
       ].filter(

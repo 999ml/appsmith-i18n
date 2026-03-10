@@ -9,7 +9,7 @@ import { RenderModes } from "constants/WidgetConstants";
 import ISDCodeDropdown, {
   getDefaultISDCode,
   getSelectedISDCode,
-  ISDCodeDropdownOptions,
+  getISDCodeDropdownOptions,
 } from "widgets/PhoneInputWidget/component/ISDCodeDropdown";
 import { isEmpty } from "../helper";
 import { BASE_LABEL_TEXT_SIZE } from "../component/FieldLabel";
@@ -99,7 +99,7 @@ function ISDCodeDropdownComponent({
       allowDialCodeChange={allowDialCodeChange}
       disabled={isDisabled}
       onISDCodeChange={onISDCodeChange}
-      options={ISDCodeDropdownOptions}
+      options={getISDCodeDropdownOptions()}
       selected={selectedISDCode}
       widgetId={fieldName}
     />

@@ -7,6 +7,7 @@ import type {
 import { Flex } from "../../../Flex";
 import { List, ListItem, type ListItemProps } from "../../../List";
 import { Divider } from "../../../Divider";
+import i18next from "i18next";
 
 const EntityGroupsList = <T,>(props: EntityGroupsListProps<T>) => {
   const { flexProps, groups, showDivider, visibleItems } = props;
@@ -77,7 +78,12 @@ const EntityGroup = <T,>({
         )}
       </List>
       {lazyLoading?.hasMore && (
-        <LoadMore onClick={lazyLoading?.handleLoadMore} title="Load more..." />
+        <LoadMore
+          onClick={lazyLoading?.handleLoadMore}
+          title={i18next.t("messages:IDE_ENTITY_GROUPS_LOAD_MORE", {
+            defaultValue: "Load more...",
+          })}
+        />
       )}
       {group.addConfig && (
         <ListItem

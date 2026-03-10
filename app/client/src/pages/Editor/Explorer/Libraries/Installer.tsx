@@ -181,7 +181,10 @@ function StatusIcon(props: {
 
   if (status === InstallState.Success || isInstalled)
     return (
-      <Tooltip content="Successfully installed" trigger="hover">
+      <Tooltip
+        content={createMessage(customJSLibraryMessages.TOOLTIP_INSTALLED)}
+        trigger="hover"
+      >
         <Icon
           className="installed"
           color="var(--ads-v2-color-fg-success)"
@@ -193,7 +196,10 @@ function StatusIcon(props: {
 
   if (status === InstallState.Failed)
     return (
-      <Tooltip content="Download failed, please try again." trigger="hover">
+      <Tooltip
+        content={createMessage(customJSLibraryMessages.TOOLTIP_DOWNLOAD_FAILED)}
+        trigger="hover"
+      >
         <Icon className="failed" name="warning-line" size="md" />
       </Tooltip>
     );
@@ -201,7 +207,10 @@ function StatusIcon(props: {
   if (status === InstallState.Queued) return <Spinner className="queued" />;
 
   return (
-    <Tooltip content="Install" trigger="hover">
+    <Tooltip
+      content={createMessage(customJSLibraryMessages.TOOLTIP_INSTALL)}
+      trigger="hover"
+    >
       <Button
         className="t--download"
         isIconButton
@@ -302,22 +311,31 @@ export function Installer() {
   const installedLibraries = useSelector(selectInstalledLibraries);
   const queuedLibraries = useSelector(selectQueuedLibraries);
   const installerRef = useRef<HTMLDivElement>(null);
+  const invalidUrlMessage = createMessage(
+    customJSLibraryMessages.VALID_URL_ERROR,
+  );
 
-  const updateURL = useCallback((value: string) => {
-    setURL(value);
-    setErrorMessage(validate(value).message);
-  }, []);
+  const validate = useCallback(
+    (text) => {
+      const isValid = !text || isValidJSFileURL(text);
 
-  const validate = useCallback((text) => {
-    const isValid = !text || isValidJSFileURL(text);
+      setIsValid(isValid);
 
-    setIsValid(isValid);
+      return {
+        isValid,
+        message: isValid ? "" : invalidUrlMessage,
+      };
+    },
+    [invalidUrlMessage],
+  );
 
-    return {
-      isValid,
-      message: isValid ? "" : "Please enter a valid URL",
-    };
-  }, []);
+  const updateURL = useCallback(
+    (value: string) => {
+      setURL(value);
+      setErrorMessage(validate(value).message);
+    },
+    [validate],
+  );
 
   useEffect(() => {
     URL &&
@@ -371,7 +389,7 @@ export function Installer() {
                 data-testid="library-url"
                 errorMessage={errorMessage}
                 isValid={isValid}
-                label={"Library URL"}
+                label={createMessage(customJSLibraryMessages.LIBRARY_URL_LABEL)}
                 labelPosition="top"
                 onChange={updateURL}
                 placeholder="https://cdn.jsdelivr.net/npm/example@1.1.1/example.min.js"
@@ -389,20 +407,20 @@ export function Installer() {
               size="md"
               startIcon="download"
             >
-              Install
+              {createMessage(customJSLibraryMessages.INSTALL_BUTTON_LABEL)}
             </Button>
           </div>
         </div>
         <div className="search-CTA mb-3 text-xs">
           <span>
-            Explore libraries on{" "}
+            {createMessage(customJSLibraryMessages.EXPLORE_LIBRARIES_ON)}{" "}
             <Link kind="primary" target="_blank" to={EXT_LINK.jsDelivr}>
               jsDelivr
             </Link>
             {". "}
             {createMessage(customJSLibraryMessages.LEARN_MORE_DESC)}{" "}
             <Link kind="primary" target="_blank" to={EXT_LINK.learnMore}>
-              here
+              {createMessage(customJSLibraryMessages.HERE)}
             </Link>
             {"."}
           </span>

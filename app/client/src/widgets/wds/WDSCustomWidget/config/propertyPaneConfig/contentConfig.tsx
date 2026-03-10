@@ -9,6 +9,7 @@ import {
 } from "pages/Editor/CustomWidgetBuilder/constants";
 
 import type { CustomWidgetProps } from "../../types";
+import i18n from "i18next";
 
 const StyledLink = styled(Link)`
   display: inline-block;
@@ -33,14 +34,17 @@ export const propertyPaneContentConfig = [
         dynamicDependencies: (widget: WidgetProps) => widget.events,
         helperText: (
           <div className="leading-5" style={{ marginTop: "10px" }}>
-            The source editor lets you add your own HTML, CSS and JS.{" "}
+            {i18n.t("widgets:common.editSource.helperText", {
+              defaultValue:
+                "The source editor lets you add your own HTML, CSS and JS.",
+            })}{" "}
             <StyledLink
               kind="secondary"
               rel="noopener noreferrer"
               target="_blank"
               to={CUSTOM_WIDGET_DOC_URL}
             >
-              Read more
+              {i18n.t("widgets:common.readMore", { defaultValue: "Read more" })}
             </StyledLink>
           </div>
         ),
@@ -54,14 +58,17 @@ export const propertyPaneContentConfig = [
         propertyName: "defaultModel",
         helperText: (
           <div className="leading-5" style={{ marginTop: "10px" }}>
-            This model exposes Appsmith data to the widget editor.{" "}
+            {i18n.t("widgets:common.defaultModel.helperText", {
+              defaultValue:
+                "This model exposes Appsmith data to the widget editor.",
+            })}{" "}
             <StyledLink
               kind="secondary"
               rel="noopener noreferrer"
               target="_blank"
               to={CUSTOM_WIDGET_DEFAULT_MODEL_DOC_URL}
             >
-              Read more
+              {i18n.t("widgets:common.readMore", { defaultValue: "Read more" })}
             </StyledLink>
           </div>
         ),

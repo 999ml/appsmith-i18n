@@ -14,6 +14,11 @@ import {
 import {
   createMessage,
   ERROR_ADD_API_INVALID_URL,
+  CREATE_IN_PAGE_MENU_TITLE,
+  PAGE_SELECTION_CURRENT_TAG,
+  ACTION_TYPE_AI_QUERY,
+  ACTION_TYPE_API,
+  ACTION_TYPE_QUERY,
   NEW_AI_BUTTON_TEXT,
   NEW_API_BUTTON_TEXT,
   NEW_QUERY_BUTTON_TEXT,
@@ -84,7 +89,7 @@ function NewActionButton(props: NewActionButtonProps) {
   const createQueryAction = useCallback(
     (pageId: string) => {
       if (apiPluginHasUrl(currentEnvironment, pluginType, datasource)) {
-        toast.show(ERROR_ADD_API_INVALID_URL(), {
+        toast.show(createMessage(ERROR_ADD_API_INVALID_URL), {
           kind: "error",
         });
 
@@ -130,6 +135,18 @@ function NewActionButton(props: NewActionButtonProps) {
     [pages, createQueryAction, isDisabled, isLoading],
   );
 
+  const getCreateMenuTitleEntityType = () => {
+    switch (pluginType) {
+      case PluginType.DB:
+      case PluginType.SAAS:
+        return createMessage(ACTION_TYPE_QUERY);
+      case PluginType.AI:
+        return createMessage(ACTION_TYPE_AI_QUERY);
+      default:
+        return createMessage(ACTION_TYPE_API);
+    }
+  };
+
   const getCreateButtonText = () => {
     switch (pluginType) {
       case PluginType.DB:
@@ -164,11 +181,12 @@ function NewActionButton(props: NewActionButtonProps) {
         height={pages.length <= 4 ? "fit-content" : "186px"}
         side={"bottom"}
       >
-        <Text className="pl-2" kind="heading-xs">{`Create ${
-          pluginType === PluginType.DB || pluginType === PluginType.SAAS
-            ? "query"
-            : "API"
-        } in`}</Text>
+        <Text className="pl-2" kind="heading-xs">
+          {createMessage(
+            CREATE_IN_PAGE_MENU_TITLE,
+            getCreateMenuTitleEntityType(),
+          )}
+        </Text>
         {pageMenuItems.map((page, i) => {
           if (page) {
             return [
@@ -187,7 +205,11 @@ function NewActionButton(props: NewActionButtonProps) {
                   >
                     {page.pageName}
                   </Text>
-                  {i === 0 ? <Tag isClosable={false}>Current</Tag> : null}
+                  {i === 0 ? (
+                    <Tag isClosable={false}>
+                      {createMessage(PAGE_SELECTION_CURRENT_TAG)}
+                    </Tag>
+                  ) : null}
                 </div>
               </MenuItem>,
               i === 0 ? <MenuSeparator /> : null,

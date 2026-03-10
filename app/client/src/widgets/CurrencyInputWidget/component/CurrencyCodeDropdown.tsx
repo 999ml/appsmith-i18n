@@ -4,6 +4,8 @@ import type { CurrencyOptionProps } from "constants/Currency";
 import { CurrencyTypeOptions } from "constants/Currency";
 import type { DropdownOption } from "@design-system/widgets-old";
 import { Dropdown, Icon, IconSize } from "@design-system/widgets-old";
+import i18n from "i18next";
+import { getLocale } from "utils/helpers";
 import { Classes } from "@blueprintjs/core";
 import { countryToFlag } from "./utilities";
 import { Colors } from "constants/Colors";
@@ -157,19 +159,55 @@ export const PopoverStyles = createGlobalStyle<{
   `}
 `;
 
-const getCurrencyOptions = (): Array<DropdownOption> => {
+export const getCurrencyDropdownOptions = (): Array<DropdownOption> => {
+  const locale = getLocale();
+  const getCurrencyName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.currencyNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      // @ts-expect-error DisplayNames may not exist in all environments
+      const dn =
+        typeof Intl.DisplayNames === "function"
+          ? new Intl.DisplayNames(locale, { type: "currency" })
+          : undefined;
+      // @ts-expect-error of may not exist if polyfill not present
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const getCountryName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.countryNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      // @ts-expect-error DisplayNames may not exist in all environments
+      const dn =
+        typeof Intl.DisplayNames === "function"
+          ? new Intl.DisplayNames(locale, { type: "region" })
+          : undefined;
+      // @ts-expect-error of may not exist if polyfill not present
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
   return CurrencyTypeOptions.map((item: CurrencyOptionProps) => {
     return {
       leftElement: countryToFlag(item.code),
-      searchText: item.label,
-      label: `${item.currency} - ${item.currency_name}`,
+      searchText: getCountryName(item.code, item.label),
+      label: `${item.currency} - ${getCurrencyName(
+        item.currency,
+        item.currency_name,
+      )}`,
       value: item.currency,
       id: item.symbol_native,
     };
   });
 };
-
-export const CurrencyDropdownOptions = getCurrencyOptions();
 
 export const getDefaultCurrency = () => {
   return {
@@ -193,9 +231,48 @@ export const getSelectedCurrency = (currencyCode?: string): DropdownOption => {
     selectedCurrency = getDefaultCurrency();
   }
 
+  const locale = getLocale();
+  const getCurrencyName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.currencyNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      // @ts-expect-error DisplayNames may not exist in all environments
+      const dn =
+        typeof Intl.DisplayNames === "function"
+          ? new Intl.DisplayNames(locale, { type: "currency" })
+          : undefined;
+      // @ts-expect-error of may not exist if polyfill not present
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const getCountryName = (code: string, fallback: string) => {
+    const key = `widgets:CURRENCY_INPUT_WIDGET.countryNames.${code}`;
+    const byKey = i18n.t(key, { defaultValue: fallback });
+    if (byKey && byKey !== key) return byKey;
+    try {
+      // @ts-expect-error DisplayNames may not exist in all environments
+      const dn =
+        typeof Intl.DisplayNames === "function"
+          ? new Intl.DisplayNames(locale, { type: "region" })
+          : undefined;
+      // @ts-expect-error of may not exist if polyfill not present
+      const localized = dn?.of?.(code);
+      return localized || fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
   return {
-    label: `${selectedCurrency.currency} - ${selectedCurrency.currency_name}`,
-    searchText: selectedCurrency.label,
+    label: `${selectedCurrency.currency} - ${getCurrencyName(
+      selectedCurrency.currency,
+      selectedCurrency.currency_name,
+    )}`,
+    searchText: getCountryName(selectedCurrency.code, selectedCurrency.label),
     value: selectedCurrency.currency,
     id: selectedCurrency.symbol_native,
   };
@@ -261,7 +338,18 @@ export default function CurrencyTypeDropdown(props: CurrencyDropdownProps) {
         portalClassName={`country-type-filter-dropdown-${props.widgetId}`}
         portalContainer={document.getElementById(CANVAS_ART_BOARD) || undefined}
         searchAutoFocus
-        searchPlaceholder="Search by currency or country"
+        searchPlaceholder={i18n.t(
+          "widgets:CURRENCY_INPUT_WIDGET.searchPlaceholder",
+          { defaultValue: "Search by currency or country" },
+        )}
+        emptyStateTitle={i18n.t(
+          "widgets:CURRENCY_INPUT_WIDGET.emptySearchTitle",
+          { defaultValue: "No results found" },
+        )}
+        emptyStateSubtitle={i18n.t(
+          "widgets:CURRENCY_INPUT_WIDGET.emptySearchSubtitle",
+          { defaultValue: "Try to search a different keyword" },
+        )}
         selected={selectedOption}
         showEmptyOptions
         showLabelOnly

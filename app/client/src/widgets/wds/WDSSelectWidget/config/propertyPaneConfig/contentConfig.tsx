@@ -18,6 +18,7 @@ import {
 import { labelKeyValidation } from "./validations/labelKeyValidation";
 import { Flex } from "@appsmith/ads";
 import { SAMPLE_DATA } from "../../widget/constants";
+import i18n from "i18next";
 
 type WidgetTypeValue = "SELECT" | "COMBOBOX";
 
@@ -202,8 +203,10 @@ export const propertyPaneContentConfig = [
         dependencies: ["options"],
         helperText: (
           <Flex marginTop="spaces-2">
-            Make sure the default value is present in the source data to have it
-            selected by default in the UI.
+            {i18n.t("widgets:common.defaultOptionValue.helperText", {
+              defaultValue:
+                "Make sure the default value is present in the source data to have it selected by default in the UI.",
+            })}
           </Flex>
         ),
       },

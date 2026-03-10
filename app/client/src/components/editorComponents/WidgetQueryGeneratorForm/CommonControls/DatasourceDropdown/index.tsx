@@ -18,6 +18,7 @@ import { DEFAULT_QUERY_OPTIONS_COUNTS_TO_SHOW } from "../../constants";
 import {
   createMessage,
   DATASOURCE_DROPDOWN_OPTIONS,
+  DROPDOWN_SEARCH_PLACEHOLDER,
 } from "ee/constants/messages";
 import useSource from "./useSource";
 
@@ -132,6 +133,7 @@ function DatasourceDropdown() {
               <SearchInput
                 autoFocus
                 data-testid="t--one-click-binding-datasource--search"
+                placeholder={createMessage(DROPDOWN_SEARCH_PLACEHOLDER)}
                 onChange={onChange}
                 size="md"
                 // @ts-expect-error Fix this the next time the file is edited
@@ -213,8 +215,14 @@ function DatasourceDropdown() {
                     <DropdownOption
                       label={
                         <span>
-                          {option.data.isSample ? "sample " : ""}
-                          <Bold>{option.label?.replace("sample ", "")}</Bold>
+                          {option.data.isSample
+                            ? createMessage(
+                                DATASOURCE_DROPDOWN_OPTIONS.SAMPLE_PREFIX,
+                              )
+                            : ""}
+                          <Bold>
+                            {option.data.displayLabel || option.label}
+                          </Bold>
                         </span>
                       }
                       leftIcon={option.icon}

@@ -3,6 +3,7 @@ import { Icon, Text } from "@appsmith/ads";
 import React from "react";
 import { useHistory } from "react-router";
 import styled from "styled-components";
+import { WORKSPACES_HEADING, createMessage } from "ee/constants/messages";
 
 export const SearchListItem = styled.div`
   display: flex;
@@ -29,7 +30,7 @@ const WorkspaceSearchItems = (props: Props) => {
   return (
     <div className="mb-2">
       <Text className="!mb-2 !block" kind="body-s">
-        Workspaces
+        {createMessage(WORKSPACES_HEADING)}
       </Text>
       {workspacesList.map((workspace: Workspace) => (
         <SearchListItem

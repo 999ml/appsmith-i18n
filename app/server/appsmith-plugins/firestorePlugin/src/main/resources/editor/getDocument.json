@@ -11,6 +11,7 @@
       "children": [
         {
           "label": "Collection/Document path",
+          "labelKey": "FIRESTORE_QUERY_COLLECTION_DOCUMENT_PATH_LABEL",
           "configProperty": "actionConfiguration.formData.path.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",

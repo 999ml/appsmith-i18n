@@ -23,7 +23,13 @@ import {
   selectURLSlugs,
 } from "selectors/editorSelectors";
 import styled from "styled-components";
-import { createMessage, CLEAN_URL_UPDATE } from "ee/constants/messages";
+import {
+  createMessage,
+  CLEAN_URL_UPDATE,
+  PENDING_UPDATES_COUNT,
+  PRODUCT_UPDATES_MODAL_TITLE,
+  UPDATE,
+} from "ee/constants/messages";
 import { useLocation } from "react-router";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import classNames from "classnames";
@@ -92,7 +98,7 @@ function UpdatesModal({
         onInteractOutside={(e) => e.preventDefault()}
         style={{ width: "640px" }}
       >
-        <ModalHeader>Product updates</ModalHeader>
+        <ModalHeader>{createMessage(PRODUCT_UPDATES_MODAL_TITLE)}</ModalHeader>
         <ModalBody id="manual-upgrades-modal">
           {updates.slice(applicationVersion - 1).map((update) => (
             <div className="" key={update.name}>
@@ -132,7 +138,7 @@ function UpdatesModal({
             }}
             size="md"
           >
-            Update
+            {createMessage(UPDATE)}
           </Button>
         </ModalFooter>
       </ModalContent>
@@ -184,7 +190,7 @@ function ManualUpgrades(props: {
 
   const tooltipContent = (
     <div>
-      {`${latestVersion - applicationVersion} pending update(s)`}
+      {createMessage(PENDING_UPDATES_COUNT, latestVersion - applicationVersion)}
       <ul className="mt-1">
         {updates.slice(applicationVersion - 1).map((u) => (
           <li key={u.name}>{u.shortDesc}</li>

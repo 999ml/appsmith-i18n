@@ -3,6 +3,7 @@ import { MenuItem, Text } from "@appsmith/ads";
 import { useDispatch } from "react-redux";
 import type { JSCollection } from "entities/JSCollection";
 import { updateJSCollectionBody } from "actions/jsPaneActions";
+import { createMessage, PRETTIFY_CODE } from "ee/constants/messages";
 import {
   autoIndentCode,
   getAutoIndentShortcutKeyText,
@@ -37,7 +38,9 @@ export const Prettify = ({ disabled, jsAction }: Props) => {
 
   return (
     <MenuItem disabled={disabled} onSelect={handleSelect} startIcon="code">
-      <Text color={"var(--ads-v2-color-fg)"}>Prettify code</Text>
+      <Text color={"var(--ads-v2-color-fg)"}>
+        {createMessage(PRETTIFY_CODE)}
+      </Text>
       <Text
         color={"var(--ads-v2-color-fg-muted)"}
         kind="body-s"

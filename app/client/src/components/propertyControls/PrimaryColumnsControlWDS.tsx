@@ -32,6 +32,7 @@ import { isDynamicValue } from "utils/DynamicBindingUtils";
 import { DraggableListCard } from "components/propertyControls/DraggableListCard";
 import { ColumnTypes } from "widgets/TableWidgetV2/constants";
 import { DraggableListControl } from "pages/Editor/PropertyPane/DraggableListControl";
+import i18n from "i18next";
 
 const EmptyStateLabel = styled.div`
   margin: 20px 0px;
@@ -149,7 +150,13 @@ class PrimaryColumnsControlWDS extends BaseControl<ControlProps, State> {
 
     // If there are no columns, show empty state
     if (Object.keys(columns).length === 0) {
-      return <EmptyStateLabel>Table columns will appear here</EmptyStateLabel>;
+      return (
+        <EmptyStateLabel>
+          {i18n.t("widgets:table.columns_empty", {
+            defaultValue: "Table columns will appear here",
+          })}
+        </EmptyStateLabel>
+      );
     }
 
     // Get an empty array of length of columns
@@ -200,7 +207,12 @@ class PrimaryColumnsControlWDS extends BaseControl<ControlProps, State> {
     return (
       <>
         <div className="flex pt-2 pb-2 justify-between">
-          <div>{Object.values(reorderedColumns).length} columns</div>
+          <div>
+            {i18n.t("widgets:table.columns_count", {
+              count: Object.values(reorderedColumns).length,
+              defaultValue: "{{count}} columns",
+            })}
+          </div>
         </div>
         <div className="flex flex-col w-full gap-1">
           <EvaluatedValuePopupWrapper {...this.props} isFocused={isFocused}>
@@ -220,7 +232,9 @@ class PrimaryColumnsControlWDS extends BaseControl<ControlProps, State> {
                 DraggableListCard({
                   ...props,
                   showCheckbox: false,
-                  placeholder: "Column title",
+                  placeholder: i18n.t("widgets:table.column_title_placeholder", {
+                    defaultValue: "Column title",
+                  }),
                 })
               }
               toggleCheckbox={this.toggleCheckbox}

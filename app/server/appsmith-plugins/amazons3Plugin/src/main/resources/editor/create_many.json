@@ -10,6 +10,7 @@
       "children": [
         {
           "label": "Bucket name",
+          "labelKey": "S3_QUERY_BUCKET_NAME_LABEL",
           "configProperty": "actionConfiguration.formData.bucket.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -18,6 +19,7 @@
         },
         {
           "label": "Expiry duration of signed URL (minutes)",
+          "labelKey": "S3_QUERY_EXPIRY_DURATION_MINUTES_LABEL",
           "configProperty": "actionConfiguration.formData.create.expiry.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "initialValue": "5"
@@ -27,25 +29,30 @@
     {
       "controlType": "DOUBLE_COLUMN_ZONE",
       "description": "Optional",
+      "descriptionKey": "OPTIONAL",
       "children": [
         {
           "label": "Common file path",
+          "labelKey": "S3_QUERY_COMMON_FILE_PATH_LABEL",
           "configProperty": "actionConfiguration.formData.path.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "initialValue": ""
         },
         {
           "label": "File data type",
+          "labelKey": "S3_QUERY_FILE_DATA_TYPE_LABEL",
           "configProperty": "actionConfiguration.formData.create.dataType.data",
           "controlType": "DROP_DOWN",
           "initialValue": "YES",
           "options": [
             {
               "label": "Base64",
+              "labelKey": "S3_QUERY_FILE_DATA_TYPE_BASE64",
               "value": "YES"
             },
             {
               "label": "Text / Binary",
+              "labelKey": "S3_QUERY_FILE_DATA_TYPE_TEXT_BINARY",
               "value": "NO"
             }
           ]
@@ -55,9 +62,11 @@
     {
       "controlType": "SINGLE_COLUMN_ZONE",
       "description": "Optional",
+      "descriptionKey": "OPTIONAL",
       "children": [
         {
           "label": "Content",
+          "labelKey": "S3_QUERY_CONTENT_LABEL",
           "configProperty": "actionConfiguration.formData.body.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "initialValue": ""

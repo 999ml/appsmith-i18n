@@ -34,6 +34,7 @@ import {
 } from "widgets/TableWidgetV2/widget/utilities";
 import type { ControlProps } from "./BaseControl";
 import BaseControl from "./BaseControl";
+import i18n from "../../i18n";
 
 const EmptyStateLabel = styled.div`
   margin: 20px 0px;
@@ -151,7 +152,11 @@ class PrimaryColumnsControlV2 extends BaseControl<ControlProps, State> {
 
     // If there are no columns, show empty state
     if (Object.keys(columns).length === 0) {
-      return <EmptyStateLabel>Table columns will appear here</EmptyStateLabel>;
+      return (
+        <EmptyStateLabel>
+          {i18n.t("widgets:table.columns_empty_state", { defaultValue: "Table columns will appear here" })}
+        </EmptyStateLabel>
+      );
     }
 
     // Get an empty array of length of columns
@@ -202,7 +207,12 @@ class PrimaryColumnsControlV2 extends BaseControl<ControlProps, State> {
     return (
       <>
         <div className="flex pt-2 pb-2 justify-between">
-          <div>{Object.values(reorderedColumns).length} columns</div>
+          <div>
+            {i18n.t("widgets:table.columns_count", {
+              defaultValue: "{{count}} columns",
+              count: Object.values(reorderedColumns).length,
+            })}
+          </div>
         </div>
         <div className="flex flex-col w-full gap-1">
           <EvaluatedValuePopupWrapper {...this.props} isFocused={isFocused}>
@@ -221,7 +231,7 @@ class PrimaryColumnsControlV2 extends BaseControl<ControlProps, State> {
               renderComponent={(props: any) =>
                 DraggableListCard({
                   ...props,
-                  placeholder: "Column title",
+                  placeholder: i18n.t("widgets:table.column_title", { defaultValue: "Column title" }),
                 })
               }
               toggleCheckbox={this.toggleCheckbox}
@@ -238,7 +248,7 @@ class PrimaryColumnsControlV2 extends BaseControl<ControlProps, State> {
             size="sm"
             startIcon="plus"
           >
-            Add new column
+            {i18n.t("widgets:table.add_new_column", { defaultValue: "Add new column" })}
           </Button>
         </div>
       </>

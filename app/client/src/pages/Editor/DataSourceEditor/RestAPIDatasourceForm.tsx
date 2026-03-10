@@ -30,7 +30,72 @@ import {
   AuthType,
   GrantType,
 } from "entities/Datasource/RestAPIForm";
-import { createMessage, INVALID_URL } from "ee/constants/messages";
+import {
+  createMessage,
+  INVALID_URL,
+  PASSWORD,
+  REST_API_DS_ACCESS_TOKEN_URL_LABEL,
+  REST_API_DS_ACCESS_TOKEN_URL_PLACEHOLDER,
+  REST_API_DS_ADD_ACCESS_TOKEN_TO_LABEL,
+  REST_API_DS_ADD_ACCESS_TOKEN_TO_REQUEST_HEADER,
+  REST_API_DS_ADD_ACCESS_TOKEN_TO_REQUEST_URL,
+  REST_API_DS_ADVANCED_SETTINGS_TITLE,
+  REST_API_DS_API_KEY_ADD_TO_HEADER,
+  REST_API_DS_API_KEY_ADD_TO_LABEL,
+  REST_API_DS_API_KEY_ADD_TO_QUERY_PARAMS,
+  REST_API_DS_API_KEY_KEY_LABEL,
+  REST_API_DS_API_KEY_KEY_PLACEHOLDER,
+  REST_API_DS_API_KEY_VALUE_LABEL,
+  REST_API_DS_API_KEY_VALUE_PLACEHOLDER,
+  REST_API_DS_AUDIENCES_LABEL,
+  REST_API_DS_AUDIENCES_PLACEHOLDER,
+  REST_API_DS_AUTHENTICATION_SECTION_TITLE,
+  REST_API_DS_AUTHENTICATION_TYPE_API_KEY,
+  REST_API_DS_AUTHENTICATION_TYPE_BASIC,
+  REST_API_DS_AUTHENTICATION_TYPE_BEARER_TOKEN,
+  REST_API_DS_AUTHENTICATION_TYPE_LABEL,
+  REST_API_DS_AUTHENTICATION_TYPE_NONE,
+  REST_API_DS_AUTHENTICATION_TYPE_OAUTH2,
+  REST_API_DS_AUTHORIZATION_EXPIRES_IN_LABEL,
+  REST_API_DS_AUTHORIZATION_EXPIRES_IN_PLACEHOLDER,
+  REST_API_DS_AUTHORIZATION_URL_LABEL,
+  REST_API_DS_AUTHORIZATION_URL_PLACEHOLDER,
+  REST_API_DS_BEARER_TOKEN_LABEL,
+  REST_API_DS_BEARER_TOKEN_PLACEHOLDER,
+  REST_API_DS_CLIENT_AUTHENTICATION_BASIC_AUTH,
+  REST_API_DS_CLIENT_AUTHENTICATION_BODY,
+  REST_API_DS_CLIENT_AUTHENTICATION_LABEL,
+  REST_API_DS_CLIENT_ID_LABEL,
+  REST_API_DS_CLIENT_SECRET_LABEL,
+  REST_API_DS_CUSTOM_AUTH_PARAMS_LABEL,
+  REST_API_DS_GRANT_TYPE_AUTHORIZATION_CODE,
+  REST_API_DS_GRANT_TYPE_CLIENT_CREDENTIALS,
+  REST_API_DS_GRANT_TYPE_LABEL,
+  REST_API_DS_HEADERS_LABEL,
+  REST_API_DS_HEADER_PREFIX_LABEL,
+  REST_API_DS_HEADER_PREFIX_PLACEHOLDER,
+  REST_API_DS_QUERY_PARAMS_LABEL,
+  REST_API_DS_REDIRECT_URL_LABEL,
+  REST_API_DS_REDIRECT_URL_SUBTITLE,
+  REST_API_DS_RESOURCES_LABEL,
+  REST_API_DS_RESOURCES_PLACEHOLDER,
+  REST_API_DS_SCOPES_LABEL,
+  REST_API_DS_SCOPES_PLACEHOLDER,
+  REST_API_DS_SEND_SCOPE_WITH_REFRESH_TOKEN_LABEL,
+  REST_API_DS_SEND_SIGNATURE_HEADER_LABEL,
+  REST_API_DS_SESSION_SIGNATURE_KEY_LABEL,
+  REST_API_DS_UPLOAD_CERTIFICATE_LABEL,
+  REST_API_DS_USE_SELF_SIGNED_CERT_FOR_AUTH_REQUESTS_LABEL,
+  REST_API_DS_USE_SELF_SIGNED_CERTIFICATE_LABEL,
+  REST_API_DS_URL_LABEL,
+  REST_API_DS_URL_PLACEHOLDER,
+  REST_API_DS_YES,
+  USERNAME,
+  REST_API_DS_NO,
+  REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_BODY,
+  REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_HEADER,
+  REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_LABEL,
+} from "ee/constants/messages";
 import Collapsible from "./Collapsible";
 import _ from "lodash";
 import FormLabel from "components/editorComponents/FormLabel";
@@ -313,8 +378,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("url")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "url",
-            label: "URL",
-            placeholderText: "https://example.com",
+            label: createMessage(REST_API_DS_URL_LABEL),
+            placeholderText: createMessage(REST_API_DS_URL_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: false,
             isRequired: true,
@@ -324,7 +389,7 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("isSendSessionEnabled")}>
           {this.renderCheckboxViaFormControl(
             "isSendSessionEnabled",
-            "Send Appsmith signature header",
+            createMessage(REST_API_DS_SEND_SIGNATURE_HEADER_LABEL),
             "",
             false,
           )}
@@ -333,7 +398,7 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
           <FormInputContainer data-location-id={btoa("sessionSignatureKey")}>
             {this.renderInputTextControlViaFormControl({
               configProperty: "sessionSignatureKey",
-              label: "Session details signature key",
+              label: createMessage(REST_API_DS_SESSION_SIGNATURE_KEY_LABEL),
               placeholderText: "",
               dataType: "TEXT",
               encrypted: false,
@@ -344,13 +409,13 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("ssl")}>
           {this.renderCheckboxViaFormControl(
             "connection.ssl.authTypeControl",
-            "Use Self-Signed Certificate",
+            createMessage(REST_API_DS_USE_SELF_SIGNED_CERTIFICATE_LABEL),
             "",
             false,
           )}
         </FormInputContainer>
         {this.renderSelfSignedCertificateFields()}
-        <Collapsible title="Headers">
+        <Collapsible title={createMessage(REST_API_DS_HEADERS_LABEL)}>
           <FormInputContainer
             className="t--headers-array"
             data-location-id={btoa("headers")}
@@ -358,7 +423,7 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
             {this.renderKeyValueControlViaFormControl("headers", "", "", false)}
           </FormInputContainer>
         </Collapsible>
-        <Collapsible title="Query parameters">
+        <Collapsible title={createMessage(REST_API_DS_QUERY_PARAMS_LABEL)}>
           <FormInputContainer data-location-id={btoa("queryParameters")}>
             {this.renderKeyValueControlViaFormControl(
               "queryParameters",
@@ -368,33 +433,33 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
             )}
           </FormInputContainer>
         </Collapsible>
-        <Collapsible title="Authentication">
+        <Collapsible title={createMessage(REST_API_DS_AUTHENTICATION_SECTION_TITLE)}>
           <FormInputContainer data-location-id={btoa("authType")}>
             {this.renderDropdownControlViaFormControl(
               "authType",
               [
                 {
-                  label: "None",
+                  label: createMessage(REST_API_DS_AUTHENTICATION_TYPE_NONE),
                   value: AuthType.NONE,
                 },
                 {
-                  label: "Basic",
+                  label: createMessage(REST_API_DS_AUTHENTICATION_TYPE_BASIC),
                   value: AuthType.basic,
                 },
                 {
-                  label: "OAuth 2.0",
+                  label: createMessage(REST_API_DS_AUTHENTICATION_TYPE_OAUTH2),
                   value: AuthType.OAuth2,
                 },
                 {
-                  label: "API key",
+                  label: createMessage(REST_API_DS_AUTHENTICATION_TYPE_API_KEY),
                   value: AuthType.apiKey,
                 },
                 {
-                  label: "Bearer token",
+                  label: createMessage(REST_API_DS_AUTHENTICATION_TYPE_BEARER_TOKEN),
                   value: AuthType.bearerToken,
                 },
               ],
-              "Authentication type",
+              createMessage(REST_API_DS_AUTHENTICATION_TYPE_LABEL),
               "",
               false,
               "",
@@ -414,7 +479,7 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <div style={{ marginTop: "16px" }}>
           {this.renderFilePickerControlViaFormControl(
             "connection.ssl.certificateFile",
-            "Upload Certificate",
+            createMessage(REST_API_DS_UPLOAD_CERTIFICATE_LABEL),
             "",
             false,
             true,
@@ -452,8 +517,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("authentication.label")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.label",
-            label: "Key",
-            placeholderText: "api_key",
+            label: createMessage(REST_API_DS_API_KEY_KEY_LABEL),
+            placeholderText: createMessage(REST_API_DS_API_KEY_KEY_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -462,8 +527,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.value",
-            label: "Value",
-            placeholderText: "value",
+            label: createMessage(REST_API_DS_API_KEY_VALUE_LABEL),
+            placeholderText: createMessage(REST_API_DS_API_KEY_VALUE_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: true,
             isRequired: false,
@@ -474,15 +539,15 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
             "authentication.addTo",
             [
               {
-                label: "Query Params",
+                label: createMessage(REST_API_DS_API_KEY_ADD_TO_QUERY_PARAMS),
                 value: ApiKeyAuthType.QueryParams,
               },
               {
-                label: "Header",
+                label: createMessage(REST_API_DS_API_KEY_ADD_TO_HEADER),
                 value: ApiKeyAuthType.Header,
               },
             ],
-            "Add To",
+            createMessage(REST_API_DS_API_KEY_ADD_TO_LABEL),
             "",
             false,
             "",
@@ -494,8 +559,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
           >
             {this.renderInputTextControlViaFormControl({
               configProperty: "authentication.headerPrefix",
-              label: "Header prefix",
-              placeholderText: "eg: Bearer ",
+              label: createMessage(REST_API_DS_HEADER_PREFIX_LABEL),
+              placeholderText: createMessage(REST_API_DS_HEADER_PREFIX_PLACEHOLDER),
               dataType: "TEXT",
               encrypted: false,
               isRequired: false,
@@ -511,8 +576,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
       <FormInputContainer data-location-id={btoa("authentication.bearerToken")}>
         {this.renderInputTextControlViaFormControl({
           configProperty: "authentication.bearerToken",
-          label: "Bearer token",
-          placeholderText: "Bearer token",
+          label: createMessage(REST_API_DS_BEARER_TOKEN_LABEL),
+          placeholderText: createMessage(REST_API_DS_BEARER_TOKEN_PLACEHOLDER),
           dataType: "TEXT",
           encrypted: true,
           isRequired: false,
@@ -527,8 +592,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("authentication.username")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.username",
-            label: "Username",
-            placeholderText: "Username",
+            label: createMessage(USERNAME),
+            placeholderText: createMessage(USERNAME),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -537,8 +602,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("authentication.password")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.password",
-            label: "Password",
-            placeholderText: "Password",
+            label: createMessage(PASSWORD),
+            placeholderText: createMessage(PASSWORD),
             dataType: "PASSWORD",
             encrypted: true,
             isRequired: false,
@@ -575,15 +640,15 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
             "authentication.grantType",
             [
               {
-                label: "Client Credentials",
+                label: createMessage(REST_API_DS_GRANT_TYPE_CLIENT_CREDENTIALS),
                 value: GrantType.ClientCredentials,
               },
               {
-                label: "Authorization Code",
+                label: createMessage(REST_API_DS_GRANT_TYPE_AUTHORIZATION_CODE),
                 value: GrantType.AuthorizationCode,
               },
             ],
-            "Grant type",
+            createMessage(REST_API_DS_GRANT_TYPE_LABEL),
             "",
             false,
             "",
@@ -606,15 +671,15 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
             "authentication.isTokenHeader",
             [
               {
-                label: "Request Header",
+                label: createMessage(REST_API_DS_ADD_ACCESS_TOKEN_TO_REQUEST_HEADER),
                 value: true,
               },
               {
-                label: "Request URL",
+                label: createMessage(REST_API_DS_ADD_ACCESS_TOKEN_TO_REQUEST_URL),
                 value: false,
               },
             ],
-            "Add Access Token To",
+            createMessage(REST_API_DS_ADD_ACCESS_TOKEN_TO_LABEL),
             "",
             false,
             "",
@@ -627,8 +692,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
           >
             {this.renderInputTextControlViaFormControl({
               configProperty: "authentication.headerPrefix",
-              label: "Header prefix",
-              placeholderText: "eg: Bearer ",
+              label: createMessage(REST_API_DS_HEADER_PREFIX_LABEL),
+              placeholderText: createMessage(REST_API_DS_HEADER_PREFIX_PLACEHOLDER),
               dataType: "TEXT",
               encrypted: false,
               isRequired: false,
@@ -640,8 +705,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         >
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.accessTokenUrl",
-            label: "Access token URL",
-            placeholderText: "https://example.com/login/oauth/access_token",
+            label: createMessage(REST_API_DS_ACCESS_TOKEN_URL_LABEL),
+            placeholderText: createMessage(REST_API_DS_ACCESS_TOKEN_URL_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -651,8 +716,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("authentication.clientId")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.clientId",
-            label: "Client ID",
-            placeholderText: "Client ID",
+            label: createMessage(REST_API_DS_CLIENT_ID_LABEL),
+            placeholderText: createMessage(REST_API_DS_CLIENT_ID_LABEL),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -663,8 +728,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         >
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.clientSecret",
-            label: "Client secret",
-            placeholderText: "Client secret",
+            label: createMessage(REST_API_DS_CLIENT_SECRET_LABEL),
+            placeholderText: createMessage(REST_API_DS_CLIENT_SECRET_LABEL),
             dataType: "PASSWORD",
             encrypted: true,
             isRequired: false,
@@ -676,8 +741,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         >
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.scopeString",
-            label: "Scope(s)",
-            placeholderText: "e.g. read, write",
+            label: createMessage(REST_API_DS_SCOPES_LABEL),
+            placeholderText: createMessage(REST_API_DS_SCOPES_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -690,15 +755,15 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
             "authentication.isAuthorizationHeader",
             [
               {
-                label: "Send as Basic Auth header",
+                label: createMessage(REST_API_DS_CLIENT_AUTHENTICATION_BASIC_AUTH),
                 value: true,
               },
               {
-                label: "Send client credentials in body",
+                label: createMessage(REST_API_DS_CLIENT_AUTHENTICATION_BODY),
                 value: false,
               },
             ],
-            "Client Authentication",
+            createMessage(REST_API_DS_CLIENT_AUTHENTICATION_LABEL),
             "",
             false,
             "",
@@ -723,7 +788,7 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
       return null;
 
     return (
-      <Collapsible title="Advanced Settings">
+      <Collapsible title={createMessage(REST_API_DS_ADVANCED_SETTINGS_TITLE)}>
         {isGrantTypeAuthorizationCode && (
           <FormInputContainer
             data-location-id={btoa("authentication.sendScopeWithRefreshToken")}
@@ -732,15 +797,15 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
               "authentication.sendScopeWithRefreshToken",
               [
                 {
-                  label: "Yes",
+                  label: createMessage(REST_API_DS_YES),
                   value: true,
                 },
                 {
-                  label: "No",
+                  label: createMessage(REST_API_DS_NO),
                   value: false,
                 },
               ],
-              "Send scope with refresh token",
+              createMessage(REST_API_DS_SEND_SCOPE_WITH_REFRESH_TOKEN_LABEL),
               "",
               false,
               "",
@@ -758,15 +823,21 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
               "authentication.refreshTokenClientCredentialsLocation",
               [
                 {
-                  label: "Body",
+                  label: createMessage(
+                    REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_BODY,
+                  ),
                   value: "BODY",
                 },
                 {
-                  label: "Header",
+                  label: createMessage(
+                    REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_HEADER,
+                  ),
                   value: "HEADER",
                 },
               ],
-              "Send client credentials with (on refresh token):",
+              createMessage(
+                REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_LABEL,
+              ),
               "",
               false,
               "",
@@ -779,7 +850,7 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
           >
             {this.renderCheckboxViaFormControl(
               "authentication.useSelfSignedCert",
-              "Use Self-Signed Certificate for Authorization requests",
+              createMessage(REST_API_DS_USE_SELF_SIGNED_CERT_FOR_AUTH_REQUESTS_LABEL),
               "",
               false,
             )}
@@ -795,8 +866,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("authentication.audience")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.audience",
-            label: "Audience",
-            placeholderText: "https://example.com/oauth/audience",
+            label: createMessage(REST_API_DS_AUDIENCES_LABEL),
+            placeholderText: createMessage(REST_API_DS_AUDIENCES_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -805,8 +876,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("authentication.resource")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.resource",
-            label: "Resource",
-            placeholderText: "https://example.com/oauth/resource",
+            label: createMessage(REST_API_DS_RESOURCES_LABEL),
+            placeholderText: createMessage(REST_API_DS_RESOURCES_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -839,8 +910,8 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         >
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.authorizationUrl",
-            label: "Authorization URL",
-            placeholderText: "https://example.com/login/oauth/authorize",
+            label: createMessage(REST_API_DS_AUTHORIZATION_URL_LABEL),
+            placeholderText: createMessage(REST_API_DS_AUTHORIZATION_URL_PLACEHOLDER),
             dataType: "TEXT",
             encrypted: false,
             isRequired: false,
@@ -849,10 +920,10 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer>
           <div style={{ width: "20vw" }}>
             <FormLabel>
-              Redirect URL
+              {createMessage(REST_API_DS_REDIRECT_URL_LABEL)}
               <br />
               <StyledInfo>
-                Url that the oauth server should redirect to
+                {createMessage(REST_API_DS_REDIRECT_URL_SUBTITLE)}
               </StyledInfo>
             </FormLabel>
             <CopyToClipBoard copyText={redirectURL} />
@@ -865,7 +936,7 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         >
           {this.renderKeyValueControlViaFormControl(
             "authentication.customAuthenticationParameters",
-            "Custom Authentication Parameters",
+            createMessage(REST_API_DS_CUSTOM_AUTH_PARAMS_LABEL),
             "",
             false,
           )}
@@ -873,8 +944,10 @@ class DatasourceRestAPIEditor extends React.Component<Props> {
         <FormInputContainer data-location-id={btoa("authentication.expiresIn")}>
           {this.renderInputTextControlViaFormControl({
             configProperty: "authentication.expiresIn",
-            label: "Authorization expires in (seconds)",
-            placeholderText: "3600",
+            label: createMessage(REST_API_DS_AUTHORIZATION_EXPIRES_IN_LABEL),
+            placeholderText: createMessage(
+              REST_API_DS_AUTHORIZATION_EXPIRES_IN_PLACEHOLDER,
+            ),
             dataType: "NUMBER",
             encrypted: false,
             isRequired: false,

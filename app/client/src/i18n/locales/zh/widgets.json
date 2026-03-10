@@ -1,0 +1,5639 @@
+{
+  "common": {
+    "name": "名称",
+    "title": "标题",
+    "description": "描述",
+    "visible": "可见",
+    "disabled": "禁用",
+    "loading": "加载中",
+    "error": "错误",
+    "success": "成功",
+    "warning": "警告",
+    "info": "信息",
+    "placeholder": "占位符",
+    "helpText": "帮助文本",
+    "actionSelectorHelp": "配置一个或串联多个动作。{{helpText}}。所有嵌套动作同时运行。",
+    "jsToggleDisabledMessage": "清空字段后即可切回普通模式",
+    "jsToggleSwitchJsMessage": "切换到 JS 模式以使用 JavaScript 自定义数据",
+    "required": "必填",
+    "optional": "可选",
+    "defaultValue": "默认值",
+    "events": "事件",
+    "properties": "属性",
+    "styles": "样式",
+    "data": "数据",
+    "actions": "操作",
+    "bindings": "绑定",
+    "dependencies": "依赖",
+    "readMore": "了解更多",
+    "buttonColor": {
+      "label": "按钮颜色",
+      "help": "更改按钮颜色"
+    },
+    "buttonVariant": {
+      "label": "按钮样式",
+      "help": "设置按钮样式变体",
+      "options": {
+        "primary": "实心",
+        "secondary": "边框",
+        "tertiary": "文本"
+      }
+    },
+    "placement": {
+      "label": "图标对齐",
+      "help": "设置按钮图标对齐",
+      "options": {
+        "start": "起始",
+        "between": "两端对齐",
+        "center": "居中"
+      }
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项",
+      "helperText": "确保默认值存在于源数据中，以便在界面中默认选中"
+    },
+    "defaultOptionValues": {
+      "helperText": "确保默认值在源数据中存在，以便在界面中默认选中"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本"
+    },
+    "isRequired": {
+      "label": "必填",
+      "help": "使该组件的输入为必填"
+    },
+    "isVisible": {
+      "label": "可见",
+      "help": "控制组件的可见性"
+    },
+    "isDisabled": {
+      "label": "禁用",
+      "help": "禁用该组件的输入"
+    },
+    "animateLoading": {
+      "label": "加载动效",
+      "help": "控制组件的加载动效"
+    },
+    "serverSideFiltering": {
+      "label": "服务端筛选",
+      "help": "启用服务端数据筛选"
+    },
+    "isFilterable": {
+      "label": "可筛选",
+      "help": "使下拉列表可筛选"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小"
+    },
+    "labelStyle": {
+      "label": "标签字体样式"
+    },
+    "accentColor": {
+      "label": "强调色"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderRadius": {
+      "label": "圆角",
+      "help": "设置外边框圆角"
+    },
+    "boxShadow": {
+      "label": "阴影",
+      "help": "从组件边框投射阴影"
+    },
+    "borderWidth": {
+      "label": "边框宽度",
+      "help": "输入边框宽度",
+      "placeholder": "输入像素值"
+    },
+    "size": {
+      "small": "小",
+      "medium": "中",
+      "large": "大"
+    },
+    "none": "无",
+    "textColor": {
+      "label": "文字颜色"
+    },
+    "textSize": {
+      "label": "文字大小"
+    },
+    "style": {
+      "label": "样式"
+    },
+    "sliderSize": {
+      "label": "尺寸",
+      "help": "控制滑块的尺寸",
+      "options": {
+        "s": "小",
+        "m": "中",
+        "l": "大"
+      }
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    },
+    "onTextChanged": {
+      "label": "文本变更时",
+      "help": "当文本发生变化时"
+    },
+    "onSubmit": {
+      "label": "提交时",
+      "help": "按下回车时触发"
+    },
+    "onDateSelected": {
+      "label": "日期选择时"
+    },
+    "allowSelectAll": {
+      "label": "允许全选",
+      "help": "显示下拉中的“全选”选项"
+    },
+    "iconName": {
+      "label": "图标",
+      "help": "设置使用的图标"
+    },
+    "iconAlign": {
+      "label": "图标位置",
+      "help": "设置按钮图标的位置"
+    },
+    "fillColor": {
+      "label": "填充颜色"
+    },
+    "progress": {
+      "label": "进度"
+    },
+    "steps": {
+      "label": "步数"
+    },
+    "barType": {
+      "label": "类型"
+    },
+    "dateFormat": {
+      "label": "日期格式",
+      "help": "设置选定日期的格式"
+    },
+    "defaultDate": {
+      "label": "默认日期",
+      "help": "设置组件的默认日期"
+    },
+    "minDate": {
+      "label": "最小日期",
+      "help": "定义组件的最小日期"
+    },
+    "maxDate": {
+      "label": "最大日期",
+      "help": "定义组件的最大日期"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明"
+    },
+    "regex": {
+      "label": "正则表达式",
+      "help": "为输入添加校验"
+    },
+    "validation": {
+      "label": "有效性表达式",
+      "help": "用 JS 表达式控制有效性"
+    },
+    "errorMessage": {
+      "label": "错误消息",
+      "help": "校验失败时显示"
+    },
+    "autoFocus": {
+      "label": "自动聚焦",
+      "help": "加载时自动聚焦"
+    },
+    "resetOnSubmit": {
+      "label": "提交后重置",
+      "help": "提交后清除输入值"
+    },
+    "isSpellCheck": {
+      "label": "拼写检查",
+      "help": "检查文本输入拼写错误"
+    },
+    "currencyCountryCode": {
+      "label": "币种",
+      "help": "更改币种类型"
+    },
+    "phoneNumberCountryCode": {
+      "label": "默认国家/地区代码",
+      "help": "更改国家/地区代码"
+    },
+    "decimalsInCurrency": {
+      "label": "小数位",
+      "help": "货币输入的小数位数"
+    },
+    "maxChars": {
+      "label": "最大字符数",
+      "help": "设置允许的最大文本长度"
+    },
+    "defaultText": {
+      "label": "默认文本",
+      "help": "设置组件的默认文本"
+    },
+    "chartType": {
+      "label": "图表类型",
+      "help": "更改数据的可视化方式"
+    },
+    "chartName": {
+      "label": "标题",
+      "help": "为图表添加标题"
+    },
+    "allowScroll": {
+      "label": "允许滚动",
+      "help": "启用图表内滚动"
+    },
+    "showDataPointLabel": {
+      "label": "显示标签",
+      "help": "显示/隐藏数据点标签"
+    },
+    "setAdaptiveYMin": {
+      "label": "自适应坐标轴",
+      "help": "定义 X/Y 轴的最小刻度"
+    },
+    "xAxisName": {
+      "label": "x 轴标签",
+      "help": "指定 x 轴标签"
+    },
+    "yAxisName": {
+      "label": "y 轴标签",
+      "help": "指定 y 轴标签"
+    },
+    "labelOrientation": {
+      "label": "x 轴标签方向",
+      "help": "更改 x 轴标签方向"
+    },
+    "customEChartConfig": {
+      "label": "自定义 ECharts 配置",
+      "help": "配置自定义 ECharts"
+    },
+    "customFusionChartConfig": {
+      "label": "自定义 Fusion 图表",
+      "help": "配置自定义 FusionChart"
+    },
+    "chartData": {
+      "label": "图表序列",
+      "help": "填充图表数据"
+    },
+    "seriesName": {
+      "label": "序列名称",
+      "help": "设置序列名称"
+    },
+    "isLoading": {
+      "label": "加载中"
+    },
+    "text": {
+      "label": "文本",
+      "help": "设置组件文本"
+    },
+    "overflow": {
+      "label": "内容溢出",
+      "help": "控制文本溢出行为"
+    },
+    "fontFamily": {
+      "label": "字体"
+    },
+    "fontSize": {
+      "label": "文字大小"
+    },
+    "textAlign": {
+      "label": "文字对齐"
+    },
+    "borderColor": {
+      "label": "边框颜色"
+    },
+    "truncateButtonColor": {
+      "label": "截断按钮颜色"
+    },
+    "url": {
+      "label": "URL",
+      "help": "设置资源地址"
+    },
+    "autoPlay": {
+      "label": "自动播放"
+    },
+    "onPlay": {
+      "label": "开始播放时"
+    },
+    "onPause": {
+      "label": "暂停时"
+    },
+    "onEnd": {
+      "label": "播放结束时"
+    },
+    "tabsObj": {
+      "label": "标签页配置"
+    },
+    "defaultTab": {
+      "label": "默认标签页"
+    },
+    "shouldScrollContents": {
+      "label": "滚动内容",
+      "help": "启用内容区域滚动"
+    },
+    "shouldShowTabs": {
+      "label": "显示标签页"
+    },
+    "onTabSelected": {
+      "label": "选择标签页时"
+    },
+    "primaryColumnId": {
+      "label": "主列 ID"
+    },
+    "defaultSelectedRowIndices": {
+      "label": "默认选中行索引（多）"
+    },
+    "defaultSelectedRowIndex": {
+      "label": "默认选中行索引"
+    },
+    "multiRowSelection": {
+      "label": "多行选择"
+    },
+    "isSortable": {
+      "label": "允许排序"
+    },
+    "onRowSelected": {
+      "label": "选择行时"
+    },
+    "onSort": {
+      "label": "排序时"
+    },
+    "defaultSwitchState": {
+      "label": "默认开关状态"
+    },
+    "alignWidget": {
+      "label": "组件对齐"
+    },
+    "isInline": {
+      "label": "行内显示"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "placeholder": "在此添加提示文本"
+    },
+    "allowClear": {
+      "label": "允许清除"
+    },
+    "expandAll": {
+      "label": "全部展开"
+    },
+    "onDropdownOpen": {
+      "label": "下拉打开时"
+    },
+    "onDropdownClose": {
+      "label": "下拉关闭时"
+    },
+    "rtl": {
+      "label": "RTL 排版"
+    },
+    "sourceData": {
+      "label": "源数据"
+    },
+    "optionLabel": {
+      "label": "选项标签字段"
+    },
+    "optionValue": {
+      "label": "选项值字段"
+    },
+    "isToolbarHidden": {
+      "label": "隐藏工具栏"
+    },
+    "onTextChange": {
+      "label": "文本变更时"
+    },
+    "maxCount": {
+      "label": "最大数量"
+    },
+    "defaultRate": {
+      "label": "默认评分"
+    },
+    "defaultModel": {
+      "label": "默认模型",
+      "helperText": "该模型向小部件编辑器暴露 Appsmith 数据。"
+    },
+    "srcDoc": {
+      "label": "HTML 源文档"
+    },
+    "src": {
+      "label": "资源地址"
+    },
+    "isHosted": {
+      "label": "托管模式"
+    },
+    "gridGap": {
+      "label": "栅格间距"
+    },
+    "itemBackgroundColor": {
+      "label": "项背景颜色"
+    },
+    "serverSidePaginationEnabled": {
+      "label": "服务端分页"
+    },
+    "onPageChange": {
+      "label": "分页变更时"
+    },
+    "onListItemClick": {
+      "label": "点击列表项时"
+    },
+    "variant": {
+      "label": "样式变体"
+    },
+    "color": {
+      "label": "颜色"
+    },
+    "buttonsList": {
+      "label": "按钮列表"
+    },
+    "menuItemsSource": {
+      "label": "菜单项来源"
+    },
+    "configureMenuItems": {
+      "label": "配置菜单项"
+    },
+    "inlineEditingSaveOption": {
+      "label": "行内编辑保存方式"
+    },
+    "value": {
+      "label": "数值"
+    },
+    "valueColor": {
+      "label": "数值颜色"
+    },
+    "valueChange": {
+      "label": "变化值"
+    },
+    "valueChangeColor": {
+      "label": "变化值颜色"
+    },
+    "caption": {
+      "label": "说明"
+    },
+    "elevatedBackground": {
+      "label": "凸起背景"
+    },
+    "alias": {
+      "helperText": "更改该列的名称会覆盖对此字段的任何修改"
+    },
+    "primaryKeys": {
+      "helperText": "类似于 React 的 key，必须提供主数据标识（通常是数据源中的某一列）。也可以组合两列或多个数据属性。"
+    },
+    "maxAllowedFields": {
+      "helperText": "⚠️ 警告：该值超过 50 会严重影响性能和响应速度"
+    },
+    "fileDataType": {
+      "helperText": "所有非 CSV、XLS(X)、JSON 或 TSV 文件类型将产生空值。\n在组件中直接使用大文件可能会降低应用运行速度。",
+      "options": {
+        "binary": "二进制",
+        "text": "文本",
+        "base64": "Base64",
+        "array": "对象数组(CSV,XLS(X),JSON,TSV)",
+        "csv": "CSV"
+      }
+    },
+    "allowedFileTypes": {
+      "options": {
+        "": "任意文件",
+        "image": "图片",
+        "video": "视频",
+        "audio": "音频",
+        "application_json": "JSON",
+        "json": "JSON",
+        "application_pdf": "PDF",
+        "pdf": "PDF",
+        "text_plain": "纯文本",
+        "text": "文本",
+        "image_jpeg": "JPEG",
+        "application_vnd_ms_excel": "Excel（XLS）",
+        "xls": "Excel（XLS）",
+        "application_vnd_openxmlformats_officedocument_spreadsheetml_sheet": "Excel（XLSX）",
+        "xlsx": "Excel（XLSX）",
+        "application_msword": "Word（DOC）",
+        "doc": "Word（DOC）",
+        "application_vnd_openxmlformats_officedocument_wordprocessingml_document": "Word（DOCX）",
+        "docx": "Word（DOCX）",
+        "application_vnd_ms_powerpoint": "PowerPoint（PPT）",
+        "ppt": "PowerPoint（PPT）",
+        "application_vnd_openxmlformats_officedocument_presentationml_presentation": "PowerPoint（PPTX）",
+        "pptx": "PowerPoint（PPTX）",
+        "csv": "CSV",
+        "tsv": "TSV"
+      }
+    },
+    "editSource": {
+      "helperText": "源码编辑器允许你添加自定义 HTML、CSS 和 JS。"
+    },
+    "customSortFunction": {
+      "helperText": "仅客户端，自定义排序函数（覆盖默认排序）"
+    },
+    "dynamicHeight": {
+      "label": "高度",
+      "help": "自动高度：配置组件高度如何响应内容变化",
+      "options": {
+        "auto_height": "自动高度",
+        "auto_height_with_limits": "自动高度（有限制）",
+        "fixed": "固定高度"
+      },
+      "helperText": "该组件在编辑模式下添加组件时会显示内部滚动，添加完成后会调整尺寸；在查看模式下不会出现滚动",
+      "noteCustomWidget": "为使自动高度功能正常工作，自定义组件的容器不应设置固定高度。"
+    }
+  },
+  "button": {
+    "text": "按钮文本",
+    "onClick": "点击事件",
+    "variant": "变体",
+    "size": "大小",
+    "color": "颜色",
+    "icon": "图标",
+    "loading": "加载状态",
+    "disabled": "禁用状态",
+    "primary": "主要",
+    "secondary": "次要",
+    "tertiary": "第三级",
+    "small": "小",
+    "medium": "中",
+    "large": "大"
+  },
+  "input": {
+    "label": "标签",
+    "placeholder": "占位符",
+    "value": "值",
+    "onChange": "值改变事件",
+    "onBlur": "失焦事件",
+    "onFocus": "聚焦事件",
+    "type": "输入类型",
+    "required": "必填",
+    "disabled": "禁用",
+    "readOnly": "只读",
+    "maxLength": "最大长度",
+    "minLength": "最小长度",
+    "pattern": "模式",
+    "validation": "验证",
+    "errorMessage": "错误消息",
+    "text": "文本",
+    "email": "邮箱",
+    "password": "密码",
+    "number": "数字",
+    "tel": "电话",
+    "url": "URL",
+    "search": "搜索",
+    "date": "日期",
+    "time": "时间",
+    "datetime": "日期时间"
+  },
+  "rte": {
+    "spellcheck": {
+      "menu": "使用“{{key}} + 鼠标右键”访问拼写检查",
+      "note": "访问拼写检查时，按住 {{key}} 键并在拼写错误的单词上点击鼠标右键。"
+    }
+  },
+  "table": {
+    "data": "表格数据",
+    "columns": "列",
+    "rows": "行",
+    "pagination": "分页",
+    "sorting": "排序",
+    "filtering": "筛选",
+    "search": "搜索",
+    "selection": "选择",
+    "actions": "操作",
+    "onRowClick": "行点击事件",
+    "onSelectionChange": "选择改变事件",
+    "onSort": "排序事件",
+    "onFilter": "筛选事件",
+    "onSearch": "搜索事件",
+    "pageSize": "页面大小",
+    "currentPage": "当前页",
+    "totalPages": "总页数",
+    "totalRows": "总行数",
+    "selectedRows": "已选行",
+    "sortBy": "排序字段",
+    "sortOrder": "排序顺序",
+    "ascending": "升序",
+    "descending": "降序",
+    "columns_empty_state": "此处将显示表格列",
+    "columns_count": "{{count}} 列",
+    "column_title": "列标题",
+    "columns_empty": "暂无列",
+    "column_title_placeholder": "列标题",
+    "add_new_column": "添加新列"
+  },
+  "form": {
+    "title": "表单标题",
+    "description": "表单描述",
+    "fields": "表单字段",
+    "validation": "表单验证",
+    "onSubmit": "提交事件",
+    "onReset": "重置事件",
+    "onChange": "值改变事件",
+    "submitButton": "提交按钮",
+    "resetButton": "重置按钮",
+    "cancelButton": "取消按钮",
+    "loading": "表单加载中",
+    "error": "表单错误",
+    "success": "表单成功",
+    "required": "必填字段",
+    "optional": "可选字段",
+    "validationErrors": "验证错误",
+    "submitText": "提交",
+    "resetText": "重置",
+    "cancelText": "取消"
+  },
+  "modal": {
+    "title": "模态框标题",
+    "content": "模态框内容",
+    "footer": "模态框页脚",
+    "onClose": "关闭事件",
+    "onConfirm": "确认事件",
+    "onCancel": "取消事件",
+    "closeButton": "关闭按钮",
+    "confirmButton": "确认按钮",
+    "cancelButton": "取消按钮",
+    "closeText": "关闭",
+    "confirmText": "确认",
+    "cancelText": "取消",
+    "loading": "模态框加载中",
+    "error": "模态框错误",
+    "success": "模态框成功"
+  },
+  "chart": {
+    "data": "图表数据",
+    "type": "图表类型",
+    "title": "图表标题",
+    "xAxis": "X 轴",
+    "yAxis": "Y 轴",
+    "legend": "图例",
+    "tooltip": "工具提示",
+    "colors": "颜色",
+    "onDataPointClick": "数据点点击事件",
+    "onLegendClick": "图例点击事件",
+    "bar": "柱状图",
+    "line": "折线图",
+    "pie": "饼图",
+    "area": "面积图",
+    "scatter": "散点图",
+    "doughnut": "环形图",
+    "radar": "雷达图",
+    "series_title": "序列标题",
+    "series_name": "序列名称",
+    "series_color": "序列颜色",
+    "enter_color_hexcode": "输入颜色十六进制代码",
+    "series_data": "序列数据",
+    "add_series": "添加序列"
+  },
+  "container": {
+    "title": "容器标题",
+    "children": "容器子元素",
+    "layout": "布局",
+    "direction": "方向",
+    "alignment": "对齐",
+    "spacing": "间距",
+    "padding": "内边距",
+    "margin": "外边距",
+    "background": "背景",
+    "border": "边框",
+    "shadow": "阴影",
+    "overflow": "溢出",
+    "flex": "弹性布局",
+    "grid": "网格布局",
+    "horizontal": "水平",
+    "vertical": "垂直",
+    "row": "行",
+    "column": "列"
+  },
+  "text": {
+    "content": "文本内容",
+    "fontSize": "字体大小",
+    "fontWeight": "字体粗细",
+    "fontFamily": "字体族",
+    "color": "文本颜色",
+    "alignment": "文本对齐",
+    "lineHeight": "行高",
+    "letterSpacing": "字母间距",
+    "textDecoration": "文本装饰",
+    "textTransform": "文本转换",
+    "whiteSpace": "空白处理",
+    "wordBreak": "换行",
+    "textOverflow": "文本溢出",
+    "left": "左对齐",
+    "center": "居中对齐",
+    "right": "右对齐",
+    "justify": "两端对齐",
+    "normal": "正常",
+    "bold": "粗体",
+    "italic": "斜体",
+    "underline": "下划线",
+    "lineThrough": "删除线",
+    "uppercase": "大写",
+    "lowercase": "小写",
+    "capitalize": "首字母大写"
+  },
+  "image": {
+    "src": "图片源",
+    "alt": "替代文本",
+    "title": "图片标题",
+    "width": "宽度",
+    "height": "高度",
+    "fit": "对象适应",
+    "position": "对象位置",
+    "onClick": "点击事件",
+    "onLoad": "加载事件",
+    "onError": "错误事件",
+    "loading": "加载状态",
+    "error": "错误状态",
+    "placeholder": "占位符",
+    "cover": "覆盖",
+    "contain": "包含",
+    "fill": "填充",
+    "scaleDown": "缩小",
+    "none": "无",
+    "top": "顶部",
+    "bottom": "底部",
+    "left": "左侧",
+    "right": "右侧",
+    "center": "居中"
+  },
+  "list": {
+    "data": "列表数据",
+    "itemTemplate": "项目模板",
+    "onItemClick": "项目点击事件",
+    "onItemSelect": "项目选择事件",
+    "selection": "选择",
+    "sorting": "排序",
+    "filtering": "筛选",
+    "search": "搜索",
+    "pagination": "分页",
+    "loading": "加载状态",
+    "empty": "空状态",
+    "error": "错误状态",
+    "itemKey": "项目键",
+    "itemValue": "项目值",
+    "itemLabel": "项目标签",
+    "itemDisabled": "项目禁用",
+    "itemSelected": "项目已选",
+    "itemVisible": "项目可见"
+  },
+  "map": {
+    "pick_my_location": "选择我的位置",
+    "disabled_title": "地图组件已禁用",
+    "api_key_label": "密钥：",
+    "requires_google_maps_api_key": "地图组件需要 Google Maps API 密钥",
+    "configure_api_keys_prefix": "请查看我们的",
+    "documentation": "文档",
+    "configure_api_keys_suffix": "以配置 API 密钥"
+  },
+  "buttons": {
+    "button_label_placeholder": "输入按钮标签",
+    "add_separator": "添加分隔符",
+    "add_button": "添加按钮",
+    "separator": "分隔符"
+  },
+  "menu": {
+    "item_label_placeholder": "输入菜单项标签",
+    "add_menu_item": "添加菜单项",
+    "item_default_label": "菜单项"
+  },
+  "field": {
+    "label_placeholder": "字段标签",
+    "add_field": "添加字段"
+  },
+  "colorPicker": {
+    "color_styles": "颜色样式",
+    "theme_colors": "主题颜色",
+    "brand_colors": "品牌颜色",
+    "application_colors": "应用颜色",
+    "all_colors": "全部颜色",
+    "enter_color_name_or_hex": "输入颜色名称或十六进制"
+  },
+  "DROP_DOWN_WIDGET": {
+    "options": {
+      "label": "选项",
+      "help": "允许用户选择单个选项。值必须唯一",
+      "placeholder": "选择选项"
+    },
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "输入占位文本"
+    },
+    "isFilterable": {
+      "label": "可筛选",
+      "help": "使下拉列表可筛选"
+    },
+    "serverSideFiltering": {
+      "label": "服务端筛选",
+      "help": "启用服务端数据筛选"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "options": {
+        "s": "小",
+        "m": "中",
+        "l": "大",
+        "xl": "加大",
+        "xxl": "超大",
+        "3xl": "3倍超大"
+      }
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    }
+  },
+  "INPUT_WIDGET": {
+    "inputType": {
+      "label": "数据类型",
+      "help": "更改输入捕获的数据类型"
+    },
+    "allowCurrencyChange": {
+      "label": "允许更改币种",
+      "help": "可按币种或国家搜索"
+    },
+    "phoneNumberCountryCode": {
+      "label": "默认国家/地区代码",
+      "help": "更改国家/地区代码"
+    },
+    "currencyCountryCode": {
+      "label": "币种",
+      "help": "更改币种类型"
+    },
+    "decimalsInCurrency": {
+      "label": "小数位",
+      "help": "货币输入的小数位数"
+    },
+    "maxChars": {
+      "label": "最大字符数",
+      "help": "设置允许的最大文本长度"
+    },
+    "defaultText": {
+      "label": "默认文本",
+      "help": "设置组件的默认文本；当默认文本改变时会更新"
+    },
+    "regex": {
+      "label": "正则表达式",
+      "help": "为输入添加校验，失败时显示错误"
+    },
+    "validation": {
+      "label": "有效性表达式",
+      "help": "根据 JS 表达式设置输入是否有效"
+    },
+    "errorMessage": {
+      "label": "错误消息",
+      "help": "当正则或有效性检查失败时显示的错误消息",
+      "placeholder": "不是有效的邮箱！"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置输入的占位文本"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "密码至少为 6 个字符"
+    },
+    "resetOnSubmit": {
+      "label": "提交后重置",
+      "help": "提交后清除输入值"
+    },
+    "autoFocus": {
+      "label": "自动聚焦",
+      "help": "加载时自动聚焦"
+    },
+    "isSpellCheck": {
+      "label": "拼写检查",
+      "help": "是否检查文本输入的拼写错误"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "名称："
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件背景颜色"
+    },
+    "onSubmit": {
+      "label": "提交时",
+      "help": "按下回车时触发"
+    },
+    "onTextChanged": {
+      "label": "文本变更时",
+      "help": "当文本发生变化时"
+    }
+  },
+  "PROGRESSBAR_WIDGET": {
+    "barType": {
+      "label": "类型",
+      "help": "设置进度条类型"
+    },
+    "progress": {
+      "label": "进度",
+      "help": "设置进度值",
+      "placeholder": "输入进度值"
+    },
+    "steps": {
+      "label": "步数",
+      "help": "设置步数",
+      "placeholder": "输入步数"
+    },
+    "showResult": {
+      "label": "显示结果",
+      "help": "控制是否显示进度值"
+    },
+    "fillColor": {
+      "label": "填充颜色",
+      "help": "设置进度条的进度颜色"
+    }
+  },
+  "DATE_PICKER_WIDGET": {
+    "defaultDate": {
+      "label": "默认日期",
+      "help": "设置组件的默认日期；当默认日期改变时会更新"
+    },
+    "dateFormat": {
+      "label": "日期格式",
+      "help": "设置选定日期的格式"
+    },
+    "minDate": {
+      "label": "最小日期",
+      "help": "定义组件的最小日期"
+    },
+    "maxDate": {
+      "label": "最大日期",
+      "help": "定义组件的最大日期"
+    },
+    "onDateSelected": {
+      "label": "日期选择时"
+    }
+  },
+  "MULTI_SELECT_WIDGET": {
+    "options": {
+      "label": "选项",
+      "help": "允许用户选择多个选项。值必须唯一"
+    },
+    "defaultOptionValue": {
+      "label": "默认值",
+      "help": "默认选择具有该值的选项"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本"
+    },
+    "serverSideFiltering": {
+      "label": "服务端筛选",
+      "help": "启用服务端数据筛选"
+    },
+    "allowSelectAll": {
+      "label": "允许全选",
+      "help": "控制下拉中“全选”选项的显示"
+    },
+    "accentColor": {
+      "label": "强调色"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    }
+  },
+  "FILE_PICKER_SELECT_FILES": "选择文件",
+  "FILE_PICKER_FILES_SELECTED": "已选择 {{0}} 个文件",
+  "FILE_PICKER_WIDGET": {
+    "label": {
+      "label": "标签",
+      "help": "设置按钮标签",
+      "placeholder": "输入标签文本"
+    },
+    "maxNumFiles": {
+      "label": "最大文件数",
+      "help": "设置一次可上传的最大文件数",
+      "placeholder": "输入最大文件数"
+    },
+    "maxFileSize": {
+      "label": "最大文件大小（MB）",
+      "help": "设置每个文件的最大可上传大小",
+      "placeholder": "输入最大文件大小（MB）"
+    },
+    "allowedFileTypes": {
+      "label": "允许的文件类型",
+      "help": "限制可上传的文件类型",
+      "placeholder": "选择文件类型"
+    },
+    "fileDataType": {
+      "label": "数据格式",
+      "help": "设置读取文件数据的格式"
+    },
+    "onFilesSelected": {
+      "label": "选择文件时",
+      "help": "当用户选择文件时。可将文件上传到 CDN，并把其 URL 存入 filepicker.files"
+    }
+  },
+  "AUDIO_RECORDER_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "更改录制器按钮的颜色"
+    },
+    "onRecordingStart": {
+      "label": "录制开始时",
+      "help": "录制开始时"
+    },
+    "onRecordingComplete": {
+      "label": "录制结束时",
+      "help": "录制结束时"
+    },
+    "iconColor": {
+      "label": "图标颜色",
+      "help": "设置组件的图标颜色"
+    }
+  },
+  "AUDIO_WIDGET": {
+    "autoPlay": {
+      "label": "自动播放",
+      "help": "音频将自动播放"
+    },
+    "onEnd": {
+      "label": "播放结束时",
+      "help": "音频播放结束时"
+    },
+    "onPause": {
+      "label": "暂停时",
+      "help": "音频暂停时"
+    },
+    "onPlay": {
+      "label": "开始播放时",
+      "help": "音频播放时"
+    },
+    "url": {
+      "label": "URL",
+      "help": "设置资源地址",
+      "placeholder": "输入链接地址"
+    }
+  },
+  "BASE_INPUT_WIDGET": {
+    "accentColor": {
+      "label": "强调色"
+    },
+    "animateLoading": {
+      "label": "加载动效",
+      "help": "控制组件的加载动效"
+    },
+    "autoFocus": {
+      "label": "自动聚焦",
+      "help": "加载时自动聚焦"
+    },
+    "errorMessage": {
+      "label": "错误消息",
+      "help": "校验失败时显示",
+      "placeholder": "不是有效的值！"
+    },
+    "isDisabled": {
+      "label": "禁用",
+      "help": "禁用该组件的输入"
+    },
+    "isSpellCheck": {
+      "label": "拼写检查",
+      "help": "检查文本输入拼写错误"
+    },
+    "isVisible": {
+      "label": "可见",
+      "help": "控制组件的可见性"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "名称："
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否应为粗体或斜体"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制关联标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制关联标签的字体大小"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "onSubmit": {
+      "label": "提交时",
+      "help": "按下回车时触发"
+    },
+    "onTextChanged": {
+      "label": "文本变更时",
+      "help": "当文本发生变化时"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "请输入"
+    },
+    "regex": {
+      "label": "正则表达式",
+      "help": "为输入添加校验"
+    },
+    "resetOnSubmit": {
+      "label": "提交后重置",
+      "help": "提交后清除输入值"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "值至少为 6 个字符"
+    },
+    "validation": {
+      "label": "有效性表达式",
+      "help": "用 JS 表达式控制有效性"
+    },
+    "showStepArrows": {
+      "label": "显示步进箭头",
+      "help": "显示用于增加或减少值的箭头"
+    },
+    "shouldAllowAutofill": {
+      "label": "允许自动填充",
+      "help": "允许用户从浏览器自动填充值"
+    },
+    "allowFormatting": {
+      "label": "启用格式化",
+      "help": "根据所选国家/地区格式化电话号码"
+    },
+    "onFocus": {
+      "label": "获得焦点时",
+      "help": "当输入字段获得焦点时"
+    },
+    "onBlur": {
+      "label": "失去焦点时",
+      "help": "当输入字段失去焦点时"
+    }
+  },
+  "BUTTON_GROUP_WIDGET": {
+    "groupButtons": {
+      "label": "按钮组",
+      "help": "配置按钮组"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "textColor": {
+      "label": "文字颜色",
+      "help": "设置按钮文本颜色"
+    },
+    "buttonType": {
+      "label": "按钮类型",
+      "help": "设置按钮类型",
+      "options": {
+        "simple": "简单",
+        "menu": "菜单"
+      }
+    },
+    "menuItems": {
+      "label": "菜单项",
+      "help": "配置菜单项"
+    },
+    "onClick": {
+      "label": "点击按钮时",
+      "help": "点击按钮时"
+    },
+    "iconColor": {
+      "label": "图标颜色",
+      "help": "设置菜单项的图标颜色"
+    },
+    "disabledWhenInvalid": {
+      "label": "当表单无效时禁用",
+      "help": "如果此按钮直接存在于表单小组件中，则在表单无效时禁用此按钮"
+    },
+    "orientation": {
+      "label": "方向",
+      "help": "控制组件方向",
+      "options": {
+        "horizontal": "水平",
+        "vertical": "垂直"
+      }
+    }
+  },
+  "BUTTON_WIDGET": {
+    "text": {
+      "label": "文本",
+      "help": "设置组件文本",
+      "placeholder": "提交"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "提交表单"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "单击按钮时"
+    },
+    "googleRecaptchaKey": {
+      "label": "谷歌 reCAPTCHA 密钥",
+      "help": "设置按钮的 Google reCAPTCHA 站点密钥",
+      "placeholder": "输入 reCAPTCHA 密钥"
+    },
+    "recaptchaType": {
+      "label": "Google reCAPTCHA 版本",
+      "help": "选择 reCAPTCHA 版本"
+    },
+    "disabledWhenInvalid": {
+      "label": "表单无效时禁用",
+      "help": "当该组件直接位于表单内且表单无效时禁用"
+    },
+    "resetFormOnClick": {
+      "label": "成功时重置表单",
+      "help": "当该组件直接位于表单内并点击成功时重置表单字段"
+    }
+  },
+  "CAMERA_WIDGET": {
+    "mode": {
+      "label": "模式",
+      "help": "拍照或录制视频"
+    },
+    "isMirrored": {
+      "label": "镜像",
+      "help": "镜像显示预览并获取镜像截图"
+    },
+    "defaultCamera": {},
+    "onImageCapture": {
+      "label": "捕获图像时",
+      "help": "当图像被捕获时"
+    },
+    "onImageSave": {
+      "label": "保存图像时",
+      "help": "当图像保存时"
+    },
+    "onRecordingStart": {
+      "label": "开始录制时",
+      "help": "当视频录制开始时"
+    },
+    "onRecordingStop": {
+      "label": "停止录制时",
+      "help": "当视频录制停止时"
+    },
+    "onVideoSave": {
+      "label": "保存视频时",
+      "help": "当视频录制保存时"
+    }
+  },
+  "CATEGORY_SLIDER_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置组件的填充颜色"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "showMarksLabel": {
+      "label": "显示刻度",
+      "help": "控制刻度标签组件的可见性"
+    },
+    "onChange": {
+      "label": "值更改时",
+      "help": "当用户更改滑块值时"
+    }
+  },
+  "CHART_WIDGET": {
+    "allowScroll": {
+      "label": "允许滚动",
+      "help": "启用图表内滚动"
+    },
+    "chartData": {
+      "label": "图表序列",
+      "help": "填充图表数据"
+    },
+    "chartName": {
+      "label": "标题",
+      "help": "为图表添加标题",
+      "placeholder": "销售报告"
+    },
+    "chartType": {
+      "label": "图表类型",
+      "help": "更改数据的可视化方式",
+      "options": {
+        "line_chart": "折线图",
+        "bar_chart": "条形图",
+        "pie_chart": "饼图",
+        "column_chart": "柱状图",
+        "area_chart": "面积图",
+        "custom_echart": "自定义 ECharts",
+        "custom_fusion_chart": "自定义 Fusion 图表（已弃用）"
+      }
+    },
+    "customEChartConfig": {
+      "label": "自定义 ECharts 配置",
+      "help": "配置自定义 ECharts",
+      "placeholder": "自定义 ECharts 配置"
+    },
+    "customFusionChartConfig": {
+      "label": "自定义 Fusion 图表",
+      "help": "配置自定义 FusionChart",
+      "placeholder": "Fusion 图表配置"
+    },
+    "labelOrientation": {
+      "label": "x 轴标签方向",
+      "help": "更改 x 轴标签方向",
+      "options": {
+        "auto": "自动",
+        "slant": "倾斜",
+        "rotate": "旋转"
+      }
+    },
+    "seriesName": {
+      "label": "序列名称",
+      "help": "设置序列名称"
+    },
+    "setAdaptiveYMin": {
+      "label": "自适应坐标轴",
+      "help": "定义 X/Y 轴的最小刻度"
+    },
+    "showDataPointLabel": {
+      "label": "显示标签",
+      "help": "显示/隐藏数据点标签"
+    },
+    "xAxisName": {
+      "label": "x 轴标签",
+      "help": "指定 x 轴标签",
+      "placeholder": "日期"
+    },
+    "yAxisName": {
+      "label": "y 轴标签",
+      "help": "指定 y 轴标签",
+      "placeholder": "收入"
+    },
+    "onDataPointClick": {
+      "label": "数据点点击时",
+      "help": "当点击图表数据点时"
+    }
+  },
+  "CHECKBOX_GROUP_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置复选框选中状态的颜色"
+    },
+    "isInline": {
+      "label": "行内显示",
+      "help": "水平排列显示复选框"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签文字颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签文字大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "值至少为 6 个字符"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "defaultSelectedValues": {
+      "label": "默认选中值",
+      "help": "设置默认选中的选项值"
+    },
+    "isSelectAll": {
+      "label": "选择全部选项",
+      "help": "控制是否显示“全选”选项"
+    },
+    "onSelectionChange": {
+      "label": "选择变更时",
+      "help": "当选中状态改变时"
+    },
+    "optionAlignment": {
+      "label": "对齐",
+      "help": "设置选项之间的对齐方式",
+      "placeholder": "选择对齐方式",
+      "options": {
+        "unset": "无",
+        "flex_start": "起始",
+        "flex_end": "末端",
+        "center": "居中",
+        "space_between": "两端分布",
+        "space_around": "环绕分布"
+      }
+    }
+  },
+  "CHECKBOX_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置复选框选中状态颜色"
+    },
+    "alignWidget": {
+      "label": "组件对齐",
+      "help": "设置组件的对齐方式"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "我同意条款和条件"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "right": "右侧"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "defaultCheckedState": {
+      "label": "默认状态",
+      "help": "设置组件的默认选中状态"
+    },
+    "onCheckChange": {
+      "label": "选中变更时",
+      "help": "当选中状态改变时"
+    }
+  },
+  "CIRCULAR_PROGRESS_WIDGET": {
+    "fillColor": {
+      "label": "填充颜色"
+    },
+    "progress": {
+      "label": "进度",
+      "help": "设置组件的进度值",
+      "placeholder": "值："
+    },
+    "counterClockwise": {
+      "label": "逆时针",
+      "help": "逆时针方向"
+    },
+    "showResult": {
+      "label": "显示结果",
+      "help": "控制是否显示进度值"
+    }
+  },
+  "CODE_SCANNER_WIDGET": {
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "扫描二维码/条码"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "添加提示文本"
+    },
+    "scannerLayout": {
+      "label": "扫描器布局",
+      "help": "设置扫码器的外观与行为",
+      "options": {
+        "always_on": "始终开启",
+        "click_to_scan": "点击扫描"
+      }
+    },
+    "defaultCamera": {
+      "placeholder": "选择默认相机"
+    },
+    "onCodeDetected": {
+      "label": "检测到有效码时",
+      "help": "当检测到有效码时"
+    }
+  },
+  "CONTAINER_WIDGET": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "使用 HTML 颜色名、HEX、RGB 或 RGBA 值"
+    },
+    "shouldScrollContents": {
+      "label": "滚动内容",
+      "help": "启用内容区域滚动"
+    }
+  },
+  "CURRENCY_INPUT_WIDGET": {
+    "defaultText": {
+      "label": "默认文本",
+      "help": "设置组件的默认文本"
+    },
+    "defaultCurrencyCode": {
+      "label": "币种",
+      "help": "更改币种类型"
+    },
+    "allowCurrencyChange": {
+      "label": "允许更改币种",
+      "help": "按币种或国家搜索"
+    },
+    "emptySearchTitle": "未找到匹配的货币或国家",
+    "emptySearchSubtitle": "尝试使用其他关键词",
+    "searchPlaceholder": "按货币或国家搜索",
+    "decimals": {
+      "label": "允许的小数位数",
+      "help": "货币输入的小数位数"
+    },
+    "currencyNames": {
+      "AED": "阿联酋迪拉姆",
+      "AFN": "阿富汗尼",
+      "ALL": "阿尔巴尼亚列克",
+      "AMD": "亚美尼亚德拉姆",
+      "ARS": "阿根廷比索",
+      "AUD": "澳大利亚元",
+      "BRL": "巴西雷亚尔",
+      "CAD": "加拿大元",
+      "CHF": "瑞士法郎",
+      "CLP": "智利比索",
+      "CNY": "人民币",
+      "COP": "哥伦比亚比索",
+      "CRC": "哥斯达黎加科朗",
+      "CZK": "捷克克朗",
+      "DKK": "丹麦克朗",
+      "DOP": "多米尼加比索",
+      "DZD": "阿尔及利亚第纳尔",
+      "EGP": "埃及镑",
+      "EUR": "欧元",
+      "GBP": "英镑",
+      "INR": "印度卢比",
+      "JPY": "日元",
+      "KRW": "韩元",
+      "MXN": "墨西哥比索",
+      "NOK": "挪威克朗",
+      "PLN": "波兰兹罗提",
+      "RUB": "俄罗斯卢布",
+      "SEK": "瑞典克朗",
+      "SGD": "新加坡元",
+      "THB": "泰铢",
+      "TRY": "土耳其里拉",
+      "USD": "美元",
+      "ZAR": "南非兰特",
+      "AZN": "阿塞拜疆马纳特",
+      "BAM": "波黑可兑换马克",
+      "BDT": "孟加拉塔卡",
+      "BGN": "保加利亚列弗",
+      "BHD": "巴林第纳尔",
+      "BIF": "布隆迪法郎",
+      "BND": "文莱元",
+      "BOB": "玻利维亚玻利维亚诺",
+      "CDF": "刚果法郎",
+      "XAF": "非洲金融共同体法郎（BEAC）",
+      "HKD": "港元",
+      "HNL": "洪都拉斯伦皮拉",
+      "HRK": "克罗地亚库纳",
+      "HUF": "匈牙利福林",
+      "IDR": "印尼卢比",
+      "ILS": "以色列新谢克尔",
+      "IQD": "伊拉克第纳尔",
+      "IRR": "伊朗里亚尔",
+      "ISK": "冰岛克朗",
+      "JMD": "牙买加元",
+      "JOD": "约旦第纳尔",
+      "KES": "肯尼亚先令",
+      "KHR": "柬埔寨瑞尔",
+      "KMF": "科摩罗法郎",
+      "KWD": "科威特第纳尔",
+      "KZT": "哈萨克斯坦坚戈",
+      "LBP": "黎巴嫩镑",
+      "LKR": "斯里兰卡卢比",
+      "LTL": "立陶宛立特",
+      "LYD": "利比亚第纳尔",
+      "MAD": "摩洛哥迪拉姆",
+      "MDL": "摩尔多瓦列伊",
+      "MGA": "马达加斯加阿里亚里",
+      "MKD": "马其顿第纳尔",
+      "MMK": "缅甸元",
+      "MOP": "澳门币",
+      "MUR": "毛里求斯卢比",
+      "MYR": "马来西亚林吉特",
+      "MZN": "莫桑比克梅蒂卡尔",
+      "NAD": "纳米比亚元",
+      "NGN": "尼日利亚奈拉",
+      "NIO": "尼加拉瓜科多巴",
+      "NPR": "尼泊尔卢比",
+      "NZD": "新西兰元",
+      "OMR": "阿曼里亚尔",
+      "PAB": "巴拿马巴波亚",
+      "PEN": "秘鲁新索尔",
+      "PHP": "菲律宾比索",
+      "PKR": "巴基斯坦卢比",
+      "PYG": "巴拉圭瓜拉尼",
+      "QAR": "卡塔尔里亚尔",
+      "RON": "罗马尼亚列伊",
+      "RSD": "塞尔维亚第纳尔",
+      "RWF": "卢旺达法郎",
+      "SAR": "沙特里亚尔",
+      "SDG": "苏丹镑",
+      "XOF": "非洲金融共同体法郎（BCEAO）",
+      "SOS": "索马里先令",
+      "SYP": "叙利亚镑",
+      "TND": "突尼斯第纳尔",
+      "TOP": "汤加潘加",
+      "TTD": "特立尼达和多巴哥元",
+      "TWD": "新台币",
+      "TZS": "坦桑尼亚先令",
+      "UAH": "乌克兰格里夫纳",
+      "UGX": "乌干达先令",
+      "UYU": "乌拉圭比索",
+      "UZS": "乌兹别克斯坦苏姆",
+      "VEF": "委内瑞拉玻利瓦尔",
+      "VND": "越南盾",
+      "VUV": "瓦努阿图瓦图",
+      "YER": "也门里亚尔",
+      "ZMK": "赞比亚克瓦查",
+      "BWP": "博茨瓦纳普拉",
+      "BYR": "白俄罗斯卢布",
+      "BZD": "伯利兹元",
+      "CVE": "佛得角埃斯库多",
+      "DJF": "吉布提法郎",
+      "ERN": "厄立特里亚纳克法",
+      "ETB": "埃塞俄比亚比尔",
+      "GEL": "格鲁吉亚拉里",
+      "GHS": "加纳塞地",
+      "GNF": "几内亚法郎",
+      "GTQ": "危地马拉格查尔"
+    },
+    "countryNames": {
+      "CN": "中国",
+      "US": "美国",
+      "IN": "印度",
+      "EU": "欧盟",
+      "AE": "阿拉伯联合酋长国",
+      "AU": "澳大利亚",
+      "BR": "巴西",
+      "CA": "加拿大",
+      "CH": "瑞士",
+      "CL": "智利",
+      "CO": "哥伦比亚",
+      "CZ": "捷克",
+      "DK": "丹麦",
+      "DZ": "阿尔及利亚",
+      "EG": "埃及",
+      "JP": "日本",
+      "KR": "韩国",
+      "SG": "新加坡",
+      "GB": "英国",
+      "AF": "阿富汗",
+      "AL": "阿尔巴尼亚",
+      "AM": "亚美尼亚",
+      "AR": "阿根廷",
+      "AZ": "阿塞拜疆",
+      "BA": "波斯尼亚和黑塞哥维那",
+      "BD": "孟加拉国",
+      "BG": "保加利亚",
+      "BH": "巴林",
+      "BI": "布隆迪",
+      "BN": "文莱达鲁萨兰国",
+      "BO": "玻利维亚",
+      "BV": "布韦岛",
+      "BW": "博茨瓦纳",
+      "BY": "白俄罗斯",
+      "BZ": "伯利兹",
+      "CD": "刚果民主共和国",
+      "CF": "中非共和国",
+      "HK": "中国香港",
+      "HN": "洪都拉斯",
+      "HR": "克罗地亚",
+      "HU": "匈牙利",
+      "ID": "印度尼西亚",
+      "IL": "以色列",
+      "IQ": "伊拉克",
+      "IR": "伊朗伊斯兰共和国",
+      "IS": "冰岛",
+      "JM": "牙买加",
+      "JO": "约旦",
+      "KE": "肯尼亚",
+      "KH": "柬埔寨",
+      "KM": "科摩罗",
+      "KW": "科威特",
+      "KZ": "哈萨克斯坦",
+      "LB": "黎巴嫩",
+      "LK": "斯里兰卡",
+      "LT": "立陶宛",
+      "LY": "利比亚",
+      "MA": "摩洛哥",
+      "MD": "摩尔多瓦共和国",
+      "MG": "马达加斯加",
+      "MK": "前南斯拉夫马其顿共和国",
+      "MM": "缅甸",
+      "MO": "中国澳门",
+      "MU": "毛里求斯",
+      "MX": "墨西哥",
+      "MY": "马来西亚",
+      "MZ": "莫桑比克",
+      "NA": "纳米比亚",
+      "NG": "尼日利亚",
+      "NI": "尼加拉瓜",
+      "NO": "挪威",
+      "NP": "尼泊尔",
+      "NZ": "新西兰",
+      "OM": "阿曼",
+      "PA": "巴拿马",
+      "PE": "秘鲁",
+      "PH": "菲律宾",
+      "PK": "巴基斯坦",
+      "PL": "波兰",
+      "PY": "巴拉圭",
+      "QA": "卡塔尔",
+      "RO": "罗马尼亚",
+      "RS": "塞尔维亚",
+      "RU": "俄罗斯联邦",
+      "RW": "卢旺达",
+      "SA": "沙特阿拉伯",
+      "SD": "苏丹",
+      "SE": "瑞典",
+      "SJ": "斯瓦尔巴和扬马延",
+      "SN": "塞内加尔",
+      "SO": "索马里",
+      "SY": "阿拉伯叙利亚共和国",
+      "TH": "泰国",
+      "TN": "突尼斯",
+      "TO": "汤加",
+      "TR": "土耳其",
+      "TT": "特立尼达和多巴哥",
+      "TW": "中国台湾",
+      "TZ": "坦桑尼亚联合共和国",
+      "UA": "乌克兰",
+      "UG": "乌干达",
+      "UY": "乌拉圭",
+      "UZ": "乌兹别克斯坦",
+      "VE": "委内瑞拉",
+      "VN": "越南",
+      "VU": "瓦努阿图",
+      "YE": "也门",
+      "ZA": "南非",
+      "ZM": "赞比亚",
+      "ET": "埃塞俄比亚",
+      "GE": "格鲁吉亚",
+      "GH": "加纳",
+      "GN": "几内亚",
+      "GT": "危地马拉",
+      "ER": "厄立特里亚",
+      "CV": "佛得角",
+      "DJ": "吉布提"
+    }
+  },
+  "CUSTOM_WIDGET": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "使用 HTML 颜色名、HEX、RGB 或 RGBA 值"
+    },
+    "defaultModel": {
+      "label": "默认模型"
+    },
+    "editSource": {},
+    "generateEvents": {
+      "help": "当自定义组件触发事件时"
+    }
+  },
+  "DATE_PICKER_WIDGET2": {
+    "accentColor": {
+      "label": "强调色"
+    },
+    "dateFormat": {
+      "label": "日期格式",
+      "help": "设置选定日期的格式"
+    },
+    "defaultDate": {
+      "label": "默认日期",
+      "help": "设置组件的默认日期"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示当前选择的帮助文本或详细信息",
+      "placeholder": "在此添加提示文本"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "maxDate": {
+      "label": "最大日期",
+      "help": "定义组件的最大日期"
+    },
+    "minDate": {
+      "label": "最小日期",
+      "help": "定义组件的最小日期"
+    },
+    "onDateSelected": {
+      "label": "日期选择时",
+      "help": "当在日历中选择日期时"
+    },
+    "firstDayOfWeek": {
+      "label": "每周第一天",
+      "help": "定义日历的每周第一天"
+    },
+    "timePrecision": {
+      "label": "时间精度",
+      "help": "设置时间选择器精度或隐藏时间选择器",
+      "options": {
+        "none": "隐藏",
+        "minute": "分钟",
+        "second": "秒"
+      }
+    },
+    "shortcuts": {
+      "label": "显示快捷方式",
+      "help": "选择是否显示快捷菜单"
+    },
+    "closeOnSelection": {
+      "label": "选择后关闭",
+      "help": "选择日期后关闭日历"
+    },
+    "onFocus": {
+      "label": "获得焦点时",
+      "help": "当日期选择器获得焦点时"
+    },
+    "onBlur": {
+      "label": "失去焦点时",
+      "help": "当日期选择器失去焦点时"
+    }
+  },
+  "DIVIDER_WIDGET": {
+    "orientation": {
+      "label": "方向",
+      "help": "控制组件方向",
+      "options": {
+        "horizontal": "水平",
+        "vertical": "垂直"
+      }
+    },
+    "dividerColor": {
+      "label": "颜色",
+      "help": "控制分割线的描边颜色"
+    },
+    "strokeStyle": {
+      "label": "样式",
+      "help": "控制分割线样式",
+      "options": {
+        "solid": "实线",
+        "dashed": "虚线",
+        "dotted": "点状"
+      }
+    },
+    "thickness": {
+      "label": "粗细",
+      "help": "控制分割线粗细"
+    },
+    "capType": {
+      "label": "端点",
+      "help": "控制分割线端点类型",
+      "options": {
+        "nc": "无端点",
+        "arrow": "箭头",
+        "dot": "圆点"
+      }
+    },
+    "capSide": {
+      "label": "箭头",
+      "help": "选择有效端点后，可改变端点位置"
+    }
+  },
+  "DOCUMENT_VIEWER_WIDGET": {
+    "docUrl": {
+      "label": "文档链接",
+      "help": "预览文档 URL 支持 txt、pdf、docx、ppt、pptx、xlsx 格式；不支持 base64 的 ppt/pptx"
+    }
+  },
+  "EXTERNAL_WIDGET": {
+    "defaultModel": {
+      "label": "默认模型",
+      "help": "需要注入到组件的数据"
+    },
+    "isHosted": {
+      "label": "托管模式"
+    },
+    "src": {
+      "label": "资源地址",
+      "help": "托管组件的 URL"
+    },
+    "srcDoc": {
+      "label": "HTML 源文档",
+      "help": "嵌入内联 HTML，覆盖 src 属性"
+    },
+    "generateFormButton": {}
+  },
+  "FILE_PICKER_WIDGET_V2": {
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "选择文件"
+    },
+    "allowedFileTypes": {
+      "label": "支持文件类型",
+      "help": "限制可上传的文件类型",
+      "placeholder": "选择文件类型",
+      "options": {
+        "": "任意文件",
+        "image": "图片",
+        "video": "视频",
+        "audio": "音频",
+        "application_json": "JSON",
+        "json": "JSON",
+        "application_pdf": "PDF",
+        "pdf": "PDF",
+        "text_plain": "纯文本",
+        "text": "文本",
+        "image_jpeg": "JPEG",
+        "application_vnd_ms_excel": "Excel（XLS）",
+        "xls": "Excel（XLS）",
+        "application_vnd_openxmlformats_officedocument_spreadsheetml_sheet": "Excel（XLSX）",
+        "xlsx": "Excel（XLSX）",
+        "application_msword": "Word（DOC）",
+        "doc": "Word（DOC）",
+        "application_vnd_openxmlformats_officedocument_wordprocessingml_document": "Word（DOCX）",
+        "docx": "Word（DOCX）",
+        "application_vnd_ms_powerpoint": "PowerPoint（PPT）",
+        "ppt": "PowerPoint（PPT）",
+        "application_vnd_openxmlformats_officedocument_presentationml_presentation": "PowerPoint（PPTX）",
+        "pptx": "PowerPoint（PPTX）",
+        "csv": "CSV",
+        "tsv": "TSV"
+      }
+    },
+    "fileDataType": {
+      "label": "数据格式",
+      "help": "设置读取文件数据的格式",
+      "options": {
+        "binary": "二进制",
+        "text": "文本",
+        "base64": "Base64",
+        "array": "对象数组(CSV,XLS(X),JSON,TSV)",
+        "csv": "CSV"
+      }
+    },
+    "dynamicTyping": {
+      "label": "从 CSV 推断数据类型",
+      "help": "控制是否根据 CSV 文件的值尝试推断数组的最佳数据类型"
+    },
+    "maxNumFiles": {
+      "label": "最大文件数",
+      "help": "设置一次可上传的最大文件数"
+    },
+    "maxFileSize": {
+      "label": "最大文件大小（MB）",
+      "help": "设置每个文件的最大可上传大小"
+    },
+    "onFilesSelected": {
+      "label": "选择文件时",
+      "help": "当用户选择文件时。可将文件上传到 CDN，并把其 URL 存入 filepicker.files"
+    }
+  },
+  "FORM_BUTTON_WIDGET": {
+    "text": {
+      "label": "文本",
+      "help": "设置组件文本",
+      "placeholder": "输入标签文本"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "输入提示文本"
+    },
+    "googleRecaptchaKey": {
+      "label": "Google reCAPTCHA 密钥",
+      "help": "设置按钮的 Google reCAPTCHA v3 站点密钥"
+    },
+    "recaptchaType": {
+      "label": "Google reCAPTCHA 版本",
+      "help": "选择 reCAPTCHA 版本"
+    },
+    "disabledWhenInvalid": {
+      "label": "reCAPTCHA v2",
+      "help": "当该组件直接位于表单内且表单无效时禁用"
+    },
+    "resetFormOnClick": {
+      "label": "成功时重置表单",
+      "help": "当该组件直接位于表单内并点击成功时重置表单字段"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "当点击该按钮时"
+    }
+  },
+  "ICON_BUTTON_WIDGET": {
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "添加输入字段"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "当点击该按钮时"
+    }
+  },
+  "IFRAME_WIDGET": {
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "控制边框颜色"
+    },
+    "srcDoc": {
+      "label": "HTML 源文档",
+      "help": "嵌入的内联 HTML，覆盖 src 属性"
+    },
+    "source": {
+      "label": "URL",
+      "help": "要嵌入页面的 URL"
+    },
+    "title": {
+      "label": "标题",
+      "help": "为嵌入页面内容设置标题",
+      "placeholder": "文档"
+    },
+    "onURLChanged": {
+      "label": "URL 变更时",
+      "help": "当源 URL 发生变化时"
+    },
+    "onSrcDocChanged": {
+      "label": "srcDoc 变更时",
+      "help": "当 srcDoc 发生变化时"
+    },
+    "onMessageReceived": {
+      "label": "收到消息事件时",
+      "help": "当收到消息事件时"
+    },
+    "borderWidth": {
+      "label": "边框宽度（px）",
+      "help": "以像素控制边框宽度"
+    },
+    "borderOpacity": {
+      "label": "边框不透明度（%）",
+      "help": "以百分比控制边框不透明度"
+    }
+  },
+  "IMAGE_WIDGET": {
+    "image": {
+      "label": "图片",
+      "help": "设置要显示的图片"
+    },
+    "defaultImage": {
+      "label": "默认图片",
+      "help": "加载失败时显示的默认图片"
+    },
+    "objectFit": {
+      "label": "适配方式",
+      "help": "设置图像如何缩放以适应容器",
+      "options": {
+        "contain": "包含",
+        "cover": "覆盖",
+        "auto": "自动"
+      }
+    },
+    "maxZoomLevel": {
+      "label": "最大缩放级别",
+      "help": "控制组件的最大缩放",
+      "options": {
+        "1": "1倍（不缩放）",
+        "2": "2倍",
+        "4": "4倍",
+        "8": "8倍",
+        "16": "16倍"
+      }
+    },
+    "enableRotation": {
+      "label": "允许旋转",
+      "help": "控制是否允许图片旋转"
+    },
+    "enableDownload": {
+      "label": "允许下载",
+      "help": "控制是否允许图片下载"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "当用户点击图片时"
+    }
+  },
+  "INPUT_WIDGET_V2": {
+    "defaultText": {
+      "label": "默认文本",
+      "help": "设置组件的默认文本",
+      "placeholder": "张三"
+    },
+    "maxChars": {
+      "label": "最大字符数",
+      "help": "设置允许的最大文本长度"
+    },
+    "rtl": {
+      "label": "RTL 排版",
+      "help": "启用从右到左的文本方向"
+    },
+    "inputType": {
+      "label": "数据类型",
+      "help": "更改输入捕获的数据类型",
+      "options": {
+        "text": "单行文本",
+        "multi_line_text": "多行文本",
+        "number": "数字",
+        "password": "密码",
+        "email": "邮箱"
+      }
+    },
+    "minNum": {
+      "label": "最小值",
+      "help": "设置允许的最小值"
+    },
+    "maxNum": {
+      "label": "最大值",
+      "help": "设置允许的最大值"
+    }
+  },
+  "JSON_FORM_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置强调色"
+    },
+    "alignWidget": {
+      "label": "位置",
+      "help": "设置字段位置",
+      "options": {
+        "left": "左",
+        "right": "右"
+      }
+    },
+    "allowSelectAll": {
+      "label": "允许全选",
+      "help": "显示下拉中的“全选”选项"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "使用 HTML 颜色名、HEX、RGB 或 RGBA 值"
+    },
+    "currencyCountryCode": {
+      "label": "币种",
+      "help": "更改币种类型"
+    },
+    "dateFormat": {
+      "label": "日期格式",
+      "help": "设置选定日期的格式"
+    },
+    "decimalsInCurrency": {
+      "label": "小数位",
+      "help": "货币输入的小数位数"
+    },
+    "errorMessage": {
+      "label": "错误消息",
+      "help": "校验失败时显示",
+      "placeholder": "不是有效的邮箱！"
+    },
+    "isFilterable": {
+      "label": "可筛选",
+      "help": "使下拉列表可筛选"
+    },
+    "isSpellCheck": {
+      "label": "拼写检查",
+      "help": "检查文本输入拼写错误"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "名称："
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "maxChars": {
+      "label": "最大字符数",
+      "help": "设置允许的最大文本长度"
+    },
+    "maxDate": {
+      "label": "最大日期",
+      "help": "定义组件的最大日期"
+    },
+    "minDate": {
+      "label": "最小日期",
+      "help": "定义组件的最小日期"
+    },
+    "onDateSelected": {
+      "label": "日期选择时",
+      "help": "当在日历中选择日期时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    },
+    "filterText": {
+      "label": "筛选文本",
+      "help": "当前筛选输入的文本"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "onSubmit": {
+      "label": "提交时",
+      "help": "按下回车时触发"
+    },
+    "onTextChanged": {
+      "label": "文本变更时",
+      "help": "当文本发生变化时"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "输入占位文本"
+    },
+    "regex": {
+      "label": "正则表达式",
+      "help": "为输入添加校验"
+    },
+    "serverSideFiltering": {
+      "label": "服务端筛选",
+      "help": "启用服务端数据筛选"
+    },
+    "sourceData": {
+      "label": "源数据",
+      "help": "输入用于默认表单布局的 JSON 示例"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "密码至少为 6 个字符"
+    },
+    "validation": {
+      "label": "有效性表达式",
+      "help": "用 JS 表达式控制有效性"
+    },
+    "autoGenerateForm": {
+      "label": "表单类型",
+      "help": "启用自动生成表单时，若源数据发生变化（键或值类型改变），表单字段将重新生成；禁用时，字段及其配置保持不变"
+    },
+    "generateFormButton": {
+      "buttonLabel": "生成表单"
+    },
+    "schema.__root_schema__.children": {
+      "label": "字段配置",
+      "help": "字段配置"
+    },
+    "title": {
+      "label": "字段配置",
+      "help": "字段配置"
+    },
+    "useSourceData": {
+      "label": "数据中的隐藏字段",
+      "help": "使用源数据中的隐藏字段，使其显示在表单数据中"
+    },
+    "disabledWhenInvalid": {
+      "label": "表单无效时禁用",
+      "help": "当父表单存在未填写的必填组件时禁用提交按钮"
+    },
+    "fixedFooter": {
+      "label": "固定页脚",
+      "help": "使页脚始终固定在表单底部"
+    },
+    "scrollContents": {
+      "label": "滚动内容",
+      "help": "允许表单内容滚动"
+    },
+    "showReset": {
+      "label": "显示重置",
+      "help": "显示/隐藏重置表单按钮"
+    },
+    "submitButtonLabel": {
+      "label": "提交按钮文本",
+      "help": "更改提交按钮的文本"
+    },
+    "resetButtonLabel": {
+      "label": "重置按钮文本",
+      "help": "更改重置按钮的文本"
+    },
+    "submitButtonStyles": {
+      "label": "提交按钮样式",
+      "help": "配置提交按钮的样式",
+      "borderRadius": {
+        "label": "圆角",
+        "help": "设置外边框圆角"
+      },
+      "boxShadow": {
+        "label": "阴影",
+        "help": "从组件边框投射阴影"
+      },
+      "buttonColor": {
+        "label": "按钮颜色",
+        "help": "更改按钮颜色"
+      },
+      "buttonVariant": {
+        "label": "按钮样式",
+        "help": "设置按钮样式变体",
+        "options": {
+          "primary": "实心",
+          "secondary": "边框",
+          "tertiary": "文本"
+        }
+      },
+      "iconName": {
+        "label": "图标",
+        "help": "设置按钮使用的图标"
+      },
+      "iconAlign": {
+        "label": "图标位置",
+        "help": "设置按钮图标的位置"
+      },
+      "placement": {
+        "label": "图标对齐",
+        "help": "设置按钮图标对齐",
+        "options": {
+          "start": "起始",
+          "between": "两端对齐",
+          "center": "居中"
+        }
+      }
+    },
+    "resetButtonStyles": {
+      "label": "重置按钮样式",
+      "help": "配置重置按钮的样式",
+      "borderRadius": {
+        "label": "圆角",
+        "help": "设置外边框圆角"
+      },
+      "boxShadow": {
+        "label": "阴影",
+        "help": "从组件边框投射阴影"
+      },
+      "buttonColor": {
+        "label": "按钮颜色",
+        "help": "更改按钮颜色"
+      },
+      "buttonVariant": {
+        "label": "按钮样式",
+        "help": "设置按钮样式变体",
+        "options": {
+          "primary": "实心",
+          "secondary": "边框",
+          "tertiary": "文本"
+        }
+      },
+      "iconName": {
+        "label": "图标",
+        "help": "设置按钮使用的图标"
+      },
+      "iconAlign": {
+        "label": "图标位置",
+        "help": "设置按钮图标的位置"
+      },
+      "placement": {
+        "label": "图标对齐",
+        "help": "设置按钮图标对齐",
+        "options": {
+          "start": "起始",
+          "between": "两端对齐",
+          "center": "居中"
+        }
+      }
+    },
+    "maxAllowedFields": {
+      "label": "最大字段数",
+      "help": "设置可生成的最大字段数量，默认 50"
+    },
+    "children": {
+      "label": "字段配置",
+      "help": "字段配置"
+    },
+    "cellBackgroundColor": {
+      "label": "背景颜色",
+      "help": "更改项目的背景颜色"
+    },
+    "cellBorderWidth": {
+      "label": "边框宽度",
+      "help": "输入项目的边框宽度",
+      "placeholder": "输入像素值"
+    },
+    "cellBorderColor": {
+      "label": "边框颜色",
+      "help": "更改项目边框颜色"
+    },
+    "cellBorderRadius": {
+      "label": "圆角",
+      "help": "设置圆角"
+    },
+    "cellBoxShadow": {
+      "label": "阴影",
+      "help": "从组件框架投射阴影"
+    },
+    "defaultValue": {
+      "label": "默认值",
+      "help": "设置字段的默认值。默认值变更时数组会更新",
+      "placeholder": "是"
+    },
+    "isCollapsible": {
+      "label": "可折叠",
+      "help": "使数组项目可折叠"
+    },
+    "onCheckChange": {
+      "label": "选中变更时",
+      "help": "当勾选状态改变时"
+    },
+    "fieldType": {
+      "label": "字段类型",
+      "help": "对应字段使用的组件类型",
+      "options": {
+        "ARRAY": "数组",
+        "CHECKBOX": "复选框",
+        "CURRENCY_INPUT": "货币输入",
+        "DATEPICKER": "日期选择",
+        "EMAIL_INPUT": "邮箱输入",
+        "MULTISELECT": "多选",
+        "MULTILINE_TEXT_INPUT": "多行文本",
+        "NUMBER_INPUT": "数字输入",
+        "OBJECT": "对象",
+        "PASSWORD_INPUT": "密码输入",
+        "PHONE_NUMBER_INPUT": "手机号输入",
+        "RADIO_GROUP": "单选组",
+        "SELECT": "下拉选择",
+        "SWITCH": "开关",
+        "TEXT_INPUT": "单行文本"
+      }
+    },
+    "accessor": {
+      "label": "属性名",
+      "help": "设置字段的属性名，可在 formData 与 fieldState 中访问其值",
+      "placeholder": "名称"
+    },
+    "shouldAllowAutofill": {
+      "label": "允许自动填充",
+      "help": "允许用户从浏览器自动填充"
+    },
+    "onFocus": {
+      "label": "获得焦点时",
+      "help": "当获得焦点时"
+    },
+    "onBlur": {
+      "label": "失去焦点时",
+      "help": "当字段失去焦点时"
+    },
+    "timePrecision": {
+      "label": "时间精度",
+      "help": "设置时间选择器的精度或隐藏",
+      "options": {
+        "none": "隐藏",
+        "minute": "分钟",
+        "second": "秒"
+      }
+    },
+    "convertToISO": {
+      "label": "转换为 ISO 格式",
+      "help": "启用后总是将值以 ISO 格式写入 formData"
+    },
+    "shortcuts": {
+      "label": "显示快捷方式",
+      "help": "选择是否显示快捷菜单"
+    },
+    "closeOnSelection": {
+      "label": "选择后关闭",
+      "help": "选择日期后关闭日历"
+    },
+    "dialCode": {
+      "label": "默认国家代码",
+      "help": "更改国家代码"
+    },
+    "allowDialCodeChange": {
+      "label": "允许更改国家代码",
+      "help": "按国家搜索"
+    },
+    "allowCurrencyChange": {
+      "label": "允许更改币种",
+      "help": "按币种或国家搜索"
+    },
+    "minNum": {
+      "label": "最小值",
+      "help": "设置允许的最小值"
+    },
+    "maxNum": {
+      "label": "最大值",
+      "help": "设置允许的最大值"
+    },
+    "onEnterKeyPress": {
+      "label": "按下回车时提交",
+      "help": "当按下回车键提交时"
+    },
+    "onSelectionChange": {
+      "label": "选择变更时",
+      "help": "当用户更改所选选项时"
+    },
+    "onChange": {
+      "label": "值变更时",
+      "help": "当开关状态改变时"
+    }
+  },
+  "LIST_WIDGET": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "gridGap": {
+      "label": "栅格间距",
+      "help": "以像素设置项目间距"
+    },
+    "itemBackgroundColor": {
+      "label": "项背景颜色",
+      "help": "列表项的背景颜色"
+    },
+    "onListItemClick": {
+      "label": "点击列表项时",
+      "help": "当网格列表项被点击时"
+    },
+    "onPageChange": {
+      "label": "分页变更时",
+      "help": "当列表页发生变化时"
+    },
+    "serverSidePaginationEnabled": {
+      "label": "服务端分页",
+      "help": "在 API 中绑定 List.pageNo 属性，并在分页变更时调用"
+    },
+    "listData": {
+      "label": "项目",
+      "help": "接收对象数组以在列表中显示项目"
+    },
+    "onPageSizeChange": {
+      "label": "页面大小变更时",
+      "help": "当列表的每页大小改变时"
+    }
+  },
+  "LIST_WIDGET_V2": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "onPageChange": {
+      "label": "分页变更时",
+      "help": "当列表页发生变化时可配置一个或多个动作；所有嵌套动作同时运行"
+    },
+    "listData": {
+      "label": "项目",
+      "help": "引用或编写一个数组在列表中显示"
+    },
+    "primaryKeys": {
+      "label": "数据标识符"
+    },
+    "infiniteScroll": {
+      "label": "无限滚动",
+      "help": "纵向滚动，移除分页"
+    },
+    "serverSidePagination": {
+      "label": "服务端分页",
+      "help": "由分页变更触发，按页显示数据以提升性能"
+    },
+    "totalRecordsCount": {
+      "label": "记录总数",
+      "placeholder": "输入记录总数"
+    },
+    "defaultSelectedItem": {
+      "label": "默认选中项",
+      "help": "使用有效数据标识符默认选中项目"
+    },
+    "onItemClick": {
+      "label": "点击项目时",
+      "help": "当列表中的项目被点击时触发动作"
+    },
+    "itemSpacing": {
+      "label": "项目间距（px）",
+      "help": "以像素设置项目之间的间距，最大 16px"
+    }
+  },
+  "MAP_CHART_WIDGET": {
+    "mapType": {
+      "label": "地图类型",
+      "help": "设置地图类型",
+      "options": {
+        "world": "世界",
+        "world_with_antarctica": "世界（含南极洲）",
+        "europe": "欧洲",
+        "north_america": "北美洲",
+        "sourth_america": "南美洲",
+        "asia": "亚洲",
+        "oceania": "大洋洲",
+        "africa": "非洲",
+        "usa": "美国"
+      }
+    },
+    "data": {
+      "label": "世界地图（含南极洲）",
+      "help": "使用数据填充地图"
+    },
+    "mapTitle": {
+      "label": "标题",
+      "help": "设置地图标题",
+      "placeholder": "输入标题"
+    },
+    "showLabels": {
+      "label": "显示标签",
+      "help": "设置是否显示或隐藏实体标签"
+    },
+    "onDataPointClick": {
+      "label": "数据点点击时",
+      "help": "当点击地图图表数据点时"
+    },
+    "colorRange": {
+      "label": "颜色范围",
+      "help": "根据数据值为地图中的实体定义分类范围",
+      "placeholder": "颜色范围对象"
+    }
+  },
+  "MAP_WIDGET": {
+    "mapCenter": {
+      "label": "初始位置",
+      "help": "地图的默认位置。可在字段中直接搜索位置。"
+    },
+    "defaultMarkers": {
+      "label": "默认标记",
+      "help": "设置地图上的默认标记"
+    },
+    "zoomLevel": {
+      "label": "缩放级别",
+      "help": "更改地图的默认缩放"
+    },
+    "enablePickLocation": {
+      "label": "启用位置选择",
+      "help": "允许用户选择其位置"
+    },
+    "isClickedMarkerCentered": {
+      "label": "地图与标记居中",
+      "help": "控制点击的标记是否在地图上居中"
+    },
+    "allowClustering": {
+      "label": "启用聚合",
+      "help": "允许对标记进行聚合"
+    },
+    "enableSearch": {
+      "label": "启用位置搜索",
+      "help": "允许用户搜索位置"
+    },
+    "enableMapTypeControl": {
+      "label": "启用地图类型",
+      "help": "允许用户切换地图类型"
+    },
+    "enableCreateMarker": {
+      "label": "创建新标记",
+      "help": "允许用户在地图上标注位置"
+    },
+    "onCreateMarker": {
+      "label": "创建标记时",
+      "help": "启用创建新标记后，成功创建标记时触发"
+    },
+    "onMarkerClick": {
+      "label": "标记点击时",
+      "help": "当用户点击标记时"
+    }
+  },
+  "MENU_BUTTON_WIDGET": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "configureButton": "配置",
+    "configureMenuItems": {
+      "label": "配置菜单项",
+      "help": "配置每个菜单项的显示方式"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "打开"
+    },
+    "menuItemsSource": {
+      "label": "菜单项来源",
+      "help": "设置菜单项的数据来源",
+      "options": {
+        "static": "静态",
+        "dynamic": "动态"
+      }
+    },
+    "sourceData": {
+      "label": "源数据",
+      "help": "接收项目数组以显示菜单项",
+      "placeholder": "{{Query1.data}}"
+    },
+    "textColor": {
+      "label": "文字颜色",
+      "help": "设置菜单项文字颜色，也可通过 {{currentItem}} 绑定配置"
+    },
+    "menuItems": {
+      "label": "菜单项",
+      "help": "配置菜单项"
+    },
+    "isCompact": {
+      "label": "紧凑",
+      "help": "决定菜单项是否占用更少空间"
+    },
+    "menuVariant": {
+      "label": "按钮样式",
+      "help": "设置菜单按钮的样式",
+      "options": {
+        "primary": "实心",
+        "secondary": "边框",
+        "tertiary": "文本"
+      }
+    },
+    "menuColor": {
+      "label": "菜单颜色",
+      "help": "设置菜单按钮的颜色"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "当菜单项被点击时触发，也可通过 {{currentItem}} 绑定配置"
+    },
+    "iconColor": {
+      "label": "图标颜色",
+      "help": "设置菜单项图标颜色，也可通过 {{currentItem}} 绑定配置"
+    }
+  },
+  "MODAL_WIDGET": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "shouldScrollContents": {
+      "label": "滚动内容",
+      "help": "启用内容区域滚动"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "当用户点击弹窗时"
+    },
+    "canOutsideClickClose": {
+      "label": "外部点击关闭",
+      "help": "允许用户点击弹窗外部时关闭"
+    },
+    "onClose": {
+      "label": "关闭时",
+      "help": "当弹窗被关闭时"
+    }
+  },
+  "MULTI_SELECT_TREE_WIDGET": {
+    "accentColor": {
+      "label": "强调色"
+    },
+    "allowClear": {
+      "label": "允许清除",
+      "help": "启用清除图标可清空所有选择"
+    },
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项",
+      "placeholder": "输入选项值"
+    },
+    "expandAll": {
+      "label": "全部展开",
+      "help": "展开所有嵌套选项"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签文字颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签文字大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或当前选择的详细信息",
+      "placeholder": "在此添加提示文本"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "onDropdownClose": {
+      "label": "下拉关闭时",
+      "help": "当下拉框关闭时"
+    },
+    "onDropdownOpen": {
+      "label": "下拉打开时",
+      "help": "当下拉框打开时"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "输入占位文本"
+    },
+    "mode": {
+      "label": "模式",
+      "help": "选项的展示模式",
+      "options": {
+        "show_parent": "只展示父级选项",
+        "show_child": "只展示子级选项",
+        "show_all": "展示所有选项"
+      }
+    }
+  },
+  "MULTI_SELECT_WIDGET_V2": {
+    "accentColor": {
+      "label": "强调色"
+    },
+    "allowSelectAll": {
+      "label": "允许全选",
+      "help": "显示下拉中的“全选”选项"
+    },
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项"
+    },
+    "isFilterable": {
+      "label": "可筛选",
+      "help": "使下拉列表可筛选"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示当前选择的帮助文本或详细信息",
+      "placeholder": "在此添加提示文本"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "onDropdownClose": {
+      "label": "下拉关闭时",
+      "help": "当下拉菜单关闭时"
+    },
+    "onDropdownOpen": {
+      "label": "下拉打开时",
+      "help": "当下拉菜单打开时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "optionLabel": {
+      "label": "选项标签字段",
+      "help": "从源数据中选择或设置字段作为显示标签"
+    },
+    "optionValue": {
+      "label": "选项值字段",
+      "help": "从源数据中选择或设置字段作为值"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本"
+    },
+    "rtl": {
+      "label": "RTL 排版",
+      "help": "启用从右到左的文本方向"
+    },
+    "serverSideFiltering": {
+      "label": "服务端筛选",
+      "help": "启用服务端数据筛选"
+    },
+    "sourceData": {
+      "label": "源数据",
+      "help": "接收对象数组以显示选项，可使用 {{}} 绑定 API 数据"
+    }
+  },
+  "NUMBER_SLIDER_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置组件的填充颜色"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签文字颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签文字大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "值至少为 6 个字符"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "min": {
+      "label": "最小值",
+      "help": "设置组件的最小值"
+    },
+    "max": {
+      "label": "最大值",
+      "help": "设置组件的最大值"
+    },
+    "step": {
+      "label": "步长",
+      "help": "设置滑块值的递增量"
+    },
+    "defaultValue": {
+      "label": "默认值",
+      "help": "设置组件的值",
+      "placeholder": "值："
+    },
+    "showMarksLabel": {
+      "label": "显示刻度",
+      "help": "在滑块下方显示刻度标签"
+    },
+    "marks": {
+      "label": "刻度",
+      "help": "显示刻度值"
+    },
+    "tooltipAlwaysOn": {
+      "label": "始终显示值",
+      "help": "始终显示带值的提示"
+    },
+    "onChange": {
+      "label": "值变更时",
+      "help": "当用户更改滑块的值时"
+    }
+  },
+  "PHONE_INPUT_WIDGET": {
+    "defaultText": {
+      "label": "默认文本",
+      "help": "设置组件的默认文本"
+    },
+    "defaultDialCode": {
+      "label": "默认国家代码",
+      "help": "更改国家代码"
+    },
+    "allowDialCodeChange": {
+      "label": "更改国家代码",
+      "help": "按国家搜索"
+    },
+    "searchPlaceholder": "按国家或区号搜索",
+    "emptySearchTitle": "未找到匹配的国家或区号",
+    "emptySearchSubtitle": "尝试使用其他关键词",
+    "countryNames": {
+      "AF": "阿富汗",
+      "AX": "奥兰群岛",
+      "AL": "阿尔巴尼亚",
+      "DZ": "阿尔及利亚",
+      "AS": "美属萨摩亚",
+      "AD": "安道尔",
+      "AO": "安哥拉",
+      "AI": "安圭拉",
+      "AQ": "南极洲",
+      "AG": "安提瓜和巴布达",
+      "AR": "阿根廷",
+      "AM": "亚美尼亚",
+      "AW": "阿鲁巴",
+      "AU": "澳大利亚",
+      "AT": "奥地利",
+      "AZ": "阿塞拜疆",
+      "BS": "巴哈马",
+      "BH": "巴林",
+      "BD": "孟加拉国",
+      "BB": "巴巴多斯",
+      "BY": "白俄罗斯",
+      "BE": "比利时",
+      "BZ": "伯利兹",
+      "BJ": "贝宁",
+      "BM": "百慕大",
+      "BT": "不丹",
+      "BO": "玻利维亚",
+      "BA": "波斯尼亚和黑塞哥维那",
+      "BW": "博茨瓦纳",
+      "BR": "巴西",
+      "IO": "英属印度洋领地",
+      "BN": "文莱",
+      "BG": "保加利亚",
+      "BF": "布基纳法索",
+      "BI": "布隆迪",
+      "KH": "柬埔寨",
+      "CM": "喀麦隆",
+      "CV": "佛得角",
+      "KY": "开曼群岛",
+      "CF": "中非共和国",
+      "TD": "乍得",
+      "CL": "智利",
+      "CN": "中国",
+      "CX": "圣诞岛",
+      "CC": "科科斯（基林）群岛",
+      "CO": "哥伦比亚",
+      "KM": "科摩罗",
+      "CG": "刚果共和国",
+      "CD": "刚果民主共和国",
+      "CK": "库克群岛",
+      "CR": "哥斯达黎加",
+      "CI": "科特迪瓦",
+      "HR": "克罗地亚",
+      "CU": "古巴",
+      "CY": "塞浦路斯",
+      "CZ": "捷克",
+      "DK": "丹麦",
+      "DJ": "吉布提",
+      "DM": "多米尼克",
+      "DO": "多米尼加",
+      "EC": "厄瓜多尔",
+      "EG": "埃及",
+      "SV": "萨尔瓦多",
+      "GQ": "赤道几内亚",
+      "ER": "厄立特里亚",
+      "EE": "爱沙尼亚",
+      "ET": "埃塞俄比亚",
+      "FK": "福克兰群岛",
+      "FO": "法罗群岛",
+      "FJ": "斐济",
+      "FI": "芬兰",
+      "FR": "法国",
+      "GF": "法属圭亚那",
+      "PF": "法属波利尼西亚",
+      "GA": "加蓬",
+      "GM": "冈比亚",
+      "GE": "格鲁吉亚",
+      "DE": "德国",
+      "GH": "加纳",
+      "GI": "直布罗陀",
+      "GR": "希腊",
+      "GL": "格陵兰",
+      "GD": "格林纳达",
+      "GP": "瓜德罗普",
+      "GU": "关岛",
+      "GT": "危地马拉",
+      "GG": "根西",
+      "GN": "几内亚",
+      "GW": "几内亚比绍",
+      "GY": "圭亚那",
+      "HT": "海地",
+      "VA": "梵蒂冈",
+      "HN": "洪都拉斯",
+      "HK": "中国香港",
+      "HU": "匈牙利",
+      "IS": "冰岛",
+      "IN": "印度",
+      "ID": "印度尼西亚",
+      "IR": "伊朗",
+      "IQ": "伊拉克",
+      "IE": "爱尔兰",
+      "IM": "马恩岛",
+      "IL": "以色列",
+      "IT": "意大利",
+      "JM": "牙买加",
+      "JP": "日本",
+      "JE": "泽西",
+      "JO": "约旦",
+      "KZ": "哈萨克斯坦",
+      "KE": "肯尼亚",
+      "KI": "基里巴斯",
+      "KP": "朝鲜",
+      "KR": "韩国",
+      "KW": "科威特",
+      "KG": "吉尔吉斯斯坦",
+      "LA": "老挝",
+      "LV": "拉脱维亚",
+      "LB": "黎巴嫩",
+      "LS": "莱索托",
+      "LR": "利比里亚",
+      "LY": "利比亚",
+      "LI": "列支敦士登",
+      "LT": "立陶宛",
+      "LU": "卢森堡",
+      "MO": "中国澳门",
+      "MK": "北马其顿",
+      "MG": "马达加斯加",
+      "MW": "马拉维",
+      "MY": "马来西亚",
+      "MV": "马尔代夫",
+      "ML": "马里",
+      "MT": "马耳他",
+      "MH": "马绍尔群岛",
+      "MQ": "马提尼克",
+      "MR": "毛里塔尼亚",
+      "YT": "马约特",
+      "MX": "墨西哥",
+      "FM": "密克罗尼西亚联邦",
+      "MD": "摩尔多瓦",
+      "MC": "摩纳哥",
+      "MN": "蒙古",
+      "ME": "黑山",
+      "MS": "蒙特塞拉特",
+      "MA": "摩洛哥",
+      "MZ": "莫桑比克",
+      "MM": "缅甸",
+      "NA": "纳米比亚",
+      "NR": "瑙鲁",
+      "NP": "尼泊尔",
+      "NL": "荷兰",
+      "AN": "荷属安的列斯",
+      "NC": "新喀里多尼亚",
+      "NZ": "新西兰",
+      "NI": "尼加拉瓜",
+      "NE": "尼日尔",
+      "NG": "尼日利亚",
+      "NU": "纽埃",
+      "NF": "诺福克岛",
+      "MP": "北马里亚纳群岛",
+      "NO": "挪威",
+      "OM": "阿曼",
+      "PK": "巴基斯坦",
+      "PW": "帕劳",
+      "PS": "巴勒斯坦领土",
+      "PA": "巴拿马",
+      "PG": "巴布亚新几内亚",
+      "PY": "巴拉圭",
+      "PE": "秘鲁",
+      "PH": "菲律宾",
+      "PN": "皮特凯恩群岛",
+      "PL": "波兰",
+      "PT": "葡萄牙",
+      "PR": "波多黎各",
+      "QA": "卡塔尔",
+      "RO": "罗马尼亚",
+      "RU": "俄罗斯",
+      "RW": "卢旺达",
+      "RE": "留尼汪",
+      "BL": "圣巴泰勒米",
+      "SH": "圣赫勒拿、阿森松和特里斯坦-达库尼亚",
+      "KN": "圣基茨和尼维斯",
+      "LC": "圣卢西亚",
+      "MF": "法属圣马丁",
+      "PM": "圣皮埃尔和密克隆",
+      "VC": "圣文森特和格林纳丁斯",
+      "WS": "萨摩亚",
+      "SM": "圣马力诺",
+      "ST": "圣多美和普林西比",
+      "SA": "沙特阿拉伯",
+      "SN": "塞内加尔",
+      "RS": "塞尔维亚",
+      "SC": "塞舌尔",
+      "SL": "塞拉利昂",
+      "SG": "新加坡",
+      "SK": "斯洛伐克",
+      "SI": "斯洛文尼亚",
+      "SB": "所罗门群岛",
+      "SO": "索马里",
+      "ZA": "南非",
+      "SS": "南苏丹",
+      "GS": "南乔治亚和南桑威奇群岛",
+      "ES": "西班牙",
+      "LK": "斯里兰卡",
+      "SD": "苏丹",
+      "SR": "苏里南",
+      "SJ": "斯瓦尔巴和扬马延",
+      "SZ": "斯威士兰",
+      "SE": "瑞典",
+      "CH": "瑞士",
+      "SY": "叙利亚",
+      "TW": "中国台湾",
+      "TJ": "塔吉克斯坦",
+      "TZ": "坦桑尼亚",
+      "TH": "泰国",
+      "TL": "东帝汶",
+      "TG": "多哥",
+      "TK": "托克劳",
+      "TO": "汤加",
+      "TT": "特立尼达和多巴哥",
+      "TN": "突尼斯",
+      "TR": "土耳其",
+      "TM": "土库曼斯坦",
+      "TC": "特克斯和凯科斯群岛",
+      "TV": "图瓦卢",
+      "UG": "乌干达",
+      "UA": "乌克兰",
+      "AE": "阿联酋",
+      "GB": "英国",
+      "US": "美国",
+      "UY": "乌拉圭",
+      "UZ": "乌兹别克斯坦",
+      "VU": "瓦努阿图",
+      "VE": "委内瑞拉",
+      "VN": "越南",
+      "VG": "英属维尔京群岛",
+      "VI": "美属维尔京群岛",
+      "WF": "瓦利斯和富图纳",
+      "YE": "也门",
+      "ZM": "赞比亚",
+      "ZW": "津巴布韦"
+    }
+  },
+  "PROGRESS_WIDGET": {
+    "fillColor": {
+      "label": "填充颜色",
+      "help": "设置进度指示器的颜色"
+    },
+    "progress": {
+      "label": "进度",
+      "help": "设置进度指示器的值",
+      "placeholder": "输入进度值"
+    },
+    "steps": {
+      "label": "步数",
+      "help": "设置步数",
+      "placeholder": "输入步数"
+    },
+    "isIndeterminate": {
+      "label": "无限加载",
+      "help": "决定进度指示器是否为不确定状态"
+    },
+    "progressType": {
+      "label": "类型",
+      "help": "决定进度指示器的形状",
+      "options": {
+        "circular": "圆形",
+        "linear": "线性"
+      }
+    },
+    "counterClockwise": {
+      "label": "逆时针",
+      "help": "是否逆时针旋转"
+    },
+    "showResult": {
+      "label": "显示结果",
+      "help": "根据进度值控制可见性"
+    }
+  },
+  "RADIO_GROUP_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置组件的强调色"
+    },
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项",
+      "placeholder": "是"
+    },
+    "isInline": {
+      "label": "行内显示",
+      "help": "是否水平行内显示单选按钮"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "值至少为 6 个字符"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "onSelectionChange": {
+      "label": "选择变更时",
+      "help": "当用户更改所选选项时"
+    },
+    "alignment": {
+      "label": "对齐",
+      "help": "设置组件的对齐方式"
+    }
+  },
+  "RANGE_SLIDER_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置组件的填充颜色"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "值至少为 6 个字符"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "min": {
+      "label": "最小值",
+      "help": "设置组件的最小值"
+    },
+    "max": {
+      "label": "最大值",
+      "help": "设置组件的最大值"
+    },
+    "step": {
+      "label": "步长",
+      "help": "设置滑块值的递增量"
+    },
+    "minRange": {
+      "label": "最小范围",
+      "help": "设置组件的最小范围"
+    },
+    "defaultStartValue": {
+      "label": "默认起始值",
+      "help": "设置组件的起始值",
+      "placeholder": "起始值："
+    },
+    "defaultEndValue": {
+      "label": "默认结束值",
+      "help": "设置组件的结束值",
+      "placeholder": "结束值："
+    },
+    "showMarksLabel": {
+      "label": "显示刻度",
+      "help": "在滑块下方显示刻度标签"
+    },
+    "marks": {
+      "label": "刻度",
+      "help": "显示刻度值"
+    },
+    "tooltipAlwaysOn": {
+      "label": "始终显示值",
+      "help": "始终显示带值的提示"
+    },
+    "onStartValueChange": {
+      "label": "起始值变更时",
+      "help": "当用户更改滑块的值时"
+    },
+    "onEndValueChange": {
+      "label": "结束值变更时",
+      "help": "当用户更改滑块的值时"
+    }
+  },
+  "RATE_WIDGET": {
+    "defaultRate": {
+      "label": "默认评分",
+      "help": "设置默认评分"
+    },
+    "maxCount": {
+      "label": "最大数量",
+      "help": "设置允许的最大评分"
+    },
+    "tooltips": {
+      "label": "提示文本",
+      "help": "设置星标的提示内容",
+      "placeholder": "[\"很糟\",\"一般\",\"好\"]"
+    },
+    "isAllowHalf": {
+      "label": "允许半星",
+      "help": "控制用户是否可以提交半星评分"
+    },
+    "isReadOnly": {
+      "label": "只读",
+      "help": "使组件为只读"
+    },
+    "onRateChanged": {
+      "label": "评分变更时",
+      "help": "当评分发生变化时"
+    },
+    "size": {
+      "label": "星标大小",
+      "help": "控制组件中星标的大小",
+      "options": {
+        "small": "小",
+        "medium": "中",
+        "large": "大"
+      }
+    },
+    "activeColor": {
+      "label": "选中颜色",
+      "help": "选中星星的颜色"
+    },
+    "inactiveColor": {
+      "label": "未选中颜色",
+      "help": "未选中星星的颜色"
+    }
+  },
+  "RICH_TEXT_EDITOR_WIDGET": {
+    "defaultText": {
+      "label": "默认文本",
+      "help": "设置组件的默认文本"
+    },
+    "isToolbarHidden": {
+      "label": "隐藏工具栏",
+      "help": "控制工具栏的可见性"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "值至少为 6 个字符"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "onTextChange": {
+      "label": "文本变更时",
+      "help": "当文本发生变化时"
+    },
+    "inputType": {
+      "label": "输入类型",
+      "help": "设置组件默认文本属性的输入类型"
+    }
+  },
+  "SELECT_WIDGET": {
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项"
+    },
+    "isFilterable": {
+      "label": "可筛选",
+      "help": "使下拉列表可筛选"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示当前选择的帮助文本或详细信息",
+      "placeholder": "在此添加提示文本"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "onDropdownClose": {
+      "label": "下拉关闭时",
+      "help": "当下拉菜单关闭时"
+    },
+    "onDropdownOpen": {
+      "label": "下拉打开时",
+      "help": "当下拉菜单打开时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "optionLabel": {
+      "label": "选项标签字段",
+      "help": "从源数据中选择或设置字段作为显示标签"
+    },
+    "optionValue": {
+      "label": "选项值字段",
+      "help": "从源数据中选择或设置字段作为值"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "输入占位文本"
+    },
+    "rtl": {
+      "label": "RTL 排版",
+      "help": "启用从右到左的文本方向"
+    },
+    "serverSideFiltering": {
+      "label": "服务端筛选",
+      "help": "启用服务端数据筛选"
+    },
+    "sourceData": {
+      "label": "源数据",
+      "help": "接收对象数组以显示选项，可使用 {{}} 绑定 API 数据",
+      "placeholder": "选择选项"
+    }
+  },
+  "SINGLE_SELECT_TREE_WIDGET": {
+    "accentColor": {
+      "label": "强调色"
+    },
+    "allowClear": {
+      "label": "允许清除",
+      "help": "启用清除图标可清空所有选择"
+    },
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项",
+      "placeholder": "输入选项值"
+    },
+    "expandAll": {
+      "label": "全部展开",
+      "help": "展开所有嵌套选项"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签的颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签的字体大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示当前选择的帮助文本或详细信息",
+      "placeholder": "在此添加提示文本"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "onDropdownClose": {
+      "label": "下拉关闭时",
+      "help": "当下拉菜单关闭时"
+    },
+    "onDropdownOpen": {
+      "label": "下拉打开时",
+      "help": "当下拉菜单打开时"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项",
+      "placeholder": "选择选项"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "输入占位文本"
+    }
+  },
+  "STATBOX_WIDGET": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "使用 HTML 颜色名、HEX、RGB 或 RGBA 值"
+    },
+    "shouldScrollContents": {
+      "label": "滚动内容",
+      "help": "启用内容区域滚动"
+    }
+  },
+  "SWITCH_GROUP_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置组件背景颜色"
+    },
+    "isInline": {
+      "label": "行内显示",
+      "help": "是否水平行内显示开关"
+    },
+    "labelAlignment": {
+      "label": "对齐",
+      "help": "设置组件的标签对齐"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelText": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签文字颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签文字大小"
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "值至少为 6 个字符"
+    },
+    "labelWidth": {
+      "label": "宽度（列数）",
+      "help": "以列数设置组件的标签宽度"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "defaultSelectedValues": {
+      "label": "默认选中值",
+      "help": "默认勾选选项的值；多个值用逗号分隔",
+      "placeholder": "输入选项值"
+    },
+    "onSelectionChange": {
+      "label": "选择变更时",
+      "help": "当组内某个开关状态改变时"
+    },
+    "alignment": {
+      "label": "对齐",
+      "help": "设置组件的对齐方式"
+    }
+  },
+  "SWITCH_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置组件背景颜色"
+    },
+    "alignWidget": {
+      "label": "组件对齐",
+      "help": "设置组件的对齐方式"
+    },
+    "defaultSwitchState": {
+      "label": "默认开关状态",
+      "help": "默认打开或关闭开关；默认状态变更会更新组件状态"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "right": "右侧"
+      }
+    },
+    "labelStyle": {
+      "label": "标签字体样式",
+      "help": "控制标签是否加粗或斜体"
+    },
+    "labelTextColor": {
+      "label": "标签文字颜色",
+      "help": "控制标签文字颜色"
+    },
+    "labelTextSize": {
+      "label": "标签文字大小",
+      "help": "控制标签文字大小"
+    },
+    "onChange": {
+      "label": "变更时",
+      "help": "当开关状态改变时"
+    }
+  },
+  "TABLE_WIDGET": {
+    "accentColor": {
+      "label": "强调色"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "isSortable": {
+      "label": "允许排序",
+      "help": "控制视图模式下的排序"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本"
+    },
+    "multiRowSelection": {
+      "label": "多行选择"
+    },
+    "onPageChange": {
+      "label": "分页变更时",
+      "help": "当表格页码改变时"
+    },
+    "onRowSelected": {
+      "label": "选择行时",
+      "help": "当选择表格行时"
+    },
+    "onSort": {
+      "label": "排序时",
+      "help": "当表格列排序时"
+    },
+    "primaryColumnId": {
+      "label": "主列 ID",
+      "help": "指定唯一列以维护 selectedRows 与 triggeredRows",
+      "placeholder": "未选择"
+    },
+    "serverSidePaginationEnabled": {
+      "label": "服务端分页",
+      "help": "在 API 中绑定 Table.pageNo 属性并在分页变更时调用"
+    },
+    "textColor": {
+      "label": "文字颜色",
+      "help": "设置文本颜色"
+    },
+    "textSize": {
+      "label": "文字大小"
+    },
+    "tableData": {
+      "label": "表格数据",
+      "help": "接收对象数组以在表格中显示行，可使用 {{}} 绑定 API 数据"
+    },
+    "primaryColumns": {
+      "label": "列",
+      "help": "列"
+    },
+    "columnType": {
+      "label": "列类型"
+    },
+    "displayText": {
+      "label": "显示文本"
+    },
+    "computedValue": {
+      "label": "计算值",
+      "help": "每个单元格显示的计算值；使用 {{currentRow}} 引用表格的每一行。此属性在列设置之外不可访问"
+    },
+    "isCellVisible": {
+      "label": "可见",
+      "help": "控制该列单元格的可见性"
+    },
+    "isCompact": {
+      "label": "紧凑",
+      "help": "决定菜单项是否占用更少空间"
+    },
+    "inputFormat": {
+      "label": "原始日期格式"
+    },
+    "outputFormat": {
+      "label": "UNIX 时间戳（毫秒）"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "当点击按钮时"
+    },
+    "horizontalAlignment": {
+      "label": "文本对齐"
+    },
+    "fontStyle": {
+      "label": "字体样式"
+    },
+    "verticalAlignment": {
+      "label": "垂直对齐"
+    },
+    "cellBackground": {
+      "label": "单元格背景"
+    },
+    "buttonLabel": {
+      "label": "文本"
+    },
+    "menuButtonLabel": {
+      "label": "文本"
+    },
+    "menuColor": {
+      "label": "菜单颜色",
+      "help": "根据菜单按钮样式设置自定义颜色预设"
+    },
+    "menuVariant": {
+      "label": "菜单样式",
+      "help": "设置菜单按钮样式"
+    },
+    "menuItems": {
+      "label": "文本",
+      "help": "菜单项",
+      "placeholder": "输入标签文本"
+    },
+    "iconColor": {
+      "label": "图标颜色",
+      "help": "设置菜单项图标颜色"
+    },
+    "defaultSearchText": {
+      "label": "默认搜索文本"
+    },
+    "defaultSelectedRow": {
+      "label": "默认选中行",
+      "help": "默认选中行"
+    },
+    "compactMode": {
+      "label": "默认行高",
+      "help": "选择行高"
+    },
+    "totalRecordsCount": {
+      "label": "记录总数",
+      "placeholder": "输入记录总数"
+    },
+    "enableClientSideSearch": {
+      "label": "启用客户端搜索"
+    },
+    "onPageSizeChange": {
+      "label": "页面大小变更时",
+      "help": "当表格的每页大小改变时"
+    },
+    "onSearchTextChanged": {
+      "label": "搜索文本变更时"
+    },
+    "isVisibleSearch": {
+      "label": "搜索",
+      "help": "切换搜索框可见性"
+    },
+    "isVisibleFilters": {
+      "label": "筛选",
+      "help": "切换筛选的可见性"
+    },
+    "isVisibleDownload": {
+      "label": "下载",
+      "help": "切换数据下载的可见性"
+    },
+    "isVisiblePagination": {
+      "label": "分页",
+      "help": "切换分页的可见性"
+    },
+    "delimiter": {
+      "label": "CSV 分隔符",
+      "help": "用于分隔 CSV 下载文件的字符"
+    }
+  },
+  "TABLE_WIDGET_V2": {
+    "accentColor": {
+      "label": "强调色"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "使用 HTML 颜色名、HEX、RGB 或 RGBA 值",
+      "placeholder": "#FFFFFF / Gray / rgb(255, 99, 71)"
+    },
+    "borderWidth": {
+      "label": "边框宽度",
+      "help": "输入边框宽度",
+      "placeholder": "输入像素值"
+    },
+    "configureButton": "配置",
+    "configureMenuItems": {
+      "label": "配置菜单项",
+      "help": "配置每个菜单项的显示方式"
+    },
+    "defaultSelectedRowIndex": {
+      "label": "默认选中行索引",
+      "help": "默认选中行"
+    },
+    "defaultSelectedRowIndices": {
+      "label": "默认选中行索引（多）",
+      "help": "默认选中行"
+    },
+    "inlineEditingSaveOption": {
+      "label": "行内编辑保存方式",
+      "help": "选择保存体验以保存已编辑单元格",
+      "options": {
+        "row_level": "单行",
+        "custom": "多行",
+        "table_level": "整表"
+      }
+    },
+    "isFilterable": {
+      "label": "可筛选",
+      "help": "使下拉列表可筛选"
+    },
+    "isSortable": {
+      "label": "允许排序",
+      "help": "控制视图模式下的排序"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "输入标签文本"
+    },
+    "menuItemsSource": {
+      "label": "菜单项来源",
+      "help": "设置菜单项的数据来源",
+      "options": {
+        "static": "静态",
+        "dynamic": "动态"
+      }
+    },
+    "multiRowSelection": {
+      "label": "多行选择",
+      "help": "允许用户选择多行"
+    },
+    "onDateSelected": {
+      "label": "日期选择时",
+      "help": "当在日历中选择日期时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "onPageChange": {
+      "label": "分页变更时",
+      "help": "当表格页码改变时"
+    },
+    "onRowSelected": {
+      "label": "选择行时",
+      "help": "当选择表格行时"
+    },
+    "onSort": {
+      "label": "排序时",
+      "help": "当表格列排序时"
+    },
+    "onSubmit": {
+      "label": "提交时",
+      "help": "按下回车时触发"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "输入占位文本"
+    },
+    "primaryColumnId": {
+      "label": "主列 ID",
+      "help": "指定唯一列以维护 selectedRows 与 triggeredRows",
+      "placeholder": "未选择"
+    },
+    "serverSideFiltering": {
+      "label": "服务端筛选",
+      "help": "启用服务端数据筛选"
+    },
+    "serverSidePaginationEnabled": {
+      "label": "服务端分页",
+      "help": "在 API 中绑定 Table.pageNo 属性并在分页变更时调用"
+    },
+    "sourceData": {
+      "label": "源数据",
+      "help": "接收项目数组以显示菜单项",
+      "placeholder": "{{Query1.data}}"
+    },
+    "textColor": {
+      "label": "文字颜色",
+      "help": "控制该列文字颜色"
+    },
+    "textSize": {
+      "label": "文字大小",
+      "help": "控制该列文字大小"
+    },
+    "variant": {
+      "label": "样式变体",
+      "help": "选择样式变体",
+      "options": {
+        "default": "默认",
+        "variant2": "无边框",
+        "variant3": "仅水平边框"
+      }
+    },
+    "tableData": {
+      "label": "表格数据",
+      "help": "接收对象数组以在表格中显示行，可使用 {{}} 绑定 API 数据"
+    },
+    "primaryColumns": {
+      "label": "列"
+    },
+    "isVisiblePagination": {
+      "label": "显示分页",
+      "help": "控制是否显示分页"
+    },
+    "infiniteScrollEnabled": {
+      "label": "无限滚动",
+      "help": "在 API 中绑定 Table.pageNo 属性，并在分页变更时调用"
+    },
+    "totalRecordsCount": {
+      "label": "记录总数",
+      "placeholder": "输入记录总数"
+    },
+    "onPageSizeChange": {
+      "label": "分页大小变更时",
+      "help": "当表格每页大小改变时"
+    },
+    "isVisibleSearch": {
+      "label": "允许搜索",
+      "help": "控制是否显示搜索框"
+    },
+    "enableClientSideSearch": {
+      "label": "客户端搜索",
+      "help": "仅在已加载数据上进行搜索"
+    },
+    "enableServerSideFiltering": {
+      "label": "服务端筛选",
+      "help": "在服务端筛选所有结果"
+    },
+    "onTableFilterUpdate": {
+      "label": "表格筛选更新时",
+      "help": "当用户修改表格筛选时"
+    },
+    "defaultSearchText": {
+      "label": "默认搜索文本",
+      "help": "默认添加搜索文本"
+    },
+    "onSearchTextChanged": {
+      "label": "搜索文本变更时",
+      "help": "当用户更改搜索文本时"
+    },
+    "isVisibleFilters": {
+      "label": "允许筛选",
+      "help": "控制是否显示筛选"
+    },
+    "customSortFunction": {
+      "label": "自定义排序函数数据",
+      "help": "函数应接收三个参数：tableData、columnId 和 order；返回排序后的 tableData"
+    },
+    "allowAddNewRow": {
+      "label": "允许新增行",
+      "help": "启用新增行"
+    },
+    "onAddNewRowSave": {
+      "label": "点击保存时",
+      "help": "当点击新增行保存按钮时"
+    },
+    "onAddNewRowDiscard": {
+      "label": "点击放弃时",
+      "help": "当点击新增行放弃按钮时"
+    },
+    "defaultNewRow": {
+      "label": "默认值",
+      "help": "新增行默认值"
+    },
+    "customIsLoading": {
+      "label": "自定义加载状态",
+      "help": "定义加载状态的自定义值"
+    },
+    "customIsLoadingValue": {
+      "label": "isLoading 值"
+    },
+    "isVisibleDownload": {
+      "label": "允许下载",
+      "help": "控制是否显示数据下载"
+    },
+    "canFreezeColumn": {
+      "label": "允许列冻结",
+      "help": "控制是否允许用户冻结列"
+    },
+    "delimiter": {
+      "label": "CSV 分隔符",
+      "help": "用于分隔 CSV 下载文件的字符"
+    },
+    "compactMode": {
+      "label": "默认行高",
+      "help": "选择行高",
+      "options": {
+        "short": "短",
+        "default": "默认",
+        "tall": "高"
+      }
+    },
+    "fontStyle": {
+      "label": "字体样式",
+      "help": "控制该列文字样式"
+    },
+    "horizontalAlignment": {
+      "label": "文本对齐",
+      "help": "设置该列内容的水平对齐方式"
+    },
+    "verticalAlignment": {
+      "label": "垂直对齐",
+      "help": "设置该列内容的垂直对齐方式"
+    },
+    "cellBackground": {
+      "label": "单元格背景颜色",
+      "help": "更改单元格的背景颜色"
+    },
+    "buttonLabel": {
+      "label": "文本",
+      "help": "设置按钮文本"
+    },
+    "buttonVariant": {
+      "label": "按钮样式",
+      "help": "设置按钮样式变体",
+      "options": {
+        "primary": "实心",
+        "secondary": "边框",
+        "tertiary": "文本"
+      }
+    },
+    "menuButtonLabel": {
+      "label": "文本",
+      "help": "设置按钮文本"
+    },
+    "menuItems": {
+      "label": "菜单项",
+      "help": "菜单项"
+    },
+    "onClick": {
+      "label": "菜单项点击时",
+      "help": "当菜单项被点击时"
+    },
+    "iconColor": {
+      "label": "图标颜色",
+      "help": "设置菜单项图标颜色"
+    },
+    "menuColor": {
+      "label": "按钮颜色",
+      "help": "根据菜单按钮样式设置自定义颜色预设"
+    },
+    "firstDayOfWeek": {
+      "label": "每周第一天",
+      "help": "定义日历的每周第一天"
+    },
+    "shortcuts": {
+      "label": "显示快捷方式",
+      "help": "选择是否显示快捷菜单"
+    },
+    "discardActionLabel": {
+      "label": "文本",
+      "help": "设置按钮文本"
+    },
+    "onDiscard": {
+      "label": "点击放弃时",
+      "help": "当点击放弃按钮时"
+    },
+    "isDiscardVisible": {
+      "label": "可见",
+      "help": "控制放弃按钮的可见性"
+    },
+    "isDiscardDisabled": {
+      "label": "禁用",
+      "help": "禁用放弃按钮点击"
+    },
+    "discardButtonColor": {
+      "label": "按钮颜色",
+      "help": "更改按钮颜色"
+    },
+    "discardButtonVariant": {
+      "label": "按钮样式",
+      "help": "设置放弃按钮样式变体",
+      "options": {
+        "primary": "实心",
+        "secondary": "边框",
+        "tertiary": "文本"
+      }
+    },
+    "discardBorderRadius": {
+      "label": "圆角",
+      "help": "使放弃按钮圆角"
+    },
+    "discardActionIconName": {
+      "label": "图标",
+      "help": "设置放弃按钮使用的图标"
+    },
+    "discardIconAlign": {
+      "label": "位置",
+      "help": "设置放弃按钮图标对齐方式"
+    },
+    "onCheckChange": {
+      "label": "勾选状态变更时",
+      "help": "当勾选状态改变时"
+    },
+    "isCellVisible": {
+      "label": "可见",
+      "help": "控制该列单元格的可见性"
+    },
+    "isCompact": {
+      "label": "紧凑",
+      "help": "使菜单项占用更少空间"
+    },
+    "allowCellWrapping": {
+      "label": "单元格换行",
+      "help": "允许单元格内容换行"
+    },
+    "isCellEditable": {
+      "label": "可编辑",
+      "help": "控制单元格是否可编辑"
+    },
+    "sticky": {
+      "label": "列冻结",
+      "help": "选择需要在表格左或右侧冻结的列"
+    },
+    "menuVariant": {
+      "label": "菜单按钮样式",
+      "help": "设置菜单按钮样式变体",
+      "options": {
+        "primary": "实心",
+        "secondary": "边框",
+        "tertiary": "文本"
+      }
+    },
+    "imageSize": {
+      "label": "图片大小",
+      "help": "设置图片大小",
+      "options": {
+        "default": "默认",
+        "medium": "中",
+        "large": "大"
+      }
+    },
+    "menuButtoniconName": {
+      "label": "图标",
+      "help": "设置菜单按钮使用的图标"
+    },
+    "saveActionLabel": {
+      "label": "文本",
+      "help": "设置按钮文本"
+    },
+    "onSave": {
+      "label": "点击保存时",
+      "help": "当点击保存按钮时"
+    },
+    "isSaveVisible": {
+      "label": "可见",
+      "help": "控制保存按钮的可见性"
+    },
+    "isSaveDisabled": {
+      "label": "禁用",
+      "help": "禁用保存按钮点击"
+    },
+    "saveButtonColor": {
+      "label": "按钮颜色",
+      "help": "更改按钮颜色"
+    },
+    "saveButtonVariant": {
+      "label": "按钮样式",
+      "help": "设置保存按钮样式变体",
+      "options": {
+        "primary": "实心",
+        "secondary": "边框",
+        "tertiary": "文本"
+      }
+    },
+    "saveBorderRadius": {
+      "label": "圆角",
+      "help": "使保存按钮圆角"
+    },
+    "saveActionIconName": {
+      "label": "图标",
+      "help": "设置保存操作按钮使用的图标"
+    },
+    "saveIconAlign": {
+      "label": "位置",
+      "help": "设置保存按钮图标对齐方式"
+    },
+    "selectOptions": {
+      "label": "选项",
+      "help": "在下拉中显示的选项"
+    },
+    "sortBy": {
+      "label": "排序依据",
+      "help": "选择按值或标签排序"
+    },
+    "allowSameOptionsInNewRow": {
+      "label": "新行与编辑行选项一致",
+      "help": "切换以在新增行与编辑现有行时显示相同选项"
+    },
+    "newRowSelectOptions": {
+      "label": "新增行选项",
+      "help": "在新增行时专属显示的选项"
+    },
+    "resetFilterTextOnClose": {
+      "label": "关闭时重置筛选文本",
+      "help": "当下拉关闭时重置筛选文本"
+    },
+    "validation.regex": {
+      "label": "正则表达式",
+      "help": "为单元格值添加校验，失败时显示错误消息"
+    },
+    "validation.isColumnEditableCellValid": {
+      "label": "有效",
+      "help": "显示单元格的有效性"
+    },
+    "validation.errorMessage": {
+      "label": "错误消息",
+      "help": "正则或有效性检查失败时显示的错误消息",
+      "placeholder": "不是有效的值！"
+    },
+    "validation.isColumnEditableCellRequired": {
+      "label": "必填",
+      "help": "使该组件的输入为必填"
+    },
+    "validation.minDate": {
+      "label": "最小日期",
+      "help": "设置允许的最小日期"
+    },
+    "validation.maxDate": {
+      "label": "最大日期",
+      "help": "设置允许的最大日期"
+    },
+    "validation.min": {
+      "label": "最小值",
+      "help": "设置允许的最小值"
+    },
+    "validation.max": {
+      "label": "最大值",
+      "help": "设置允许的最大值"
+    },
+    "columnType": {
+      "label": "列类型",
+      "help": "根据列数据设置要显示的列类型",
+      "options": {
+        "button": "按钮",
+        "checkbox": "复选框",
+        "currency": "货币",
+        "date": "日期",
+        "html": "HTML",
+        "iconbutton": "图标按钮",
+        "image": "图片",
+        "menubutton": "菜单按钮",
+        "number": "数字",
+        "text": "纯文本",
+        "select": "下拉选择",
+        "switch": "开关",
+        "url": "链接",
+        "video": "视频"
+      }
+    },
+    "alias": {
+      "label": "属性名",
+      "help": "在 selectedRow 中使用的别名"
+    },
+    "displayText": {
+      "label": "显示文本",
+      "help": "在该列中显示的文本"
+    },
+    "computedValue": {
+      "label": "计算值",
+      "help": "每个单元格显示的计算值；使用 {{currentRow}} 引用表格的每一行。此属性在列设置之外不可访问"
+    },
+    "inputFormat": {
+      "label": "日期格式",
+      "help": "传入该列数据的日期格式"
+    },
+    "outputFormat": {
+      "label": "UNIX 时间戳（毫秒）",
+      "help": "显示给用户的日期格式"
+    },
+    "currencyCode": {
+      "label": "币种代码",
+      "help": "更改币种类型"
+    },
+    "decimals": {
+      "label": "允许的小数位数",
+      "help": "货币输入中的小数位数"
+    },
+    "thousandSeparator": {
+      "label": "千位分隔符",
+      "help": "以千位分隔符格式化货币"
+    },
+    "notation": {
+      "label": "记法",
+      "help": "以标准或紧凑记法显示货币",
+      "options": {
+        "standard": "标准",
+        "compact": "紧凑"
+      }
+    },
+    "header": {
+      "searchPlaceholder": "搜索...",
+      "addNewRow": "添加新行",
+      "addRowDisabledMessage": "保存或放弃未保存的行以添加新行",
+      "recordCount": "{{count}} 条记录",
+      "recordCountOutOf": "显示 {{shown}} / {{total}} 条记录",
+      "pagePrefix": "第",
+      "pageSuffix": "页，共 {{count}} 页",
+      "filters": "筛选",
+      "download": "下载",
+      "downloadAsCsv": "下载为 CSV",
+      "downloadAsExcel": "下载为 Excel",
+      "excelSheetName": "工作表1",
+      "addNewRowBannerTitle": "添加新行",
+      "addNewRowBannerDiscard": "放弃",
+      "addNewRowBannerSaveRow": "保存行",
+      "sortAscending": "升序排序",
+      "sortDescending": "降序排序",
+      "freezeLeft": "冻结到左侧",
+      "freezeRight": "冻结到右侧",
+      "filter": {
+        "add": "添加筛选",
+        "clearAll": "清除全部",
+        "apply": "应用",
+        "move": "移动",
+        "where": "当",
+        "or": "或",
+        "attribute": "字段",
+        "enterValue": "输入值",
+        "operatorOr": "或",
+        "operatorAnd": "且",
+        "typeText": "文本",
+        "typeVideo": "视频",
+        "typeImage": "图片",
+        "typeNumber": "数字",
+        "typeDate": "日期",
+        "typeUrl": "链接",
+        "typeCheckbox": "勾选",
+        "typeSwitch": "开关",
+        "typeSelect": "文本",
+        "typeHtml": "HTML",
+        "contains": "包含",
+        "doesNotContain": "不包含",
+        "startsWith": "开头是",
+        "endsWith": "结尾是",
+        "isExactly": "完全等于",
+        "empty": "为空",
+        "notEmpty": "不为空",
+        "is": "是",
+        "isBefore": "早于",
+        "isAfter": "晚于",
+        "isNot": "不是",
+        "isEqualTo": "等于",
+        "notEqualTo": "不等于",
+        "greaterThan": "大于",
+        "greaterThanOrEqualTo": "大于等于",
+        "lessThan": "小于",
+        "lessThanOrEqualTo": "小于等于",
+        "isChecked": "已选中",
+        "isUnchecked": "未选中"
+      }
+    }
+  },
+  "TABS_MIGRATOR_WIDGET": {
+    "defaultTab": {
+      "label": "默认标签页",
+      "help": "选择默认指定的标签页名称",
+      "placeholder": "输入选项卡名称"
+    },
+    "onTabSelected": {
+      "label": "选择标签页时",
+      "help": "当选择标签页时"
+    },
+    "shouldScrollContents": {
+      "label": "滚动内容",
+      "help": "启用内容区域滚动"
+    },
+    "shouldShowTabs": {
+      "label": "显示标签页",
+      "help": "隐藏标签页，以便根据默认标签页显示不同组件"
+    },
+    "tabs": {
+      "label": "标签页",
+      "help": "接收标签页名称数组以渲染标签页"
+    }
+  },
+  "TABS_WIDGET": {
+    "accentColor": {
+      "label": "强调色",
+      "help": "设置选中标签页的颜色"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "使用 HTML 颜色名、HEX、RGB 或 RGBA 值"
+    },
+    "defaultTab": {
+      "label": "默认标签页",
+      "help": "选择默认指定的标签页名称",
+      "placeholder": "选项卡 1"
+    },
+    "onTabSelected": {
+      "label": "选择标签页时",
+      "help": "当选择标签页时"
+    },
+    "shouldScrollContents": {
+      "label": "滚动内容",
+      "help": "启用内容区域滚动"
+    },
+    "shouldShowTabs": {
+      "label": "显示标签页",
+      "help": "隐藏标签页，以便根据默认标签页显示不同组件"
+    },
+    "tabsObj": {
+      "label": "标签页配置",
+      "help": "标签页"
+    },
+    "addTab": "添加标签页",
+    "tabTitlePlaceholder": "标签页标题"
+  },
+  "TEXT_WIDGET": {
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "borderColor": {
+      "label": "边框颜色",
+      "help": "使用 HTML 颜色名、HEX、RGB 或 RGBA 值"
+    },
+    "fontFamily": {
+      "label": "字体",
+      "help": "控制所用字体族"
+    },
+    "fontSize": {
+      "label": "文字大小",
+      "help": "控制所用字体大小"
+    },
+    "overflow": {
+      "label": "内容溢出",
+      "help": "控制文本溢出行为",
+      "options": {
+        "scroll": "滚动",
+        "truncate": "截断",
+        "none": "无"
+      }
+    },
+    "text": {
+      "label": "文本",
+      "help": "设置组件文本"
+    },
+    "textAlign": {
+      "label": "文字对齐",
+      "help": "控制文本的水平对齐"
+    },
+    "textColor": {
+      "label": "文字颜色",
+      "help": "控制显示文本的颜色"
+    },
+    "truncateButtonColor": {
+      "label": "截断按钮颜色",
+      "help": "控制截断按钮的颜色"
+    },
+    "disableLink": {
+      "label": "禁用链接",
+      "help": "控制文本是否解析为链接"
+    },
+    "fontStyle": {
+      "label": "强调",
+      "help": "控制显示文本的字体强调"
+    },
+    "borderWidth": {
+      "label": "边框宽度",
+      "help": "输入边框宽度（也可作为外边距使用）",
+      "placeholder": "输入像素值"
+    }
+  },
+  "VIDEO_WIDGET": {
+    "autoPlay": {
+      "label": "自动播放",
+      "help": "启用后视频将自动播放，默认静音"
+    },
+    "backgroundColor": {
+      "label": "背景颜色",
+      "help": "设置组件的背景颜色"
+    },
+    "onEnd": {
+      "label": "播放结束时",
+      "help": "当视频播放结束时"
+    },
+    "onPause": {
+      "label": "暂停时",
+      "help": "当视频暂停时"
+    },
+    "onPlay": {
+      "label": "开始播放时",
+      "help": "当视频开始播放时"
+    },
+    "url": {
+      "label": "URL",
+      "help": "设置资源地址"
+    }
+  },
+  "WDS_TOOLBAR_BUTTONS_WIDGET": {
+    "autoFocus": {
+      "label": "自动聚焦",
+      "help": "加载时自动聚焦"
+    },
+    "buttonsList": {
+      "label": "按钮列表",
+      "help": "分组按钮"
+    },
+    "caption": {
+      "label": "说明",
+      "help": "设置统计框的说明"
+    },
+    "color": {
+      "label": "颜色",
+      "help": "设置按钮的语义颜色"
+    },
+    "configureMenuItems": {
+      "label": "配置菜单项",
+      "help": "配置每个菜单项的呈现方式"
+    },
+    "dateFormat": {
+      "label": "日期格式",
+      "help": "设置选定日期的格式"
+    },
+    "defaultDate": {
+      "label": "默认日期",
+      "help": "设置组件的默认日期"
+    },
+    "defaultModel": {
+      "label": "默认模型"
+    },
+    "defaultOptionValue": {
+      "label": "默认选项",
+      "help": "默认选择具有该值的选项",
+      "placeholder": "输入选项值"
+    },
+    "defaultSelectedRowIndex": {
+      "label": "默认选中行索引",
+      "help": "默认选中行"
+    },
+    "defaultSelectedRowIndices": {
+      "label": "默认选中行索引（多）",
+      "help": "默认选中多行"
+    },
+    "defaultSwitchState": {
+      "label": "默认开关状态",
+      "help": "默认开启/关闭开关；更改默认选择会更新组件状态"
+    },
+    "defaultText": {
+      "label": "默认文本",
+      "help": "设置组件的默认文本"
+    },
+    "elevatedBackground": {
+      "label": "凸起背景",
+      "help": "为区域设置语义化的凸起背景和/或边框，用于与同一部分中的其他区域进行视觉分隔"
+    },
+    "errorMessage": {
+      "label": "错误消息",
+      "help": "校验失败时显示",
+      "placeholder": "不是有效的值！"
+    },
+    "fontSize": {
+      "label": "文字大小",
+      "help": "控制所用字体大小"
+    },
+    "inlineEditingSaveOption": {
+      "label": "行内编辑保存方式",
+      "help": "选择保存体验以保存已编辑的单元格"
+    },
+    "isSortable": {
+      "label": "允许排序",
+      "help": "控制查看模式下的排序"
+    },
+    "isSpellCheck": {
+      "label": "拼写检查",
+      "help": "检查文本输入拼写错误"
+    },
+    "label": {
+      "label": "文本",
+      "help": "设置组件的标签文本",
+      "placeholder": "活跃用户"
+    },
+    "labelPosition": {
+      "label": "位置",
+      "help": "设置组件的标签位置",
+      "options": {
+        "left": "左侧",
+        "top": "顶部",
+        "auto": "自动"
+      }
+    },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或输入说明",
+      "placeholder": "打印时颜色更深"
+    },
+    "maxChars": {
+      "label": "最大字符数",
+      "help": "设置允许的最大文本长度"
+    },
+    "maxDate": {
+      "label": "最大日期",
+      "help": "定义组件的最大日期"
+    },
+    "menuItemsSource": {
+      "label": "菜单项来源",
+      "help": "设置菜单项的数据来源"
+    },
+    "minDate": {
+      "label": "最小日期",
+      "help": "定义组件的最小日期"
+    },
+    "multiRowSelection": {
+      "label": "多行选择",
+      "help": "允许用户选择多行"
+    },
+    "onDateSelected": {
+      "label": "日期选择时",
+      "help": "当在日历中选择日期时"
+    },
+    "onFilterUpdate": {
+      "label": "筛选更新时",
+      "help": "当筛选文本改变时触发动作"
+    },
+    "onOptionChange": {
+      "label": "选项变更时",
+      "help": "当用户选择一个选项时"
+    },
+    "onRowSelected": {
+      "label": "选择行时",
+      "help": "当选中表格行时"
+    },
+    "onSort": {
+      "label": "排序时",
+      "help": "当表格列被排序时"
+    },
+    "onSubmit": {
+      "label": "提交时",
+      "help": "按下回车时触发"
+    },
+    "onTextChanged": {
+      "label": "文本变更时",
+      "help": "当文本发生变化时"
+    },
+    "optionLabel": {
+      "label": "选项标签字段",
+      "help": "从源数据选择或设置字段作为显示标签"
+    },
+    "optionValue": {
+      "label": "选项值字段",
+      "help": "从源数据选择或设置字段作为选项值"
+    },
+    "options": {
+      "label": "选项",
+      "help": "配置可选项"
+    },
+    "placeholderText": {
+      "label": "占位文本",
+      "help": "设置占位文本",
+      "placeholder": "值占位符"
+    },
+    "primaryColumnId": {
+      "label": "主列 ID",
+      "help": "指定唯一主列，以便基于值维护 selectedRows 与 triggeredRows"
+    },
+    "regex": {
+      "label": "正则表达式",
+      "help": "为输入添加校验"
+    },
+    "resetOnSubmit": {
+      "label": "提交后重置",
+      "help": "提交后清除输入值"
+    },
+    "sourceData": {
+      "label": "源数据",
+      "help": "接受对象数组以显示选项；可使用 {{}} 绑定 API 数据"
+    },
+    "text": {
+      "label": "文本",
+      "help": "设置组件文本"
+    },
+    "textAlign": {
+      "label": "文字对齐",
+      "help": "控制文本的水平对齐"
+    },
+    "textColor": {
+      "label": "文字颜色",
+      "help": "控制显示文本的颜色"
+    },
+    "tooltip": {
+      "label": "提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "添加新项"
+    },
+    "validation": {
+      "label": "有效性表达式",
+      "help": "用 JS 表达式控制有效性"
+    },
+    "value": {
+      "label": "数值",
+      "help": "设置统计框的数值"
+    },
+    "valueChange": {
+      "label": "变化值",
+      "help": "数值的附加信息"
+    },
+    "valueChangeColor": {
+      "label": "变化值颜色",
+      "help": "强调变化值"
+    },
+    "valueColor": {
+      "label": "数值颜色",
+      "help": "强调数值"
+    },
+    "variant": {
+      "label": "样式变体",
+      "help": "设置按钮样式变体"
+    },
+    "parentId": {
+      "help": "在区域之间分配 12 列的版面空间",
+      "label": "区域"
+    },
+    "useAsForm": {
+      "label": "作为表单使用",
+      "help": "将该组件作为表单使用"
+    },
+    "onClick": {
+      "label": "点击时",
+      "help": "当点击按钮时"
+    },
+    "icon": {
+      "label": "图标",
+      "help": "设置按钮使用的图标"
+    },
+    "iconPosition": {
+      "label": "位置",
+      "help": "设置按钮图标对齐方式"
+    },
+    "alignment": {
+      "label": "对齐",
+      "help": "设置组件的对齐方式"
+    },
+    "tableData": {
+      "label": "表格数据",
+      "help": "接受对象数组以显示表格行；可使用 {{}} 绑定 API 数据"
+    },
+    "primaryColumns": {
+      "label": "列"
+    },
+    "pageSize": {
+      "label": "页面大小",
+      "help": "每次显示的行数"
+    },
+    "isVisiblePagination": {
+      "label": "显示分页",
+      "help": "切换分页的可见性"
+    },
+    "isVisibleSearch": {
+      "label": "允许搜索",
+      "help": "切换搜索框可见性"
+    },
+    "defaultSearchText": {
+      "label": "默认搜索文本",
+      "help": "默认添加搜索文本"
+    },
+    "buttonLabel": {
+      "label": "文本",
+      "help": "设置按钮文本"
+    },
+    "cellColor": {
+      "label": "单元格颜色",
+      "help": "设置单元格的语义颜色"
+    },
+    "columnType": {
+      "label": "列类型",
+      "help": "根据列数据选择显示的列类型"
+    },
+    "alias": {
+      "label": "别名",
+      "help": "在 selectedRow 中使用的别名"
+    },
+    "displayText": {
+      "label": "显示文本",
+      "help": "该列显示的文本"
+    },
+    "inputFormat": {
+      "label": "日期格式",
+      "help": "该列传入数据的日期格式"
+    },
+    "outputFormat": {
+      "label": "输出格式",
+      "help": "显示给用户的日期格式"
+    },
+    "currencyCode": {
+      "label": "币种",
+      "help": "更改币种类型"
+    },
+    "decimals": {
+      "label": "允许的小数位数",
+      "help": "货币输入的小数位数"
+    },
+    "thousandSeparator": {
+      "label": "千位分隔符",
+      "help": "使用千位分隔符格式化货币"
+    },
+    "notation": {
+      "label": "记数法",
+      "help": "以标准或紧凑记数法显示货币"
+    },
+    "firstDayOfWeek": {
+      "label": "每周第一天",
+      "help": "定义日历的每周第一天"
+    },
+    "shortcuts": {
+      "label": "显示快捷方式",
+      "help": "选择是否显示快捷菜单"
+    },
+    "discardActionLabel": {
+      "label": "文本",
+      "help": "设置按钮的标签文本"
+    },
+    "isDiscardVisible": {
+      "label": "可见",
+      "help": "控制丢弃按钮的可见性"
+    },
+    "isDiscardDisabled": {
+      "label": "禁用",
+      "help": "禁用丢弃按钮点击"
+    },
+    "discardButtonColor": {
+      "label": "按钮颜色",
+      "help": "更改按钮颜色"
+    },
+    "discardButtonVariant": {
+      "label": "按钮样式",
+      "help": "设置丢弃按钮的样式变体"
+    },
+    "discardBorderRadius": {
+      "label": "圆角",
+      "help": "设置丢弃按钮圆角"
+    },
+    "discardActionIconName": {
+      "label": "图标",
+      "help": "设置丢弃操作按钮使用的图标"
+    },
+    "discardIconAlign": {
+      "label": "位置",
+      "help": "设置丢弃按钮图标对齐方式"
+    },
+    "onCheckChange": {
+      "label": "变更时",
+      "help": "当选中状态改变时"
+    },
+    "isCellVisible": {
+      "label": "可见",
+      "help": "控制该列单元格的可见性"
+    },
+    "isCompact": {
+      "label": "紧凑模式",
+      "help": "决定菜单项是否占用更少空间"
+    },
+    "saveActionLabel": {
+      "label": "文本",
+      "help": "设置按钮的标签文本"
+    },
+    "isSaveVisible": {
+      "label": "可见",
+      "help": "控制保存按钮的可见性"
+    },
+    "isSaveDisabled": {
+      "label": "禁用",
+      "help": "禁用保存按钮点击"
+    },
+    "saveButtonColor": {
+      "label": "按钮颜色",
+      "help": "更改按钮颜色"
+    },
+    "saveButtonVariant": {
+      "label": "按钮样式",
+      "help": "设置保存按钮的样式变体"
+    },
+    "saveBorderRadius": {
+      "label": "圆角",
+      "help": "设置保存按钮圆角"
+    },
+    "saveActionIconName": {
+      "label": "图标",
+      "help": "设置保存操作按钮使用的图标"
+    },
+    "saveIconAlign": {
+      "label": "位置",
+      "help": "设置保存按钮图标对齐方式"
+    },
+    "fontStyle": {
+      "label": "强调",
+      "help": "控制该列文本的样式"
+    },
+    "validation.regex": {
+      "label": "正则表达式",
+      "help": "为单元格值添加校验，失败时显示错误"
+    },
+    "validation.isColumnEditableCellValid": {
+      "label": "有效",
+      "help": "显示单元格的有效性"
+    },
+    "validation.errorMessage": {
+      "label": "错误消息",
+      "help": "正则或有效性检查失败时显示的错误消息",
+      "placeholder": "不是有效的值！"
+    },
+    "validation.isColumnEditableCellRequired": {
+      "label": "必填",
+      "help": "使该组件的输入为必填"
+    },
+    "validation.minDate": {
+      "label": "最小日期",
+      "help": "设置允许的最小日期"
+    },
+    "validation.maxDate": {
+      "label": "最大日期",
+      "help": "设置允许的最大日期"
+    },
+    "validation.min": {
+      "label": "最小值",
+      "help": "设置允许的最小值"
+    },
+    "validation.max": {
+      "label": "最大值",
+      "help": "设置允许的最大值"
+    },
+    "onChange": {
+      "label": "变更时",
+      "help": "当开关状态改变时"
+    },
+    "defaultSelectedValues": {
+      "label": "默认选中值",
+      "help": "设置默认选中的选项值"
+    },
+    "orientation": {
+      "label": "方向",
+      "help": "控制组件方向"
+    },
+    "onSelectionChange": {
+      "label": "选择变更时",
+      "help": "当分组内开关状态改变时"
+    },
+    "widgetType": {
+      "label": "数据类型"
+    },
+    "widgetId": {
+      "help": "在区域之间分配 12 列的版面空间",
+      "label": "区域"
+    },
+    "defaultDialCode": {
+      "label": "默认国家/地区代码",
+      "help": "更改国家/地区代码"
+    },
+    "allowDialCodeChange": {
+      "label": "允许更改国家/地区代码",
+      "help": "允许用户更改国家/地区代码"
+    },
+    "lineClamp": {
+      "label": "行数限制（最大行数）",
+      "help": "控制显示的行数",
+      "placeholder": "不限"
+    },
+    "defaultOptionValues": {
+      "label": "默认选中值",
+      "help": "默认选中具有该值的选项"
+    },
+    "size": {
+      "label": "尺寸",
+      "help": "模态框大小"
+    },
+    "showHeader": {
+      "label": "显示页眉",
+      "help": "显示或隐藏页眉"
+    },
+    "title": {
+      "label": "标题",
+      "help": "模态框标题",
+      "placeholder": "记录详情"
+    },
+    "showFooter": {
+      "label": "页脚",
+      "help": "显示或隐藏页脚"
+    },
+    "showSubmitButton": {
+      "label": "提交",
+      "help": "显示或隐藏提交按钮"
+    },
+    "submitButtonText": {
+      "label": "提交按钮文本",
+      "help": "提交按钮的标签文本"
+    },
+    "cancelButtonText": {
+      "label": "取消按钮文本",
+      "help": "取消按钮的标签文本"
+    },
+    "onClose": {
+      "label": "关闭时",
+      "help": "模态框关闭时触发动作"
+    },
+    "closeOnSubmit": {
+      "label": "提交后关闭",
+      "help": "设置在点击提交按钮后自动关闭模态框。注意：如果已为 onSubmit 配置动作，建议关闭此项并在动作中自行控制关闭"
+    },
+    "menuItems": {
+      "label": "菜单项",
+      "help": "菜单项"
+    },
+    "triggerButtonVariant": {
+      "label": "按钮样式",
+      "help": "设置菜单按钮样式变体"
+    },
+    "triggerButtonColor": {
+      "label": "按钮颜色",
+      "help": "设置按钮的语义颜色"
+    },
+    "triggerButtonIconName": {
+      "label": "图标",
+      "help": "设置菜单按钮使用的图标"
+    },
+    "triggerButtonIconAlign": {
+      "label": "位置",
+      "help": "设置菜单按钮图标对齐方式"
+    },
+    "inputType": {
+      "label": "数据类型",
+      "help": "更改输入捕获的数据类型"
+    },
+    "minNum": {
+      "label": "最小值",
+      "help": "设置允许的最小值"
+    },
+    "maxNum": {
+      "label": "最大值",
+      "help": "设置允许的最大值"
+    },
+    "shouldAllowAutofill": {
+      "label": "允许自动填充",
+      "help": "允许用户从浏览器自动填充值"
+    },
+    "timePrecision": {
+      "label": "时间精度",
+      "help": "设置时间选择器的精度或隐藏时间选择器",
+      "options": {
+        "none": "隐藏",
+        "minute": "分钟",
+        "second": "秒"
+      }
+    },
+    "editSource": {},
+    "generateEvents": {
+      "help": "当自定义组件触发事件时"
+    },
+    "defaultCurrencyCode": {
+      "label": "币种",
+      "help": "更改币种类型"
+    },
+    "allowCurrencyChange": {
+      "label": "允许更改币种",
+      "help": "可按币种或国家搜索"
+    },
+    "defaultCheckedState": {
+      "label": "默认状态",
+      "help": "设置组件的默认选中状态"
+    },
+    "googleRecaptchaKey": {
+      "label": "Google reCAPTCHA 密钥",
+      "help": "设置按钮的 Google reCAPTCHA 站点密钥",
+      "placeholder": "输入 reCAPTCHA 密钥"
+    },
+    "recaptchaType": {
+      "label": "Google reCAPTCHA 版本",
+      "help": "选择 reCAPTCHA 版本"
+    },
+    "disableOnInvalidForm": {
+      "label": "reCAPTCHA v2",
+      "help": "当该组件直接位于表单内且表单无效时禁用"
+    },
+    "resetFormOnClick": {
+      "label": "成功时重置表单",
+      "help": "当该组件直接位于表单内并点击成功时重置表单字段"
+    },
+    "isReadOnly": {
+      "label": "只读",
+      "help": "输入可被选中但不可更改；只读优先级高于禁用"
+    },
+    "allowFormatting": {
+      "label": "启用格式化",
+      "help": "按所选国家/地区格式化电话号码"
+    },
+    "onFocus": {
+      "label": "获得焦点时",
+      "help": "当输入框获得焦点时"
+    },
+    "onBlur": {
+      "label": "失去焦点时",
+      "help": "当输入框失去焦点时"
+    }
+  },
+  "widgetCategories": {
+    "suggestedWidgets": "推荐",
+    "inputs": "输入",
+    "buttons": "按钮",
+    "select": "选择",
+    "display": "展示",
+    "layout": "布局",
+    "media": "媒体",
+    "toggles": "开关",
+    "sliders": "滑块",
+    "content": "内容",
+    "external": "外部",
+    "buildingBlocks": "功能模块"
+  },
+  "widgetNames": {
+    "AUDIO_RECORDER_WIDGET": "录音",
+    "AUDIO_WIDGET": "音频",
+    "BUTTON_GROUP_WIDGET": "按钮组",
+    "BUTTON_WIDGET": "按钮",
+    "CAMERA_WIDGET": "相机",
+    "CANVAS_WIDGET": "画布",
+    "CATEGORY_SLIDER_WIDGET": "分类滑块",
+    "CHART_WIDGET": "图表",
+    "CHECKBOX_GROUP_WIDGET": "复选框组",
+    "CHECKBOX_WIDGET": "复选框",
+    "CIRCULAR_PROGRESS_WIDGET": "圆形进度",
+    "CODE_SCANNER_WIDGET": "扫码器",
+    "CONTAINER_WIDGET": "容器",
+    "CURRENCY_INPUT_WIDGET": "货币输入框",
+    "DATE_PICKER_WIDGET": "日期选择器（旧）",
+    "DATE_PICKER_WIDGET2": "日期选择器",
+    "DIVIDER_WIDGET": "分割线",
+    "DOCUMENT_VIEWER_WIDGET": "文档查看器",
+    "DROP_DOWN_WIDGET": "下拉框（旧）",
+    "EXTERNAL_WIDGET": "外部组件",
+    "FILE_PICKER_WIDGET": "文件选择器（旧）",
+    "FILE_PICKER_WIDGET_V2": "文件选择器",
+    "FORM_BUTTON_WIDGET": "表单按钮",
+    "FORM_WIDGET": "表单",
+    "ICON_BUTTON_WIDGET": "图标按钮",
+    "ICON_WIDGET": "图标",
+    "IFRAME_WIDGET": "Iframe",
+    "INPUT_WIDGET": "输入框（旧）",
+    "INPUT_WIDGET_V2": "输入框",
+    "IMAGE_WIDGET": "图片",
+    "JSON_FORM_WIDGET": "JSON 表单",
+    "LIST_WIDGET": "列表（旧）",
+    "LIST_WIDGET_V2": "列表",
+    "MAP_CHART_WIDGET": "地图图表",
+    "MAP_WIDGET": "地图",
+    "MENU_BUTTON_WIDGET": "菜单按钮",
+    "MODAL_WIDGET": "弹窗",
+    "MULTI_SELECT_TREE_WIDGET": "树形多选",
+    "MULTI_SELECT_WIDGET": "多选下拉",
+    "MULTI_SELECT_WIDGET_V2": "多选下拉",
+    "NUMBER_SLIDER_WIDGET": "数字滑块",
+    "PHONE_INPUT_WIDGET": "手机号输入框",
+    "PROGRESSBAR_WIDGET": "进度（旧）",
+    "PROGRESS_WIDGET": "进度条",
+    "RADIO_GROUP_WIDGET": "单选组",
+    "RANGE_SLIDER_WIDGET": "范围滑块",
+    "RATE_WIDGET": "评分",
+    "RICH_TEXT_EDITOR_WIDGET": "富文本编辑器",
+    "SELECT_WIDGET": "下拉选择",
+    "SINGLE_SELECT_TREE_WIDGET": "树形单选",
+    "SKELETON_WIDGET": "骨架",
+    "STATBOX_WIDGET": "统计框",
+    "SWITCH_GROUP_WIDGET": "开关组",
+    "SWITCH_WIDGET": "开关",
+    "TABLE_WIDGET": "表格",
+    "TABLE_WIDGET_V2": "表格",
+    "TABS_MIGRATOR_WIDGET": "标签页迁移器",
+    "TABS_WIDGET": "标签页",
+    "TEXT_WIDGET": "文本",
+    "VIDEO_WIDGET": "视频",
+    "WDS_BUTTON_WIDGET": "按钮",
+    "WDS_CHECKBOX_GROUP_WIDGET": "复选框组",
+    "WDS_CHECKBOX_WIDGET": "复选框",
+    "WDS_COMBO_BOX_WIDGET": "组合框",
+    "WDS_CURRENCY_INPUT_WIDGET": "货币输入框",
+    "WDS_CUSTOM_WIDGET": "自定义组件",
+    "WDS_DATEPICKER_WIDGET": "日期选择器",
+    "WDS_EMAIL_INPUT_WIDGET": "邮箱输入框",
+    "WDS_HEADING_WIDGET": "标题",
+    "WDS_ICON_BUTTON_WIDGET": "图标按钮",
+    "WDS_INLINE_BUTTONS_WIDGET": "内联按钮",
+    "WDS_INPUT_WIDGET": "输入框",
+    "WDS_KEY_VALUE_WIDGET": "键值",
+    "WDS_MENU_BUTTON_WIDGET": "菜单按钮",
+    "WDS_MODAL_WIDGET": "弹窗",
+    "WDS_MULTI_SELECT_WIDGET": "多选下拉",
+    "WDS_MULTILINE_INPUT_WIDGET": "多行输入框",
+    "WDS_NUMBER_INPUT_WIDGET": "数字输入框",
+    "WDS_PARAGRAPH_WIDGET": "段落",
+    "WDS_PASSWORD_INPUT_WIDGET": "密码输入框",
+    "WDS_PHONE_INPUT_WIDGET": "手机号输入框",
+    "WDS_RADIO_GROUP_WIDGET": "单选组",
+    "WDS_SELECT_WIDGET": "下拉选择",
+    "WDS_STATS_WIDGET": "统计",
+    "WDS_SWITCH_GROUP_WIDGET": "开关组",
+    "WDS_SWITCH_WIDGET": "开关",
+    "WDS_TABLE_WIDGET": "表格",
+    "WDS_TOOLBAR_BUTTONS_WIDGET": "工具栏按钮",
+    "SECTION_WIDGET": "区块",
+    "ZONE_WIDGET": "区域",
+    "CUSTOM_WIDGET": "自定义组件"
+  }
+}

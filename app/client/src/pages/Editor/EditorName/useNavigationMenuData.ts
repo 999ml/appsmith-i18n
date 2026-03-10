@@ -25,6 +25,20 @@ import { DOCS_AI_BASE_URL, DOCS_BASE_URL } from "constants/ThirdPartyConstants";
 import { getAppsmithConfigs } from "ee/configs";
 import { getCurrentUser } from "selectors/usersSelectors";
 import { getIsAiAgentApp } from "ee/selectors/aiAgentSelectors";
+import {
+  APPLICATION_DELETE_ERROR,
+  APPLICATION_EXPORT_SUCCESS,
+  ARE_YOU_SURE,
+  CHAT_WITH_US,
+  CONTEXT_RENAME,
+  createMessage,
+  DELETE_APPLICATION,
+  DOCUMENTATION,
+  EXPORT_APPLICATION,
+  FORK_APP,
+  HELP,
+  REPORT_A_BUG,
+} from "ee/constants/messages";
 
 const { cloudHosting, intercomAppID } = getAppsmithConfigs();
 
@@ -83,9 +97,12 @@ export const useNavigationMenuData = ({
       link.click();
     }
 
-    toast.show(`Successfully exported ${currentApplication?.name}`, {
-      kind: "success",
-    });
+    toast.show(
+      createMessage(APPLICATION_EXPORT_SUCCESS, currentApplication?.name || ""),
+      {
+        kind: "success",
+      },
+    );
   }, [
     applicationId,
     currentApplication?.gitApplicationMetadata?.branchName,
@@ -102,7 +119,7 @@ export const useNavigationMenuData = ({
       });
       history.push(APPLICATIONS_URL);
     } else {
-      toast.show("Error while deleting Application", {
+      toast.show(createMessage(APPLICATION_DELETE_ERROR), {
         kind: "error",
       });
     }
@@ -114,26 +131,26 @@ export const useNavigationMenuData = ({
     () =>
       [
         {
-          text: "Rename",
+          text: createMessage(CONTEXT_RENAME),
           onClick: editMode,
           type: MenuTypes.MENU,
           isVisible: true,
         },
         {
-          text: "Fork application",
+          text: createMessage(FORK_APP),
           onClick: () => setForkApplicationModalOpen(true),
           type: MenuTypes.MENU,
           isVisible: isApplicationIdPresent && hasEditPermission,
         },
         {
-          text: "Export application",
+          text: createMessage(EXPORT_APPLICATION),
           onClick: exportAppAsJSON,
           type: MenuTypes.MENU,
           isVisible: isApplicationIdPresent && hasExportPermission,
         },
         hasDeletePermission && {
-          text: "Delete application",
-          confirmText: "Are you sure?",
+          text: createMessage(DELETE_APPLICATION),
+          confirmText: createMessage(ARE_YOU_SURE),
           onClick: deleteApplication,
           type: MenuTypes.RECONFIRM,
           isVisible: isApplicationIdPresent,
@@ -145,12 +162,12 @@ export const useNavigationMenuData = ({
           isVisible: true,
         },
         {
-          text: "Help",
+          text: createMessage(HELP),
           type: MenuTypes.PARENT,
           isVisible: true,
           children: [
             {
-              text: "Documentation",
+              text: createMessage(DOCUMENTATION),
               onClick: () =>
                 openExternalLink(isAgentApp ? DOCS_AI_BASE_URL : DOCS_BASE_URL),
               type: MenuTypes.MENU,
@@ -158,7 +175,7 @@ export const useNavigationMenuData = ({
               startIcon: "book-line",
             },
             {
-              text: "Report a bug",
+              text: createMessage(REPORT_A_BUG),
               onClick: () =>
                 openExternalLink(
                   "https://github.com/appsmithorg/appsmith/issues/new/choose",
@@ -169,7 +186,7 @@ export const useNavigationMenuData = ({
             },
             {
               startIcon: "chat-help",
-              text: "Chat with us",
+              text: createMessage(CHAT_WITH_US),
               onClick: () => {
                 if (cloudHosting || isIntercomConsentGiven) {
                   window.Intercom("show");

@@ -51,6 +51,7 @@ export const ListQuery = () => {
         <SearchAndAdd
           onAdd={openAddQuery}
           onSearch={setSearchTerm}
+          placeholder={createMessage(EDITOR_PANE_TEXTS.search_placeholder)}
           showAddButton={canCreateActions}
         />
       ) : null}

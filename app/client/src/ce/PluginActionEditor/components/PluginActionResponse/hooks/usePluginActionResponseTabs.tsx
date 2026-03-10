@@ -13,6 +13,7 @@ import {
   DEBUGGER_LOGS,
   DEBUGGER_RESPONSE,
   DEBUGGER_STATE,
+  QUERY_DEBUGGER_TAB_DATASOURCE,
 } from "ee/constants/messages";
 import ErrorLogs from "components/editorComponents/Debugger/Errors";
 import DebuggerLogs from "components/editorComponents/Debugger/DebuggerLogs";
@@ -67,7 +68,7 @@ function usePluginActionResponseTabs() {
     if (datasource && "id" in datasource) {
       tabs.push({
         key: DEBUGGER_TAB_KEYS.DATASOURCE_TAB,
-        title: "Datasource",
+        title: createMessage(QUERY_DEBUGGER_TAB_DATASOURCE),
         panelComponent: (
           <DatasourceTab
             currentActionId={action.id}
@@ -123,7 +124,7 @@ function usePluginActionResponseTabs() {
     if (showSchema) {
       tabs.push({
         key: DEBUGGER_TAB_KEYS.DATASOURCE_TAB,
-        title: "Datasource",
+        title: createMessage(QUERY_DEBUGGER_TAB_DATASOURCE),
         panelComponent: (
           <DatasourceTab
             currentActionId={action.id}

@@ -2,6 +2,7 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "SNOWFLAKE_DS_SECTION_CONNECTION",
       "id": 1,
       "children": [
         {
@@ -9,33 +10,41 @@
           "children": [
             {
               "label": "Account name",
+              "labelKey": "SNOWFLAKE_DS_ACCOUNT_NAME_LABEL",
               "configProperty": "datasourceConfiguration.url",
               "controlType": "INPUT_TEXT",
               "isRequired": true,
-              "placeholderText": "xy12345.ap-south-1.aws"
+              "placeholderText": "xy12345.ap-south-1.aws",
+              "placeholderTextKey": "SNOWFLAKE_DS_ACCOUNT_NAME_PLACEHOLDER"
             },
             {
               "label": "Warehouse",
+              "labelKey": "SNOWFLAKE_DS_WAREHOUSE_LABEL",
               "configProperty": "datasourceConfiguration.properties[0].value",
               "controlType": "INPUT_TEXT",
               "isRequired": true,
-              "placeholderText": "COMPUTE_WH"
+              "placeholderText": "COMPUTE_WH",
+              "placeholderTextKey": "SNOWFLAKE_DS_WAREHOUSE_PLACEHOLDER"
             },
             {
               "label": "Database",
+              "labelKey": "SNOWFLAKE_DS_DATABASE_LABEL",
               "configProperty": "datasourceConfiguration.properties[1].value",
               "controlType": "INPUT_TEXT",
               "isRequired": true,
-              "placeholderText": "SNOWFLAKE_SAMPLE_DATA"
+              "placeholderText": "SNOWFLAKE_SAMPLE_DATA",
+              "placeholderTextKey": "SNOWFLAKE_DS_DATABASE_PLACEHOLDER"
             },
             {
               "label": "Default Schema",
+              "labelKey": "SNOWFLAKE_DS_DEFAULT_SCHEMA_LABEL",
               "configProperty": "datasourceConfiguration.properties[2].value",
               "controlType": "INPUT_TEXT",
               "initialValue": "PUBLIC"
             },
             {
               "label": "Role",
+              "labelKey": "SNOWFLAKE_DS_ROLE_LABEL",
               "configProperty": "datasourceConfiguration.properties[3].value",
               "controlType": "INPUT_TEXT",
               "initialValue": "PUBLIC"
@@ -46,10 +55,12 @@
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "SNOWFLAKE_DS_SECTION_AUTHENTICATION",
       "id": 2,
       "children": [
         {
           "label": "Authentication type",
+          "labelKey": "SNOWFLAKE_DS_AUTHENTICATION_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -57,10 +68,12 @@
           "options": [
             {
               "label": "Basic",
+              "labelKey": "SNOWFLAKE_DS_AUTHENTICATION_TYPE_BASIC",
               "value": "dbAuth"
             },
             {
               "label": "Key pair",
+              "labelKey": "SNOWFLAKE_DS_AUTHENTICATION_TYPE_KEY_PAIR",
               "value": "snowflakeKeyPairAuth"
             }
           ],
@@ -72,17 +85,21 @@
         },
         {
           "label": "Username",
+          "labelKey": "USERNAME",
           "configProperty": "datasourceConfiguration.authentication.username",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Username",
+          "placeholderTextKey": "SNOWFLAKE_DS_USERNAME_PLACEHOLDER",
           "isRequired": true
         },
         {
           "label": "Password",
+          "labelKey": "PASSWORD",
           "configProperty": "datasourceConfiguration.authentication.password",
           "dataType": "PASSWORD",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Password",
+          "placeholderTextKey": "SNOWFLAKE_DS_PASSWORD_PLACEHOLDER",
           "isRequired": true,
           "encrypted": true,
           "hidden": {
@@ -103,6 +120,7 @@
         },
         {
           "label": "Private key",
+          "labelKey": "SNOWFLAKE_DS_PRIVATE_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.privateKey",
           "controlType": "FILE_PICKER",
           "isRequired": true,
@@ -125,10 +143,12 @@
         },
         {
           "label": "Passphrase",
+          "labelKey": "SNOWFLAKE_DS_PASSPHRASE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.passphrase",
           "dataType": "PASSWORD",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Private key passphrase",
+          "placeholderTextKey": "SNOWFLAKE_DS_PASSPHRASE_PLACEHOLDER",
           "encrypted": true,
           "hidden": {
             "conditionType": "OR",

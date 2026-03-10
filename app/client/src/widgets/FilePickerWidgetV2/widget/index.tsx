@@ -6,6 +6,7 @@ import { FILE_SIZE_LIMIT_FOR_BLOBS } from "constants/WidgetConstants";
 import { ValidationTypes } from "constants/WidgetValidation";
 import type { SetterConfig, Stylesheet } from "entities/AppTheming";
 import { EvaluationSubstitutionType } from "constants/EvaluationConstants";
+import i18n from "i18next";
 import _, { findIndex } from "lodash";
 import log from "loglevel";
 
@@ -13,7 +14,7 @@ import React from "react";
 import shallowequal from "shallowequal";
 import { createBlobUrl, isBlobUrl } from "utils/AppsmithUtils";
 import type { DerivedPropertiesMap } from "WidgetProvider/factory/types";
-import { importUppy, isUppyLoaded } from "utils/importUppy";
+import { importUppy, importUppyLocale, isUppyLoaded } from "utils/importUppy";
 import type { WidgetProps, WidgetState } from "widgets/BaseWidget";
 import BaseWidget from "widgets/BaseWidget";
 import FilePickerComponent from "../component";
@@ -31,6 +32,7 @@ import IconSVG from "../icon.svg";
 import ThumbnailSVG from "../thumbnail.svg";
 import { WIDGET_TAGS } from "constants/WidgetConstants";
 import { klonaRegularWithTelemetry } from "utils/helpers";
+import { createMessage, FILE_PICKER_SELECT_FILES } from "ee/constants/messages";
 
 const CSV_ARRAY_LABEL = "Array of Objects (CSV, XLS(X), JSON, TSV)";
 
@@ -71,7 +73,7 @@ class FilePickerWidget extends BaseWidget<
       files: [],
       selectedFiles: [],
       allowedFileTypes: [],
-      label: "Select Files",
+      label: createMessage(FILE_PICKER_SELECT_FILES),
       columns: 16,
       maxNumFiles: 1,
       maxFileSize: 5,
@@ -270,7 +272,7 @@ class FilePickerWidget extends BaseWidget<
             label: "Text",
             controlType: "INPUT_TEXT",
             helpText: "Sets the label of the button",
-            placeholderText: "Select Files",
+            placeholderText: createMessage(FILE_PICKER_SELECT_FILES),
             inputType: "TEXT",
             isBindProperty: true,
             isTriggerProperty: false,
@@ -512,6 +514,8 @@ class FilePickerWidget extends BaseWidget<
   initializeUppyEventListeners = async (uppy: Uppy) => {
     const { Dashboard, GoogleDrive, OneDrive, Url, Webcam } =
       await importUppy();
+    const uppyLocale = await importUppyLocale(i18n.language);
+    const dashboardLocale = uppyLocale;
 
     uppy
       .use(Dashboard, {
@@ -544,11 +548,7 @@ class FilePickerWidget extends BaseWidget<
             isUppyModalOpen: false,
           });
         },
-        locale: {
-          strings: {
-            closeModal: "Close",
-          },
-        },
+        locale: dashboardLocale as any,
       })
       .use(GoogleDrive, { companionUrl: "https://companion.uppy.io" })
       .use(Url, { companionUrl: "https://companion.uppy.io" })
@@ -562,7 +562,7 @@ class FilePickerWidget extends BaseWidget<
         countdown: false,
         mirror: true,
         facingMode: "user",
-        locale: {},
+        locale: (uppyLocale || {}) as any,
       });
     }
 

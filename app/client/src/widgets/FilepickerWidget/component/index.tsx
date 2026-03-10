@@ -5,6 +5,7 @@ import "@uppy/dashboard/dist/style.css";
 import "@uppy/webcam/dist/style.css";
 import { BaseButton } from "widgets/ButtonWidget/component";
 import { Colors } from "constants/Colors";
+import { createMessage, FILE_PICKER_FILES_SELECTED } from "ee/constants/messages";
 
 class FilePickerComponent extends React.Component<
   FilePickerComponentProps,
@@ -27,7 +28,7 @@ class FilePickerComponent extends React.Component<
     let label = this.props.label;
 
     if (this.props.files && this.props.files.length) {
-      label = `${this.props.files.length} files selected`;
+      label = createMessage(FILE_PICKER_FILES_SELECTED, this.props.files.length);
     }
 
     return (

@@ -2,7 +2,7 @@ import * as React from "react";
 
 import type { ControlData, ControlProps } from "./BaseControl";
 import BaseControl from "./BaseControl";
-import { borderRadiusOptions } from "constants/ThemeConstants";
+import { borderRadiusOptions, sizeMappings } from "constants/ThemeConstants";
 import type { DSEventDetail } from "utils/AppsmithUtils";
 import { SegmentedControl, Tooltip } from "@appsmith/ads";
 import {
@@ -10,14 +10,29 @@ import {
   DS_EVENT,
   emitInteractionAnalyticsEvent,
 } from "utils/AppsmithUtils";
+import i18n from "i18next";
 
 export interface BorderRadiusOptionsControlProps extends ControlProps {
   propertyValue: string | undefined;
 }
 
+const sizeKeyMap: Record<string, string> = {
+  M: "medium",
+  L: "large",
+};
+
 const options = Object.keys(borderRadiusOptions).map((optionKey) => ({
   label: (
-    <Tooltip content={optionKey} key={optionKey}>
+    <Tooltip
+      content={
+        optionKey === "none"
+          ? i18n.t("widgets:common.none", { defaultValue: "None" })
+          : i18n.t(`widgets:common.size.${sizeKeyMap[optionKey]}`, {
+              defaultValue: sizeMappings[optionKey] || optionKey,
+            })
+      }
+      key={optionKey}
+    >
       <div
         className="w-5 h-5 border-t-2 border-l-2"
         style={{

@@ -16,6 +16,7 @@ import { getType, Types } from "utils/TypeHelpers";
 import { FIELD_REQUIRED_ERROR, createMessage } from "ee/constants/messages";
 import { FEATURE_FLAG } from "ee/entities/FeatureFlag";
 import { InputTypes } from "components/constants";
+import i18n from "i18next";
 
 // This function checks if the form is dirty
 // We needed this in the cases where datasources are created from APIs and the initial value
@@ -300,6 +301,126 @@ export const caculateIsHidden = (
     }
   }
 };
+
+export function translateMessage(
+  key: string | undefined,
+  defaultValue: string | undefined,
+) {
+  if (!key) return defaultValue;
+  return i18n.t(`messages:${key}`, { defaultValue: defaultValue ?? key });
+}
+
+export function translateFormControlConfig<T>(config: T): T {
+  if (!config || typeof config !== "object") return config;
+  if (Array.isArray(config)) return config;
+
+  const cfg = config as unknown as Record<string, unknown>;
+  const out: Record<string, unknown> = { ...cfg };
+
+  if (typeof cfg.sectionName === "string") {
+    out.sectionName = translateMessage(
+      cfg.sectionNameKey as string | undefined,
+      cfg.sectionName,
+    );
+  }
+
+  if (typeof cfg.label === "string") {
+    out.label = translateMessage(cfg.labelKey as string | undefined, cfg.label);
+  }
+
+  if (typeof cfg.subtitle === "string") {
+    out.subtitle = translateMessage(
+      cfg.subtitleKey as string | undefined,
+      cfg.subtitle,
+    );
+  }
+
+  if (typeof cfg.description === "string") {
+    out.description = translateMessage(
+      cfg.descriptionKey as string | undefined,
+      cfg.description,
+    );
+  }
+
+  if (typeof cfg.tooltipText === "string") {
+    out.tooltipText = translateMessage(
+      cfg.tooltipTextKey as string | undefined,
+      cfg.tooltipText,
+    );
+  }
+
+  if (typeof cfg.placeholderText === "string") {
+    out.placeholderText = translateMessage(
+      cfg.placeholderTextKey as string | undefined,
+      cfg.placeholderText,
+    );
+  }
+
+  if (typeof cfg.validationMessage === "string") {
+    out.validationMessage = translateMessage(
+      cfg.validationMessageKey as string | undefined,
+      cfg.validationMessage,
+    );
+  }
+
+  if (typeof cfg.addMoreButtonLabel === "string") {
+    out.addMoreButtonLabel = translateMessage(
+      cfg.addMoreButtonLabelKey as string | undefined,
+      cfg.addMoreButtonLabel,
+    );
+  }
+
+  if (typeof cfg.buttonLabel === "string") {
+    out.buttonLabel = translateMessage(
+      cfg.buttonLabelKey as string | undefined,
+      cfg.buttonLabel,
+    );
+  }
+
+  if (typeof cfg.labelVisibleWithFiles === "string") {
+    out.labelVisibleWithFiles = translateMessage(
+      cfg.labelVisibleWithFilesKey as string | undefined,
+      cfg.labelVisibleWithFiles,
+    );
+  }
+
+  if (typeof cfg.info === "string") {
+    out.info = translateMessage(cfg.infoKey as string | undefined, cfg.info);
+  }
+
+  if (typeof cfg.urlText === "string") {
+    out.urlText = translateMessage(
+      cfg.urlTextKey as string | undefined,
+      cfg.urlText,
+    );
+  }
+
+  if (Array.isArray(cfg.options)) {
+    out.options = cfg.options.map((opt) => {
+      if (!opt || typeof opt !== "object") return opt;
+      const o = opt as Record<string, unknown>;
+      const next: Record<string, unknown> = { ...o };
+
+      if (typeof o.label === "string") {
+        next.label = translateMessage(
+          o.labelKey as string | undefined,
+          o.label,
+        );
+      }
+
+      if (typeof o.subText === "string") {
+        next.subText = translateMessage(
+          o.subTextKey as string | undefined,
+          o.subText,
+        );
+      }
+
+      return next;
+    });
+  }
+
+  return out as unknown as T;
+}
 
 export const isHidden = (
   // TODO: Fix this the next time the file is edited

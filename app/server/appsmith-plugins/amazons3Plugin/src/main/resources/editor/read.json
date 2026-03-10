@@ -10,6 +10,7 @@
       "children": [
         {
           "label": "Bucket name",
+          "labelKey": "S3_QUERY_BUCKET_NAME_LABEL",
           "configProperty": "actionConfiguration.formData.bucket.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -21,15 +22,18 @@
     {
       "controlType": "DOUBLE_COLUMN_ZONE",
       "description": "Optional",
+      "descriptionKey": "OPTIONAL",
       "children": [
         {
           "label": "File path",
+          "labelKey": "S3_QUERY_FILE_PATH_LABEL",
           "configProperty": "actionConfiguration.formData.path.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "initialValue": ""
         },
         {
           "label": "Base64 encode file - yes/no",
+          "labelKey": "S3_QUERY_BASE64_ENCODE_FILE_LABEL",
           "configProperty": "actionConfiguration.formData.read.dataType.data",
           "controlType": "DROP_DOWN",
           "-subtitle": "Allowed values: YES, NO",
@@ -39,10 +43,12 @@
           "options": [
             {
               "label": "Yes",
+              "labelKey": "YES",
               "value": "YES"
             },
             {
               "label": "No",
+              "labelKey": "NO",
               "value": "NO"
             }
           ]

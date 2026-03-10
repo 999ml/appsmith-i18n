@@ -66,6 +66,11 @@ import {
 } from "pages/Editor/Explorer/ExplorerIcons";
 import { getAssetUrl } from "ee/utils/airgapHelpers";
 import {
+  createMessage,
+  DATASOURCE_USAGE_NO_QUERIES,
+  DATASOURCE_USAGE_QUERY_COUNT,
+} from "ee/constants/messages";
+import {
   getIsSavingForApiName,
   getIsSavingForJSObjectName,
 } from "selectors/ui";
@@ -1775,11 +1780,17 @@ export const getDatasourceUsageCountForApp = createSelector(
     const actionDsMap: Record<string, string> = {};
 
     datasources.forEach((ds) => {
-      actionDsMap[ds.id] = `No queries in this ${ideType.toLowerCase()}`;
+      actionDsMap[ds.id] = createMessage(
+        DATASOURCE_USAGE_NO_QUERIES,
+        ideType.toLowerCase(),
+      );
     });
     Object.keys(actionCount).forEach((dsId) => {
-      actionDsMap[dsId] =
-        `${actionCount[dsId]} queries in this ${ideType.toLowerCase()}`;
+      actionDsMap[dsId] = createMessage(
+        DATASOURCE_USAGE_QUERY_COUNT,
+        actionCount[dsId],
+        ideType.toLowerCase(),
+      );
     });
 
     return actionDsMap;

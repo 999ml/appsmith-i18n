@@ -26,6 +26,7 @@ import { PluginFormInputFieldMap } from "../../constants";
 import { Bold, Label } from "../../styles";
 import type { DropdownOptionType } from "../../types";
 import { DropdownOption as Option } from "../DatasourceDropdown/DropdownOption";
+import { createMessage, SELECT_FIELD_FROM_DATASOURCE } from "ee/constants/messages";
 
 export function useTableOrSpreadsheet() {
   const dispatch = useDispatch();
@@ -172,12 +173,12 @@ export function useTableOrSpreadsheet() {
     error: isGoogleSheetPluginDS(selectedDatasourcePluginPackageName)
       ? spreadSheets?.error
       : datasourceStructure?.error?.message,
-    labelText: `Select ${fieldName} from ${selectedDatasource?.name}`,
-    label: (
-      <Label>
-        Select {fieldName} from <Bold>{selectedDatasource?.name}</Bold>
-      </Label>
+    labelText: createMessage(
+      SELECT_FIELD_FROM_DATASOURCE,
+      fieldName,
+      selectedDatasource?.name || "",
     ),
+    label: <Label>{createMessage(SELECT_FIELD_FROM_DATASOURCE, fieldName, selectedDatasource?.name || "")}</Label>,
     options,
     isLoading:
       isFetchingSpreadsheets ||

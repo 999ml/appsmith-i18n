@@ -7,6 +7,7 @@ import { Classes } from "../constants/classes";
 interface GifPlayerProps {
   gif: string;
   thumbnail: string;
+  playText?: string;
 }
 
 const PlayButton = styled.div`
@@ -63,7 +64,7 @@ function GifPlayer(props: GifPlayerProps) {
       <PlayButton>
         <Icon name="play" size="lg" />
         <Text color={"var(--ads-v2-color-fg)"} type={TextType.P3}>
-          Click to play
+          {props.playText ?? "Click to play"}
         </Text>
       </PlayButton>
     </ThumbnailContainer>

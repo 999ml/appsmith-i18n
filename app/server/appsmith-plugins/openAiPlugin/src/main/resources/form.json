@@ -2,11 +2,14 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "OPEN_AI_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "Authentication type",
+          "labelKey": "OPEN_AI_DS_AUTHENTICATION_TYPE_LABEL",
           "description": "Select the authentication type to use",
+          "descriptionKey": "OPEN_AI_DS_AUTHENTICATION_TYPE_DESCRIPTION",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "DROP_DOWN",
           "initialValue": "bearerToken",
@@ -14,6 +17,7 @@
           "options": [
             {
               "label": "Bearer token",
+              "labelKey": "OPEN_AI_DS_AUTHENTICATION_TYPE_BEARER_TOKEN",
               "value": "bearerToken"
             }
           ],
@@ -21,6 +25,7 @@
         },
         {
           "label": "API Key",
+          "labelKey": "OPEN_AI_DS_API_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.bearerToken",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",
@@ -30,6 +35,7 @@
         },
         {
           "label": "Endpoint URL (with or without protocol and port no)",
+          "labelKey": "OPEN_AI_DS_ENDPOINT_URL_LABEL",
           "configProperty": "datasourceConfiguration.url",
           "controlType": "INPUT_TEXT",
           "initialValue": "https://api.openai.com",

@@ -3,6 +3,7 @@ import { APPLICATIONS_URL, AUTH_LOGIN_URL } from "constants/routes";
 import { ANONYMOUS_USERNAME } from "constants/userConstants";
 import { Button } from "@appsmith/ads";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
 import { useIsMobileDevice } from "utils/hooks/useDeviceDetect";
@@ -37,6 +38,7 @@ import Fuse from "fuse.js";
 import { useOutsideClick } from "ee/hooks";
 import type { PageDefaultMeta } from "ee/api/ApplicationApi";
 import log from "loglevel";
+import LanguageSwitcher from "components/LanguageSwitcher";
 
 const HeaderSection = styled.div`
   display: flex;
@@ -55,6 +57,7 @@ const HeaderSection = styled.div`
 function EntitySearchBar(props: any) {
   const isMobile = useIsMobileDevice();
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const { user } = props;
 
@@ -284,15 +287,18 @@ function EntitySearchBar(props: any) {
       {user && !isMobile && (
         <div>
           {user.username === ANONYMOUS_USERNAME ? (
-            <EditorButton
-              filled
-              intent={"primary"}
-              onClick={() => history.push(loginUrl)}
-              size="small"
-              text="Sign In"
-            />
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher size="small" />
+              <EditorButton
+                filled
+                intent={"primary"}
+                onClick={() => history.push(loginUrl)}
+                size="small"
+                text={t("common:login", { defaultValue: "Login" })}
+              />
+            </div>
           ) : (
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
               <HomepageHeaderAction
                 setIsProductUpdatesModalOpen={setIsProductUpdatesModalOpen}
                 user={user}
@@ -301,6 +307,7 @@ function EntitySearchBar(props: any) {
                 isOpen={isProductUpdatesModalOpen}
                 onClose={() => setIsProductUpdatesModalOpen(false)}
               />
+              <LanguageSwitcher size="small" />
               <ProfileDropdown
                 hideEditProfileLink={props.hideEditProfileLink}
                 name={user.name}

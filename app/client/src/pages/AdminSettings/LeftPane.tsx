@@ -24,6 +24,13 @@ import { useFeatureFlag } from "utils/hooks/useFeatureFlag";
 import { FEATURE_FLAG } from "ee/entities/FeatureFlag";
 import { getHasAuditLogsReadPermission } from "ee/utils/BusinessFeatures/permissionPageHelpers";
 import { getShowAdminSettings } from "ee/utils/BusinessFeatures/adminSettingsHelpers";
+import {
+  ADMIN_SETTINGS_SECTION_INSTANCE,
+  ADMIN_SETTINGS_SECTION_ORGANISATION,
+  ADMIN_SETTINGS_SECTION_PROFILE,
+  ADMIN_SETTINGS_SECTION_USER_MANAGEMENT,
+  createMessage,
+} from "ee/constants/messages";
 
 export const Wrapper = styled.div`
   flex-basis: ${(props) => props.theme.sidebarWidth};
@@ -234,7 +241,7 @@ export default function LeftPane() {
       {profileCategories.length > 0 && (
         <HeaderContainer>
           <StyledHeader kind="heading-s" renderAs="p">
-            Profile
+            {createMessage(ADMIN_SETTINGS_SECTION_PROFILE)}
           </StyledHeader>
           <Categories
             categories={profileCategories}
@@ -246,7 +253,7 @@ export default function LeftPane() {
       {filteredOrgCategories.length > 0 && (
         <HeaderContainer>
           <StyledHeader kind="heading-s" renderAs="p">
-            Organisation
+            {createMessage(ADMIN_SETTINGS_SECTION_ORGANISATION)}
           </StyledHeader>
           <Categories
             categories={filteredOrgCategories}
@@ -258,7 +265,7 @@ export default function LeftPane() {
       {filteredUserManagmentCategories.length > 0 && (
         <HeaderContainer>
           <StyledHeader kind="heading-s" renderAs="p">
-            User management
+            {createMessage(ADMIN_SETTINGS_SECTION_USER_MANAGEMENT)}
           </StyledHeader>
           <Categories
             categories={filteredUserManagmentCategories}
@@ -270,7 +277,7 @@ export default function LeftPane() {
       {filteredInstanceCategories.length > 0 && (
         <HeaderContainer>
           <StyledHeader kind="heading-s" renderAs="p">
-            Instance
+            {createMessage(ADMIN_SETTINGS_SECTION_INSTANCE)}
           </StyledHeader>
           <Categories
             categories={filteredInstanceCategories}

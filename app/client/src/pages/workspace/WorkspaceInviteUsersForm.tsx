@@ -2,7 +2,13 @@ import React from "react";
 import styled from "styled-components";
 import { useSelector } from "react-redux";
 import { getCurrentAppWorkspace } from "ee/selectors/selectedWorkspaceSelectors";
-import { createMessage, NO_USERS_INVITED } from "ee/constants/messages";
+import {
+  createMessage,
+  NO_USERS_INVITED,
+  WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR,
+  WORKSPACE_DEFAULT_ROLE_DEVELOPER,
+  WORKSPACE_DEFAULT_ROLE_VIEWER,
+} from "ee/constants/messages";
 import { isPermitted, PERMISSION_TYPE } from "ee/utils/permissionHelpers";
 import { Avatar, Icon, Spinner, Text, Tooltip } from "@appsmith/ads";
 import { getInitialsFromName } from "utils/AppsmithUtils";
@@ -217,7 +223,23 @@ function WorkspaceInviteUsers(props: any) {
                     </UserInfo>
                     <UserRole>
                       <Text kind="action-m">
-                        {user.roles?.[0]?.name?.split(" - ")[0] || ""}
+                        {(() => {
+                          const rawRoleName =
+                            user.roles?.[0]?.name?.split(" - ")[0] || "";
+                          const normalized = rawRoleName.trim().toLowerCase();
+                          if (normalized === "administrator") {
+                            return createMessage(
+                              WORKSPACE_DEFAULT_ROLE_ADMINISTRATOR,
+                            );
+                          }
+                          if (normalized === "developer") {
+                            return createMessage(WORKSPACE_DEFAULT_ROLE_DEVELOPER);
+                          }
+                          if (normalized === "viewer" || normalized === "app viewer") {
+                            return createMessage(WORKSPACE_DEFAULT_ROLE_VIEWER);
+                          }
+                          return rawRoleName;
+                        })()}
                       </Text>
                     </UserRole>
                   </User>

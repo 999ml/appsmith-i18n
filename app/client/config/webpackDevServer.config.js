@@ -1,6 +1,7 @@
 "use strict";
 
 const fs = require("fs");
+const path = require("path");
 const evalSourceMapMiddleware = require("react-dev-utils/evalSourceMapMiddleware");
 const noopServiceWorkerMiddleware = require("react-dev-utils/noopServiceWorkerMiddleware");
 const ignoredFiles = require("react-dev-utils/ignoredFiles");
@@ -43,32 +44,41 @@ module.exports = function (proxy, allowedHost) {
     },
     // Enable gzip compression of generated files.
     compress: true,
-    static: {
-      // By default WebpackDevServer serves physical files from current directory
-      // in addition to all the virtual build products that it serves from memory.
-      // This is confusing because those files won’t automatically be available in
-      // production build folder unless we copy them. However, copying the whole
-      // project directory is dangerous because we may expose sensitive files.
-      // Instead, we establish a convention that only files in `public` directory
-      // get served. Our build script will copy `public` into the `build` folder.
-      // In `index.html`, you can get URL of `public` folder with %PUBLIC_URL%:
-      // <link rel="icon" href="%PUBLIC_URL%/favicon.ico">
-      // In JavaScript code, you can access it with `process.env.PUBLIC_URL`.
-      // Note that we only recommend to use `public` folder as an escape hatch
-      // for files like `favicon.ico`, `manifest.json`, and libraries that are
-      // for some reason broken when imported through webpack. If you just want to
-      // use an image, put it in `src` and `import` it from JavaScript instead.
-      directory: paths.appPublic,
-      publicPath: [paths.publicUrlOrPath],
-      // By default files from `contentBase` will not trigger a page reload.
-      watch: {
-        // Reportedly, this avoids CPU overload on some systems.
-        // https://github.com/facebook/create-react-app/issues/293
-        // src/node_modules is not ignored to support absolute imports
-        // https://github.com/facebook/create-react-app/issues/1065
-        ignored: ignoredFiles(paths.appSrc),
+    static: [
+      {
+        // By default WebpackDevServer serves physical files from current directory
+        // in addition to all the virtual build products that it serves from memory.
+        // This is confusing because those files won’t automatically be available in
+        // production build folder unless we copy them. However, copying the whole
+        // project directory is dangerous because we may expose sensitive files.
+        // Instead, we establish a convention that only files in `public` directory
+        // get served. Our build script will copy `public` into the `build` folder.
+        // In `index.html`, you can get URL of `public` folder with %PUBLIC_URL%:
+        // <link rel="icon" href="%PUBLIC_URL%/favicon.ico">
+        // In JavaScript code, you can access it with `process.env.PUBLIC_URL`.
+        // Note that we only recommend to use `public` folder as an escape hatch
+        // for files like `favicon.ico`, `manifest.json`, and libraries that are
+        // for some reason broken when imported through webpack. If you just want to
+        // use an image, put it in `src` and `import` it from JavaScript instead.
+        directory: paths.appPublic,
+        publicPath: [paths.publicUrlOrPath],
+        // By default files from `contentBase` will not trigger a page reload.
+        watch: {
+          // Reportedly, this avoids CPU overload on some systems.
+          // https://github.com/facebook/create-react-app/issues/293
+          // src/node_modules is not ignored to support absolute imports
+          // https://github.com/facebook/create-react-app/issues/1065
+          ignored: ignoredFiles(paths.appSrc),
+        },
       },
-    },
+      {
+        directory: paths.appI18nLocales,
+        publicPath: ["/locales"],
+        watch: {
+          ignored: ignoredFiles(paths.appSrc),
+        },
+      },
+    ],
     client: {
       webSocketURL: {
         hostname: "127.0.0.1",
@@ -126,6 +136,46 @@ module.exports = function (proxy, allowedHost) {
     // `proxy` is run between `before` and `after` `webpack-dev-server` hooks
     proxy,
     setupMiddlewares(middlewares, devServer) {
+      middlewares.unshift((req, res, next) => {
+        try {
+          const requestUrl = typeof req?.url === "string" ? req.url : "";
+          const pathname = decodeURIComponent(
+            requestUrl.split("?")[0].split("#")[0],
+          );
+
+          if (
+            !pathname.startsWith("/locales/") ||
+            !pathname.endsWith(".json")
+          ) {
+            return next();
+          }
+
+          const relativePath = pathname.slice("/locales/".length);
+          const absolutePath = path.resolve(paths.appI18nLocales, relativePath);
+          const basePath = path.resolve(paths.appI18nLocales) + path.sep;
+
+          if (!absolutePath.startsWith(basePath)) {
+            res.statusCode = 404;
+            res.setHeader("Content-Type", "application/json; charset=utf-8");
+            res.end("{}");
+            return;
+          }
+
+          if (fs.existsSync(absolutePath)) {
+            return next();
+          }
+
+          const language = relativePath.split("/")[0];
+          res.statusCode = language === "en" ? 200 : 404;
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end("{}");
+        } catch (e) {
+          res.statusCode = 404;
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end("{}");
+        }
+      });
+
       // ------------------------------
       // Replaces deprecated onBeforeSetupMiddleware and onAfterSetupMiddleware.
       // For details see: https://github.com/webpack/webpack-dev-server/blob/master/migration-v5.md

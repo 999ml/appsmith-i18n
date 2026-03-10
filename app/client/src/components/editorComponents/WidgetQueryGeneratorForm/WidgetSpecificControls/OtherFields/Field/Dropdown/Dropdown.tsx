@@ -9,6 +9,7 @@ import { Select } from "@appsmith/ads";
 import type { DefaultOptionType } from "rc-select/lib/Select";
 import type { OtherField } from "../../../../types";
 import { useDropdown } from "./useDropdown";
+import { createMessage, DROPDOWN_SEARCH_PLACEHOLDER, NO_SEARCH_DATA_TEXT } from "ee/constants/messages";
 
 /* OneClickDropdownFieldControl - this component is specific to one click binding control and renders the dropdown control
  * This is just a presentational component and all the logic is handled by the useDropdown hook
@@ -34,6 +35,7 @@ export function OneClickDropdownFieldControl(
     handleClear,
     handleSelect,
     label,
+    labelText,
     message,
     renderOptions,
     selected,
@@ -51,6 +53,7 @@ export function OneClickDropdownFieldControl(
           maxHeight: "300px",
         }}
         isDisabled={disabled}
+        notFoundContent={createMessage(NO_SEARCH_DATA_TEXT)}
         onClear={handleClear}
         onSelect={(value: string, selectedOption: DefaultOptionType) => {
           if (props.onSelect) {
@@ -60,6 +63,8 @@ export function OneClickDropdownFieldControl(
           }
         }}
         showSearch
+        searchPlaceholder={createMessage(DROPDOWN_SEARCH_PLACEHOLDER)}
+        placeholder={labelText}
         value={selected}
         virtual={false}
       >

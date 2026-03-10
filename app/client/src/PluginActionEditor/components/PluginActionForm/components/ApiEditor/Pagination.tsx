@@ -14,6 +14,24 @@ import {
 import { GifPlayer } from "@appsmith/ads-old";
 import thumbnail from "assets/icons/gifs/thumbnail.png";
 import configPagination from "assets/icons/gifs/config_pagination.gif";
+import {
+  CONFIGURE_NEXT_AND_PREVIOUS_URL,
+  CONFIGURE_TABLE_FOR_PAGINATION,
+  createMessage,
+  GIF_PLAYER_CLICK_TO_PLAY,
+  NEXT_URL,
+  PAGINATION_EXAMPLE_PREFIX,
+  PAGINATION_EXAMPLE_SUFFIX,
+  PAGINATION_MAP_PARAMETER_TO_TABLE_PAGENO,
+  PAGINATION_METHOD,
+  PAGINATION_NONE,
+  PAGINATION_PAGE_NO_LABEL,
+  PAGINATION_STEP_CONFIGURE_REQUEST_PARAMETERS,
+  PAGINATION_STEP_CONFIGURE_TABLE,
+  PAGINATION_URL_LABEL,
+  PREVIOUS_URL,
+  TEST,
+} from "ee/constants/messages";
 
 interface PaginationProps {
   actionName: string;
@@ -104,19 +122,19 @@ export default function Pagination(props: PaginationProps) {
           name="actionConfiguration.paginationType"
           options={[
             {
-              label: "None",
+              label: createMessage(PAGINATION_NONE),
               value: PaginationType.NONE,
             },
             {
-              label: "Paginate with table page number",
+              label: createMessage(PAGINATION_PAGE_NO_LABEL),
               value: PaginationType.PAGE_NO,
             },
             {
-              label: "Paginate with response URL",
+              label: createMessage(PAGINATION_URL_LABEL),
               value: PaginationType.URL,
             },
           ]}
-          placeholder="Method"
+          placeholder={createMessage(PAGINATION_METHOD)}
           rows={3}
           selectedOptionElements={[
             null,
@@ -124,20 +142,20 @@ export default function Pagination(props: PaginationProps) {
               <div>
                 <StepTitle>
                   <Text type={TextType.P1}>
-                    1. Configure table for pagination
+                    {createMessage(PAGINATION_STEP_CONFIGURE_TABLE)}
                   </Text>
                 </StepTitle>
                 <StepTitle>
                   <Text type={TextType.P1}>
-                    2. Configure request parameters
+                    {createMessage(PAGINATION_STEP_CONFIGURE_REQUEST_PARAMETERS)}
                   </Text>
                 </StepTitle>
                 <Step type={TextType.P1}>
-                  1. Map appropriate parameter or header in your request to
-                  UsersTable’s page number property
+                  {createMessage(PAGINATION_MAP_PARAMETER_TO_TABLE_PAGENO)}
                 </Step>
                 <Example type={TextType.P2}>
-                  Example - Map key <i>pageNo</i> or similar to value
+                  {createMessage(PAGINATION_EXAMPLE_PREFIX)} <i>pageNo</i>{" "}
+                  {createMessage(PAGINATION_EXAMPLE_SUFFIX)}
                 </Example>
                 <BindingKey>
                   <Text type={TextType.P2}>{"{{UsersTable.pageNo}}"}</Text>
@@ -148,23 +166,25 @@ export default function Pagination(props: PaginationProps) {
               <div>
                 <StepTitle>
                   <Text type={TextType.P1}>
-                    1. Configure table for pagination
+                    {createMessage(PAGINATION_STEP_CONFIGURE_TABLE)}
                   </Text>
                 </StepTitle>
                 <StepTitle>
                   <Text type={TextType.P1}>
-                    2. Configure Request Parameters
+                    {createMessage(PAGINATION_STEP_CONFIGURE_REQUEST_PARAMETERS)}
                   </Text>
                 </StepTitle>
-                <Step type={TextType.P1}>Configure next and previous URL </Step>
-                <Step type={TextType.P1}>Previous URL</Step>
+                <Step type={TextType.P1}>
+                  {createMessage(CONFIGURE_NEXT_AND_PREVIOUS_URL)}
+                </Step>
+                <Step type={TextType.P1}>{createMessage(PREVIOUS_URL)}</Step>
                 <PaginationFieldWrapper
                   data-location-id={btoa("actionConfiguration.prev")}
                 >
                   <DynamicTextField
                     border={CodeEditorBorder.ALL_SIDE}
                     className="t--apiFormPaginationPrev"
-                    evaluatedPopUpLabel="Previous URL"
+                    evaluatedPopUpLabel={createMessage(PREVIOUS_URL)}
                     fill={!!true}
                     focusElementName={`${props.actionName}.actionConfiguration.prev`}
                     height="100%"
@@ -179,17 +199,17 @@ export default function Pagination(props: PaginationProps) {
                     }}
                     size="md"
                   >
-                    Test
+                    {createMessage(TEST)}
                   </Button>
                 </PaginationFieldWrapper>
-                <Step type={TextType.P1}>Next URL</Step>
+                <Step type={TextType.P1}>{createMessage(NEXT_URL)}</Step>
                 <PaginationFieldWrapper
                   data-location-id={btoa("actionConfiguration.next")}
                 >
                   <DynamicTextField
                     border={CodeEditorBorder.ALL_SIDE}
                     className="t--apiFormPaginationNext"
-                    evaluatedPopUpLabel="Next URL"
+                    evaluatedPopUpLabel={createMessage(NEXT_URL)}
                     fill={!!true}
                     focusElementName={`${props.actionName}.actionConfiguration.next`}
                     height="100%"
@@ -204,7 +224,7 @@ export default function Pagination(props: PaginationProps) {
                     }}
                     size="md"
                   >
-                    Test
+                    {createMessage(TEST)}
                   </Button>
                 </PaginationFieldWrapper>
               </div>
@@ -214,8 +234,14 @@ export default function Pagination(props: PaginationProps) {
       </FormRow>
       {props.paginationType !== PaginationType.NONE ? (
         <GifContainer>
-          <GifPlayer gif={configPagination} thumbnail={thumbnail} />
-          <Text type={TextType.P3}>Configure table for pagination</Text>
+          <GifPlayer
+            gif={configPagination}
+            playText={createMessage(GIF_PLAYER_CLICK_TO_PLAY)}
+            thumbnail={thumbnail}
+          />
+          <Text type={TextType.P3}>
+            {createMessage(CONFIGURE_TABLE_FOR_PAGINATION)}
+          </Text>
         </GifContainer>
       ) : null}
     </PaginationSection>

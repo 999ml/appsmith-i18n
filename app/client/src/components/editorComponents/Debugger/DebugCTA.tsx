@@ -10,6 +10,10 @@ import ContextualMenu from "./ContextualMenu";
 import { DEBUGGER_TAB_KEYS } from "./constants";
 import type { FieldEntityInformation } from "../CodeEditor/EditorConfig";
 import { Button } from "@appsmith/ads";
+import {
+  createMessage,
+  DEBUGGER_TRIGGER_BUTTON_LABEL,
+} from "ee/constants/messages";
 
 const EVDebugButton = styled(Button)`
   ${getTypographyByKey("btnSmall")};
@@ -39,7 +43,7 @@ export function EvaluatedValueDebugButton(props: {
         error={props.error}
       >
         <EVDebugButton endIcon="down-arrow" kind="error" size="sm">
-          Debug
+          {createMessage(DEBUGGER_TRIGGER_BUTTON_LABEL)}
         </EVDebugButton>
       </ContextualMenu>
     </Wrapper>
@@ -93,7 +97,7 @@ export function DebugButton(props: DebugButtonProps) {
       size="sm"
       startIcon="bug-line"
     >
-      Debug
+      {createMessage(DEBUGGER_TRIGGER_BUTTON_LABEL)}
     </StyledButton>
   );
 }

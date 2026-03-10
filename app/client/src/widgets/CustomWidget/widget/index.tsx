@@ -35,6 +35,8 @@ import { Colors } from "constants/Colors";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import { DynamicHeight, type WidgetFeatures } from "utils/WidgetFeatures";
 import { isAirgapped } from "ee/utils/airgapHelpers";
+import i18n from "i18next";
+import { CUSTOM_WIDGET_FEATURE, createMessage } from "ee/constants/messages";
 
 const StyledLink = styled(Link)`
   display: inline-block;
@@ -91,15 +93,19 @@ class CustomWidget extends BaseWidget<CustomWidgetProps, WidgetState> {
           if (props?.dynamicHeight !== DynamicHeight.FIXED) {
             return (
               <div className="leading-5 mt-[10px]">
-                For the auto-height feature to function correctly, the custom
-                widget&apos;s container should not have a fixed height set.{" "}
+                {i18n.t("widgets:common.dynamicHeight.noteCustomWidget", {
+                  defaultValue:
+                    "For the auto-height feature to function correctly, the custom widget's container should not have a fixed height set.",
+                })}{" "}
                 <StyledLink
                   kind="secondary"
                   rel="noopener noreferrer"
                   target="_blank"
                   to={CUSTOM_WIDGET_HEIGHT_DOC_URL}
                 >
-                  Read more
+                  {i18n.t("widgets:common.readMore", {
+                    defaultValue: "Read more",
+                  })}
                 </StyledLink>
               </div>
             );
@@ -178,14 +184,19 @@ class CustomWidget extends BaseWidget<CustomWidgetProps, WidgetState> {
             dynamicDependencies: (widget: WidgetProps) => widget.events,
             helperText: (
               <div className="leading-5" style={{ marginTop: "10px" }}>
-                The source editor lets you add your own HTML, CSS and JS.{" "}
+                {i18n.t("widgets:common.editSource.helperText", {
+                  defaultValue:
+                    "The source editor lets you add your own HTML, CSS and JS.",
+                })}{" "}
                 <StyledLink
                   kind="secondary"
                   rel="noopener noreferrer"
                   target="_blank"
                   to={CUSTOM_WIDGET_DOC_URL}
                 >
-                  Read more
+                  {i18n.t("widgets:common.readMore", {
+                    defaultValue: "Read more",
+                  })}
                 </StyledLink>
               </div>
             ),
@@ -199,14 +210,19 @@ class CustomWidget extends BaseWidget<CustomWidgetProps, WidgetState> {
             propertyName: "defaultModel",
             helperText: (
               <div className="leading-5" style={{ marginTop: "10px" }}>
-                This model exposes Appsmith data to the widget editor.{" "}
+                {i18n.t("widgets:common.defaultModel.helperText", {
+                  defaultValue:
+                    "This model exposes Appsmith data to the widget editor.",
+                })}{" "}
                 <StyledLink
                   kind="secondary"
                   rel="noopener noreferrer"
                   target="_blank"
                   to={CUSTOM_WIDGET_DEFAULT_MODEL_DOC_URL}
                 >
-                  Read more
+                  {i18n.t("widgets:common.readMore", {
+                    defaultValue: "Read more",
+                  })}
                 </StyledLink>
               </div>
             ),
@@ -282,7 +298,9 @@ class CustomWidget extends BaseWidget<CustomWidgetProps, WidgetState> {
               },
             },
             dependencies: ["events", "dynamicTriggerPathList"],
-            helpText: "when the event is triggered from custom widget",
+            helpText: createMessage(
+              CUSTOM_WIDGET_FEATURE.addEvent.triggerHelpText,
+            ),
           }));
         },
         children: [

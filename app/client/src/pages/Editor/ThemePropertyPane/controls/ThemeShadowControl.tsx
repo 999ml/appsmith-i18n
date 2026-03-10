@@ -6,6 +6,7 @@ import {
   sizeMappings,
 } from "constants/ThemeConstants";
 import { SegmentedControl } from "@appsmith/ads";
+import i18n from "i18next";
 
 interface ThemeBoxShadowControlProps {
   options: {
@@ -43,12 +44,19 @@ function ThemeBoxShadowControl(props: ThemeBoxShadowControlProps) {
     ? invertedBoxShadowOptions[selectedOption]
     : "";
 
+  const sizeKeyMap: Record<string, string> = {
+    S: "small",
+    M: "medium",
+    L: "large",
+  };
   const buttonGroupOptions = Object.keys(options).map((optionKey) => ({
     label:
       optionKey === "none" ? (
         <Icon name="close-line" size="md" />
       ) : (
-        sizeMappings[optionKey]
+        i18n.t(`widgets:common.size.${sizeKeyMap[optionKey]}`, {
+          defaultValue: sizeMappings[optionKey],
+        })
       ),
     value: optionKey,
   }));

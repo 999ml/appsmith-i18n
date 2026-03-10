@@ -9,6 +9,11 @@ import {
   Text,
 } from "@appsmith/ads";
 import { useBoolean } from "usehooks-ts";
+import {
+  createMessage,
+  RESPONSE_FORMAT_CHANGE_ARIA_LABEL,
+  VIEW_AS,
+} from "ee/constants/messages";
 
 import * as Styled from "./styles";
 
@@ -36,7 +41,10 @@ export const ContentTypeSelector = (props: ContentTypeSelectorProps) => {
       <MenuTrigger>
         <Styled.Fab
           $isVisible={isVisible}
-          aria-label={`Change response format. Current format: ${currentContentType}`}
+          aria-label={createMessage(
+            RESPONSE_FORMAT_CHANGE_ARIA_LABEL,
+            currentContentType,
+          )}
           data-testid="t--response-type-trigger"
           endIcon={isOpen ? "arrow-up-s-line" : "arrow-down-s-line"}
           kind="secondary"
@@ -47,7 +55,7 @@ export const ContentTypeSelector = (props: ContentTypeSelectorProps) => {
       </MenuTrigger>
       <MenuContent loop>
         <MenuGroupName asChild>
-          <Text kind="body-s">View as</Text>
+          <Text kind="body-s">{createMessage(VIEW_AS)}</Text>
         </MenuGroupName>
         <MenuGroup>
           {contentTypeOptions.map(({ label, value }) => (

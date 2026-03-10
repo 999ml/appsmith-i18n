@@ -2,6 +2,7 @@ import React from "react";
 import type { ControlProps } from "./BaseControl";
 import BaseControl from "./BaseControl";
 import { Button } from "@appsmith/ads";
+import i18n from "../../i18n";
 
 class OpenConfigPanelControl extends BaseControl<OpenConfigPanelControlProps> {
   constructor(props: OpenConfigPanelControlProps) {
@@ -18,8 +19,13 @@ class OpenConfigPanelControl extends BaseControl<OpenConfigPanelControlProps> {
 
   render() {
     const { buttonConfig, widgetProperties } = this.props;
-    const { icon, label } = buttonConfig;
+    const { icon, label, labelKey, ns, defaultLabel } = buttonConfig;
     const { widgetName } = widgetProperties;
+    const translatedLabel = labelKey
+      ? i18n.t(`${ns ? `${ns}:` : ""}${labelKey}`, {
+          defaultValue: defaultLabel || label,
+        })
+      : label;
 
     return (
       <Button
@@ -29,7 +35,7 @@ class OpenConfigPanelControl extends BaseControl<OpenConfigPanelControlProps> {
         size="sm"
         startIcon={icon}
       >
-        {label}
+        {translatedLabel}
       </Button>
     );
   }
@@ -43,6 +49,9 @@ export interface OpenConfigPanelControlProps extends ControlProps {
   buttonConfig: {
     icon: string;
     label: string;
+    labelKey?: string;
+    ns?: string;
+    defaultLabel?: string;
   };
 }
 

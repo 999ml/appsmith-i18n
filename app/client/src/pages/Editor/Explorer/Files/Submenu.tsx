@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import styled from "styled-components";
 import type { ActionOperation } from "components/editorComponents/GlobalSearch/utils";
 import {
-  comboHelpText,
+  getComboHelpText,
   SEARCH_CATEGORY_ID,
   SEARCH_ITEM_TYPES,
 } from "components/editorComponents/GlobalSearch/utils";
@@ -185,7 +185,7 @@ export default function ExplorerSubMenu({
               (
                 <>
                   {tooltipText} (
-                  {comboHelpText[SEARCH_CATEGORY_ID.ACTION_OPERATION]})
+                  {getComboHelpText(SEARCH_CATEGORY_ID.ACTION_OPERATION)})
                 </>
               ) as unknown as string
             }

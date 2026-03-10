@@ -1,7 +1,15 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Text, Button } from "@appsmith/ads";
 import { getAppsmithConfigs } from "ee/configs";
-import { APPSMITH_DISPLAY_VERSION, createMessage } from "ee/constants/messages";
+import {
+  APPSMITH_DISPLAY_VERSION,
+  CHAT_WITH_US,
+  createMessage,
+  DOCUMENTATION,
+  HELP_AND_RESOURCES,
+  RELEASED_TIME_AGO,
+  REPORT_A_BUG,
+} from "ee/constants/messages";
 import moment from "moment";
 import styled from "styled-components";
 import { useSelector } from "react-redux";
@@ -12,30 +20,10 @@ import { DOCS_BASE_URL } from "constants/ThirdPartyConstants";
 const { appVersion, cloudHosting, intercomAppID } = getAppsmithConfigs();
 
 interface HelpItem {
-  label: string;
+  id: string;
+  label: () => string;
   link?: string;
-  id?: string;
   icon: string;
-}
-const HELP_MENU_ITEMS: HelpItem[] = [
-  {
-    icon: "book-line",
-    label: "Documentation",
-    link: DOCS_BASE_URL,
-  },
-  {
-    icon: "bug-line",
-    label: "Report a bug",
-    link: "https://github.com/appsmithorg/appsmith/issues/new/choose",
-  },
-];
-
-if (intercomAppID && window.Intercom) {
-  HELP_MENU_ITEMS.push({
-    icon: "chat-help",
-    label: "Chat with us",
-    id: "intercom-trigger",
-  });
 }
 
 const StyledText = styled(Text)`
@@ -54,6 +42,32 @@ function HelpMenu(props: {
   showIntercomConsent: boolean;
 }) {
   const user = useSelector(getCurrentUser);
+  const helpMenuItems = useMemo(() => {
+    const items: HelpItem[] = [
+      {
+        icon: "book-line",
+        id: "documentation",
+        label: DOCUMENTATION,
+        link: DOCS_BASE_URL,
+      },
+      {
+        icon: "bug-line",
+        id: "report-a-bug",
+        label: REPORT_A_BUG,
+        link: "https://github.com/appsmithorg/appsmith/issues/new/choose",
+      },
+    ];
+
+    if (intercomAppID && window.Intercom) {
+      items.push({
+        icon: "chat-help",
+        id: "intercom-trigger",
+        label: CHAT_WITH_US,
+      });
+    }
+
+    return items;
+  }, []);
 
   return (
     <div
@@ -70,13 +84,13 @@ function HelpMenu(props: {
             color="var(--ads-v2-color-bg-brand-secondary)"
             kind="heading-xs"
           >
-            Help & Resources
+            {createMessage(HELP_AND_RESOURCES)}
           </Text>
           <div className="flex flex-wrap gap-2 mt-2">
-            {HELP_MENU_ITEMS.map((item) => {
+            {helpMenuItems.map((item) => {
               return (
                 <Button
-                  key={item.label}
+                  key={item.id}
                   kind="secondary"
                   // TODO: Fix this the next time the file is edited
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -99,7 +113,7 @@ function HelpMenu(props: {
                   }}
                   startIcon={item.icon}
                 >
-                  {item.label}
+                  {createMessage(item.label)}
                 </Button>
               );
             })}
@@ -116,7 +130,10 @@ function HelpMenu(props: {
             )}
           </StyledText>
           <StyledText color="var(--ads-v2-color-fg-muted)" kind={"action-s"}>
-            Released {moment(appVersion.releaseDate).fromNow()}
+            {createMessage(
+              RELEASED_TIME_AGO,
+              moment(appVersion.releaseDate).fromNow(),
+            )}
           </StyledText>
         </HelpFooter>
       )}

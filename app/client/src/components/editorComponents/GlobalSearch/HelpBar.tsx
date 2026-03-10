@@ -6,7 +6,7 @@ import { Icon } from "@appsmith/ads";
 import { setGlobalSearchCategory } from "actions/globalSearchActions";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import { modText } from "utils/helpers";
-import { filterCategories, SEARCH_CATEGORY_ID } from "./utils";
+import { initCategory } from "./utils";
 import { useGitProtectedMode } from "pages/Editor/gitSync/hooks/modHooks";
 
 const StyledHelpBar = styled.button`
@@ -48,9 +48,7 @@ function HelpBar() {
 
   const toggleShowModal = useCallback(() => {
     AnalyticsUtil.logEvent("OPEN_OMNIBAR", { source: "NAVBAR_CLICK" });
-    dispatch(
-      setGlobalSearchCategory(filterCategories[SEARCH_CATEGORY_ID.INIT]),
-    );
+    dispatch(setGlobalSearchCategory(initCategory));
   }, [dispatch]);
 
   return (

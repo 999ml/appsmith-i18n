@@ -71,6 +71,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { connect, useDispatch, useSelector } from "react-redux";
 import MediaQuery from "react-responsive";
 import { useHistory, useLocation, useRouteMatch } from "react-router-dom";
@@ -308,6 +309,7 @@ export function LeftPaneSection(props: {
   isBannerVisible?: boolean;
 }) {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const isFeatureEnabled = useFeatureFlag(FEATURE_FLAG.license_gac_enabled);
   const organizationPermissions = useSelector(getOrganizationPermissions);
   const fetchedWorkspaces = useSelector(getFetchedWorkspaces);
@@ -321,7 +323,9 @@ export function LeftPaneSection(props: {
     await submitCreateWorkspaceForm(
       {
         name: getNextEntityName(
-          "Untitled workspace ",
+          t("messages:workspace.untitledPrefix", {
+            defaultValue: "Untitled workspace ",
+          }),
           // TODO: Fix this the next time the file is edited
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           fetchedWorkspaces.map((el: any) => el.name),
@@ -577,6 +581,7 @@ export function ApplicationsSection(props: any) {
   const enableImportExport = true;
   const dispatch = useDispatch();
   const theme = useContext(ThemeContext);
+  const { t } = useTranslation();
   const isSavingWorkspaceInfo = useSelector(getIsSavingWorkspaceInfo);
   const isFetchingWorkspaces = useSelector(getIsFetchingWorkspaces);
   const isFetchingApplications = useSelector(getIsFetchingApplications);
@@ -770,7 +775,12 @@ export function ApplicationsSection(props: any) {
         <CreateNewLabel type={TextType.H4}>
           {createMessage(NO_APPS_FOUND)}
         </CreateNewLabel>
-        <NoSearchResultImg alt="No result found" src={NoSearchImage} />
+        <NoSearchResultImg
+          alt={t("messages:search.noResultsAlt", {
+            defaultValue: "No result found",
+          })}
+          src={NoSearchImage}
+        />
       </CenteredWrapper>
     );
   } else {
@@ -798,7 +808,9 @@ export function ApplicationsSection(props: any) {
       ) {
         createNewApplication(
           getNextEntityName(
-            "Untitled application ",
+            t("messages:application.untitledPrefix", {
+              defaultValue: "Untitled application ",
+            }),
             // TODO: Fix this the next time the file is edited
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             applications.map((el: any) => el.name),
@@ -1090,8 +1102,13 @@ export const ApplictionsMainPage = (props: any) => {
       )
     : [];
 
+  const { t } = useTranslation();
   return (
-    <PageWrapper displayName="Applications">
+    <PageWrapper
+      displayName={t("messages:applications.title", {
+        defaultValue: "Applications",
+      })}
+    >
       <LeftPane
         activeOrganizationId={currentOrganizationId}
         activeWorkspaceId={activeWorkspaceId}

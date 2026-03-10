@@ -7,6 +7,7 @@ import {
   getDatasourcesGroupedByPluginCategory,
   getPluginImages,
   getPlugins,
+  PluginCategory,
 } from "ee/selectors/entitiesSelector";
 import history from "utils/history";
 import { datasourcesEditorIdURL, integrationEditorURL } from "ee/RouteBuilder";
@@ -17,6 +18,11 @@ import { useLocation } from "react-router";
 import {
   createMessage,
   DATA_PANE_TITLE,
+  DATASOURCE_GROUP_AI,
+  DATASOURCE_GROUP_APIS,
+  DATASOURCE_GROUP_DATABASES,
+  DATASOURCE_GROUP_OTHERS,
+  DATASOURCE_GROUP_SAAS,
   DATASOURCE_BLANK_STATE_CTA,
   DATASOURCE_LIST_BLANK_DESCRIPTION,
 } from "ee/constants/messages";
@@ -126,6 +132,26 @@ export const DataSidePane = (props: DataSidePaneProps) => {
     [plugins, isIntegrationsEnabledForPaid],
   );
 
+  const getDatasourceGroupTitle = useCallback(
+    (category: string) => {
+      switch (category) {
+        case PluginCategory.Databases:
+          return createMessage(DATASOURCE_GROUP_DATABASES);
+        case PluginCategory.APIs:
+          return createMessage(DATASOURCE_GROUP_APIS);
+        case PluginCategory.SAAS:
+          return createMessage(DATASOURCE_GROUP_SAAS);
+        case PluginCategory.AI:
+          return createMessage(DATASOURCE_GROUP_AI);
+        case PluginCategory.Others:
+          return createMessage(DATASOURCE_GROUP_OTHERS);
+        default:
+          return category;
+      }
+    },
+    [],
+  );
+
   return (
     <Flex flexDirection="column" height="100%" width="100%">
       <PaneHeader
@@ -148,7 +174,7 @@ export const DataSidePane = (props: DataSidePaneProps) => {
           flexProps={{ px: "spaces-3" }}
           groups={Object.entries(groupedDatasources).map(([key, value]) => {
             return {
-              groupTitle: key,
+              groupTitle: getDatasourceGroupTitle(key),
               items: value.map((data) => {
                 return {
                   id: data.id,

@@ -1,22 +1,31 @@
+import {
+  JS_OBJECT_SETTINGS_CONFIRM_BEFORE_CALLING_INFO,
+  JS_OBJECT_SETTINGS_CONFIRM_BEFORE_CALLING_PREFIX,
+  JS_OBJECT_SETTINGS_FUNCTION_NAME,
+  JS_OBJECT_SETTINGS_RUN_ON_PAGE_LOAD,
+  JS_OBJECT_SETTINGS_RUN_ON_PAGE_LOAD_INFO,
+  createMessage,
+} from "ee/constants/messages";
+
 export const CONFIRM_BEFORE_CALLING_HEADING = {
-  text: "Confirm before calling ",
+  text: createMessage(JS_OBJECT_SETTINGS_CONFIRM_BEFORE_CALLING_PREFIX),
   hasInfo: true,
-  info: `Ask for confirmation before executing function.`,
+  info: createMessage(JS_OBJECT_SETTINGS_CONFIRM_BEFORE_CALLING_INFO),
   key: "run_before_calling",
   hidden: true,
 };
 
 export const SETTINGS_HEADINGS = [
   {
-    text: "Function name",
+    text: createMessage(JS_OBJECT_SETTINGS_FUNCTION_NAME),
     hasInfo: false,
     key: "func_name",
     hidden: undefined,
   },
   {
-    text: "Run on page load",
+    text: createMessage(JS_OBJECT_SETTINGS_RUN_ON_PAGE_LOAD),
     hasInfo: true,
-    info: "Allow function run when page loads",
+    info: createMessage(JS_OBJECT_SETTINGS_RUN_ON_PAGE_LOAD_INFO),
     key: "run_on_pageload",
     hidden: undefined,
   },

@@ -1,9 +1,6 @@
 import React, { useCallback, useContext, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  Bold,
-  Label,
-} from "components/editorComponents/WidgetQueryGeneratorForm/styles";
+import { Label } from "components/editorComponents/WidgetQueryGeneratorForm/styles";
 import { WidgetQueryGeneratorFormContext } from "components/editorComponents/WidgetQueryGeneratorForm";
 import { fetchGheetColumns } from "actions/datasourceActions";
 import {
@@ -14,6 +11,7 @@ import { getDatasource } from "ee/selectors/entitiesSelector";
 import type { DefaultRootState } from "react-redux";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import { getWidget } from "sagas/selectors";
+import { createMessage, SELECT_SHEET_FROM_TABLE } from "ee/constants/messages";
 
 export function useSheets() {
   const dispatch = useDispatch();
@@ -79,11 +77,9 @@ export function useSheets() {
     error: sheets?.error,
     options,
     isLoading,
-    labelText: "Select sheet from " + config.table,
+    labelText: createMessage(SELECT_SHEET_FROM_TABLE, config.table),
     label: (
-      <Label>
-        Select sheet from <Bold>{config.table}</Bold>
-      </Label>
+      <Label>{createMessage(SELECT_SHEET_FROM_TABLE, config.table)}</Label>
     ),
     onSelect,
     selected: options.find((option) => config.sheet === option.value),

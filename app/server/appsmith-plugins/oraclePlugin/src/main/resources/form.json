@@ -2,6 +2,7 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "ORACLE_DS_SECTION_CONNECTION",
       "id": 1,
       "children": [
         {
@@ -9,34 +10,42 @@
           "children": [
             {
               "label": "Host address",
+              "labelKey": "ORACLE_DS_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "ORACLE_DS_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
               "isRequired": true,
-              "placeholderText": "myapp.abcde.oracle.net"
+              "placeholderText": "myapp.abcde.oracle.net",
+              "placeholderTextKey": "ORACLE_DS_HOST_ADDRESS_PLACEHOLDER"
             },
             {
               "label": "Port",
+              "labelKey": "ORACLE_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "initialValue": ["1521"],
               "controlType": "KEYVALUE_ARRAY",
-              "placeholderText": "1521"
+              "placeholderText": "1521",
+              "placeholderTextKey": "ORACLE_DS_PORT_PLACEHOLDER"
             }
           ]
         },
         {
           "label": "Service Name",
+          "labelKey": "ORACLE_DS_SERVICE_NAME_LABEL",
           "configProperty": "datasourceConfiguration.authentication.databaseName",
           "controlType": "INPUT_TEXT",
           "placeholderText": "gfb284db6bcee33_testdb_high.adb.oraclecloud.com",
+          "placeholderTextKey": "ORACLE_DS_SERVICE_NAME_PLACEHOLDER",
           "isRequired": true
         }
       ]
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "ORACLE_DS_SECTION_AUTHENTICATION",
       "id": 2,
       "children": [
         {
@@ -44,17 +53,21 @@
           "children": [
             {
               "label": "Username",
+              "labelKey": "USERNAME",
               "configProperty": "datasourceConfiguration.authentication.username",
               "controlType": "INPUT_TEXT",
               "placeholderText": "admin",
+              "placeholderTextKey": "ORACLE_DS_USERNAME_PLACEHOLDER",
               "isRequired": true
             },
             {
               "label": "Password",
+              "labelKey": "PASSWORD",
               "configProperty": "datasourceConfiguration.authentication.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
               "placeholderText": "password",
+              "placeholderTextKey": "ORACLE_DS_PASSWORD_PLACEHOLDER",
               "encrypted": true,
               "isRequired": true
             }
@@ -65,19 +78,23 @@
     {
       "id": 3,
       "sectionName": "SSL",
+      "sectionNameKey": "ORACLE_DS_SECTION_SSL",
       "children": [
         {
           "label": "SSL mode",
+          "labelKey": "ORACLE_DS_SSL_MODE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.authType",
           "controlType": "DROP_DOWN",
           "initialValue": "NO_VERIFY",
           "options": [
             {
               "label": "Disable",
+              "labelKey": "ORACLE_DS_SSL_MODE_DISABLE",
               "value": "DISABLE"
             },
             {
               "label": "TLS",
+              "labelKey": "ORACLE_DS_SSL_MODE_TLS",
               "value": "NO_VERIFY"
             }
           ]

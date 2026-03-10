@@ -15,6 +15,11 @@ import _ from "lodash";
 import { generateReactKey } from "utils/generators";
 import { emitInteractionAnalyticsEvent } from "utils/AppsmithUtils";
 import { Tooltip } from "@appsmith/ads";
+import {
+  createMessage,
+  ICON_SELECT_INPUT_PLACEHOLDER,
+  ICON_SELECT_NONE,
+} from "ee/constants/messages";
 
 const IconSelectContainerStyles = createGlobalStyle<{
   targetWidth: number | undefined;
@@ -210,6 +215,7 @@ class IconSelectControl extends BaseControl<
           className="icon-select-container"
           inputProps={{
             inputRef: this.searchInput,
+            placeholder: createMessage(ICON_SELECT_INPUT_PLACEHOLDER),
           }}
           itemListRenderer={this.renderMenu}
           itemPredicate={this.filterIconName}
@@ -239,7 +245,9 @@ class IconSelectControl extends BaseControl<
             onClick={this.handleButtonClick}
             rightIcon="caret-down"
             tabIndex={0}
-            text={iconName || defaultIconName || NONE}
+            text={
+              iconName || defaultIconName || createMessage(ICON_SELECT_NONE)
+            }
           />
         </TypedSelect>
       </>
@@ -438,13 +446,16 @@ class IconSelectControl extends BaseControl<
     }
 
     return (
-      <Tooltip content={icon} mouseEnterDelay={0}>
+      <Tooltip
+        content={icon === NONE ? createMessage(ICON_SELECT_NONE) : icon}
+        mouseEnterDelay={0}
+      >
         <StyledMenuItem
           active={modifiers.active}
           icon={icon === NONE ? undefined : icon}
           key={icon}
           onClick={handleClick}
-          text={icon === NONE ? NONE : undefined}
+          text={icon === NONE ? createMessage(ICON_SELECT_NONE) : undefined}
           textClassName={icon === NONE ? "bp3-icon-(none)" : ""}
         />
       </Tooltip>

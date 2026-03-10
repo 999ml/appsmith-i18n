@@ -16,6 +16,7 @@ import { WidgetQueryGeneratorFormContext } from "../..";
 import { getisOneClickBindingConnectingForWidget } from "selectors/oneClickBindingSelectors";
 import { getWidget } from "sagas/selectors";
 import { useColumnDropdown } from "./useColumnDropdown";
+import { createMessage, SELECT_FIELD } from "ee/constants/messages";
 
 export function useColumns(alias: string, isSearcheable: boolean) {
   const {
@@ -138,6 +139,12 @@ export function useColumns(alias: string, isSearcheable: boolean) {
     getisOneClickBindingConnectingForWidget(widgetId),
   );
 
+  const fieldName = useMemo(() => {
+    if (alias === "searchableColumn") return "searchable column";
+    const parts = alias.split(".");
+    return parts.length > 1 ? parts[1] : alias;
+  }, [alias]);
+
   return {
     error:
       selectedDatasourcePluginPackageName === PluginPackageName.GOOGLE_SHEETS &&
@@ -156,5 +163,6 @@ export function useColumns(alias: string, isSearcheable: boolean) {
     disabled: isConnecting,
     onClear,
     selectedColumnsNames,
+    labelText: createMessage(SELECT_FIELD, fieldName),
   };
 }

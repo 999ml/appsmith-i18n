@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useMemo,
 } from "react";
+import { useTranslation } from "react-i18next";
 import styled, { ThemeContext } from "styled-components";
 import type { ApplicationPayload } from "entities/Application";
 import {
@@ -103,6 +104,7 @@ export interface ModifiedMenuItemProps extends MenuItemProps {
 export function ApplicationCard(props: ApplicationCardProps) {
   const { application, isFetchingApplications } = props;
   const theme = useContext(ThemeContext);
+  const { t } = useTranslation();
   const isSavingName = useSelector(getIsSavingAppName);
   const isErroredSavingName = useSelector(getIsErroredSavingAppName);
   const currentUser = useSelector(getCurrentUserSelector);
@@ -175,7 +177,7 @@ export function ApplicationCard(props: ApplicationCardProps) {
     if (props.share) {
       moreActionItems.push({
         onSelect: shareApp,
-        children: "Share",
+        children: t("messages:application.share", { defaultValue: "Share" }),
         key: "share",
         startIcon: "share",
         "data-testid": "t--share",
@@ -186,7 +188,7 @@ export function ApplicationCard(props: ApplicationCardProps) {
     if (hasEditPermission) {
       moreActionItems.push({
         onSelect: forkApplicationInitiate,
-        children: "Fork",
+        children: t("messages:application.fork", { defaultValue: "Fork" }),
         key: "fork",
         startIcon: "fork-2",
         "data-testid": "t--fork-app",
@@ -196,7 +198,7 @@ export function ApplicationCard(props: ApplicationCardProps) {
     if (!!props.enableImportExport && hasExportPermission) {
       moreActionItems.push({
         onSelect: exportApplicationAsJSONFile,
-        children: "Export",
+        children: t("messages:application.export", { defaultValue: "Export" }),
         key: "export",
         startIcon: "download",
         "data-testid": "t--export-app",
@@ -262,9 +264,15 @@ export function ApplicationCard(props: ApplicationCardProps) {
     }
 
     setIsMenuOpen(false);
-    toast.show(`Successfully exported ${application.name}`, {
-      kind: "success",
-    });
+    toast.show(
+      t("messages:application.exportSuccess", {
+        defaultValue: "Successfully exported {{name}}",
+        name: application.name,
+      }),
+      {
+        kind: "success",
+      },
+    );
   };
   const forkApplicationInitiate = () => {
     // open fork application modal
@@ -282,7 +290,9 @@ export function ApplicationCard(props: ApplicationCardProps) {
     updatedActionItems.pop();
     updatedActionItems.push({
       onSelect: deleteApp,
-      children: "Are you sure?",
+      children: t("messages:common.areYouSure", {
+        defaultValue: "Are you sure?",
+      }),
       key: "areyousure",
       startIcon: "delete-bin-line",
       "data-testid": "t--delete",
@@ -301,7 +311,7 @@ export function ApplicationCard(props: ApplicationCardProps) {
 
       moreActionItems.push({
         onSelect: askForConfirmation,
-        children: "Delete",
+        children: t("common:delete", { defaultValue: "Delete" }),
         key: "delete",
         startIcon: "delete-bin-line",
         "data-testid": "t--delete-confirm",
@@ -363,7 +373,9 @@ export function ApplicationCard(props: ApplicationCardProps) {
                 isError={isErroredSavingName}
                 isInvalid={(value: string) => {
                   if (!value) {
-                    return "Name cannot be empty";
+                    return t("messages:validation.nameRequired", {
+                      defaultValue: "Name cannot be empty",
+                    });
                   } else {
                     return false;
                   }
@@ -377,7 +389,9 @@ export function ApplicationCard(props: ApplicationCardProps) {
                 onTextChanged={(value: string) => {
                   setLastUpdatedValue(value);
                 }}
-                placeholder={"Edit text input"}
+                placeholder={t("messages:application.editNamePlaceholder", {
+                  defaultValue: "Edit text input",
+                })}
                 savingState={
                   isSavingName ? SavingState.STARTED : SavingState.NOT_STARTED
                 }
@@ -549,7 +563,7 @@ export function ApplicationCard(props: ApplicationCardProps) {
           size="md"
           startIcon={"pencil-line"}
         >
-          Edit
+          {t("common:edit", { defaultValue: "Edit" })}
         </Button>
       )}
       {!isMenuOpen && (
@@ -561,7 +575,7 @@ export function ApplicationCard(props: ApplicationCardProps) {
           size="md"
           startIcon={"rocket"}
         >
-          Launch
+          {t("messages:application.launch", { defaultValue: "Launch" })}
         </Button>
       )}
     </Card>

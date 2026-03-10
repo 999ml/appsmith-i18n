@@ -7,19 +7,37 @@ import { InputGroup } from "./StyledControls";
 import { isDynamicValue } from "utils/DynamicBindingUtils";
 import type { ControlData, ControlProps } from "./BaseControl";
 import BaseControl from "./BaseControl";
+import { useI18n } from "hooks/useI18n";
 
 const MapStatusText = styled.span`
   font-size: 14px;
 `;
 
+import i18n from "../../i18n";
 const renderMapStatus = (status: Status) => {
   switch (status) {
     case Status.LOADING:
-      return <MapStatusText>Loading...</MapStatusText>;
+      return (
+        <MapStatusText>
+          {i18n.t("common:loading", { defaultValue: "Loading..." })}
+        </MapStatusText>
+      );
     case Status.FAILURE:
-      return <MapStatusText>Error in the component</MapStatusText>;
+      return (
+        <MapStatusText>
+          {i18n.t("errors:map_init_error", {
+            defaultValue: "Error in the component",
+          })}
+        </MapStatusText>
+      );
     case Status.SUCCESS:
-      return <MapStatusText>Component loaded....</MapStatusText>;
+      return (
+        <MapStatusText>
+          {i18n.t("messages:component_loaded", {
+            defaultValue: "Component loaded....",
+          })}
+        </MapStatusText>
+      );
   }
 };
 
@@ -105,6 +123,7 @@ interface MapScriptWrapperProps {
 
 function MapScriptWrapper(props: MapScriptWrapperProps) {
   const [title, setTitle] = useState("");
+  const { translate } = useI18n();
 
   return (
     <div data-standalone-searchbox="">
@@ -118,7 +137,9 @@ function MapScriptWrapper(props: MapScriptWrapperProps) {
 
           setTitle(value);
         }}
-        placeholder="Enter location"
+        placeholder={translate("messages:map.enter_location", {
+          defaultValue: "Enter location",
+        })}
         ref={props.onSearchBoxMounted}
         tabIndex={-1}
       />

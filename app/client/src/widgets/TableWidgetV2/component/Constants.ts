@@ -17,6 +17,7 @@ import type {
 import type { ColumnTypes } from "../constants";
 import type { TimePrecision } from "widgets/DatePickerWidget2/constants";
 import { generateReactKey } from "widgets/WidgetUtils";
+import i18n from "../../../i18n";
 
 export interface TableSizes {
   COLUMN_HEADER_HEIGHT: number;
@@ -602,10 +603,18 @@ export const TABLE_SCROLLBAR_WIDTH = 10;
 export const TABLE_SCROLLBAR_HEIGHT = 8;
 
 export const POPOVER_ITEMS_TEXT_MAP = {
-  SORT_ASC: "Sort column ascending",
-  SORT_DSC: "Sort column descending",
-  FREEZE_LEFT: "Freeze column left",
-  FREEZE_RIGHT: "Freeze column right",
+  SORT_ASC: i18n.t("widgets:TABLE_WIDGET_V2.header.sortAscending", {
+    defaultValue: "Sort column ascending",
+  }),
+  SORT_DSC: i18n.t("widgets:TABLE_WIDGET_V2.header.sortDescending", {
+    defaultValue: "Sort column descending",
+  }),
+  FREEZE_LEFT: i18n.t("widgets:TABLE_WIDGET_V2.header.freezeLeft", {
+    defaultValue: "Freeze column left",
+  }),
+  FREEZE_RIGHT: i18n.t("widgets:TABLE_WIDGET_V2.header.freezeRight", {
+    defaultValue: "Freeze column right",
+  }),
 };
 
 export const HEADER_MENU_PORTAL_CLASS = ".header-menu-portal";

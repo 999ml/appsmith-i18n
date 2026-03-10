@@ -37,8 +37,8 @@ import {
 } from "widgets/WidgetUtils";
 import type { InputComponentProps } from "../component";
 import InputComponent from "../component";
-import { CurrencyDropdownOptions } from "../component/CurrencyCodeDropdown";
-import { ISDCodeDropdownOptions } from "../component/ISDCodeDropdown";
+import { getCurrencyDropdownOptions } from "../component/CurrencyCodeDropdown";
+import { getISDCodeDropdownOptions } from "../component/ISDCodeDropdown";
 import {
   formatCurrencyNumber,
   getDecimalSeparator,
@@ -298,7 +298,7 @@ class InputWidget extends BaseWidget<InputWidgetProps, WidgetState> {
             dropdownHeight: "195px",
             controlType: "DROP_DOWN",
             searchPlaceholderText: "Search by code or country name",
-            options: ISDCodeDropdownOptions,
+            options: () => getISDCodeDropdownOptions(),
             hidden: (props: InputWidgetProps) => {
               return props.inputType !== InputTypes.PHONE_NUMBER;
             },
@@ -314,7 +314,7 @@ class InputWidget extends BaseWidget<InputWidgetProps, WidgetState> {
             dropdownHeight: "195px",
             controlType: "DROP_DOWN",
             searchPlaceholderText: "Search by code or name",
-            options: CurrencyDropdownOptions,
+            options: () => getCurrencyDropdownOptions(),
             hidden: (props: InputWidgetProps) => {
               return props.inputType !== InputTypes.CURRENCY;
             },

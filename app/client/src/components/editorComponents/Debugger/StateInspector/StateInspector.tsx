@@ -11,6 +11,10 @@ import { JSONViewer, Size } from "components/editorComponents/JSONViewer";
 import { filterEntityGroupsBySearchTerm } from "IDE/utils";
 import { useStateInspectorItems, useGetDisplayData } from "./hooks";
 import * as Styled from "./styles";
+import {
+  STATE_INSPECTOR_SEARCH_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 
 const GroupListPadding = {
   pl: "spaces-3",
@@ -39,7 +43,7 @@ export const StateInspector = () => {
         <Flex p="spaces-3">
           <SearchInput
             onChange={setSearchTerm}
-            placeholder="Search entities"
+            placeholder={createMessage(STATE_INSPECTOR_SEARCH_PLACEHOLDER)}
             value={searchTerm}
           />
         </Flex>

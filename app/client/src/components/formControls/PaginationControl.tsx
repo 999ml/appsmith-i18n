@@ -7,6 +7,7 @@ import FormLabel from "components/editorComponents/FormLabel";
 import styled from "styled-components";
 import { getBindingOrConfigPathsForPaginationControl } from "entities/Action/actionProperties";
 import { PaginationSubComponent } from "components/formControls/utils";
+import i18n from "../../i18n";
 
 export const StyledFormLabel = styled(FormLabel)`
   margin-top: 5px;
@@ -96,7 +97,7 @@ export function Pagination(props: {
         <FormControl
           config={{
             ...limitFieldConfig,
-            label: "Pagination Limit",
+            label: i18n.t("messages:pagination.limit_label", { defaultValue: "Pagination Limit" }),
             defaultStyles,
             configProperty: limitPath,
             placeholderText:
@@ -107,14 +108,16 @@ export function Pagination(props: {
           }}
           formName={formName}
         />
-        <StyledFormLabel>Limits the number of rows returned.</StyledFormLabel>
+        <StyledFormLabel>
+          {i18n.t("messages:pagination.limit_help", { defaultValue: "Limits the number of rows returned." })}
+        </StyledFormLabel>
       </FormControlContainer>
       {/*  form control for Offset field */}
       <FormControlContainer>
         <FormControl
           config={{
             ...offsetFieldConfig,
-            label: "Pagination Offset",
+            label: i18n.t("messages:pagination.offset_label", { defaultValue: "Pagination Offset" }),
             defaultStyles,
             configProperty: offsetPath,
             placeholderText:
@@ -126,7 +129,7 @@ export function Pagination(props: {
           formName={formName}
         />
         <StyledFormLabel>
-          No. of rows to be skipped before querying
+          {i18n.t("messages:pagination.offset_help", { defaultValue: "No. of rows to be skipped before querying" })}
         </StyledFormLabel>
       </FormControlContainer>
     </PaginationContainer>

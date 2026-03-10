@@ -10,8 +10,11 @@
           "children": [
             {
               "label": "Operation",
+              "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_LABEL",
               "tooltipText": "The command to run on the datasource",
+              "tooltipTextKey": "GOOGLE_SHEETS_QUERY_OPERATION_TOOLTIP",
               "description": "Select the operation you would like to execute",
+              "descriptionKey": "GOOGLE_SHEETS_QUERY_OPERATION_DESCRIPTION",
               "propertyName": "rows_commands",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
@@ -20,30 +23,37 @@
               "options": [
                 {
                   "label": "Fetch Details",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_FETCH_DETAILS",
                   "value": "FETCH_DETAILS"
                 },
                 {
                   "label": "Insert One",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_INSERT_ONE",
                   "value": "INSERT_ONE"
                 },
                 {
                   "label": "Update One",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_UPDATE_ONE",
                   "value": "UPDATE_ONE"
                 },
                 {
                   "label": "Delete One",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_DELETE_ONE",
                   "value": "DELETE_ONE"
                 },
                 {
                   "label": "Fetch Many",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_FETCH_MANY",
                   "value": "FETCH_MANY"
                 },
                 {
                   "label": "Insert Many",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_INSERT_MANY",
                   "value": "INSERT_MANY"
                 },
                 {
                   "label": "Update Many",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_OPERATION_UPDATE_MANY",
                   "value": "UPDATE_MANY"
                 }
               ]

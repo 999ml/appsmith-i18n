@@ -10,7 +10,7 @@ import {
   getItemType,
   getItemTitle,
   SEARCH_ITEM_TYPES,
-  comboHelpText,
+  getComboHelpText,
 } from "./utils";
 import SearchContext from "./GlobalSearchContext";
 import {
@@ -336,7 +336,7 @@ function CategoryItem({
           </Text>
         </div>
         <Text className="action-msg" kind="body-s">
-          {comboHelpText[item.id]}
+          {getComboHelpText(item.id)}
         </Text>
       </CategoryListItem>
     </CategoryContainer>

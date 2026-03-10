@@ -11,6 +11,13 @@ import { SettingSection } from "./SettingSection";
 import { setAppThemingModeStackAction } from "actions/appThemingActions";
 import styled from "styled-components";
 import { Link } from "@appsmith/ads";
+import {
+  createMessage,
+  THEME_SELECTOR_APPLIED_THEME,
+  THEME_SELECTOR_BACK,
+  THEME_SELECTOR_FEATURED_THEMES,
+  THEME_SELECTOR_YOUR_THEMES,
+} from "ee/constants/messages";
 
 const Title = styled.h3`
   color: var(--ads-v2-color-fg-emphasis);
@@ -53,19 +60,21 @@ function ThemeSelector() {
           onClick={onClickBack}
           startIcon="back-control"
         >
-          Back
+          {createMessage(THEME_SELECTOR_BACK)}
         </Link>
         <SettingSection
           className="px-4 py-3 border-t border-b"
           isDefaultOpen={false}
-          title="Applied theme"
+          title={createMessage(THEME_SELECTOR_APPLIED_THEME)}
         >
           <ThemeCard theme={selectedTheme} />
         </SettingSection>
       </section>
       {userSavedThemes.length > 0 && (
         <section className="relative p-4 space-y-3">
-          <Title className="text-sm font-medium">Your themes</Title>
+          <Title className="text-sm font-medium">
+            {createMessage(THEME_SELECTOR_YOUR_THEMES)}
+          </Title>
           {userSavedThemes.map((theme) => (
             <ThemeCard
               deletable={!theme.isSystemTheme}
@@ -80,7 +89,9 @@ function ThemeSelector() {
         className="relative p-4 space-y-3"
         data-testid="t--featured-themes"
       >
-        <Title className="text-sm font-medium">Featured themes</Title>
+        <Title className="text-sm font-medium">
+          {createMessage(THEME_SELECTOR_FEATURED_THEMES)}
+        </Title>
         {systemThemes.map((theme) => (
           <ThemeCard
             deletable={!theme.isSystemTheme}

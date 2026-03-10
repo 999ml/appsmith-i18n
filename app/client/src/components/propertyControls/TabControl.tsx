@@ -16,10 +16,12 @@ import { ReduxActionTypes } from "ee/constants/ReduxActionConstants";
 import { DraggableListControl } from "pages/Editor/PropertyPane/DraggableListControl";
 import { DraggableListCard } from "components/propertyControls/DraggableListCard";
 import { Button, Tag } from "@appsmith/ads";
+import { useI18n } from "hooks/useI18n";
 
 // TODO: Fix this the next time the file is edited
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function AddTabButtonComponent({ widgetId }: any) {
+  const { translate } = useI18n();
   const dispatch = useDispatch();
   const addOption = () => {
     dispatch({
@@ -38,13 +40,17 @@ function AddTabButtonComponent({ widgetId }: any) {
       size="sm"
       startIcon="plus"
     >
-      Add tab
+      {translate("TABS_WIDGET.addTab", {
+        ns: "widgets",
+        defaultValue: "Add tab",
+      })}
     </Button>
   );
 }
 
 function TabControlComponent(props: RenderComponentProps<DroppableItem>) {
   const { index, item } = props;
+  const { translate } = useI18n();
   const dispatch = useDispatch();
   const deleteOption = () => {
     dispatch({
@@ -60,7 +66,10 @@ function TabControlComponent(props: RenderComponentProps<DroppableItem>) {
       {...props}
       deleteOption={deleteOption}
       isDelete
-      placeholder="Tab title"
+      placeholder={translate("TABS_WIDGET.tabTitlePlaceholder", {
+        ns: "widgets",
+        defaultValue: "Tab title",
+      })}
     />
   );
 }

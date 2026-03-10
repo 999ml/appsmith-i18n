@@ -3,6 +3,7 @@ import BaseDatePicker from "react-datepicker";
 import range from "lodash/range";
 import getYear from "date-fns/getYear";
 import getMonth from "date-fns/getMonth";
+import format from "date-fns/format";
 import clsx from "classnames";
 
 import "react-datepicker/dist/react-datepicker.css";
@@ -53,6 +54,8 @@ function DatePicker(props: DatePickerProps) {
     label,
     onChange,
     placeholderText = "Select date",
+    todayText = "Today",
+    clearText = "Clear",
     selected,
     yearEndRange,
     yearStartRange,
@@ -125,6 +128,7 @@ function DatePicker(props: DatePickerProps) {
             {...props}
             dateRangePicker={false}
             endYear={yearEndRange}
+            locale={rest.locale}
             startYear={yearStartRange}
           />
         );
@@ -144,14 +148,14 @@ function DatePicker(props: DatePickerProps) {
               kind="tertiary"
               onClick={(e) => onChangeHandler(new Date(), e)}
             >
-              Today
+              {todayText}
             </Button>
             <Button
               className={DatePickerFooterClearClassName}
               kind="tertiary"
               onClick={(e) => onChangeHandler(null, e)}
             >
-              Clear
+              {clearText}
             </Button>
           </DatePickerFooter>
         </>
@@ -317,26 +321,16 @@ function DatePickerHeader(props: DatePickerHeaderProps) {
     nextMonthButtonDisabled,
     prevMonthButtonDisabled,
     startYear,
+    locale,
   } = props;
 
   const [selectedYear, setSelectedYear] = useState<number>(getYear(monthDate));
   const startRange = startYear || 1990;
   const endRange = endYear || getYear(new Date());
   const years = range(startRange, endRange + 1, 1);
-  const months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
+  const months = Array.from({ length: 12 }, (_, i) =>
+    format(new Date(2020, i, 1), "LLL", { locale }),
+  );
 
   // TODO: Fix this, causing unexpected behavior
   // const handleScroll = React.useCallback((menuItem) => {
@@ -393,10 +387,10 @@ function DatePickerHeader(props: DatePickerHeaderProps) {
             }}
             style={{ minWidth: "60px" }}
           >
-            {months.map((month) => (
+            {months.map((month, idx) => (
               <MenuItem
-                key={month}
-                onSelect={() => changeMonth(months.indexOf(month))}
+                key={`${month}-${idx}`}
+                onSelect={() => changeMonth(idx)}
               >
                 {month}
               </MenuItem>
@@ -570,6 +564,7 @@ function DateRangePicker(
             {...props}
             dateRangePicker
             endYear={yearEndRange}
+            locale={rest.locale}
             startYear={yearStartRange}
           />
         );

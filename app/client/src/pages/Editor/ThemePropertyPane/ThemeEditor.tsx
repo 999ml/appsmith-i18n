@@ -31,6 +31,19 @@ import ThemeBoxShadowControl from "./controls/ThemeShadowControl";
 import { getCurrentApplicationId } from "selectors/editorSelectors";
 import ThemeBorderRadiusControl from "./controls/ThemeBorderRadiusControl";
 import { capitalizeFirstLetter } from "utils/helpers";
+import {
+  CHANGE_THEME,
+  createMessage,
+  RESET_WIDGET_STYLES,
+  THEME_EDITOR_SECTION_BORDER,
+  THEME_EDITOR_SECTION_COLOR,
+  THEME_EDITOR_SECTION_FONT,
+  THEME_EDITOR_SECTION_SHADOW,
+  THEME_SUBSECTION_APP_BORDER_RADIUS,
+  THEME_SUBSECTION_APP_BOX_SHADOW,
+  THEME_SUBSECTION_APP_FONT,
+  THEME_PROPERTIES_SUBTITLE,
+} from "ee/constants/messages";
 
 const THEMING_BETA_CARD_POPOVER_CLASSNAME = `theming-beta-card-popover`;
 
@@ -57,6 +70,19 @@ const PopoverStyles = createGlobalStyle`
   box-shadow: 0px 0px 2px rgb(0 0 0 / 20%), 0px 2px 10px rgb(0 0 0 / 10%);
 }
 `;
+
+const resolveThemeSubSectionLabel = (sectionName: string) => {
+  switch (sectionName) {
+    case "appFont":
+      return createMessage(THEME_SUBSECTION_APP_FONT);
+    case "appBorderRadius":
+      return createMessage(THEME_SUBSECTION_APP_BORDER_RADIUS);
+    case "appBoxShadow":
+      return createMessage(THEME_SUBSECTION_APP_BOX_SHADOW);
+    default:
+      return capitalizeFirstLetter(startCase(sectionName));
+  }
+};
 
 function ThemeEditor() {
   const dispatch = useDispatch();
@@ -105,7 +131,7 @@ function ThemeEditor() {
       <header className="px-4 space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <SubText>Theme properties</SubText>
+            <SubText>{createMessage(THEME_PROPERTIES_SUBTITLE)}</SubText>
           </div>
           <div>
             <Menu>
@@ -119,7 +145,7 @@ function ThemeEditor() {
               </MenuTrigger>
               <MenuContent align="end" className="t--save-theme-menu">
                 <MenuItem onClick={onResetTheme} startIcon="arrow-go-back">
-                  Reset widget styles
+                  {createMessage(RESET_WIDGET_STYLES)}
                 </MenuItem>
               </MenuContent>
             </Menu>
@@ -135,20 +161,24 @@ function ThemeEditor() {
               onClick={onClickChangeThemeButton}
               size="md"
             >
-              Change theme
+              {createMessage(CHANGE_THEME)}
             </Button>
           </aside>
         </ThemeCard>
       </header>
       <main className="mt-1">
         {/* FONT  */}
-        <SettingSection className="px-4 py-3" isDefaultOpen title="Font">
+        <SettingSection
+          className="px-4 py-3"
+          isDefaultOpen
+          title={createMessage(THEME_EDITOR_SECTION_FONT)}
+        >
           {Object.keys(selectedTheme.config.fontFamily).map(
             (fontFamilySectionName: string, index: number) => {
               return (
                 <section className="space-y-2" key={index}>
                   <SubText>
-                    {capitalizeFirstLetter(startCase(fontFamilySectionName))}
+                    {resolveThemeSubSectionLabel(fontFamilySectionName)}
                   </SubText>
                   <ThemeFontControl
                     options={get(
@@ -173,7 +203,7 @@ function ThemeEditor() {
         <SettingSection
           className="px-4 py-3 border-t"
           isDefaultOpen
-          title="Color"
+          title={createMessage(THEME_EDITOR_SECTION_COLOR)}
         >
           <section className="space-y-2">
             <ThemeColorControl
@@ -187,14 +217,14 @@ function ThemeEditor() {
         <SettingSection
           className="px-4 py-3 border-t "
           isDefaultOpen
-          title="Border"
+          title={createMessage(THEME_EDITOR_SECTION_BORDER)}
         >
           {Object.keys(selectedTheme.config.borderRadius).map(
             (borderRadiusSectionName: string, index: number) => {
               return (
                 <section className="space-y-2" key={index}>
                   <SubText>
-                    {capitalizeFirstLetter(startCase(borderRadiusSectionName))}
+                    {resolveThemeSubSectionLabel(borderRadiusSectionName)}
                   </SubText>
                   <ThemeBorderRadiusControl
                     options={get(
@@ -220,14 +250,14 @@ function ThemeEditor() {
         <SettingSection
           className="px-4 py-3 border-t "
           isDefaultOpen
-          title="Shadow"
+          title={createMessage(THEME_EDITOR_SECTION_SHADOW)}
         >
           {Object.keys(selectedTheme.config.boxShadow).map(
             (boxShadowSectionName: string, index: number) => {
               return (
                 <section className="space-y-2" key={index}>
                   <SubText>
-                    {capitalizeFirstLetter(startCase(boxShadowSectionName))}
+                    {resolveThemeSubSectionLabel(boxShadowSectionName)}
                   </SubText>
                   <ThemeBoxShadowControl
                     options={get(

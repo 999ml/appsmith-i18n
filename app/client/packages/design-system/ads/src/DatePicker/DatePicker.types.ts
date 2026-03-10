@@ -64,6 +64,10 @@ interface CommonProps {
   open?: boolean | undefined;
   /** Placeholder text */
   placeholderText?: string | undefined;
+  /** Today button text */
+  todayText?: string | undefined;
+  /** Clear button text */
+  clearText?: string | undefined;
   /** Whether the date picker is read only or not. */
   isReadOnly?: boolean | undefined;
   /** Whether the date picker is required or not. */
@@ -97,6 +101,8 @@ export type DatePickerHeaderProps = {
   endYear?: number;
   /** Whether the component is date picker or date range picker. */
   dateRangePicker: boolean;
+  /** Locale used to render month labels */
+  locale?: any;
 } & ReactDatePickerCustomHeaderProps;
 
 export interface DateRangeShortcutsConfig {

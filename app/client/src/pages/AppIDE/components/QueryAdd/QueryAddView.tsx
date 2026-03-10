@@ -56,7 +56,12 @@ const AddQuery = () => {
           onCloseClick={closeAddQuery}
           titleMessage={EDITOR_PANE_TEXTS.query_create_tab_title}
         />
-        <SearchInput autoFocus onChange={setSearchTerm} value={searchTerm} />
+        <SearchInput
+          autoFocus
+          onChange={setSearchTerm}
+          placeholder={createMessage(EDITOR_PANE_TEXTS.search_placeholder)}
+          value={searchTerm}
+        />
         {filteredItemGroups.length > 0 ? (
           <EntityGroupsList
             flexProps={{

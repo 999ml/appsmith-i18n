@@ -16,6 +16,13 @@ import { getSelectedWidgets } from "selectors/ui";
 
 import { stopEventPropagation } from "utils/AppsmithUtils";
 import { getCanvasWidgets } from "ee/selectors/entitiesSelector";
+import {
+  createMessage,
+  MULTISELECT_CONTEXT_MENU_COPY_HELP,
+  MULTISELECT_CONTEXT_MENU_CUT_HELP,
+  MULTISELECT_CONTEXT_MENU_DELETE_HELP,
+  MULTISELECT_CONTEXT_MENU_GROUP_HELP,
+} from "ee/constants/messages";
 import type { IPopoverSharedProps } from "@blueprintjs/core";
 import { useWidgetSelection } from "utils/hooks/useWidgetSelection";
 import WidgetFactory from "WidgetProvider/factory";
@@ -135,25 +142,12 @@ export const PopoverModifiers: IPopoverSharedProps["modifiers"] = {
  * helper text that comes in popover on hover of actions in context menu
  * @returns
  */
-const copyHelpText = (
-  <>
-    Click or <b>{modText()} C</b> & {modText()} V
-  </>
-);
-const cutHelpText = (
-  <>
-    Click or <b>{modText()} X</b> & {modText()} V
-  </>
-);
-const deleteHelpText = (
-  <>
-    Click or <b> Del </b>
-  </>
-);
-const groupHelpText = (
-  <>
-    Click or <b>{modText()} G to group</b>
-  </>
+const copyHelpText = createMessage(MULTISELECT_CONTEXT_MENU_COPY_HELP, modText());
+const cutHelpText = createMessage(MULTISELECT_CONTEXT_MENU_CUT_HELP, modText());
+const deleteHelpText = createMessage(MULTISELECT_CONTEXT_MENU_DELETE_HELP);
+const groupHelpText = createMessage(
+  MULTISELECT_CONTEXT_MENU_GROUP_HELP,
+  modText(),
 );
 
 /**

@@ -50,6 +50,7 @@ import ThumbnailSVG from "../thumbnail.svg";
 import { WIDGET_TAGS, layoutConfigurations } from "constants/WidgetConstants";
 import { FEATURE_FLAG } from "ee/entities/FeatureFlag";
 import type { DynamicPath } from "utils/DynamicBindingUtils";
+import i18n from "i18next";
 
 class MultiSelectWidget extends BaseWidget<
   MultiSelectWidgetProps,
@@ -371,8 +372,10 @@ class MultiSelectWidget extends BaseWidget<
             dependencies: ["serverSideFiltering", "options"],
             helperText: (
               <div className="leading-5" style={{ marginTop: "10px" }}>
-                Make sure the default value(s) are present in the source data to
-                have it selected by default in the UI.
+                {i18n.t("widgets:common.defaultOptionValues.helperText", {
+                  defaultValue:
+                    "Make sure the default value(s) are present in the source data to have it selected by default in the UI.",
+                })}
               </div>
             ),
           },

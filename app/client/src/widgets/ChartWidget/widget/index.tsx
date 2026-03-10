@@ -36,6 +36,11 @@ import IconSVG from "../icon.svg";
 import ThumbnailSVG from "../thumbnail.svg";
 import { WIDGET_TAGS } from "constants/WidgetConstants";
 import { EChartsDatasetBuilder } from "../component/EChartsDatasetBuilder";
+import {
+  CUSTOM_FUSION_CHART_DEPRECATION_MESSAGE,
+  LEARN_MORE,
+  createMessage,
+} from "ee/constants/messages";
 
 const ChartComponent = lazy(async () =>
   retryPromise(
@@ -156,10 +161,10 @@ class ChartWidget extends BaseWidget<ChartWidgetProps, WidgetState> {
 
         if (props.chartType == "CUSTOM_FUSION_CHART") {
           callouts.push({
-            message: messages.customFusionChartDeprecationMessage,
+            message: createMessage(CUSTOM_FUSION_CHART_DEPRECATION_MESSAGE),
             links: [
               {
-                text: "Learn more",
+                text: createMessage(LEARN_MORE),
                 url: "https://www.appsmith.com/blog/deprecating-fusion-charts",
               },
             ],

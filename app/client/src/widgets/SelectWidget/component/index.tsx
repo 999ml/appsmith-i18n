@@ -26,6 +26,11 @@ import SelectButton from "./SelectButton";
 import { labelMargin } from "../../WidgetUtils";
 import LabelWithTooltip from "widgets/components/LabelWithTooltip";
 import { CANVAS_ART_BOARD } from "constants/componentClassNameConstants";
+import {
+  createMessage,
+  DROPDOWN_FILTER_PLACEHOLDER,
+  DROPDOWN_NO_RESULTS,
+} from "ee/constants/messages";
 
 const DEBOUNCE_TIMEOUT = 800;
 const ITEM_SIZE = 40;
@@ -222,7 +227,9 @@ class SelectComponent extends React.Component<
   noResultsUI = (
     <MenuItem accentColor={this.props.accentColor}>
       <a className="menu-item-link">
-        <div className="menu-item-text">No Results Found</div>
+        <div className="menu-item-text">
+          {createMessage(DROPDOWN_NO_RESULTS)}
+        </div>
       </a>
     </MenuItem>
   );
@@ -412,6 +419,9 @@ class SelectComponent extends React.Component<
             boxShadow={boxShadow}
             className={isLoading ? Classes.SKELETON : ""}
             disabled={disabled}
+            inputProps={{
+              placeholder: createMessage(DROPDOWN_FILTER_PLACEHOLDER),
+            }}
             filterable={this.props.isFilterable}
             hasError={this.props.hasError}
             isValid={this.props.isValid}

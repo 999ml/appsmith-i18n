@@ -10,6 +10,7 @@
           "children": [
             {
               "label": "Method",
+              "labelKey": "ELASTICSEARCH_QUERY_METHOD_LABEL",
               "configProperty": "actionConfiguration.httpMethod",
               "controlType": "DROP_DOWN",
               "isRequired": true,
@@ -35,6 +36,7 @@
             },
             {
               "label": "Path",
+              "labelKey": "ELASTICSEARCH_QUERY_PATH_LABEL",
               "configProperty": "actionConfiguration.path",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT"
             }
@@ -46,6 +48,7 @@
           "children": [
             {
               "label": "Body",
+              "labelKey": "ELASTICSEARCH_QUERY_BODY_LABEL",
               "configProperty": "actionConfiguration.body",
               "controlType": "QUERY_DYNAMIC_TEXT"
             }

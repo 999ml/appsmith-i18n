@@ -27,6 +27,12 @@ import { uniqBy } from "lodash";
 import { Icon } from "@design-system/widgets-old";
 import useDropdown from "widgets/useDropdown";
 import LabelWithTooltip from "widgets/components/LabelWithTooltip";
+import {
+  createMessage,
+  DROPDOWN_FILTER_PLACEHOLDER,
+  DROPDOWN_NO_RESULTS,
+  SELECT_ALL,
+} from "ee/constants/messages";
 
 const menuItemSelectedIcon = (props: { isSelected: boolean }) => {
   return <MenuItemCheckBox checked={props.isSelected} />;
@@ -264,7 +270,7 @@ function MultiSelectComponent({
             leftIcon="search"
             onChange={onQueryChange}
             onKeyDown={onKeyDown}
-            placeholder="Filter..."
+            placeholder={createMessage(DROPDOWN_FILTER_PLACEHOLDER)}
             // ref={inputRef}
             rightElement={clearButton as JSX.Element}
             small
@@ -279,7 +285,7 @@ function MultiSelectComponent({
               alignIndicator="left"
               checked={isSelectAll}
               className={`all-options ${isSelectAll ? "selected" : ""}`}
-              label="Select all"
+              label={createMessage(SELECT_ALL)}
               onChange={handleSelectAll}
             />
           ) : null}
@@ -366,7 +372,7 @@ function MultiSelectComponent({
           maxTagPlaceholder={(e) => `+${e.length} more`}
           menuItemSelectedIcon={menuItemSelectedIcon}
           mode="multiple"
-          notFoundContent="No Results Found"
+          notFoundContent={createMessage(DROPDOWN_NO_RESULTS)}
           onChange={onChange}
           onDropdownVisibleChange={onDropdownVisibleChange}
           open={isOpen}

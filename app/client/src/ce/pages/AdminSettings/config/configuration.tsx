@@ -15,6 +15,28 @@ import isUndefined from "lodash/isUndefined";
 import { AppsmithFrameAncestorsSetting } from "pages/Applications/EmbedSnippet/Constants/constants";
 import { formatEmbedSettings } from "pages/Applications/EmbedSnippet/Utils/utils";
 import { isAirgapped } from "ee/utils/airgapHelpers";
+import {
+  ADMIN_SETTINGS_ALLOW_EMBEDDING_EVERYWHERE_LABEL,
+  ADMIN_SETTINGS_APPSMITH_DB_URL_LABEL,
+  ADMIN_SETTINGS_APPSMITH_DB_URL_SUBTEXT,
+  ADMIN_SETTINGS_CONFIGURATION_TITLE,
+  ADMIN_SETTINGS_CONNECTION_POOL_SIZE_LABEL,
+  ADMIN_SETTINGS_CONNECTION_POOL_SIZE_PLACEHOLDER,
+  ADMIN_SETTINGS_CONNECTION_POOL_SIZE_SUBTEXT,
+  ADMIN_SETTINGS_CONNECTION_POOL_SIZE_TOO_HIGH,
+  ADMIN_SETTINGS_CONNECTION_POOL_SIZE_TOO_LOW,
+  ADMIN_SETTINGS_DISABLE_EMBEDDING_EVERYWHERE_LABEL,
+  ADMIN_SETTINGS_EMBED_NOT_RECOMMENDED_BADGE,
+  ADMIN_SETTINGS_EMBED_SETTINGS_EMPTY_VALIDATION,
+  ADMIN_SETTINGS_EMBED_SETTINGS_LABEL,
+  ADMIN_SETTINGS_EMBED_TOOLTIP_LINK_TEXT,
+  ADMIN_SETTINGS_EMBED_TOOLTIP_TEXT,
+  ADMIN_SETTINGS_LIMIT_EMBEDDING_LABEL,
+  ADMIN_SETTINGS_LIMIT_EMBEDDING_NODE_LABEL,
+  ADMIN_SETTINGS_REDIS_URL_LABEL,
+  ADMIN_SETTINGS_REDIS_URL_SUBTEXT,
+  createMessage,
+} from "ee/constants/messages";
 
 const isAirgappedInstance = isAirgapped();
 
@@ -23,9 +45,8 @@ export const APPSMITH_DB_URL: Setting = {
   category: SettingCategories.CONFIGURATION,
   controlType: SettingTypes.TEXTINPUT,
   controlSubType: SettingSubtype.TEXT,
-  label: "Appsmith DB URL",
-  subText:
-    "* Persistence database URL for Appsmith instance. Change this to an external database for clustering",
+  label: createMessage(ADMIN_SETTINGS_APPSMITH_DB_URL_LABEL),
+  subText: createMessage(ADMIN_SETTINGS_APPSMITH_DB_URL_SUBTEXT),
 };
 
 export const APPSMITH_REDIS_URL: Setting = {
@@ -33,9 +54,8 @@ export const APPSMITH_REDIS_URL: Setting = {
   category: SettingCategories.CONFIGURATION,
   controlType: SettingTypes.TEXTINPUT,
   controlSubType: SettingSubtype.TEXT,
-  label: "Redis URL",
-  subText:
-    "* Appsmith internally uses Redis for session storage. Change this to an external redis for clustering",
+  label: createMessage(ADMIN_SETTINGS_REDIS_URL_LABEL),
+  subText: createMessage(ADMIN_SETTINGS_REDIS_URL_SUBTEXT),
 };
 
 export const APPSMITH_POOL_SIZE_CONFIG: Setting = {
@@ -46,14 +66,14 @@ export const APPSMITH_POOL_SIZE_CONFIG: Setting = {
   isFeatureEnabled: false,
   isDisabled: () => true,
   isEnterprise: true,
-  label: "Connection pool size",
-  subText: "You can establish a maximum of 5 to 50 connections.",
-  placeholder: "12",
+  label: createMessage(ADMIN_SETTINGS_CONNECTION_POOL_SIZE_LABEL),
+  subText: createMessage(ADMIN_SETTINGS_CONNECTION_POOL_SIZE_SUBTEXT),
+  placeholder: createMessage(ADMIN_SETTINGS_CONNECTION_POOL_SIZE_PLACEHOLDER),
   validate: (value: string) => {
     if (parseInt(value) > 50) {
-      return "Please enter valid pool size less than or equal to 50.";
+      return createMessage(ADMIN_SETTINGS_CONNECTION_POOL_SIZE_TOO_HIGH);
     } else if (parseInt(value) < 5) {
-      return "Please enter valid pool size more than or equal to 5.";
+      return createMessage(ADMIN_SETTINGS_CONNECTION_POOL_SIZE_TOO_LOW);
     }
   },
   isVisible: () => !isAirgappedInstance,
@@ -64,30 +84,30 @@ export const APPSMITH_ALLOWED_FRAME_ANCESTORS_SETTING: Setting = {
   name: "APPSMITH_ALLOWED_FRAME_ANCESTORS",
   category: SettingCategories.CONFIGURATION,
   controlType: SettingTypes.RADIO,
-  label: "Embed settings",
+  label: createMessage(ADMIN_SETTINGS_EMBED_SETTINGS_LABEL),
   controlTypeProps: {
     options: [
       {
-        badge: "Not recommended",
+        badge: createMessage(ADMIN_SETTINGS_EMBED_NOT_RECOMMENDED_BADGE),
         tooltip: {
           icon: "question-line",
-          text: "Lets all domains, including malicious ones, embed your Appsmith apps. ",
-          linkText: "Find out why it's risky",
+          text: `${createMessage(ADMIN_SETTINGS_EMBED_TOOLTIP_TEXT)} `,
+          linkText: createMessage(ADMIN_SETTINGS_EMBED_TOOLTIP_LINK_TEXT),
           link: "https://docs.appsmith.com/getting-started/setup/instance-configuration/frame-ancestors#why-should-i-control-this",
         },
-        label: "Allow embedding everywhere",
+        label: createMessage(ADMIN_SETTINGS_ALLOW_EMBEDDING_EVERYWHERE_LABEL),
         value: AppsmithFrameAncestorsSetting.ALLOW_EMBEDDING_EVERYWHERE,
       },
       {
-        label: "Limit embedding to certain URLs",
+        label: createMessage(ADMIN_SETTINGS_LIMIT_EMBEDDING_LABEL),
         value: AppsmithFrameAncestorsSetting.LIMIT_EMBEDDING,
-        nodeLabel: "You can add one or more URLs",
+        nodeLabel: createMessage(ADMIN_SETTINGS_LIMIT_EMBEDDING_NODE_LABEL),
         node: <TagInput input={{}} placeholder={""} type={"text"} />,
         nodeInputPath: "input",
         nodeParentClass: "tag-input",
       },
       {
-        label: "Disable embedding everywhere",
+        label: createMessage(ADMIN_SETTINGS_DISABLE_EMBEDDING_EVERYWHERE_LABEL),
         value: AppsmithFrameAncestorsSetting.DISABLE_EMBEDDING_EVERYWHERE,
       },
     ],
@@ -121,7 +141,7 @@ export const APPSMITH_ALLOWED_FRAME_ANCESTORS_SETTING: Setting = {
   },
   validate: (value: string) => {
     if (!value) {
-      return "This field cannot be empty";
+      return createMessage(ADMIN_SETTINGS_EMBED_SETTINGS_EMPTY_VALIDATION);
     }
   },
 };
@@ -131,7 +151,7 @@ export const config: AdminConfigType = {
   type: SettingCategories.CONFIGURATION,
   categoryType: CategoryType.INSTANCE,
   controlType: SettingTypes.GROUP,
-  title: "Configuration",
+  title: createMessage(ADMIN_SETTINGS_CONFIGURATION_TITLE),
   canSave: true,
   settings: [
     APPSMITH_DB_URL,

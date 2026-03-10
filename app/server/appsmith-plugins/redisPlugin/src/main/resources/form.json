@@ -2,6 +2,7 @@
   "form": [
     {
       "sectionName": "Connection",
+      "sectionNameKey": "REDIS_DS_SECTION_CONNECTION",
       "id": 1,
       "children": [
         {
@@ -9,33 +10,41 @@
           "children": [
             {
               "label": "Host address",
+              "labelKey": "REDIS_DS_HOST_ADDRESS_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].host",
               "controlType": "KEYVALUE_ARRAY",
               "validationMessage": "Please enter a valid host",
+              "validationMessageKey": "REDIS_DS_HOST_ADDRESS_VALIDATION_MESSAGE",
               "validationRegex": "^((?![/:]).)*$",
-              "placeholderText": "myapp.abcde.redis.net"
+              "placeholderText": "myapp.abcde.redis.net",
+              "placeholderTextKey": "REDIS_DS_HOST_ADDRESS_PLACEHOLDER"
             },
             {
               "label": "Port",
+              "labelKey": "REDIS_DS_PORT_LABEL",
               "configProperty": "datasourceConfiguration.endpoints[*].port",
               "dataType": "NUMBER",
               "initialValue": ["6379"],
               "controlType": "KEYVALUE_ARRAY",
-              "placeholderText": "6379"
+              "placeholderText": "6379",
+              "placeholderTextKey": "REDIS_DS_PORT_PLACEHOLDER"
             }
           ]
         },
         {
           "label": "Database number",
+          "labelKey": "REDIS_DS_DATABASE_NUMBER_LABEL",
           "configProperty": "datasourceConfiguration.authentication.databaseName",
           "controlType": "INPUT_TEXT",
           "dataType": "NUMBER",
-          "placeholderText": "0"
+          "placeholderText": "0",
+          "placeholderTextKey": "REDIS_DS_DATABASE_NUMBER_PLACEHOLDER"
         }
       ]
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "REDIS_DS_SECTION_AUTHENTICATION",
       "id": 2,
       "children": [
         {
@@ -43,16 +52,20 @@
           "children": [
             {
               "label": "Username",
+              "labelKey": "USERNAME",
               "configProperty": "datasourceConfiguration.authentication.username",
               "controlType": "INPUT_TEXT",
-              "placeholderText": "Username"
+              "placeholderText": "Username",
+              "placeholderTextKey": "REDIS_DS_USERNAME_PLACEHOLDER"
             },
             {
               "label": "Password",
+              "labelKey": "PASSWORD",
               "configProperty": "datasourceConfiguration.authentication.password",
               "dataType": "PASSWORD",
               "controlType": "INPUT_TEXT",
               "placeholderText": "Password",
+              "placeholderTextKey": "REDIS_DS_PASSWORD_PLACEHOLDER",
               "encrypted": true
             }
           ]

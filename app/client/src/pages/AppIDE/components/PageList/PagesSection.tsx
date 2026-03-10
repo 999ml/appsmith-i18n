@@ -17,7 +17,11 @@ import { getNextEntityName } from "utils/AppsmithUtils";
 import { getCurrentWorkspaceId } from "ee/selectors/selectedWorkspaceSelectors";
 import { getInstanceId } from "ee/selectors/organizationSelectors";
 import { PageList } from "./PageList";
-import { PAGE_ENTITY_NAME } from "ee/constants/messages";
+import {
+  ALL_PAGES_WITH_COUNT,
+  createMessage,
+  PAGE_ENTITY_NAME,
+} from "ee/constants/messages";
 
 const PagesSection = ({ onItemSelected }: { onItemSelected: () => void }) => {
   const dispatch = useDispatch();
@@ -77,7 +81,7 @@ const PagesSection = ({ onItemSelected }: { onItemSelected: () => void }) => {
     <ListWithHeader
       headerClassName={"pages"}
       headerControls={createPageContextMenu}
-      headerText={`All Pages (${pages.length})`}
+      headerText={createMessage(ALL_PAGES_WITH_COUNT, pages.length)}
       maxHeight={"300px"}
     >
       <PageList onItemSelected={onItemSelected} pages={pages} />

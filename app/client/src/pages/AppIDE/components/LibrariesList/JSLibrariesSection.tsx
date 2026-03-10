@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import PaneHeader from "IDE/Components/PaneHeader";
 import AddLibraryPopover from "./AddLibraryPopover";
 import { selectLibrariesForExplorer } from "ee/selectors/entitiesSelector";
+import { createMessage, INSTALLED_LIBRARIES } from "ee/constants/messages";
 import { useSelector } from "react-redux";
 import { animated, useTransition } from "react-spring";
 import { LibraryEntity } from "pages/Editor/Explorer/Libraries";
@@ -24,7 +25,10 @@ function JSLibrariesSection(props: { showAddButton: boolean }) {
 
   return (
     <>
-      <PaneHeader rightIcon={rightIcon} title="Installed Libraries" />
+      <PaneHeader
+        rightIcon={rightIcon}
+        title={createMessage(INSTALLED_LIBRARIES)}
+      />
       {transitions((style, lib) => (
         <animated.div style={style}>
           <LibraryEntity lib={lib} />

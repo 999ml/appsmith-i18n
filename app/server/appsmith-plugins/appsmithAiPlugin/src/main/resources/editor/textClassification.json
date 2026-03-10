@@ -11,7 +11,9 @@
       "children": [
         {
           "label": "Try out these examples",
-          "Description": "Try out these examples",
+          "labelKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_LABEL",
+          "description": "Try out these examples",
+          "descriptionKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_DESCRIPTION",
           "subtitle": "",
           "configProperty": "",
           "controlType": "FORM_TEMPLATE",
@@ -19,6 +21,7 @@
           "options": [
             {
               "label": "Customer support",
+              "labelKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_TEMPLATE_CUSTOMER_SUPPORT",
               "value": {
                 "actionConfiguration.formData.textClassify.input.data": "[\"Hello, I recently made a purchase on your platform, but I encountered an issue during the payment process. The transaction didnt go through, and Im unsure of the cause. Could you please assist? Best, Alice\",\n“Hi Alice, We apologize for any inconvenience. To assist you better, could you provide us with the error message you received, if any? Also, please check if your payment method is valid. Thanks, Support Team\",\n\"I didnt receive any specific error message; the transaction just failed. My payment method should be working fine as I used it elsewhere without any problems. Regards, Alice\",\n\"Thank you for the information, Alice. We will look into this matter and update you as soon as we have more information. In the meantime, could you try a different payment method? Best, Support Team\"]",
                 "actionConfiguration.formData.textClassify.instructions.data": "If no label fits the input, apply “General” label",
@@ -27,6 +30,7 @@
             },
             {
               "label": "Product review",
+              "labelKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_TEMPLATE_PRODUCT_REVIEW",
               "value": {
                 "actionConfiguration.formData.textClassify.input.data": "Received my laptop stand from Macazon after a significant delay in delivery, which was a bit disappointing. Upon unboxing, I noticed the build seemed sturdy, but unfortunately, the stand doesn't function as expected. It's supposed to be adjustable, but the mechanism is quite stiff, making it challenging to change angles or heights.",
                 "actionConfiguration.formData.textClassify.instructions.data": "Strictly apply only one label",
@@ -35,6 +39,7 @@
             },
             {
               "label": "GitHub Issue",
+              "labelKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_TEMPLATE_GITHUB_ISSUE",
               "value": {
                 "actionConfiguration.formData.textClassify.input.data": "When console statement is long then the text is truncated when printed on the debugger as seen in the screenshot\n\nSteps To Reproduce\nAdd following statement to the editor and execute the function to observe truncation\nconsole.log('This is a long statement to display truncation issue present on the debugger. You can see this statement not being printed in whole')",
                 "actionConfiguration.formData.textClassify.instructions.data": "",
@@ -51,29 +56,41 @@
       "children": [
         {
           "label": "Input",
-          "Description": "Provide some text for AI to classify",
+          "labelKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_INPUT_LABEL",
+          "description": "Provide some text for AI to classify",
+          "descriptionKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_INPUT_DESCRIPTION",
           "subtitle": "Provide some text for AI to classify",
+          "subtitleKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_INPUT_SUBTITLE",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "configProperty": "actionConfiguration.formData.textClassify.input.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "isRequired": true
         },
         {
           "label": "Labels",
-          "Description": "Provide a comma separated list of labels to classify the Input on",
+          "labelKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_LABELS_LABEL",
+          "description": "Provide a comma separated list of labels to classify the Input on",
+          "descriptionKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_LABELS_DESCRIPTION",
           "subtitle": "Provide a comma separated list of labels to classify the Input on",
+          "subtitleKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_LABELS_SUBTITLE",
           "configProperty": "actionConfiguration.formData.textClassify.labels.data",
           "placeholderText": "Write a list of comma separated text values or use {{ }} to reference a dynamic value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_COMMA_SEPARATED_PLACEHOLDER",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "isRequired": true
         },
         {
           "label": "Additional Instructions",
-          "Description": "Provide additional instructions for the AI to tweak the text classification",
+          "labelKey": "APPSMITH_AI_QUERY_ADDITIONAL_INSTRUCTIONS_LABEL",
+          "description": "Provide additional instructions for the AI to tweak the text classification",
+          "descriptionKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_INSTRUCTIONS_DESCRIPTION",
           "subtitle": "Provide additional instructions for the AI to tweak the text classification",
+          "subtitleKey": "APPSMITH_AI_QUERY_TEXT_CLASSIFY_INSTRUCTIONS_SUBTITLE",
           "configProperty": "actionConfiguration.formData.textClassify.instructions.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "initialValue": "",
           "isRequired": false
         }

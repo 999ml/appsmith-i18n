@@ -24,11 +24,11 @@ import type { InputType } from "../constants";
 import { InputTypes } from "../constants";
 
 import CurrencyTypeDropdown, {
-  CurrencyDropdownOptions,
+  getCurrencyDropdownOptions,
   getSelectedCurrency,
 } from "./CurrencyCodeDropdown";
 import ISDCodeDropdown, {
-  ISDCodeDropdownOptions,
+  getISDCodeDropdownOptions,
   getSelectedISDCode,
 } from "./ISDCodeDropdown";
 
@@ -426,7 +426,7 @@ class InputComponent extends React.Component<
           borderRadius={this.props.borderRadius}
           disabled={disabled}
           onISDCodeChange={this.props.onISDCodeChange}
-          options={ISDCodeDropdownOptions}
+          options={getISDCodeDropdownOptions()}
           selected={selectedISDCode}
           widgetId={this.props.widgetId}
         />
@@ -442,7 +442,7 @@ class InputComponent extends React.Component<
           allowCurrencyChange={this.props.allowCurrencyChange && !disabled}
           borderRadius={this.props.borderRadius}
           onCurrencyTypeChange={this.props.onCurrencyTypeChange}
-          options={CurrencyDropdownOptions}
+          options={getCurrencyDropdownOptions()}
           selected={selectedCurrencyCountryCode}
           widgetId={this.props.widgetId}
         />

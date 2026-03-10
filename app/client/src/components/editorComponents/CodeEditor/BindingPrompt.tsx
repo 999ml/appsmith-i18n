@@ -1,6 +1,11 @@
 import React, { useRef } from "react";
 import styled from "styled-components";
 import type { EditorTheme } from "./EditorConfig";
+import {
+  BINDING_PROMPT_QUICK_COMMANDS,
+  BINDING_PROMPT_VARIABLES,
+  createMessage,
+} from "ee/constants/messages";
 
 const Wrapper = styled.span<{
   visible: boolean;
@@ -32,6 +37,13 @@ function BindingPrompt(props: {
   const promptRef = useRef<HTMLDivElement>(null);
   const customMessage = !!props.promptMessage;
   const bottomOffset = customMessage ? 6 : -2;
+  const symbol = props.showLightningMenu === false ? "{{" : "/";
+  const symbolToken = "__SYMBOL__";
+  const message =
+    props.showLightningMenu === false
+      ? createMessage(BINDING_PROMPT_VARIABLES, symbolToken)
+      : createMessage(BINDING_PROMPT_QUICK_COMMANDS, symbolToken);
+  const messageParts = message.split(symbolToken);
 
   return (
     <Wrapper
@@ -46,10 +58,15 @@ function BindingPrompt(props: {
         props.promptMessage
       ) : (
         <>
-          Type <span>{props.showLightningMenu === false ? "{{" : "/"}</span>{" "}
-          {props.showLightningMenu === false
-            ? "to see a list of variables"
-            : "to access quick commands"}
+          {messageParts.length === 2 ? (
+            <>
+              {messageParts[0]}
+              <span>{symbol}</span>
+              {messageParts[1]}
+            </>
+          ) : (
+            message.replace(symbolToken, symbol)
+          )}
         </>
       )}
     </Wrapper>

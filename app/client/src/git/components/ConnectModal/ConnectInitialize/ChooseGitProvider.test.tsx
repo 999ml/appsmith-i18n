@@ -29,8 +29,8 @@ describe("ChooseGitProvider", () => {
   it("renders git provider options", () => {
     renderWithRouter(<ChooseGitProvider {...defaultProps} />);
 
-    expect(screen.getByText("Github")).toBeInTheDocument();
-    expect(screen.getByText("Gitlab")).toBeInTheDocument();
+    expect(screen.getByText("GitHub")).toBeInTheDocument();
+    expect(screen.getByText("GitLab")).toBeInTheDocument();
     expect(screen.getByText("Bitbucket")).toBeInTheDocument();
     expect(screen.getByText("Others")).toBeInTheDocument();
   });

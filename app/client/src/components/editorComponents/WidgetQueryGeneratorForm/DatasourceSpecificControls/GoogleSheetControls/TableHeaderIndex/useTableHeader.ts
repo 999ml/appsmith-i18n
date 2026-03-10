@@ -6,6 +6,7 @@ import { useCallback, useContext } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getDatasource } from "ee/selectors/entitiesSelector";
 import { isValidGsheetConfig } from "components/editorComponents/WidgetQueryGeneratorForm/utils";
+import { createMessage, POSITIVE_NUMBER_MESSAGE } from "ee/constants/messages";
 
 export function useTableHeaderIndex() {
   const dispatch = useDispatch();
@@ -46,7 +47,7 @@ export function useTableHeaderIndex() {
   );
 
   return {
-    error: !isValidGsheetConfig(config) && "Please enter a positive number",
+    error: !isValidGsheetConfig(config) && createMessage(POSITIVE_NUMBER_MESSAGE),
     value: config.tableHeaderIndex,
     onChange,
     show: !!config.table && !!config.sheet,

@@ -4,6 +4,7 @@ import React, { memo } from "react";
 import { DropdownOption } from "../../CommonControls/DatasourceDropdown/DropdownOption";
 import { ErrorMessage, Label, SelectWrapper } from "../../styles";
 import { useColumns } from "./useColumns";
+import { createMessage, DROPDOWN_SEARCH_PLACEHOLDER, NO_SEARCH_DATA_TEXT } from "ee/constants/messages";
 
 interface Props {
   id: string;
@@ -25,6 +26,7 @@ function ColumnDropdown(props: Props) {
     options,
     selected,
     show,
+    labelText,
   } = useColumns(alias, isSearcheable);
 
   if (show) {
@@ -41,6 +43,7 @@ function ColumnDropdown(props: Props) {
           isDisabled={disabled}
           isLoading={isLoading}
           isValid={!error}
+          notFoundContent={createMessage(NO_SEARCH_DATA_TEXT)}
           onClear={onClear}
           onSelect={(value: string, selectedOption: DefaultOptionType) => {
             const option = options.find((d) => d.id === selectedOption.key);
@@ -50,6 +53,8 @@ function ColumnDropdown(props: Props) {
             }
           }}
           showSearch
+          searchPlaceholder={createMessage(DROPDOWN_SEARCH_PLACEHOLDER)}
+          placeholder={labelText}
           value={selected}
           virtual={false}
         >

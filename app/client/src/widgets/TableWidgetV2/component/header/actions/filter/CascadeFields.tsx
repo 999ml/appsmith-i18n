@@ -12,6 +12,7 @@ import type { Condition, Operator, ReactTableFilter } from "../../../Constants";
 import { OperatorTypes } from "../../../Constants";
 import type { DropdownOption } from "./index";
 import { RenderOptionWrapper } from "../../../TableStyledWrappers";
+import i18n from "../../../../../../i18n";
 
 //TODO(abhinav): Fix this cross import between widgets
 import DatePickerComponent from "widgets/DatePickerWidget2/component";
@@ -110,103 +111,211 @@ const AutoToolTipComponentWrapper = styled(AutoToolTipComponent)`
   margin-right: 5px;
 `;
 
-const typeOperatorsMap: Record<ReadOnlyColumnTypes, DropdownOption[]> = {
-  [ColumnTypes.TEXT]: [
-    { label: "contains", value: "contains", type: "input" },
-    { label: "does not contain", value: "doesNotContain", type: "input" },
-    { label: "starts with", value: "startsWith", type: "input" },
-    { label: "ends with", value: "endsWith", type: "input" },
-    { label: "is exactly", value: "isExactly", type: "input" },
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
-  [ColumnTypes.URL]: [
-    { label: "contains", value: "contains", type: "input" },
-    { label: "does not contain", value: "doesNotContain", type: "input" },
-    { label: "starts with", value: "startsWith", type: "input" },
-    { label: "ends with", value: "endsWith", type: "input" },
-    { label: "is exactly", value: "isExactly", type: "input" },
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
-  [ColumnTypes.DATE]: [
-    { label: "is", value: "is", type: "date" },
-    { label: "is before", value: "isBefore", type: "date" },
-    { label: "is after", value: "isAfter", type: "date" },
-    { label: "is not", value: "isNot", type: "date" },
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
-  [ColumnTypes.IMAGE]: [
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
-  [ColumnTypes.VIDEO]: [
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
-  [ColumnTypes.NUMBER]: [
-    { label: "is equal to", value: "isEqualTo", type: "input" },
-    { label: "not equal to", value: "notEqualTo", type: "input" },
-    { label: "greater than", value: "greaterThan", type: "input" },
+const getTypeOperatorsMap = (): Record<ReadOnlyColumnTypes, DropdownOption[]> => {
+  const contains = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.contains", {
+    defaultValue: "contains",
+  });
+  const doesNotContain = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.doesNotContain",
     {
-      label: "greater than or equal to",
-      value: "greaterThanEqualTo",
-      type: "input",
+      defaultValue: "does not contain",
     },
-    { label: "less than", value: "lessThan", type: "input" },
+  );
+  const startsWith = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.startsWith", {
+    defaultValue: "starts with",
+  });
+  const endsWith = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.endsWith", {
+    defaultValue: "ends with",
+  });
+  const isExactly = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.isExactly", {
+    defaultValue: "is exactly",
+  });
+  const empty = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.empty", {
+    defaultValue: "empty",
+  });
+  const notEmpty = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.notEmpty", {
+    defaultValue: "not empty",
+  });
+  const is = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.is", {
+    defaultValue: "is",
+  });
+  const isBefore = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.isBefore", {
+    defaultValue: "is before",
+  });
+  const isAfter = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.isAfter", {
+    defaultValue: "is after",
+  });
+  const isNot = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.isNot", {
+    defaultValue: "is not",
+  });
+  const isEqualTo = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.isEqualTo", {
+    defaultValue: "is equal to",
+  });
+  const notEqualTo = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.notEqualTo", {
+    defaultValue: "not equal to",
+  });
+  const greaterThan = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.greaterThan", {
+    defaultValue: "greater than",
+  });
+  const greaterThanOrEqualTo = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.greaterThanOrEqualTo",
     {
-      label: "less than or equal to",
-      value: "lessThanEqualTo",
-      type: "input",
+      defaultValue: "greater than or equal to",
     },
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
-  [ColumnTypes.CHECKBOX]: [
-    { label: "is checked", value: "isChecked", type: "" },
-    { label: "is unchecked", value: "isUnChecked", type: "" },
-  ],
-  [ColumnTypes.SWITCH]: [
-    { label: "is checked", value: "isChecked", type: "" },
-    { label: "is unchecked", value: "isUnChecked", type: "" },
-  ],
-  [ColumnTypes.SELECT]: [
-    { label: "contains", value: "contains", type: "input" },
-    { label: "does not contain", value: "doesNotContain", type: "input" },
-    { label: "starts with", value: "startsWith", type: "input" },
-    { label: "ends with", value: "endsWith", type: "input" },
-    { label: "is exactly", value: "isExactly", type: "input" },
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
-  [ColumnTypes.HTML]: [
-    { label: "contains", value: "contains", type: "input" },
-    { label: "does not contain", value: "doesNotContain", type: "input" },
-    { label: "empty", value: "empty", type: "" },
-    { label: "not empty", value: "notEmpty", type: "" },
-  ],
+  );
+  const lessThan = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.lessThan", {
+    defaultValue: "less than",
+  });
+  const lessThanOrEqualTo = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.lessThanOrEqualTo",
+    {
+      defaultValue: "less than or equal to",
+    },
+  );
+  const isChecked = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.isChecked", {
+    defaultValue: "is checked",
+  });
+  const isUnchecked = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.isUnchecked", {
+    defaultValue: "is unchecked",
+  });
+
+  return {
+    [ColumnTypes.TEXT]: [
+      { label: contains, value: "contains", type: "input" },
+      { label: doesNotContain, value: "doesNotContain", type: "input" },
+      { label: startsWith, value: "startsWith", type: "input" },
+      { label: endsWith, value: "endsWith", type: "input" },
+      { label: isExactly, value: "isExactly", type: "input" },
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+    [ColumnTypes.URL]: [
+      { label: contains, value: "contains", type: "input" },
+      { label: doesNotContain, value: "doesNotContain", type: "input" },
+      { label: startsWith, value: "startsWith", type: "input" },
+      { label: endsWith, value: "endsWith", type: "input" },
+      { label: isExactly, value: "isExactly", type: "input" },
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+    [ColumnTypes.DATE]: [
+      { label: is, value: "is", type: "date" },
+      { label: isBefore, value: "isBefore", type: "date" },
+      { label: isAfter, value: "isAfter", type: "date" },
+      { label: isNot, value: "isNot", type: "date" },
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+    [ColumnTypes.IMAGE]: [
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+    [ColumnTypes.VIDEO]: [
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+    [ColumnTypes.NUMBER]: [
+      { label: isEqualTo, value: "isEqualTo", type: "input" },
+      { label: notEqualTo, value: "notEqualTo", type: "input" },
+      { label: greaterThan, value: "greaterThan", type: "input" },
+      {
+        label: greaterThanOrEqualTo,
+        value: "greaterThanEqualTo",
+        type: "input",
+      },
+      { label: lessThan, value: "lessThan", type: "input" },
+      {
+        label: lessThanOrEqualTo,
+        value: "lessThanEqualTo",
+        type: "input",
+      },
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+    [ColumnTypes.CHECKBOX]: [
+      { label: isChecked, value: "isChecked", type: "" },
+      { label: isUnchecked, value: "isUnChecked", type: "" },
+    ],
+    [ColumnTypes.SWITCH]: [
+      { label: isChecked, value: "isChecked", type: "" },
+      { label: isUnchecked, value: "isUnChecked", type: "" },
+    ],
+    [ColumnTypes.SELECT]: [
+      { label: contains, value: "contains", type: "input" },
+      { label: doesNotContain, value: "doesNotContain", type: "input" },
+      { label: startsWith, value: "startsWith", type: "input" },
+      { label: endsWith, value: "endsWith", type: "input" },
+      { label: isExactly, value: "isExactly", type: "input" },
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+    [ColumnTypes.HTML]: [
+      { label: contains, value: "contains", type: "input" },
+      { label: doesNotContain, value: "doesNotContain", type: "input" },
+      { label: empty, value: "empty", type: "" },
+      { label: notEmpty, value: "notEmpty", type: "" },
+    ],
+  };
 };
 
-const operatorOptions: DropdownOption[] = [
-  { label: "OR", value: OperatorTypes.OR, type: "" },
-  { label: "AND", value: OperatorTypes.AND, type: "" },
+const getOperatorOptions = (): DropdownOption[] => [
+  {
+    label: i18n.t("widgets:TABLE_WIDGET_V2.header.filter.operatorOr", {
+      defaultValue: "OR",
+    }),
+    value: OperatorTypes.OR,
+    type: "",
+  },
+  {
+    label: i18n.t("widgets:TABLE_WIDGET_V2.header.filter.operatorAnd", {
+      defaultValue: "AND",
+    }),
+    value: OperatorTypes.AND,
+    type: "",
+  },
 ];
 
-const columnTypeNameMap: Record<ReadOnlyColumnTypes, string> = {
-  [ReadOnlyColumnTypes.TEXT]: "Text",
-  [ReadOnlyColumnTypes.VIDEO]: "Video",
-  [ReadOnlyColumnTypes.IMAGE]: "Image",
-  [ReadOnlyColumnTypes.NUMBER]: "Num",
-  [ReadOnlyColumnTypes.DATE]: "Date",
-  [ReadOnlyColumnTypes.URL]: "Url",
-  [ReadOnlyColumnTypes.CHECKBOX]: "Check",
-  [ReadOnlyColumnTypes.SWITCH]: "Check",
-  [ReadOnlyColumnTypes.SELECT]: "Text",
-  [ReadOnlyColumnTypes.HTML]: "HTML",
-};
+const getColumnTypeNameMap = (): Record<ReadOnlyColumnTypes, string> => ({
+  [ReadOnlyColumnTypes.TEXT]: i18n.t("widgets:TABLE_WIDGET_V2.header.filter.typeText", {
+    defaultValue: "Text",
+  }),
+  [ReadOnlyColumnTypes.VIDEO]: i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.typeVideo",
+    { defaultValue: "Video" },
+  ),
+  [ReadOnlyColumnTypes.IMAGE]: i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.typeImage",
+    { defaultValue: "Image" },
+  ),
+  [ReadOnlyColumnTypes.NUMBER]: i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.typeNumber",
+    { defaultValue: "Num" },
+  ),
+  [ReadOnlyColumnTypes.DATE]: i18n.t("widgets:TABLE_WIDGET_V2.header.filter.typeDate", {
+    defaultValue: "Date",
+  }),
+  [ReadOnlyColumnTypes.URL]: i18n.t("widgets:TABLE_WIDGET_V2.header.filter.typeUrl", {
+    defaultValue: "Url",
+  }),
+  [ReadOnlyColumnTypes.CHECKBOX]: i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.typeCheckbox",
+    { defaultValue: "Check" },
+  ),
+  [ReadOnlyColumnTypes.SWITCH]: i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.typeSwitch",
+    { defaultValue: "Check" },
+  ),
+  [ReadOnlyColumnTypes.SELECT]: i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.typeSelect",
+    { defaultValue: "Text" },
+  ),
+  [ReadOnlyColumnTypes.HTML]: i18n.t("widgets:TABLE_WIDGET_V2.header.filter.typeHtml", {
+    defaultValue: "HTML",
+  }),
+});
 
 function RenderOption(props: { type: string; title: string; active: boolean }) {
+  const columnTypeNameMap = getColumnTypeNameMap();
   return (
     <RenderOptionWrapper selected={props.active}>
       <div className="title">{props.title}</div>
@@ -299,6 +408,12 @@ function RenderInput(props: {
 }) {
   const debouncedOnChange = useCallback(debounce(props.onChange, 400), []);
   const [value, setValue] = useState(props.value);
+  const enterValuePlaceholder = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.enterValue",
+    {
+      defaultValue: "Enter value",
+    },
+  );
   const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
 
@@ -316,7 +431,7 @@ function RenderInput(props: {
       className={props.className}
       defaultValue={value}
       onChange={onChange}
-      placeholder="Enter value"
+      placeholder={enterValuePlaceholder}
       type="text"
     />
   );
@@ -360,6 +475,7 @@ interface CascadeFieldState {
 }
 
 const getConditions = (props: CascadeFieldProps) => {
+  const typeOperatorsMap = getTypeOperatorsMap();
   const columnValue = props.column || "";
   const filteredColumn = props.columns.filter((column: DropdownOption) => {
     return columnValue === column.value;
@@ -456,6 +572,7 @@ function CaseCaseFieldReducer(
   switch (action.type) {
     case CascadeFieldActionTypes.SELECT_COLUMN:
       const type: ReadOnlyColumnTypes = action.payload.type;
+      const typeOperatorsMap = getTypeOperatorsMap();
 
       return {
         ...state,
@@ -516,6 +633,29 @@ function CascadeField(props: CascadeFieldProps) {
 function Fields(props: CascadeFieldProps & { state: CascadeFieldState }) {
   const { applyFilter, hasAnyFilters, id, index, removeFilter } = props;
   const [state, dispatch] = React.useReducer(CaseCaseFieldReducer, props.state);
+  const operatorOptions = getOperatorOptions();
+  const operatorAnd = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.operatorAnd", {
+    defaultValue: "AND",
+  });
+  const operatorOr = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.operatorOr", {
+    defaultValue: "OR",
+  });
+  const operatorLabelMap: Record<string, string> = {
+    [OperatorTypes.AND]: operatorAnd,
+    [OperatorTypes.OR]: operatorOr,
+  };
+  const whereLabel = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.where", {
+    defaultValue: "Where",
+  });
+  const orPlaceholder = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.or", {
+    defaultValue: "or",
+  });
+  const attributePlaceholder = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.attribute",
+    {
+      defaultValue: "Attribute",
+    },
+  );
   const handleRemoveFilter = () => {
     dispatch({ type: CascadeFieldActionTypes.DELETE_FILTER });
   };
@@ -611,14 +751,17 @@ function Fields(props: CascadeFieldProps & { state: CascadeFieldState }) {
             borderRadius={props.borderRadius}
             className="t--table-filter-operators-dropdown"
             columns={operatorOptions}
-            placeholder="or"
+            placeholder={orPlaceholder}
             selectItem={selectOperator}
             value={operator}
           />
         </DropdownWrapper>
       ) : (
         <LabelWrapper>
-          {index === 0 ? "Where" : OperatorTypes[props.operator]}
+          {index === 0
+            ? whereLabel
+            : operatorLabelMap[OperatorTypes[props.operator]] ||
+              OperatorTypes[props.operator]}
         </LabelWrapper>
       )}
       <DropdownWrapper width={120}>
@@ -626,7 +769,7 @@ function Fields(props: CascadeFieldProps & { state: CascadeFieldState }) {
           borderRadius={props.borderRadius}
           className="t--table-filter-columns-dropdown"
           columns={props.columns}
-          placeholder="Attribute"
+          placeholder={attributePlaceholder}
           selectItem={selectColumn}
           showType
           value={column}

@@ -56,6 +56,7 @@ import IconSVG from "../icon.svg";
 import ThumbnailSVG from "../thumbnail.svg";
 import { FEATURE_FLAG } from "ee/entities/FeatureFlag";
 import type { DynamicPath } from "utils/DynamicBindingUtils";
+import i18n from "i18next";
 
 class SelectWidget extends BaseWidget<SelectWidgetProps, WidgetState> {
   constructor(props: SelectWidgetProps) {
@@ -394,8 +395,10 @@ class SelectWidget extends BaseWidget<SelectWidgetProps, WidgetState> {
             dependencies: ["serverSideFiltering", "options"],
             helperText: (
               <div className="leading-5" style={{ marginTop: "10px" }}>
-                Make sure the default value is present in the source data to
-                have it selected by default in the UI.
+                {i18n.t("widgets:common.defaultOptionValue.helperText", {
+                  defaultValue:
+                    "Make sure the default value is present in the source data to have it selected by default in the UI.",
+                })}
               </div>
             ),
           },

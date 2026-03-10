@@ -11,6 +11,22 @@ import {
   SettingTypes,
 } from "ee/pages/AdminSettings/config/types";
 import { isEmail } from "utils/formhelpers";
+import {
+  ADMIN_SETTINGS_ADMIN_EMAIL_LABEL,
+  ADMIN_SETTINGS_ADMIN_EMAIL_PLACEHOLDER,
+  ADMIN_SETTINGS_ADMIN_EMAIL_SUBTEXT,
+  ADMIN_SETTINGS_ADMIN_EMAIL_VALIDATION_ERROR,
+  ADMIN_SETTINGS_ALLOW_ATOMIC_PUSHES_LABEL,
+  ADMIN_SETTINGS_ALLOW_ATOMIC_PUSHES_TEXT,
+  ADMIN_SETTINGS_CUSTOM_DOMAIN_LABEL,
+  ADMIN_SETTINGS_CUSTOM_DOMAIN_SUBTEXT,
+  ADMIN_SETTINGS_GOOGLE_MAPS_API_KEY_LABEL,
+  ADMIN_SETTINGS_GOOGLE_MAPS_SUBTEXT,
+  ADMIN_SETTINGS_INSTANCE_NAME_LABEL,
+  ADMIN_SETTINGS_INSTANCE_NAME_PLACEHOLDER,
+  ADMIN_SETTINGS_INSTANCE_SETTINGS_TITLE,
+  createMessage,
+} from "ee/constants/messages";
 
 const isAirgappedInstance = isAirgapped();
 
@@ -19,8 +35,8 @@ export const APPSMITH_INSTANCE_NAME_SETTING_SETTING: Setting = {
   category: SettingCategories.INSTANCE_SETTINGS,
   controlType: SettingTypes.TEXTINPUT,
   controlSubType: SettingSubtype.TEXT,
-  label: "Instance name",
-  placeholder: "appsmith/prod",
+  label: createMessage(ADMIN_SETTINGS_INSTANCE_NAME_LABEL),
+  placeholder: createMessage(ADMIN_SETTINGS_INSTANCE_NAME_PLACEHOLDER),
 };
 
 export const APPSMITH_ADMIN_EMAILS_SETTING: Setting = {
@@ -28,9 +44,9 @@ export const APPSMITH_ADMIN_EMAILS_SETTING: Setting = {
   category: SettingCategories.INSTANCE_SETTINGS,
   controlType: SettingTypes.TAGINPUT,
   controlSubType: SettingSubtype.EMAIL,
-  label: "Admin email",
-  subText: "* Emails of the users who can modify instance settings",
-  placeholder: "Jane@example.com",
+  label: createMessage(ADMIN_SETTINGS_ADMIN_EMAIL_LABEL),
+  subText: createMessage(ADMIN_SETTINGS_ADMIN_EMAIL_SUBTEXT),
+  placeholder: createMessage(ADMIN_SETTINGS_ADMIN_EMAIL_PLACEHOLDER),
   validate: (value: string) => {
     if (
       value &&
@@ -38,7 +54,7 @@ export const APPSMITH_ADMIN_EMAILS_SETTING: Setting = {
         .split(",")
         .reduce((prev, curr) => prev && isEmail(curr.trim()), true)
     ) {
-      return "Please enter valid email id(s)";
+      return createMessage(ADMIN_SETTINGS_ADMIN_EMAIL_VALIDATION_ERROR);
     }
   },
 };
@@ -48,8 +64,8 @@ export const APPSMITH_GOOGLE_MAPS_CONFIG: Setting = {
   category: SettingCategories.INSTANCE_SETTINGS,
   controlType: SettingTypes.TEXTINPUT,
   controlSubType: SettingSubtype.TEXT,
-  label: "Google Maps API key",
-  subText: "How to configure google maps?",
+  label: createMessage(ADMIN_SETTINGS_GOOGLE_MAPS_API_KEY_LABEL),
+  subText: createMessage(ADMIN_SETTINGS_GOOGLE_MAPS_SUBTEXT),
   subTextLink: GOOGLE_MAPS_SETUP_DOC,
   isVisible: () => !isAirgappedInstance,
 };
@@ -59,8 +75,8 @@ export const APPSMITH_CUSTOM_DOMAINS: Setting = {
   category: SettingCategories.INSTANCE_SETTINGS,
   controlType: SettingTypes.TEXTINPUT,
   controlSubType: SettingSubtype.TEXT,
-  label: "Custom domain",
-  subText: "* Custom domain for your Appsmith instance",
+  label: createMessage(ADMIN_SETTINGS_CUSTOM_DOMAIN_LABEL),
+  subText: createMessage(ADMIN_SETTINGS_CUSTOM_DOMAIN_SUBTEXT),
 };
 
 export const APPSMITH_IS_ATOMIC_PUSH_ALLOWED: Setting = {
@@ -68,8 +84,8 @@ export const APPSMITH_IS_ATOMIC_PUSH_ALLOWED: Setting = {
   name: "isAtomicPushAllowed",
   category: SettingCategories.INSTANCE_SETTINGS,
   controlType: SettingTypes.CHECKBOX,
-  label: "Allow atomic pushes",
-  text: "Git operations on this organization should attempt to perform pushes atomically",
+  label: createMessage(ADMIN_SETTINGS_ALLOW_ATOMIC_PUSHES_LABEL),
+  text: createMessage(ADMIN_SETTINGS_ALLOW_ATOMIC_PUSHES_TEXT),
 };
 
 export const config: AdminConfigType = {
@@ -77,7 +93,7 @@ export const config: AdminConfigType = {
   type: SettingCategories.INSTANCE_SETTINGS,
   categoryType: CategoryType.INSTANCE,
   controlType: SettingTypes.GROUP,
-  title: "Instance settings",
+  title: createMessage(ADMIN_SETTINGS_INSTANCE_SETTINGS_TITLE),
   canSave: true,
   settings: [
     APPSMITH_INSTANCE_NAME_SETTING_SETTING,

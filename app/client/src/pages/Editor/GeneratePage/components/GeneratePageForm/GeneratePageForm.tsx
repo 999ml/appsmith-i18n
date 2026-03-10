@@ -31,7 +31,17 @@ import { Button, Icon, Text, Select, Option, Tooltip } from "@appsmith/ads";
 import GoogleSheetForm from "./GoogleSheetForm";
 import {
   createMessage,
+  GEN_CRUD_EDIT_DATASOURCE_BUTTON,
+  GEN_CRUD_FETCH_STRUCTURE_FAILED_ERROR,
+  GEN_CRUD_GENERATE_PAGE_BUTTON,
   GEN_CRUD_DATASOURCE_DROPDOWN_LABEL,
+  GEN_CRUD_NO_COLUMNS_FOUND_ERROR,
+  GEN_CRUD_NO_TABLES_FOUND_ERROR,
+  GEN_CRUD_OPTIONAL,
+  GEN_CRUD_OPTIONAL_NO_SEARCHABLE_COLUMN,
+  GEN_CRUD_SEARCHABLE_COLUMN_TOOLTIP,
+  GEN_CRUD_SELECT_SEARCHABLE_COLUMN_ROW,
+  GEN_CRUD_SELECT_TABLE_FROM_PREFIX,
 } from "ee/constants/messages";
 import {
   useDatasourceOptions,
@@ -165,7 +175,7 @@ function GeneratePageSubmitBtn({
         onClick={() => !disabled && onSubmit()}
         size="md"
       >
-        Generate page
+        {createMessage(GEN_CRUD_GENERATE_PAGE_BUTTON)}
       </Button>
     </div>
   ) : null;
@@ -637,15 +647,18 @@ function GeneratePageForm() {
 
   if (!fetchingDatasourceConfigs) {
     if (datasourceTableOptions.length === 0) {
-      tableDropdownErrorMsg = `Couldn't find any ${pluginField.TABLE}, Please select another datasource`;
+      tableDropdownErrorMsg = createMessage(
+        GEN_CRUD_NO_TABLES_FOUND_ERROR,
+        pluginField.TABLE,
+      );
     }
 
     if (fetchingDatasourceConfigError) {
-      tableDropdownErrorMsg = `Failed fetching datasource structure, Please check your datasource configuration`;
+      tableDropdownErrorMsg = createMessage(GEN_CRUD_FETCH_STRUCTURE_FAILED_ERROR);
     }
 
     if (isSelectedTableEmpty) {
-      tableDropdownErrorMsg = `Couldn't find any columns, Please select table with columns.`;
+      tableDropdownErrorMsg = createMessage(GEN_CRUD_NO_COLUMNS_FOUND_ERROR);
     }
   }
 
@@ -735,7 +748,8 @@ function GeneratePageForm() {
       {selectedDatasource.value ? (
         <SelectWrapper width={DROPDOWN_DIMENSION.WIDTH}>
           <Label>
-            Select {pluginField.TABLE} from&nbsp;
+            {createMessage(GEN_CRUD_SELECT_TABLE_FROM_PREFIX, pluginField.TABLE)}
+            &nbsp;
             <Bold>{selectedDatasource.label}</Bold>
           </Label>
 
@@ -798,7 +812,7 @@ function GeneratePageForm() {
       {showEditDatasourceBtn && (
         <div>
           <Button kind="primary" onClick={goToEditDatasource} size="md">
-            Edit datasource
+            {createMessage(GEN_CRUD_EDIT_DATASOURCE_BUTTON)}
           </Button>
         </div>
       )}
@@ -807,10 +821,13 @@ function GeneratePageForm() {
           {showSearchableColumn && (
             <SelectWrapper width={DROPDOWN_DIMENSION.WIDTH}>
               <Row>
-                Select a searchable {pluginField.COLUMN} from the selected&nbsp;
-                {pluginField.TABLE}
+                {createMessage(
+                  GEN_CRUD_SELECT_SEARCHABLE_COLUMN_ROW,
+                  pluginField.COLUMN,
+                  pluginField.TABLE,
+                )}
                 <TooltipWrapper>
-                  <Tooltip content="Only string values are allowed for searchable column">
+                  <Tooltip content={createMessage(GEN_CRUD_SEARCHABLE_COLUMN_TOOLTIP)}>
                     <Icon name="question-line" size="md" />
                   </Tooltip>
                 </TooltipWrapper>
@@ -870,8 +887,11 @@ function GeneratePageForm() {
               </Select>
               <HelperMsg>
                 {selectedTableColumnOptions.length === 0
-                  ? `* Optional (No searchable ${pluginField.COLUMN} to select)`
-                  : "* Optional"}
+                  ? createMessage(
+                      GEN_CRUD_OPTIONAL_NO_SEARCHABLE_COLUMN,
+                      pluginField.COLUMN,
+                    )
+                  : createMessage(GEN_CRUD_OPTIONAL)}
               </HelperMsg>
             </SelectWrapper>
           )}

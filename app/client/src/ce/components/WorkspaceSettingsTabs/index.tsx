@@ -8,6 +8,11 @@ import styled from "styled-components";
 
 import { APPLICATIONS_URL } from "constants/routes/baseRoutes";
 import { SentryRoute } from "components/SentryRoute";
+import {
+  createMessage,
+  WORKSPACE_SETTINGS_TAB_GENERAL,
+  WORKSPACE_SETTINGS_TAB_MEMBERS,
+} from "ee/constants/messages";
 
 export const TabsWrapper = styled.div`
   padding-top: var(--ads-v2-spaces-4);
@@ -117,12 +122,12 @@ export const WorkspaceSettingsTabs = ({
   const tabArr: TabProp[] = [
     hasManageWorkspacePermissions && {
       key: "general",
-      title: "General Settings",
+      title: createMessage(WORKSPACE_SETTINGS_TAB_GENERAL),
       panelComponent: GeneralSettingsComponent,
     },
     isMemberofTheWorkspace && {
       key: "members",
-      title: "Members",
+      title: createMessage(WORKSPACE_SETTINGS_TAB_MEMBERS),
       panelComponent: MemberSettingsComponent,
     },
     addTabComponent && addTabComponent(),

@@ -145,6 +145,7 @@ export interface PropertyPaneControlConfig {
    * Dynamic text that appears below the property input.
    */
   helperText?: ((props: unknown) => React.ReactNode) | React.ReactNode;
+  placeholderText?: string;
   /**
    * If true, transform the property input into plain input where js can be written..
    */

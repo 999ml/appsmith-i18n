@@ -1,6 +1,10 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 import { Link } from "@appsmith/ads";
+import {
+  createMessage,
+  WORKSPACE_SETTINGS_MANAGE_USERS,
+} from "ee/constants/messages";
 
 function ManageUsers({ workspaceId }: { workspaceId: string }) {
   const currentPath = useLocation().pathname;
@@ -13,7 +17,7 @@ function ManageUsers({ workspaceId }: { workspaceId: string }) {
       target="_self"
       to={`/workspace/${workspaceId}/settings/members`}
     >
-      Manage users
+      {createMessage(WORKSPACE_SETTINGS_MANAGE_USERS)}
     </Link>
   ) : null;
 }

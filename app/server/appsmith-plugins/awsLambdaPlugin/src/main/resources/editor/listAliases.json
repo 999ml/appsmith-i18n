@@ -8,10 +8,13 @@
     {
       "controlType": "DOUBLE_COLUMN_ZONE",
       "label": "Function details",
+      "labelKey": "AWS_LAMBDA_QUERY_FUNCTION_DETAILS_LABEL",
       "children": [
         {
           "label": "Function name",
+          "labelKey": "AWS_LAMBDA_QUERY_FUNCTION_NAME_LABEL",
           "tooltipText": "The name of the AWS Lambda function to list aliases for.",
+          "tooltipTextKey": "AWS_LAMBDA_QUERY_LIST_ALIASES_FUNCTION_NAME_TOOLTIP",
           "subtitle": "",
           "isRequired": true,
           "propertyName": "function_name",
@@ -20,6 +23,7 @@
           "initialValue": "",
           "options": [],
           "placeholderText": "All function names will be fetched.",
+          "placeholderTextKey": "AWS_LAMBDA_QUERY_FUNCTION_NAMES_PLACEHOLDER",
           "fetchOptionsConditionally": true,
           "setFirstOptionAsDefault": true,
           "alternateViewTypes": ["json"],

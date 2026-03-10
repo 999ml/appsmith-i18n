@@ -17,6 +17,7 @@ import {
 import { Icon, IconSize } from "@design-system/widgets-old";
 import { StyledButton as Button } from "widgets/ButtonWidget/component";
 import { ButtonVariantTypes } from "components/constants";
+import i18n from "../../../../../../i18n";
 
 import { cloneDeep } from "lodash";
 import {
@@ -130,6 +131,18 @@ function TableFilterPaneContent(props: TableFilterProps) {
   const [filters, updateFilters] = React.useState(
     getTableFilters(props.filters),
   );
+  const addFilterLabel = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.add", {
+    defaultValue: "Add Filter",
+  });
+  const clearAllLabel = i18n.t(
+    "widgets:TABLE_WIDGET_V2.header.filter.clearAll",
+    {
+      defaultValue: "CLEAR ALL",
+    },
+  );
+  const applyLabel = i18n.t("widgets:TABLE_WIDGET_V2.header.filter.apply", {
+    defaultValue: "APPLY",
+  });
 
   useEffect(() => {
     const updatedFiltersState = getTableFilters(props.filters);
@@ -278,7 +291,7 @@ function TableFilterPaneContent(props: TableFilterProps) {
               icon={<AddIcon className="w-5 h-5" color={props.accentColor} />}
               onClick={addFilter}
               size="small"
-              text="Add Filter"
+              text={addFilterLabel}
             />
             <ButtonActionsWrapper>
               <Button
@@ -287,7 +300,7 @@ function TableFilterPaneContent(props: TableFilterProps) {
                 buttonVariant={ButtonVariantTypes.SECONDARY}
                 className="t--clear-all-filter-btn"
                 onClick={clearFilters}
-                text="CLEAR ALL"
+                text={clearAllLabel}
               />
               <Button
                 borderRadius={props.borderRadius}
@@ -295,7 +308,7 @@ function TableFilterPaneContent(props: TableFilterProps) {
                 buttonVariant={ButtonVariantTypes.PRIMARY}
                 className="t--apply-filter-btn"
                 onClick={applyFilter}
-                text="APPLY"
+                text={applyLabel}
               />
             </ButtonActionsWrapper>
           </ButtonWrapper>

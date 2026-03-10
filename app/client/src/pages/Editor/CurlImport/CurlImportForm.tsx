@@ -4,6 +4,11 @@ import { reduxForm, Form, Field } from "redux-form";
 import styled from "styled-components";
 import { CURL_IMPORT_FORM } from "ee/constants/forms";
 import { type CurlImportFormValues, curlImportSubmitHandler } from "./helpers";
+import {
+  createMessage,
+  CURL_IMPORT_HINT_TEXT,
+  CURL_IMPORT_PASTE_LABEL,
+} from "ee/constants/messages";
 
 const StyledForm = styled(Form)`
   flex: 1;
@@ -55,12 +60,10 @@ class CurlImportForm extends React.Component<Props> {
 
     return (
       <StyledForm onSubmit={handleSubmit(curlImportSubmitHandler)}>
-        <label className="inputLabel">Paste CURL Code Here</label>
-        <CurlHintText>
-          Hint: Try typing in the following curl command and then click on the
-          &apos;Import&apos; button: curl -X GET
-          https://mock-api.appsmith.com/users
-        </CurlHintText>
+        <label className="inputLabel">
+          {createMessage(CURL_IMPORT_PASTE_LABEL)}
+        </label>
+        <CurlHintText>{createMessage(CURL_IMPORT_HINT_TEXT)}</CurlHintText>
         <CurlImportFormContainer>
           {/*TODO: use ds text-area here? */}
           <Field

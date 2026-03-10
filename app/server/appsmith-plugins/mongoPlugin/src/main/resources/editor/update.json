@@ -11,6 +11,7 @@
       "children": [
         {
           "label": "Collection",
+          "labelKey": "MONGO_QUERY_COLLECTION_LABEL",
           "configProperty": "actionConfiguration.formData.collection.data",
           "controlType": "DROP_DOWN",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -37,6 +38,7 @@
       "children": [
         {
           "label": "Query",
+          "labelKey": "MONGO_QUERY_UPDATE_QUERY_LABEL",
           "configProperty": "actionConfiguration.formData.updateMany.query.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "inputType": "JSON",
@@ -51,6 +53,7 @@
       "children": [
         {
           "label": "Update",
+          "labelKey": "MONGO_QUERY_UPDATE_UPDATE_LABEL",
           "configProperty": "actionConfiguration.formData.updateMany.update.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "inputType": "JSON",
@@ -65,6 +68,7 @@
       "children": [
         {
           "label": "Limit",
+          "labelKey": "MONGO_QUERY_LIMIT_LABEL",
           "configProperty": "actionConfiguration.formData.updateMany.limit.data",
           "controlType": "DROP_DOWN",
           "-subtitle": "Allowed values: SINGLE, ALL",
@@ -74,10 +78,12 @@
           "options": [
             {
               "label": "Single document",
+              "labelKey": "MONGO_QUERY_LIMIT_SINGLE_DOCUMENT",
               "value": "SINGLE"
             },
             {
               "label": "All matching documents",
+              "labelKey": "MONGO_QUERY_LIMIT_ALL_MATCHING_DOCUMENTS",
               "value": "ALL"
             }
           ]

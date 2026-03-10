@@ -23,10 +23,12 @@ import {
   ERROR_REPO_NOT_EMPTY_MESSAGE,
   ERROR_REPO_NOT_EMPTY_TITLE,
   GENERATE_SSH_KEY_STEP,
+  GIT_COPY_REMOTE_URL_ALT,
   HOW_TO_COPY_REMOTE_URL,
   PASTE_SSH_URL_INFO,
   READ_DOCS,
   REMOTE_URL_INPUT_LABEL,
+  REMOTE_URL_INPUT_PLACEHOLDER,
   createMessage,
 } from "ee/constants/messages";
 import { GIT_DEMO_GIF } from "./constants";
@@ -100,7 +102,7 @@ function GenerateSSH({ error, onChange = noop, value = {} }: GenerateSSHProps) {
             isRequired
             label={createMessage(REMOTE_URL_INPUT_LABEL)}
             onChange={handleChange}
-            placeholder="git@example.com:user/repository.git"
+            placeholder={createMessage(REMOTE_URL_INPUT_PLACEHOLDER)}
             size="md"
             value={value?.remoteUrl}
           />
@@ -113,7 +115,10 @@ function GenerateSSH({ error, onChange = noop, value = {} }: GenerateSSHProps) {
             </CollapsibleHeader>
             <CollapsibleContent>
               <DemoImage
-                alt={`Copy and paste remote url from ${value?.gitProvider}`}
+                alt={createMessage(
+                  GIT_COPY_REMOTE_URL_ALT,
+                  value?.gitProvider || "",
+                )}
                 src={
                   GIT_DEMO_GIF.copy_remoteurl[value?.gitProvider || "github"]
                 }

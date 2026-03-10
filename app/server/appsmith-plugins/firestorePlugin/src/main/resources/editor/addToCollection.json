@@ -11,6 +11,7 @@
       "children": [
         {
           "label": "Collection/Document path",
+          "labelKey": "FIRESTORE_QUERY_COLLECTION_DOCUMENT_PATH_LABEL",
           "configProperty": "actionConfiguration.formData.path.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -25,10 +26,12 @@
       "children": [
         {
           "label": "Body",
+          "labelKey": "FIRESTORE_QUERY_BODY_LABEL",
           "configProperty": "actionConfiguration.formData.body.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "initialValue": "",
-          "placeholderText": "{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}"
+          "placeholderText": "{\n  \"name\": {{nameInput.text}},\n  \"dob\": {{dobPicker.formattedDate}},\n  \"gender\": {{genderSelect.selectedOptionValue}} \n}",
+          "placeholderTextKey": "FIRESTORE_QUERY_BODY_PLACEHOLDER"
         }
       ]
     },
@@ -38,11 +41,13 @@
       "children": [
         {
           "label": "Timestamp Path",
+          "labelKey": "FIRESTORE_QUERY_TIMESTAMP_PATH_LABEL",
           "configProperty": "actionConfiguration.formData.timestampValuePath.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "evaluationSubstitutionType": "TEMPLATE",
           "initialValue": "",
-          "placeholderText": "[ \"checkinLog.timestampKey\" ]"
+          "placeholderText": "[ \"checkinLog.timestampKey\" ]",
+          "placeholderTextKey": "FIRESTORE_QUERY_TIMESTAMP_PATH_PLACEHOLDER"
         }
       ]
     }

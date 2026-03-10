@@ -24,6 +24,7 @@ import {
 import { getIsInputFieldFocused } from "selectors/editorContextSelectors";
 import { setFocusableInputField } from "actions/editorContextActions";
 import { Icon, Tooltip } from "@appsmith/ads";
+import { createMessage, FORM_FIELD_ENCRYPTED_BADGE } from "ee/constants/messages";
 
 const FlexWrapper = styled.div`
   display: flex;
@@ -241,7 +242,7 @@ function renderFormConfigTop(props: {
                           size="sm"
                         />
                         <FormSubtitleText config={props.config}>
-                          Encrypted
+                          {createMessage(FORM_FIELD_ENCRYPTED_BADGE)}
                         </FormSubtitleText>
                       </FormEncrytedSection>
                     )}

@@ -10,7 +10,10 @@ import {
 import { useSelector } from "react-redux";
 import BetaCard from "components/editorComponents/BetaCard";
 import { SectionTitle } from "pages/AppIDE/components/AppSettings/AppSettings";
-import { THEME_SETTINGS_SECTION_CONTENT_HEADER } from "ee/constants/messages";
+import {
+  createMessage,
+  THEME_SETTINGS_SECTION_CONTENT_HEADER,
+} from "ee/constants/messages";
 
 export function ThemePropertyPane() {
   const themingStack = useSelector(getAppThemingStack);
@@ -36,7 +39,7 @@ export function ThemePropertyPane() {
   return (
     <>
       <SectionTitle className="flex items-center gap-2 px-2">
-        {THEME_SETTINGS_SECTION_CONTENT_HEADER()}
+        {createMessage(THEME_SETTINGS_SECTION_CONTENT_HEADER)}
         <BetaCard />
       </SectionTitle>
       <div className="relative">{propertyPane}</div>

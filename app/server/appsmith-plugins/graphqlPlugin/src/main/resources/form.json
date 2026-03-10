@@ -2,26 +2,32 @@
   "form": [
     {
       "sectionName": "General",
+      "sectionNameKey": "GRAPHQL_DS_SECTION_GENERAL",
       "children": [
         {
           "label": "URL",
+          "labelKey": "GRAPHQL_DS_URL_LABEL",
           "configProperty": "datasourceConfiguration.url",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
-          "placeholderText": "https://example.com"
+          "placeholderText": "https://example.com",
+          "placeholderTextKey": "GRAPHQL_DS_URL_PLACEHOLDER"
         },
         {
           "label": "Headers",
+          "labelKey": "GRAPHQL_DS_HEADERS_LABEL",
           "configProperty": "datasourceConfiguration.headers",
           "controlType": "KEYVALUE_ARRAY"
         },
         {
           "label": "Query Params",
+          "labelKey": "GRAPHQL_DS_QUERY_PARAMS_LABEL",
           "configProperty": "datasourceConfiguration.queryParameters",
           "controlType": "KEYVALUE_ARRAY"
         },
         {
           "label": "Send authentication Information key (do not edit)",
+          "labelKey": "GRAPHQL_DS_SEND_AUTH_INFORMATION_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].key",
           "controlType": "INPUT_TEXT",
           "hidden": true,
@@ -29,7 +35,9 @@
         },
         {
           "label": "Send Appsmith signature header",
+          "labelKey": "GRAPHQL_DS_SEND_SIGNATURE_HEADER_LABEL",
           "subtitle": "Header key: X-APPSMITH-SIGNATURE",
+          "subtitleKey": "GRAPHQL_DS_SEND_SIGNATURE_HEADER_SUBTITLE",
           "configProperty": "datasourceConfiguration.properties[0].value",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -37,16 +45,19 @@
           "options": [
             {
               "label": "Yes",
+              "labelKey": "GRAPHQL_COMMON_YES",
               "value": "Y"
             },
             {
               "label": "No",
+              "labelKey": "GRAPHQL_COMMON_NO",
               "value": "N"
             }
           ]
         },
         {
           "label": "Session details signature key key (do not edit)",
+          "labelKey": "GRAPHQL_DS_SESSION_DETAILS_SIGNATURE_KEY_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].key",
           "controlType": "INPUT_TEXT",
           "hidden": true,
@@ -54,6 +65,7 @@
         },
         {
           "label": "Session details signature key",
+          "labelKey": "GRAPHQL_DS_SESSION_DETAILS_SIGNATURE_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].value",
           "controlType": "INPUT_TEXT",
           "hidden": {
@@ -66,36 +78,44 @@
     },
     {
       "sectionName": "Authentication",
+      "sectionNameKey": "GRAPHQL_DS_SECTION_AUTHENTICATION",
       "children": [
         {
           "label": "Authentication type",
+          "labelKey": "GRAPHQL_DS_AUTHENTICATION_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "DROP_DOWN",
           "options": [
             {
               "label": "None",
+              "labelKey": "GRAPHQL_DS_AUTHENTICATION_TYPE_NONE",
               "value": "dbAuth"
             },
             {
               "label": "Basic",
+              "labelKey": "GRAPHQL_DS_AUTHENTICATION_TYPE_BASIC",
               "value": "basic"
             },
             {
               "label": "OAuth 2.0",
+              "labelKey": "GRAPHQL_DS_AUTHENTICATION_TYPE_OAUTH2",
               "value": "oAuth2"
             },
             {
               "label": "API key",
+              "labelKey": "GRAPHQL_DS_AUTHENTICATION_TYPE_API_KEY",
               "value": "apiKey"
             },
             {
               "label": "Bearer token",
+              "labelKey": "GRAPHQL_DS_AUTHENTICATION_TYPE_BEARER_TOKEN",
               "value": "bearerToken"
             }
           ]
         },
         {
           "label": "Username",
+          "labelKey": "USERNAME",
           "configProperty": "datasourceConfiguration.authentication.username",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -107,6 +127,7 @@
         },
         {
           "label": "Password",
+          "labelKey": "PASSWORD",
           "configProperty": "datasourceConfiguration.authentication.password",
           "dataType": "PASSWORD",
           "controlType": "INPUT_TEXT",
@@ -120,6 +141,7 @@
         },
         {
           "label": "Grant type",
+          "labelKey": "GRAPHQL_DS_GRANT_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.grantType",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -132,16 +154,19 @@
           "options": [
             {
               "label": "Client Credentials",
+              "labelKey": "GRAPHQL_DS_GRANT_TYPE_CLIENT_CREDENTIALS",
               "value": "client_credentials"
             },
             {
               "label": "Authorization Code",
+              "labelKey": "GRAPHQL_DS_GRANT_TYPE_AUTHORIZATION_CODE",
               "value": "authorization_code"
             }
           ]
         },
         {
           "label": "Add token to",
+          "labelKey": "GRAPHQL_DS_ADD_TOKEN_TO_LABEL",
           "configProperty": "datasourceConfiguration.authentication.isTokenHeader",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -154,19 +179,23 @@
           "options": [
             {
               "label": "Request Header",
+              "labelKey": "GRAPHQL_DS_ADD_TOKEN_TO_REQUEST_HEADER",
               "value": true
             },
             {
               "label": "Request URL",
+              "labelKey": "GRAPHQL_DS_ADD_TOKEN_TO_REQUEST_URL",
               "value": false
             }
           ]
         },
         {
           "label": "Header prefix",
+          "labelKey": "GRAPHQL_DS_OAUTH_HEADER_PREFIX_LABEL",
           "configProperty": "datasourceConfiguration.authentication.headerPrefix",
           "controlType": "INPUT_TEXT",
           "placeholderText": "eg: Bearer ",
+          "placeholderTextKey": "GRAPHQL_DS_OAUTH_HEADER_PREFIX_PLACEHOLDER",
           "initialValue": "Bearer",
           "isRequired": false,
           "hidden": {
@@ -177,9 +206,11 @@
         },
         {
           "label": "Access token URL",
+          "labelKey": "GRAPHQL_DS_ACCESS_TOKEN_URL_LABEL",
           "configProperty": "datasourceConfiguration.authentication.accessTokenUrl",
           "controlType": "INPUT_TEXT",
           "placeholderText": "https://example.com/login/oauth/access_token",
+          "placeholderTextKey": "GRAPHQL_DS_ACCESS_TOKEN_URL_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "path": "datasourceConfiguration.authentication.authenticationType",
@@ -189,9 +220,11 @@
         },
         {
           "label": "Client ID",
+          "labelKey": "GRAPHQL_DS_CLIENT_ID_LABEL",
           "configProperty": "datasourceConfiguration.authentication.clientId",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Client ID",
+          "placeholderTextKey": "GRAPHQL_DS_CLIENT_ID_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "path": "datasourceConfiguration.authentication.authenticationType",
@@ -201,9 +234,11 @@
         },
         {
           "label": "Client secret",
+          "labelKey": "GRAPHQL_DS_CLIENT_SECRET_LABEL",
           "configProperty": "datasourceConfiguration.authentication.clientSecret",
           "dataType": "PASSWORD",
           "placeholderText": "Client secret",
+          "placeholderTextKey": "GRAPHQL_DS_CLIENT_SECRET_PLACEHOLDER",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
           "encrypted": true,
@@ -215,9 +250,11 @@
         },
         {
           "label": "Scope(s)",
+          "labelKey": "GRAPHQL_DS_SCOPES_LABEL",
           "configProperty": "datasourceConfiguration.authentication.scopeString",
           "controlType": "INPUT_TEXT",
           "placeholderText": "e.g. read, write",
+          "placeholderTextKey": "GRAPHQL_DS_SCOPES_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "path": "datasourceConfiguration.authentication.authenticationType",
@@ -227,9 +264,11 @@
         },
         {
           "label": "Authorization URL",
+          "labelKey": "GRAPHQL_DS_AUTHORIZATION_URL_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authorizationUrl",
           "controlType": "INPUT_TEXT",
           "placeholderText": "https://example.com/login/oauth/authorize",
+          "placeholderTextKey": "GRAPHQL_DS_AUTHORIZATION_URL_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "conditionType": "OR",
@@ -249,11 +288,14 @@
         },
         {
           "label": "Redirect URL",
+          "labelKey": "GRAPHQL_DS_REDIRECT_URL_LABEL",
           "subtitle": "Url that the oauth server should redirect to",
+          "subtitleKey": "GRAPHQL_DS_REDIRECT_URL_SUBTITLE",
           "configProperty": "datasourceConfiguration.authentication.redirectURL",
           "controlType": "FIXED_KEY_INPUT",
           "disabled": true,
           "placeholderText": "Redirect URL",
+          "placeholderTextKey": "GRAPHQL_DS_REDIRECT_URL_PLACEHOLDER",
           "isRequired": false,
           "initialValue": "{{window.location.origin + '/api/v1/datasources/authorize'}}",
           "hidden": {
@@ -274,6 +316,7 @@
         },
         {
           "label": "Custom Authentication Parameters",
+          "labelKey": "GRAPHQL_DS_CUSTOM_AUTHENTICATION_PARAMETERS_LABEL",
           "configProperty": "datasourceConfiguration.authentication.customAuthenticationParameters",
           "controlType": "KEYVALUE_ARRAY",
           "isRequired": false,
@@ -295,6 +338,7 @@
         },
         {
           "label": "Client Authentication",
+          "labelKey": "GRAPHQL_DS_CLIENT_AUTHENTICATION_LABEL",
           "configProperty": "datasourceConfiguration.authentication.isAuthorizationHeader",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -317,19 +361,23 @@
           "options": [
             {
               "label": "Send as Basic Auth header",
+              "labelKey": "GRAPHQL_DS_CLIENT_AUTHENTICATION_SEND_AS_BASIC_AUTH_HEADER",
               "value": true
             },
             {
               "label": "Send client credentials in body",
+              "labelKey": "GRAPHQL_DS_CLIENT_AUTHENTICATION_SEND_IN_BODY",
               "value": false
             }
           ]
         },
         {
           "label": "Audience(s)",
+          "labelKey": "GRAPHQL_DS_AUDIENCES_LABEL",
           "configProperty": "datasourceConfiguration.authentication.audience",
           "controlType": "INPUT_TEXT",
           "placeholderText": "https://example.com/oauth/audience",
+          "placeholderTextKey": "GRAPHQL_DS_AUDIENCES_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "conditionType": "OR",
@@ -364,9 +412,11 @@
         },
         {
           "label": "Resource(s)",
+          "labelKey": "GRAPHQL_DS_RESOURCES_LABEL",
           "configProperty": "datasourceConfiguration.authentication.resource",
           "controlType": "INPUT_TEXT",
           "placeholderText": "https://example.com/oauth/resource",
+          "placeholderTextKey": "GRAPHQL_DS_RESOURCES_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "conditionType": "OR",
@@ -401,6 +451,7 @@
         },
         {
           "label": "Send scope with refresh token",
+          "labelKey": "GRAPHQL_DS_SEND_SCOPE_WITH_REFRESH_TOKEN_LABEL",
           "configProperty": "datasourceConfiguration.authentication.sendScopeWithRefreshToken",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -408,10 +459,12 @@
           "options": [
             {
               "label": "Yes",
+              "labelKey": "GRAPHQL_COMMON_YES",
               "value": true
             },
             {
               "label": "No",
+              "labelKey": "GRAPHQL_COMMON_NO",
               "value": false
             }
           ],
@@ -433,6 +486,7 @@
         },
         {
           "label": "Send client credentials with (on refresh token)",
+          "labelKey": "GRAPHQL_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_LABEL",
           "configProperty": "datasourceConfiguration.authentication.refreshTokenClientCredentialsLocation",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -440,10 +494,12 @@
           "options": [
             {
               "label": "Body",
+              "labelKey": "GRAPHQL_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_BODY",
               "value": "BODY"
             },
             {
               "label": "Header",
+              "labelKey": "GRAPHQL_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_HEADER",
               "value": "HEADER"
             }
           ],
@@ -465,9 +521,11 @@
         },
         {
           "label": "Key",
+          "labelKey": "GRAPHQL_DS_API_KEY_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.label",
           "controlType": "INPUT_TEXT",
           "placeholderText": "api_key",
+          "placeholderTextKey": "GRAPHQL_DS_API_KEY_KEY_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "path": "datasourceConfiguration.authentication.authenticationType",
@@ -477,9 +535,11 @@
         },
         {
           "label": "Value (Encrypted)",
+          "labelKey": "GRAPHQL_DS_API_KEY_VALUE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.value",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Value",
+          "placeholderTextKey": "GRAPHQL_DS_API_KEY_VALUE_PLACEHOLDER",
           "isRequired": false,
           "encrypted": true,
           "dataType": "PASSWORD",
@@ -491,6 +551,7 @@
         },
         {
           "label": "Add To",
+          "labelKey": "GRAPHQL_DS_API_KEY_ADD_TO_LABEL",
           "configProperty": "datasourceConfiguration.authentication.addTo",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -498,10 +559,12 @@
           "options": [
             {
               "label": "Query Params",
+              "labelKey": "GRAPHQL_DS_API_KEY_ADD_TO_QUERY_PARAMS",
               "value": "queryParams"
             },
             {
               "label": "Header",
+              "labelKey": "GRAPHQL_DS_API_KEY_ADD_TO_HEADER",
               "value": "header"
             }
           ],
@@ -513,9 +576,11 @@
         },
         {
           "label": "Header prefix",
+          "labelKey": "GRAPHQL_DS_API_KEY_HEADER_PREFIX_LABEL",
           "configProperty": "datasourceConfiguration.authentication.headerPrefix",
           "controlType": "INPUT_TEXT",
           "placeholderText": "eg: Bearer",
+          "placeholderTextKey": "GRAPHQL_DS_API_KEY_HEADER_PREFIX_PLACEHOLDER",
           "initialValue": "Bearer",
           "isRequired": false,
           "hidden": {
@@ -526,9 +591,11 @@
         },
         {
           "label": "Bearer token",
+          "labelKey": "GRAPHQL_DS_BEARER_TOKEN_LABEL",
           "configProperty": "datasourceConfiguration.authentication.bearerToken",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Bearer token",
+          "placeholderTextKey": "GRAPHQL_DS_BEARER_TOKEN_PLACEHOLDER",
           "isRequired": false,
           "encrypted": true,
           "hidden": {
@@ -541,9 +608,11 @@
     },
     {
       "sectionName": "Advanced Settings *",
+      "sectionNameKey": "GRAPHQL_DS_SECTION_ADVANCED_SETTINGS",
       "children": [
         {
           "label": "Use Self-signed certificate",
+          "labelKey": "GRAPHQL_DS_USE_SELF_SIGNED_CERTIFICATE_LABEL",
           "configProperty": "datasourceConfiguration.connection.ssl.authType",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -551,17 +620,21 @@
           "options": [
             {
               "label": "No",
+              "labelKey": "GRAPHQL_COMMON_NO",
               "value": "DEFAULT"
             },
             {
               "label": "Yes",
+              "labelKey": "GRAPHQL_COMMON_YES",
               "value": "SELF_SIGNED_CERTIFICATE"
             }
           ]
         },
         {
           "label": "Certificate Details",
+          "labelKey": "GRAPHQL_DS_CERTIFICATE_DETAILS_LABEL",
           "subtitle": "Upload Certificate",
+          "subtitleKey": "GRAPHQL_DS_CERTIFICATE_DETAILS_SUBTITLE",
           "configProperty": "datasourceConfiguration.connection.ssl.certificateFile",
           "controlType": "FILE_PICKER",
           "isRequired": false,

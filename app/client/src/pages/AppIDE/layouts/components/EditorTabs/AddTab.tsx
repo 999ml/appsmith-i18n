@@ -7,6 +7,11 @@ import {
   EditorEntityTab,
   EditorEntityTabState,
 } from "IDE/Interfaces/EditorTypes";
+import {
+  createMessage,
+  IDE_EDITOR_TABS_NEW_JS,
+  IDE_EDITOR_TABS_NEW_QUERY,
+} from "ee/constants/messages";
 
 import { useCurrentEditorState } from "../../../hooks/useCurrentEditorState";
 
@@ -29,7 +34,10 @@ const AddTab = ({
   if (segmentMode !== EditorEntityTabState.Add) return null;
 
   const segmentName = segment === EditorEntityTab.JS ? "JS" : "Query";
-  const content = `New ${segmentName}`;
+  const content =
+    segment === EditorEntityTab.JS
+      ? createMessage(IDE_EDITOR_TABS_NEW_JS)
+      : createMessage(IDE_EDITOR_TABS_NEW_QUERY);
   const dataTestId = `t--ide-tab-new_${segmentName.toLowerCase()}`;
 
   return (

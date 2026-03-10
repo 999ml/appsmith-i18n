@@ -19,6 +19,8 @@ import {
 import { generateReactKey } from "utils/generators";
 import { DEFAULT_WIDGET_ON_CANVAS_UI } from "widgets/wds/constants";
 import type { WidgetDefaultProps } from "WidgetProvider/types";
+import { createMessage } from "ee/constants/messages";
+import i18n from "i18next";
 
 export enum PropertyPaneConfigTypes {
   STYLE = "STYLE",
@@ -236,6 +238,180 @@ export function enhancePropertyPaneConfig(
   }
 
   return config;
+}
+
+function makeMessageFn(key: string, text: string) {
+  const fn = () => text;
+  try {
+    Object.defineProperty(fn, "__i18nKey", { value: key, configurable: true });
+  } catch {}
+  return fn;
+}
+
+export function i18nifyPropertyPaneLabels(
+  config: PropertyPaneConfig[],
+  widgetType?: WidgetType,
+) {
+  const INPUT_INHERIT_WIDGETS = new Set([
+    "INPUT_WIDGET_V2",
+    "PHONE_INPUT_WIDGET",
+    "CURRENCY_INPUT_WIDGET",
+  ]);
+  const pickKey = (specificKey: string, baseKey: string, commonKey: string) => {
+    if (i18n.exists(`widgets:${specificKey}`)) return specificKey;
+    const wt = widgetType || "unknown";
+    if (
+      INPUT_INHERIT_WIDGETS.has(wt as any) &&
+      i18n.exists(`widgets:${baseKey}`)
+    )
+      return baseKey;
+    return commonKey;
+  };
+  const slugify = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+  const walk = (items: PropertyPaneConfig[]) => {
+    return items.map((item) => {
+      if ((item as PropertyPaneSectionConfig).sectionName) {
+        const section = { ...item } as PropertyPaneSectionConfig;
+        if (typeof section.sectionName === "string" && section.sectionName) {
+          const key = `propertyPane.sections.${slugify(section.sectionName)}`;
+          section.sectionName = i18n.t(`common:${key}`, {
+            defaultValue: section.sectionName,
+          });
+        }
+        if (section.children) section.children = walk(section.children);
+        return section;
+      }
+
+      const control = { ...item } as PropertyPaneControlConfig;
+      const prop = control.propertyName || "";
+
+      if (typeof control.label === "string" && control.label) {
+        const specificKey = `${widgetType || "unknown"}.${prop}.label`;
+        const baseKey = `BASE_INPUT_WIDGET.${prop}.label`;
+        const commonKey = `common.${prop}.label`;
+        const key = pickKey(specificKey, baseKey, commonKey);
+        control.label = createMessage(makeMessageFn(key, control.label));
+      }
+
+      if (typeof control.helpText === "string" && control.helpText) {
+        const specificKey = `${widgetType || "unknown"}.${prop}.help`;
+        const baseKey = `BASE_INPUT_WIDGET.${prop}.help`;
+        const commonKey = `common.${prop}.help`;
+        const key = pickKey(specificKey, baseKey, commonKey);
+        control.helpText = createMessage(makeMessageFn(key, control.helpText));
+      }
+
+      if (
+        typeof (control as { helperText?: string }).helperText === "string" &&
+        (control as { helperText?: string }).helperText
+      ) {
+        const specificKey = `${widgetType || "unknown"}.${prop}.helperText`;
+        const baseKey = `BASE_INPUT_WIDGET.${prop}.helperText`;
+        const commonKey = `common.${prop}.helperText`;
+        const key = pickKey(specificKey, baseKey, commonKey);
+        (control as { helperText?: string }).helperText = createMessage(
+          makeMessageFn(
+            key,
+            (control as { helperText?: string }).helperText as string,
+          ),
+        );
+      }
+      if (
+        typeof (control as { helperText?: (...args: any[]) => unknown })
+          .helperText === "function"
+      ) {
+        const orig = (control as { helperText?: (...args: any[]) => unknown })
+          .helperText as (...args: any[]) => unknown;
+        const specificKey = `${widgetType || "unknown"}.${prop}.helperText`;
+        const baseKey = `BASE_INPUT_WIDGET.${prop}.helperText`;
+        const commonKey = `common.${prop}.helperText`;
+        const key = pickKey(specificKey, baseKey, commonKey);
+        (
+          control as {
+            helperText?: (...args: any[]) => unknown;
+          }
+        ).helperText = (...args: any[]) => {
+          const v = orig(...args);
+          if (typeof v === "string" && v) {
+            return createMessage(makeMessageFn(key, v));
+          }
+          return v;
+        };
+      }
+
+      if (
+        typeof (control as { placeholderText?: string }).placeholderText ===
+          "string" &&
+        (control as { placeholderText?: string }).placeholderText
+      ) {
+        const specificKey = `${widgetType || "unknown"}.${prop}.placeholder`;
+        const baseKey = `BASE_INPUT_WIDGET.${prop}.placeholder`;
+        const commonKey = `common.${prop}.placeholder`;
+        const key = pickKey(specificKey, baseKey, commonKey);
+        (control as { placeholderText?: string }).placeholderText =
+          createMessage(
+            makeMessageFn(
+              key,
+              (control as { placeholderText?: string })
+                .placeholderText as string,
+            ),
+          );
+      }
+
+      if (Array.isArray((control as { options?: unknown }).options)) {
+        const opts = (control as { options?: Array<Record<string, unknown>> })
+          .options as Array<Record<string, unknown>>;
+        const baseSpecific = `${widgetType || "unknown"}.${prop}.options`;
+        const baseBase = `BASE_INPUT_WIDGET.${prop}.options`;
+        const baseCommon = `common.${prop}.options`;
+        (control as { options?: Array<Record<string, unknown>> }).options =
+          opts.map((opt, idx) => {
+            const o = { ...opt } as Record<string, unknown> & {
+              label?: string;
+              value?: unknown;
+            };
+            if (typeof o.label === "string" && o.label) {
+              const id = String(
+                o.value !== undefined ? o.value : o.label || idx,
+              );
+              const keySpecific = `${baseSpecific}.${slugify(id)}`;
+              const keyBase = `${baseBase}.${slugify(id)}`;
+              const keyCommon = `${baseCommon}.${slugify(id)}`;
+              const key = pickKey(keySpecific, keyBase, keyCommon);
+              o.label = createMessage(makeMessageFn(key, o.label));
+            }
+            return o as Record<string, unknown>;
+          });
+      }
+
+      if (control.children && Array.isArray(control.children)) {
+        control.children = walk(control.children);
+      }
+
+      if (control.panelConfig) {
+        const panel = { ...control.panelConfig };
+        if (panel.children && Array.isArray(panel.children)) {
+          panel.children = walk(panel.children);
+        }
+        if (panel.contentChildren && Array.isArray(panel.contentChildren)) {
+          panel.contentChildren = walk(panel.contentChildren);
+        }
+        if (panel.styleChildren && Array.isArray(panel.styleChildren)) {
+          panel.styleChildren = walk(panel.styleChildren);
+        }
+        control.panelConfig = panel;
+      }
+
+      return control;
+    });
+  };
+
+  return walk(config);
 }
 
 /*

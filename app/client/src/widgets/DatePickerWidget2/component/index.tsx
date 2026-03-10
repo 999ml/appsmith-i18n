@@ -6,6 +6,8 @@ import { ControlGroup, Classes } from "@blueprintjs/core";
 import type { ComponentProps } from "widgets/BaseComponent";
 import { DateInput } from "@blueprintjs/datetime";
 import moment from "moment";
+import i18n from "i18next";
+import MomentLocaleUtils from "react-day-picker/moment";
 import "@blueprintjs/datetime/lib/css/blueprint-datetime.css";
 import type { DatePickerType } from "../constants";
 import { TimePrecision } from "../constants";
@@ -16,6 +18,18 @@ import ErrorTooltip from "components/editorComponents/ErrorTooltip";
 import {
   createMessage,
   DATE_WIDGET_DEFAULT_VALIDATION_ERROR,
+  DATE_PICKER_INVALID_DATE,
+  DATE_PICKER_OUT_OF_RANGE,
+  DATE_PICKER_SELECT_DATE,
+  DATE_PICKER_TODAY,
+  DATE_PICKER_CLEAR,
+  DATE_PICKER_SHORTCUT_TODAY,
+  DATE_PICKER_SHORTCUT_YESTERDAY,
+  DATE_PICKER_SHORTCUT_1_WEEK_AGO,
+  DATE_PICKER_SHORTCUT_1_MONTH_AGO,
+  DATE_PICKER_SHORTCUT_3_MONTHS_AGO,
+  DATE_PICKER_SHORTCUT_6_MONTHS_AGO,
+  DATE_PICKER_SHORTCUT_1_YEAR_AGO,
 } from "ee/constants/messages";
 import { LabelPosition } from "components/constants";
 import { parseDate } from "./utils";
@@ -28,6 +42,47 @@ const DATEPICKER_POPUP_CLASSNAME = "datepickerwidget-popup";
 
 import { required } from "utils/validation/common";
 import { CANVAS_ART_BOARD } from "constants/componentClassNameConstants";
+
+const getMomentLocale = (lng: string) => {
+  const l = (lng || "en").toLowerCase();
+  if (l.startsWith("zh")) return "zh-cn";
+  if (l === "pt" || l === "pt-br") return "pt-br";
+  return l;
+};
+
+const loadedMomentLocales = new Set<string>();
+const momentLocaleLoaders: Record<string, () => Promise<unknown>> = {
+  "zh-cn": () => import("moment/locale/zh-cn"),
+  fr: () => import("moment/locale/fr"),
+  de: () => import("moment/locale/de"),
+  ja: () => import("moment/locale/ja"),
+  ko: () => import("moment/locale/ko"),
+  ru: () => import("moment/locale/ru"),
+  es: () => import("moment/locale/es"),
+  it: () => import("moment/locale/it"),
+  "pt-br": () => import("moment/locale/pt-br"),
+  nl: () => import("moment/locale/nl"),
+  pl: () => import("moment/locale/pl"),
+  tr: () => import("moment/locale/tr"),
+  vi: () => import("moment/locale/vi"),
+  "en-gb": () => import("moment/locale/en-gb"),
+};
+
+const ensureMomentLocale = async (lng: string) => {
+  const locale = getMomentLocale(lng);
+  if (locale === "en") {
+    moment.locale("en");
+    return;
+  }
+  if (!loadedMomentLocales.has(locale)) {
+    const loader = momentLocaleLoaders[locale];
+    if (loader) {
+      await loader();
+      loadedMomentLocales.add(locale);
+    }
+  }
+  moment.locale(locale);
+};
 
 function hasFulfilledRequiredCondition(
   isRequired: boolean | undefined,
@@ -179,10 +234,64 @@ class DatePickerComponent extends React.Component<
     }
   }
 
+  componentDidMount() {
+    ensureMomentLocale(i18n.language).then(() => this.forceUpdate());
+    i18n.on("languageChanged", this.onLanguageChanged);
+  }
+
+  componentWillUnmount() {
+    i18n.off("languageChanged", this.onLanguageChanged);
+  }
+
+  onLanguageChanged = () => {
+    ensureMomentLocale(i18n.language).then(() => this.forceUpdate());
+  };
+
   getValidDate = (date: string, format: string) => {
     const _date = moment(date, format);
 
     return _date.isValid() ? _date.toDate() : undefined;
+  };
+
+  getLocalizedShortcuts = () => {
+    const today = new Date();
+    const clone = (d: Date) => new Date(d.getTime());
+    const makeDate = (adjust: (d: Date) => void) => {
+      const d = clone(today);
+      adjust(d);
+      return d;
+    };
+    const yesterday = makeDate((d) => d.setDate(d.getDate() - 1));
+    const oneWeekAgo = makeDate((d) => d.setDate(d.getDate() - 7));
+    const oneMonthAgo = makeDate((d) => d.setMonth(d.getMonth() - 1));
+    const threeMonthsAgo = makeDate((d) => d.setMonth(d.getMonth() - 3));
+    const sixMonthsAgo = makeDate((d) => d.setMonth(d.getMonth() - 6));
+    const oneYearAgo = makeDate((d) => d.setFullYear(d.getFullYear() - 1));
+
+    return [
+      { label: createMessage(DATE_PICKER_SHORTCUT_TODAY), date: today },
+      { label: createMessage(DATE_PICKER_SHORTCUT_YESTERDAY), date: yesterday },
+      {
+        label: createMessage(DATE_PICKER_SHORTCUT_1_WEEK_AGO),
+        date: oneWeekAgo,
+      },
+      {
+        label: createMessage(DATE_PICKER_SHORTCUT_1_MONTH_AGO),
+        date: oneMonthAgo,
+      },
+      {
+        label: createMessage(DATE_PICKER_SHORTCUT_3_MONTHS_AGO),
+        date: threeMonthsAgo,
+      },
+      {
+        label: createMessage(DATE_PICKER_SHORTCUT_6_MONTHS_AGO),
+        date: sixMonthsAgo,
+      },
+      {
+        label: createMessage(DATE_PICKER_SHORTCUT_1_YEAR_AGO),
+        date: oneYearAgo,
+      },
+    ];
   };
 
   getConditionalPopoverProps = (props: DatePickerComponentProps) => {
@@ -374,6 +483,8 @@ class DatePickerComponent extends React.Component<
               closeOnSelection={this.props.closeOnSelection}
               dayPickerProps={{
                 firstDayOfWeek: this.props.firstDayOfWeek || 0,
+                locale: getMomentLocale(i18n.language),
+                localeUtils: MomentLocaleUtils,
               }}
               disabled={this.props.isDisabled}
               formatDate={this.formatDate}
@@ -385,9 +496,10 @@ class DatePickerComponent extends React.Component<
               }}
               maxDate={maxDate}
               minDate={minDate}
+              invalidDateMessage={createMessage(DATE_PICKER_INVALID_DATE)}
               onChange={this.onDateSelected}
               parseDate={this.parseDate}
-              placeholder={"Select Date"}
+              placeholder={createMessage(DATE_PICKER_SELECT_DATE)}
               popoverProps={{
                 portalContainer:
                   document.getElementById(CANVAS_ART_BOARD) || undefined,
@@ -403,8 +515,13 @@ class DatePickerComponent extends React.Component<
                 */
                 ...this.getConditionalPopoverProps(this.props),
               }}
-              shortcuts={this.props.shortcuts}
+              shortcuts={
+                this.props.shortcuts ? this.getLocalizedShortcuts() : false
+              }
               showActionsBar
+              outOfRangeMessage={createMessage(DATE_PICKER_OUT_OF_RANGE)}
+              todayButtonText={createMessage(DATE_PICKER_TODAY)}
+              clearButtonText={createMessage(DATE_PICKER_CLEAR)}
               timePrecision={
                 this.props.timePrecision === TimePrecision.NONE
                   ? undefined
@@ -462,12 +579,16 @@ class DatePickerComponent extends React.Component<
   };
 
   formatDate = (date: Date): string => {
+    const locale = getMomentLocale(i18n.language);
+    moment.locale(locale);
     const dateFormat = this.props.dateFormat || ISO_DATE_FORMAT;
 
     return moment(date).format(dateFormat);
   };
 
   parseDate = (dateStr: string): Date | null => {
+    const locale = getMomentLocale(i18n.language);
+    moment.locale(locale);
     //when user clears date field the value of dateStr will be empty
     //and that means user is clearing date field
     if (!dateStr) {

@@ -6,6 +6,9 @@ import {
   API_PANE_AUTO_GENERATED_HEADER,
   API_PANE_DUPLICATE_HEADER,
   createMessage,
+  DATASOURCE_CONFIG_KEY_LABEL,
+  DATASOURCE_CONFIG_VALUE_LABEL,
+  INHERITED_ATTRIBUTES,
 } from "ee/constants/messages";
 import React, { useState } from "react";
 import { Classes } from "@appsmith/ads-old";
@@ -234,9 +237,11 @@ export function DatasourceConfig(props: {
             props.data.length,
             toggleDatas,
             showDatas,
-            `Inherited ${props.attributeName}${
-              props.data.length > 1 ? "s" : ""
-            }`,
+            createMessage(
+              INHERITED_ATTRIBUTES,
+              props.attributeName,
+              props.data.length,
+            ),
           )}
 
         {/* commenting this out for whenever we decide to add a button to toggle auto-generated headers */}
@@ -255,10 +260,14 @@ export function DatasourceConfig(props: {
         <FormRowWithLabel>
           <FlexContainer className="header">
             <Flex className="key-value-header" size={1}>
-              <Text kind="body-m">Key</Text>
+              <Text kind="body-m">
+                {createMessage(DATASOURCE_CONFIG_KEY_LABEL)}
+              </Text>
             </Flex>
             <Flex className="key-value-header" size={3}>
-              <Text kind="body-m">Value</Text>
+              <Text kind="body-m">
+                {createMessage(DATASOURCE_CONFIG_VALUE_LABEL)}
+              </Text>
             </Flex>
           </FlexContainer>
         </FormRowWithLabel>

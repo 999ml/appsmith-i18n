@@ -13,6 +13,15 @@ import { selectFeatureFlags } from "ee/selectors/featureFlagsSelectors";
 import store from "store";
 import { isMultiOrgFFEnabled } from "ee/utils/planHelpers";
 import { isAirgapped } from "ee/utils/airgapHelpers";
+import {
+  ADMIN_SETTINGS_GENERAL_ANON_USAGE_LABEL,
+  ADMIN_SETTINGS_GENERAL_ANON_USAGE_TEXT,
+  ADMIN_SETTINGS_GENERAL_SUBTEXT,
+  ADMIN_SETTINGS_GENERAL_WATERMARK_LABEL,
+  ADMIN_SETTINGS_GENERAL_WATERMARK_TEXT,
+  GENERAL,
+  createMessage,
+} from "ee/constants/messages";
 
 const featureFlags = selectFeatureFlags(store.getState());
 const isMultiOrgEnabled = isMultiOrgFFEnabled(featureFlags);
@@ -23,8 +32,8 @@ export const APPSMITH_DISABLE_TELEMETRY_SETTING: Setting = {
   name: "APPSMITH_DISABLE_TELEMETRY",
   category: SettingCategories.GENERAL,
   controlType: SettingTypes.CHECKBOX,
-  label: "Anonymous usage data",
-  text: "Share anonymous usage data to help improve the product",
+  label: createMessage(ADMIN_SETTINGS_GENERAL_ANON_USAGE_LABEL),
+  text: createMessage(ADMIN_SETTINGS_GENERAL_ANON_USAGE_TEXT),
   isVisible: () => !isMultiOrgEnabled && !isAirgappedInstance,
 };
 
@@ -33,8 +42,8 @@ export const APPSMITH_HIDE_WATERMARK_SETTING: Setting = {
   name: "hideWatermark",
   category: SettingCategories.GENERAL,
   controlType: SettingTypes.CHECKBOX,
-  label: "Appsmith watermark",
-  text: "Hide Appsmith watermark",
+  label: createMessage(ADMIN_SETTINGS_GENERAL_WATERMARK_LABEL),
+  text: createMessage(ADMIN_SETTINGS_GENERAL_WATERMARK_TEXT),
   isFeatureEnabled: false,
   isDisabled: () => true,
   textSuffix: <BrandingBadge />,
@@ -45,8 +54,8 @@ export const config: AdminConfigType = {
   type: SettingCategories.GENERAL,
   categoryType: CategoryType.ORGANIZATION,
   controlType: SettingTypes.GROUP,
-  title: "General",
-  subText: "Set your organisational general settings",
+  title: createMessage(GENERAL),
+  subText: createMessage(ADMIN_SETTINGS_GENERAL_SUBTEXT),
   canSave: true,
   settings: [
     APPSMITH_DISABLE_TELEMETRY_SETTING,

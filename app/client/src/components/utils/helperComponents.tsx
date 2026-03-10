@@ -3,6 +3,7 @@ import styled, { createGlobalStyle } from "styled-components";
 import { useHistory } from "react-router-dom";
 import { truncateTextUsingEllipsis } from "constants/DefaultTheme";
 import { Link, Text } from "@appsmith/ads";
+import { createMessage, GO_BACK } from "ee/constants/messages";
 
 export const HelpPopoverStyle = createGlobalStyle`
   .bp3-portal {
@@ -59,7 +60,7 @@ export function BackButton({ goTo }: { goTo?: string }) {
       onClick={onBack}
       startIcon="back-control"
     >
-      Back
+      {createMessage(GO_BACK)}
     </StyledBackLink>
   );
 }

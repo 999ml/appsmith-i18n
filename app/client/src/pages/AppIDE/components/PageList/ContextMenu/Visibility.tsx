@@ -2,6 +2,11 @@ import React, { useCallback } from "react";
 import { MenuItem } from "@appsmith/ads";
 import { useDispatch } from "react-redux";
 import { updatePageAction } from "actions/pageActions";
+import {
+  createMessage,
+  PAGE_VISIBILITY_HIDE,
+  PAGE_VISIBILITY_SHOW,
+} from "ee/constants/messages";
 
 interface Props {
   pageId: string;
@@ -29,7 +34,11 @@ export const Visibility = ({ disabled, isHidden, pageId, pageName }: Props) => {
       startIcon={isHidden ? "eye-on" : "eye-off"}
     >
       <div className="flex items-center justify-between w-full">
-        <span>{isHidden ? "Show" : "Hide"}</span>
+        <span>
+          {isHidden
+            ? createMessage(PAGE_VISIBILITY_SHOW)
+            : createMessage(PAGE_VISIBILITY_HIDE)}
+        </span>
       </div>
     </MenuItem>
   );

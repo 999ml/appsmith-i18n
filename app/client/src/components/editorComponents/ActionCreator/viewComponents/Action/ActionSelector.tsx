@@ -16,6 +16,11 @@ import {
 } from "../../helpers";
 import type { TActionBlock } from "../../types";
 import { getCodeFromMoustache, getSelectedFieldFromValue } from "../../utils";
+import {
+  ACTION_CREATOR_ACTION,
+  ACTION_CREATOR_CONFIGURE_ACTION,
+  createMessage,
+} from "ee/constants/messages";
 
 export default function ActionSelector(props: {
   action: TActionBlock;
@@ -157,7 +162,7 @@ function ActionSelectorForm(props: TActionSelectorFormProps) {
     >
       <div className="flex mb-2 w-full justify-between px-3 mt-3 items-center">
         <Text className="mt-2" kind="heading-xs">
-          {isChainedAction ? "Configure action" : label}
+          {isChainedAction ? createMessage(ACTION_CREATOR_CONFIGURE_ACTION) : label}
         </Text>
         <div className="flex flex-row gap-1">
           <Button
@@ -191,7 +196,7 @@ function ActionSelectorForm(props: TActionSelectorFormProps) {
       </div>
 
       <div className="flex w-full justify-between px-3 mb-[4px] text-xs">
-        Action
+        {createMessage(ACTION_CREATOR_ACTION)}
       </div>
 
       <div className="p-3 pt-0">

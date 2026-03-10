@@ -10,7 +10,9 @@
           "children": [
             {
               "label": "Action",
+              "labelKey": "APPSMITH_AI_QUERY_ACTION_LABEL",
               "description": "Choose the action you would like to use",
+              "descriptionKey": "APPSMITH_AI_QUERY_ACTION_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.usecase.data",
               "controlType": "DROP_DOWN",
               "isRequired": true,
@@ -18,30 +20,37 @@
               "options": [
                 {
                   "label": "Generate text",
+                  "labelKey": "APPSMITH_AI_QUERY_ACTION_GENERATE_TEXT",
                   "value": "TEXT_GENERATE"
                 },
                 {
                   "label": "Classify text",
+                  "labelKey": "APPSMITH_AI_QUERY_ACTION_CLASSIFY_TEXT",
                   "value": "TEXT_CLASSIFY"
                 },
                 {
                   "label": "Summarise text",
+                  "labelKey": "APPSMITH_AI_QUERY_ACTION_SUMMARISE_TEXT",
                   "value": "TEXT_SUMMARY"
                 },
                 {
                   "label": "Extract entities from text",
+                  "labelKey": "APPSMITH_AI_QUERY_ACTION_EXTRACT_ENTITIES_TEXT",
                   "value": "TEXT_ENTITY_EXTRACT"
                 },
                 {
                   "label": "Classify Image",
+                  "labelKey": "APPSMITH_AI_QUERY_ACTION_CLASSIFY_IMAGE",
                   "value": "IMAGE_CLASSIFY"
                 },
                 {
                   "label": "Describe Image",
+                  "labelKey": "APPSMITH_AI_QUERY_ACTION_DESCRIBE_IMAGE",
                   "value": "IMAGE_CAPTION"
                 },
                 {
                   "label": "Extract entities from image",
+                  "labelKey": "APPSMITH_AI_QUERY_ACTION_EXTRACT_ENTITIES_IMAGE",
                   "value": "IMAGE_ENTITY_EXTRACT"
                 }
               ]

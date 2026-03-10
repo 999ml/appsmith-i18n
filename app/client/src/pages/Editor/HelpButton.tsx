@@ -7,10 +7,15 @@ import { useDispatch, useSelector } from "react-redux";
 import bootIntercom, { updateIntercomProperties } from "utils/bootIntercom";
 import {
   APPSMITH_DISPLAY_VERSION,
+  CHAT_WITH_US,
   CONTINUE,
   createMessage,
+  DOCUMENTATION,
   HELP_RESOURCE_TOOLTIP,
+  HELP,
   INTERCOM_CONSENT_MESSAGE,
+  RELEASED_TIME_AGO,
+  REPORT_A_BUG,
 } from "ee/constants/messages";
 import {
   Button,
@@ -38,7 +43,7 @@ import TooltipContent from "./FirstTimeUserOnboarding/TooltipContent";
 import { getInstanceId } from "ee/selectors/organizationSelectors";
 import { updateIntercomConsent, updateUserDetails } from "actions/userActions";
 import { getIsAiAgentApp } from "ee/selectors/aiAgentSelectors";
-import { DOCS_AI_BASE_URL } from "constants/ThirdPartyConstants";
+import { DOCS_AI_BASE_URL, DOCS_BASE_URL } from "constants/ThirdPartyConstants";
 
 const { appVersion, cloudHosting, intercomAppID } = getAppsmithConfigs();
 
@@ -68,31 +73,10 @@ const ActionsRow = styled.div`
 `;
 
 interface HelpItem {
-  label: string;
+  id: string;
+  label: () => string;
   link?: string;
-  id?: string;
   icon: string;
-}
-
-let HELP_MENU_ITEMS: HelpItem[] = [
-  {
-    icon: "book-line",
-    label: "Documentation",
-    link: "https://docs.appsmith.com/",
-  },
-  {
-    icon: "bug-line",
-    label: "Report a bug",
-    link: "https://github.com/appsmithorg/appsmith/issues/new/choose",
-  },
-];
-
-if (intercomAppID && window.Intercom) {
-  HELP_MENU_ITEMS.push({
-    icon: "chat-help",
-    label: "Chat with us",
-    id: "intercom-trigger",
-  });
 }
 
 export function IntercomConsent({
@@ -192,19 +176,36 @@ function HelpButton() {
 
   const isAgentApp = useSelector(getIsAiAgentApp);
 
-  if (isAgentApp) {
-    const docItem = HELP_MENU_ITEMS.find(
-      (item) => item.label === "Documentation",
-    );
+  const helpMenuItems = (() => {
+    const items: HelpItem[] = [
+      {
+        icon: "book-line",
+        id: "documentation",
+        label: DOCUMENTATION,
+        link: isAgentApp ? DOCS_AI_BASE_URL : DOCS_BASE_URL,
+      },
+      {
+        icon: "bug-line",
+        id: "report-a-bug",
+        label: REPORT_A_BUG,
+        link: "https://github.com/appsmithorg/appsmith/issues/new/choose",
+      },
+    ];
 
-    if (docItem) {
-      docItem.link = DOCS_AI_BASE_URL;
+    if (intercomAppID && window.Intercom) {
+      items.push({
+        icon: "chat-help",
+        id: "intercom-trigger",
+        label: CHAT_WITH_US,
+      });
     }
 
-    HELP_MENU_ITEMS = HELP_MENU_ITEMS.filter(
-      (item) => item.label !== "Report a bug",
-    );
-  }
+    if (isAgentApp) {
+      return items.filter((item) => item.id !== "report-a-bug");
+    }
+
+    return items;
+  })();
 
   useEffect(() => {
     bootIntercom(user);
@@ -254,7 +255,7 @@ function HelpButton() {
               size="md"
               startIcon="question-line"
             >
-              Help
+              {createMessage(HELP)}
             </Button>
           </Tooltip>
           {showUnreadSteps && <UnreadSteps className="unread" />}
@@ -272,10 +273,10 @@ function HelpButton() {
             <IntercomConsent showIntercomConsent={setShowIntercomConsent} />
           ) : (
             <>
-              {HELP_MENU_ITEMS.map((item) => (
+              {helpMenuItems.map((item) => (
                 <MenuItem
                   id={item.id}
-                  key={item.label}
+                  key={item.id}
                   onSelect={(e) => {
                     if (item.link) {
                       window.open(item.link, "_blank");
@@ -295,7 +296,7 @@ function HelpButton() {
                   }}
                   startIcon={item.icon}
                 >
-                  {item.label}
+                  {createMessage(item.label)}
                 </MenuItem>
               ))}
             </>
@@ -314,7 +315,10 @@ function HelpButton() {
                     )}
                   </span>
                   <span>
-                    Released {moment(appVersion.releaseDate).fromNow()}
+                    {createMessage(
+                      RELEASED_TIME_AGO,
+                      moment(appVersion.releaseDate).fromNow(),
+                    )}
                   </span>
                 </HelpFooter>
               </MenuItem>

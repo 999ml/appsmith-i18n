@@ -94,7 +94,11 @@ const JSAddView = () => {
           onCloseClick={closeAddJS}
           titleMessage={EDITOR_PANE_TEXTS.js_create_tab_title}
         />
-        <SearchInput onChange={setSearchTerm} value={searchTerm} />
+        <SearchInput
+          onChange={setSearchTerm}
+          placeholder={createMessage(EDITOR_PANE_TEXTS.search_placeholder)}
+          value={searchTerm}
+        />
         {filteredItemGroups.length > 0 ? (
           <EntityGroupsList
             flexProps={{

@@ -47,7 +47,9 @@ export default function References() {
       >
         <Events />
       </Collapsible>
-      <Collapsible label="Help">
+      <Collapsible
+        label={createMessage(CUSTOM_WIDGET_FEATURE.referrences.help.label)}
+      >
         <Help />
       </Collapsible>
     </div>

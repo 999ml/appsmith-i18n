@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { noop } from "lodash";
 
 import Card from "components/common/Card";
@@ -17,10 +18,24 @@ const DEFAULT_ICON = "book";
 const DEAFULT_RESOURCES = [{ id: "default", name: "Default Resource" }];
 
 function ResourceListLoader({ isMobile, resources }: ResourcesLoaderProps) {
-  const resourcesToUse = resources?.length ? resources : DEAFULT_RESOURCES;
+  const { t } = useTranslation();
+  const resourcesToUse = resources?.length
+    ? resources
+    : [
+        {
+          id: "default",
+          name: t("messages:application.defaultResource", {
+            defaultValue: "Default Resource",
+          }),
+        },
+      ];
 
   return (
-    <CardList isLoading isMobile={isMobile} title="Apps">
+    <CardList
+      isLoading
+      isMobile={isMobile}
+      title={t("messages:application.appsTitle", { defaultValue: "Apps" })}
+    >
       {/* TODO: Fix this the next time the file is edited */}
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       {resourcesToUse.map((resource: any) => {
@@ -50,7 +65,7 @@ function ResourceListLoader({ isMobile, resources }: ResourcesLoaderProps) {
                 size="md"
                 startIcon={"pencil-line"}
               >
-                Edit
+                {t("common:edit", { defaultValue: "Edit" })}
               </Button>
             </Card>
           </PaddingWrapper>

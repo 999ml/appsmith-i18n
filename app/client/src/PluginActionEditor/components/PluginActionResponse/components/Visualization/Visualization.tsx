@@ -9,6 +9,11 @@ import { Result } from "./components/Result";
 import { SuggestionButtons } from "./components/SuggestionButtons";
 import { useGenerateVisualization } from "./useGenerateVisualization";
 import { useSaveVisualization } from "./useSaveVisualization";
+import {
+  createMessage,
+  SAVE,
+  VISUALIZATION_FAILED_TRY_AGAIN,
+} from "ee/constants/messages";
 
 interface VisualizationProps {
   entityId: string;
@@ -89,7 +94,7 @@ export const Visualization = (props: VisualizationProps) => {
             }
             size="md"
           >
-            Save
+            {createMessage(SAVE)}
           </Button>
         </Flex>
       </Flex>
@@ -97,7 +102,7 @@ export const Visualization = (props: VisualizationProps) => {
       <Flex flexDirection="column" flexGrow={1} position="relative">
         {generateVisualization.elements ? (
           <ErrorBoundary
-            fallback={<>Visualization failed. Please try again.</>}
+            fallback={<>{createMessage(VISUALIZATION_FAILED_TRY_AGAIN)}</>}
           >
             <Result data={response} elements={generateVisualization.elements} />
           </ErrorBoundary>

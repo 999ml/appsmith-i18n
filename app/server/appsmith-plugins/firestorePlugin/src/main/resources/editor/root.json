@@ -10,37 +10,46 @@
           "children": [
             {
               "label": "Command",
+              "labelKey": "FIRESTORE_QUERY_COMMAND_LABEL",
               "description": "Choose method you would like to use",
+              "descriptionKey": "FIRESTORE_QUERY_COMMAND_DESCRIPTION",
               "configProperty": "actionConfiguration.formData.command.data",
               "controlType": "DROP_DOWN",
               "initialValue": "GET_COLLECTION",
               "options": [
                 {
                   "label": "List Documents",
+                  "labelKey": "FIRESTORE_QUERY_COMMAND_LIST_DOCUMENTS",
                   "value": "GET_COLLECTION"
                 },
                 {
                   "label": "Create document",
+                  "labelKey": "FIRESTORE_QUERY_COMMAND_CREATE_DOCUMENT",
                   "value": "CREATE_DOCUMENT"
                 },
                 {
                   "label": "Update document",
+                  "labelKey": "FIRESTORE_QUERY_COMMAND_UPDATE_DOCUMENT",
                   "value": "UPDATE_DOCUMENT"
                 },
                 {
                   "label": "Delete document",
+                  "labelKey": "FIRESTORE_QUERY_COMMAND_DELETE_DOCUMENT",
                   "value": "DELETE_DOCUMENT"
                 },
                 {
                   "label": "Get Document",
+                  "labelKey": "FIRESTORE_QUERY_COMMAND_GET_DOCUMENT",
                   "value": "GET_DOCUMENT"
                 },
                 {
                   "label": "Upsert Document",
+                  "labelKey": "FIRESTORE_QUERY_COMMAND_UPSERT_DOCUMENT",
                   "value": "SET_DOCUMENT"
                 },
                 {
                   "label": "Add document to collection",
+                  "labelKey": "FIRESTORE_QUERY_COMMAND_ADD_TO_COLLECTION",
                   "value": "ADD_TO_COLLECTION"
                 }
               ]

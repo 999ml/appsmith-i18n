@@ -1,4 +1,19 @@
 import { APPSMITH_NAMESPACED_FUNCTIONS as EE_APPSMITH_NAMESPACED_FUNCTIONS } from "ee/entities/Engine/actionHelpers";
+import {
+  ACTION_CREATOR_FILE_TYPE_CSV,
+  ACTION_CREATOR_FILE_TYPE_HTML,
+  ACTION_CREATOR_FILE_TYPE_JPEG,
+  ACTION_CREATOR_FILE_TYPE_JSON,
+  ACTION_CREATOR_FILE_TYPE_PLAIN_TEXT,
+  ACTION_CREATOR_FILE_TYPE_PNG,
+  ACTION_CREATOR_FILE_TYPE_SVG,
+  ACTION_CREATOR_NAV_TARGET_NEW_WINDOW,
+  ACTION_CREATOR_NAV_TARGET_SAME_WINDOW,
+  ACTION_CREATOR_NEW_MODAL,
+  ACTION_CREATOR_SELECT_ACTION,
+  ACTION_CREATOR_SELECT_FILE_TYPE_OPTIONAL,
+  createMessage,
+} from "ee/constants/messages";
 
 export enum APPSMITH_GLOBAL_FUNCTIONS {
   navigateTo = "navigateTo",
@@ -46,25 +61,57 @@ export const RESET_CHILDREN_OPTIONS = [
   { label: "false", value: "false", id: "false" },
 ];
 
-export const FILE_TYPE_OPTIONS = [
-  { label: "Select file type (optional)", value: "", id: "" },
-  { label: "Plain text", value: "'text/plain'", id: "text/plain" },
-  { label: "HTML", value: "'text/html'", id: "text/html" },
-  { label: "CSV", value: "'text/csv'", id: "text/csv" },
-  { label: "JSON", value: "'application/json'", id: "application/json" },
-  { label: "JPEG", value: "'image/jpeg'", id: "image/jpeg" },
-  { label: "PNG", value: "'image/png'", id: "image/png" },
-  { label: "SVG", value: "'image/svg+xml'", id: "image/svg+xml" },
+export const getFileTypeOptions = () => [
+  {
+    label: createMessage(ACTION_CREATOR_SELECT_FILE_TYPE_OPTIONAL),
+    value: "",
+    id: "",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_FILE_TYPE_PLAIN_TEXT),
+    value: "'text/plain'",
+    id: "text/plain",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_FILE_TYPE_HTML),
+    value: "'text/html'",
+    id: "text/html",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_FILE_TYPE_CSV),
+    value: "'text/csv'",
+    id: "text/csv",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_FILE_TYPE_JSON),
+    value: "'application/json'",
+    id: "application/json",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_FILE_TYPE_JPEG),
+    value: "'image/jpeg'",
+    id: "image/jpeg",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_FILE_TYPE_PNG),
+    value: "'image/png'",
+    id: "image/png",
+  },
+  {
+    label: createMessage(ACTION_CREATOR_FILE_TYPE_SVG),
+    value: "'image/svg+xml'",
+    id: "image/svg+xml",
+  },
 ];
 
-export const NAVIGATION_TARGET_FIELD_OPTIONS = [
+export const getNavigationTargetFieldOptions = () => [
   {
-    label: "Same window",
+    label: createMessage(ACTION_CREATOR_NAV_TARGET_SAME_WINDOW),
     value: "'SAME_WINDOW'",
     id: "SAME_WINDOW",
   },
   {
-    label: "New window",
+    label: createMessage(ACTION_CREATOR_NAV_TARGET_NEW_WINDOW),
     value: "'NEW_WINDOW'",
     id: "NEW_WINDOW",
   },
@@ -85,12 +132,10 @@ export const NAVIGATE_TO_TAB_OPTIONS = {
   URL: "url",
 };
 
-export const NEW_MODAL_LABEL = "New Modal";
-const SELECT_OPTIONS_LABEL = "Select file type (optional)";
+export const getNewModalLabel = () => createMessage(ACTION_CREATOR_NEW_MODAL);
 
-export const DEFAULT_LABELS = [NEW_MODAL_LABEL, SELECT_OPTIONS_LABEL];
-
-export const DEFAULT_SELECTOR_VIEW_TEXT = "Select Action";
+export const getDefaultSelectorViewText = () =>
+  createMessage(ACTION_CREATOR_SELECT_ACTION);
 
 export const EMPTY_BINDING = "{{}}";
 export const EMPTY_BINDING_WITH_EMPTY_OBJECT = "{{{}}}";

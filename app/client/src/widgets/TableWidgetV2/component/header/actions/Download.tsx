@@ -11,6 +11,7 @@ import { ENTITY_TYPE } from "ee/entities/AppsmithConsole/utils";
 import React, { memo } from "react";
 import styled, { createGlobalStyle } from "styled-components";
 import AppsmithConsole from "utils/AppsmithConsole";
+import i18n from "../../../../../i18n";
 import type { ReactTableColumnProps } from "../../Constants";
 import { TableIconWrapper } from "../../TableStyledWrappers";
 import ActionItem from "./ActionItem";
@@ -85,11 +86,15 @@ interface DownloadOptionProps {
 
 const dowloadOptions: DownloadOptionProps[] = [
   {
-    label: "Download as CSV",
+    label: i18n.t("widgets:TABLE_WIDGET_V2.header.downloadAsCsv", {
+      defaultValue: "Download as CSV",
+    }),
     value: "CSV",
   },
   {
-    label: "Download as Excel",
+    label: i18n.t("widgets:TABLE_WIDGET_V2.header.downloadAsExcel", {
+      defaultValue: "Download as Excel",
+    }),
     value: "EXCEL",
   },
 ];
@@ -133,6 +138,9 @@ const downloadDataAsCSV = (props: {
 
 function TableDataDownload(props: TableDataDownloadProps) {
   const [selected, selectMenu] = React.useState(false);
+  const downloadTitle = i18n.t("widgets:TABLE_WIDGET_V2.header.download", {
+    defaultValue: "Download",
+  });
   const downloadFile = (type: string) => {
     if (type === "CSV") {
       downloadTableDataAsCsv();
@@ -180,7 +188,13 @@ function TableDataDownload(props: TableDataDownloadProps) {
       const ws = XLSX.utils.aoa_to_sheet(tableData);
       const wb = XLSX.utils.book_new();
 
-      XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+      XLSX.utils.book_append_sheet(
+        wb,
+        ws,
+        i18n.t("widgets:TABLE_WIDGET_V2.header.excelSheetName", {
+          defaultValue: "Sheet1",
+        }),
+      );
 
       // Generate and download file
       XLSX.writeFile(wb, `${props.widgetName}.xlsx`);
@@ -221,7 +235,7 @@ function TableDataDownload(props: TableDataDownloadProps) {
         <IconWrapper color={Colors.CADET_BLUE} height={20} width={20}>
           <DownloadIcon />
         </IconWrapper>
-        <span className="action-title">Download</span>
+        <span className="action-title">{downloadTitle}</span>
       </TableIconWrapper>
     );
   }
@@ -243,7 +257,7 @@ function TableDataDownload(props: TableDataDownloadProps) {
           icon="download"
           selectMenu={selectMenu}
           selected={selected}
-          title="Download"
+          title={downloadTitle}
           width={16}
         />
         <DropDownWrapper>

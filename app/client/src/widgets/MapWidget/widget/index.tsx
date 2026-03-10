@@ -29,6 +29,7 @@ import type {
   PropertyUpdates,
 } from "WidgetProvider/types";
 import { WIDGET_TAGS } from "constants/WidgetConstants";
+import i18n from "../../../i18n";
 
 const DisabledContainer = styled.div<{
   borderRadius: string;
@@ -568,19 +569,36 @@ class MapWidget extends BaseWidget<MapWidgetProps, WidgetState> {
             borderRadius={this.props.borderRadius}
             boxShadow={this.props.boxShadow}
           >
-            <h1>{"Map Widget disabled"}</h1>
-            <mark>Key: x{this.props.googleMapsApiKey}x</mark>
-            <p>{"Map widget requires a Google Maps API key"}</p>
+            <h1>
+              {i18n.t("widgets:map.disabled_title", {
+                defaultValue: "Map Widget disabled",
+              })}
+            </h1>
+            <mark>
+              {i18n.t("widgets:map.api_key_label", { defaultValue: "Key:" })} x
+              {this.props.googleMapsApiKey}x
+            </mark>
             <p>
-              {"See our"}
+              {i18n.t("widgets:map.requires_google_maps_api_key", {
+                defaultValue: "Map widget requires a Google Maps API key",
+              })}
+            </p>
+            <p>
+              {i18n.t("widgets:map.configure_api_keys_prefix", {
+                defaultValue: "See our",
+              })}{" "}
               <a
                 href="https://docs.appsmith.com/getting-started/setup/instance-configuration/google-maps"
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                {" documentation "}
-              </a>
-              {"to configure API keys"}
+                {i18n.t("widgets:map.documentation", {
+                  defaultValue: "documentation",
+                })}
+              </a>{" "}
+              {i18n.t("widgets:map.configure_api_keys_suffix", {
+                defaultValue: "to configure API keys",
+              })}
             </p>
           </DisabledContainer>
         )}

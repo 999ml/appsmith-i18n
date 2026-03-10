@@ -4,7 +4,7 @@ import { getCurrentApplication } from "ee/selectors/applicationSelectors";
 import { APP_NAVIGATION_SETTING, createMessage } from "ee/constants/messages";
 import type { NavigationSetting } from "constants/AppConstants";
 import { NAVIGATION_SETTINGS } from "constants/AppConstants";
-import _, { debounce, isEmpty, isPlainObject } from "lodash";
+import { debounce, isEmpty, isPlainObject } from "lodash";
 import ButtonGroupSetting from "./ButtonGroupSetting";
 import ColorStyleIcon from "./ColorStyleIcon";
 import SwitchSetting from "./SwitchSetting";
@@ -174,11 +174,15 @@ function NavigationSettings() {
             navigationSetting={navigationSetting}
             options={[
               {
-                label: _.startCase(NAVIGATION_SETTINGS.ORIENTATION.TOP),
+                label: createMessage(
+                  APP_NAVIGATION_SETTING.orientationTopOption,
+                ),
                 value: NAVIGATION_SETTINGS.ORIENTATION.TOP,
               },
               {
-                label: _.startCase(NAVIGATION_SETTINGS.ORIENTATION.SIDE),
+                label: createMessage(
+                  APP_NAVIGATION_SETTING.orientationSideOption,
+                ),
                 value: NAVIGATION_SETTINGS.ORIENTATION.SIDE,
               },
             ]}
@@ -193,21 +197,27 @@ function NavigationSettings() {
               navigationSetting={navigationSetting}
               options={[
                 {
-                  label: _.startCase(NAVIGATION_SETTINGS.NAV_STYLE.STACKED),
+                  label: createMessage(
+                    APP_NAVIGATION_SETTING.navStyleStackedOption,
+                  ),
                   value: NAVIGATION_SETTINGS.NAV_STYLE.STACKED,
                   hidden:
                     navigationSetting?.orientation ===
                     NAVIGATION_SETTINGS.ORIENTATION.SIDE,
                 },
                 {
-                  label: _.startCase(NAVIGATION_SETTINGS.NAV_STYLE.INLINE),
+                  label: createMessage(
+                    APP_NAVIGATION_SETTING.navStyleInlineOption,
+                  ),
                   value: NAVIGATION_SETTINGS.NAV_STYLE.INLINE,
                   hidden:
                     navigationSetting?.orientation ===
                     NAVIGATION_SETTINGS.ORIENTATION.SIDE,
                 },
                 {
-                  label: _.startCase(NAVIGATION_SETTINGS.NAV_STYLE.SIDEBAR),
+                  label: createMessage(
+                    APP_NAVIGATION_SETTING.navStyleSidebarOption,
+                  ),
                   value: NAVIGATION_SETTINGS.NAV_STYLE.SIDEBAR,
                   hidden:
                     navigationSetting?.orientation ===
@@ -231,7 +241,9 @@ function NavigationSettings() {
                       colorStyle={NAVIGATION_SETTINGS.COLOR_STYLE.LIGHT}
                     />
                     <span>
-                      {_.startCase(NAVIGATION_SETTINGS.COLOR_STYLE.LIGHT)}
+                      {createMessage(
+                        APP_NAVIGATION_SETTING.colorStyleLightOption,
+                      )}
                     </span>
                   </div>
                 ),
@@ -244,7 +256,9 @@ function NavigationSettings() {
                       colorStyle={NAVIGATION_SETTINGS.COLOR_STYLE.THEME}
                     />
                     <span>
-                      {_.startCase(NAVIGATION_SETTINGS.COLOR_STYLE.THEME)}
+                      {createMessage(
+                        APP_NAVIGATION_SETTING.colorStyleThemeOption,
+                      )}
                     </span>
                   </div>
                 ),

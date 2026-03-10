@@ -2,7 +2,7 @@ import React from "react";
 import { Icon } from "@appsmith/ads";
 import { AppsmithFunction, FieldType } from "../../constants";
 import type { ActionTree } from "../../types";
-import { FIELD_GROUP_CONFIG } from "../../FieldGroup/FieldGroupConfig";
+import { getFieldGroupConfig } from "../../FieldGroup/FieldGroupConfig";
 import { getFunctionName, getFunctionArguments } from "@shared/ast";
 import { FIELD_CONFIG } from "../../Field/FieldConfig";
 import { getCodeFromMoustache, getEvaluationVersion } from "../../utils";
@@ -10,6 +10,21 @@ import { ApiMethodIcon } from "pages/Editor/Explorer/ExplorerIcons";
 import { getCurrentActions } from "ee/selectors/entitiesSelector";
 import { useSelector } from "react-redux";
 import type { HTTP_METHOD } from "PluginActionEditor/constants/CommonApiConstants";
+import {
+  ACTION_CREATOR_ADD_CALLBACK,
+  ACTION_CREATOR_ADD_DATA_TO_DOWNLOAD,
+  ACTION_CREATOR_ADD_ID,
+  ACTION_CREATOR_ADD_INTERVAL,
+  ACTION_CREATOR_ADD_KEY,
+  ACTION_CREATOR_ADD_MESSAGE,
+  ACTION_CREATOR_ADD_REDIRECT_URL,
+  ACTION_CREATOR_ADD_TEXT,
+  ACTION_CREATOR_SELECT_AN_ACTION,
+  ACTION_CREATOR_SELECT_MODAL,
+  ACTION_CREATOR_SELECT_PAGE,
+  ACTION_CREATOR_SELECT_WIDGET,
+  createMessage,
+} from "ee/constants/messages";
 
 function GetIconForAction(
   actionType: ActionTree["actionType"],
@@ -104,33 +119,39 @@ function getActionHeading(
 ) {
   switch (actionType) {
     case AppsmithFunction.none:
-      return "Select an action";
+      return createMessage(ACTION_CREATOR_SELECT_AN_ACTION);
 
     case AppsmithFunction.navigateTo:
       return (
         FIELD_CONFIG[FieldType.PAGE_SELECTOR_FIELD].getter(code).slice(1, -1) ||
-        "Select page"
+        createMessage(ACTION_CREATOR_SELECT_PAGE)
       );
 
     case AppsmithFunction.showAlert:
       return (
-        FIELD_CONFIG[FieldType.ALERT_TEXT_FIELD].getter(code) || "Add message"
+        FIELD_CONFIG[FieldType.ALERT_TEXT_FIELD].getter(code) ||
+        createMessage(ACTION_CREATOR_ADD_MESSAGE)
       );
 
     case AppsmithFunction.storeValue:
       return (
         FIELD_CONFIG[FieldType.KEY_TEXT_FIELD_STORE_VALUE].getter(code) ||
-        "Add key"
+        createMessage(ACTION_CREATOR_ADD_KEY)
       );
 
     case AppsmithFunction.copyToClipboard:
-      return FIELD_CONFIG[FieldType.COPY_TEXT_FIELD].getter(code) || "Add text";
+      return (
+        FIELD_CONFIG[FieldType.COPY_TEXT_FIELD].getter(code) ||
+        createMessage(ACTION_CREATOR_ADD_TEXT)
+      );
 
     case AppsmithFunction.download:
       const fileName =
         FIELD_CONFIG[FieldType.DOWNLOAD_FILE_NAME_FIELD].getter(code);
 
-      return fileName ? fileName : "Add data to download";
+      return fileName
+        ? fileName
+        : createMessage(ACTION_CREATOR_ADD_DATA_TO_DOWNLOAD);
 
     case AppsmithFunction.jsFunction:
       if (minimal) {
@@ -154,19 +175,19 @@ function getActionHeading(
     case AppsmithFunction.showModal:
       return (
         FIELD_CONFIG[FieldType.SHOW_MODAL_FIELD].getter(code).split(".")[0] ||
-        "Select modal"
+        createMessage(ACTION_CREATOR_SELECT_MODAL)
       );
 
     case AppsmithFunction.closeModal:
       return (
         FIELD_CONFIG[FieldType.CLOSE_MODAL_FIELD].getter(code).split(".")[0] ||
-        "Select modal"
+        createMessage(ACTION_CREATOR_SELECT_MODAL)
       );
 
     case AppsmithFunction.resetWidget:
       return (
         FIELD_CONFIG[FieldType.WIDGET_NAME_FIELD].getter(code).slice(1, -1) ||
-        "Select widget"
+        createMessage(ACTION_CREATOR_SELECT_WIDGET)
       );
 
     case AppsmithFunction.clearStore:
@@ -175,18 +196,19 @@ function getActionHeading(
     case AppsmithFunction.removeValue:
       return (
         FIELD_CONFIG[FieldType.KEY_TEXT_FIELD_REMOVE_VALUE].getter(code) ||
-        "Add key"
+        createMessage(ACTION_CREATOR_ADD_KEY)
       );
 
     case AppsmithFunction.setInterval:
       return (
         getCodeFromMoustache(FIELD_CONFIG[FieldType.DELAY_FIELD].getter(code)) +
-          "ms" || "Add interval"
+          "ms" || createMessage(ACTION_CREATOR_ADD_INTERVAL)
       );
 
     case AppsmithFunction.clearInterval:
       return (
-        FIELD_CONFIG[FieldType.CLEAR_INTERVAL_ID_FIELD].getter(code) || "Add Id"
+        FIELD_CONFIG[FieldType.CLEAR_INTERVAL_ID_FIELD].getter(code) ||
+        createMessage(ACTION_CREATOR_ADD_ID)
       );
 
     case AppsmithFunction.getGeolocation:
@@ -195,7 +217,7 @@ function getActionHeading(
           FIELD_CONFIG[FieldType.CALLBACK_FUNCTION_FIELD_GEOLOCATION].getter(
             code,
           ),
-        ) || "Add callback"
+        ) || createMessage(ACTION_CREATOR_ADD_CALLBACK)
       );
 
     case AppsmithFunction.watchGeolocation:
@@ -206,12 +228,14 @@ function getActionHeading(
 
     case AppsmithFunction.postWindowMessage:
       return (
-        FIELD_CONFIG[FieldType.MESSAGE_FIELD].getter(code) || "Add message"
+        FIELD_CONFIG[FieldType.MESSAGE_FIELD].getter(code) ||
+        createMessage(ACTION_CREATOR_ADD_MESSAGE)
       );
 
     case AppsmithFunction.logoutUser:
       return (
-        FIELD_CONFIG[FieldType.URL_FIELD].getter(code) || "Add redirect url"
+        FIELD_CONFIG[FieldType.URL_FIELD].getter(code) ||
+        createMessage(ACTION_CREATOR_ADD_REDIRECT_URL)
       );
   }
 
@@ -224,12 +248,13 @@ export function getActionInfo(
   minimal = false,
 ) {
   const Icon = GetIconForAction(actionType, code);
+  const fieldGroupConfig = getFieldGroupConfig();
 
   if (!actionType) {
     actionType = AppsmithFunction.none;
   }
 
-  const actionTypeLabel = FIELD_GROUP_CONFIG[actionType].label;
+  const actionTypeLabel = fieldGroupConfig[actionType].label;
 
   const action = getActionHeading(`{{${code}}}`, actionType, minimal);
 
@@ -239,5 +264,5 @@ export function getActionInfo(
 export function getActionTypeLabel(
   actionType: ActionTree["actionType"],
 ): string {
-  return FIELD_GROUP_CONFIG[actionType].label;
+  return getFieldGroupConfig()[actionType].label;
 }

@@ -25,6 +25,7 @@ import {
 import type { DefaultRootState } from "react-redux";
 import { getWidget } from "sagas/selectors";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
+import { SELECT_FIELD } from "ee/constants/messages";
 
 export interface OneClickDropdownFieldProps {
   label: string;
@@ -160,6 +161,7 @@ export function useDropdown(props: OneClickDropdownFieldProps) {
   };
 
   const selectedValue = get(config, configName);
+  const labelText = useMemo(() => createMessage(SELECT_FIELD, name), [name]);
 
   const selected = useMemo(() => {
     if (selectedValue) {
@@ -200,6 +202,7 @@ export function useDropdown(props: OneClickDropdownFieldProps) {
   return {
     error: undefined,
     label,
+    labelText,
     options,
     handleClear,
     handleSelect,

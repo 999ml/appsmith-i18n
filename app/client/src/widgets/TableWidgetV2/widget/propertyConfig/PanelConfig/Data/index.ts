@@ -1,7 +1,8 @@
 import { ValidationTypes } from "constants/WidgetValidation";
 import { get } from "lodash";
 import { AutocompleteDataType } from "utils/autocomplete/AutocompleteDataType";
-import { CurrencyDropdownOptions } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
+import { CurrencyTypeOptions } from "constants/Currency";
+import { getCurrencyDropdownOptions } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
 import type { TableWidgetProps } from "widgets/TableWidgetV2/constants";
 import { ColumnTypes, DateInputFormat } from "widgets/TableWidgetV2/constants";
 import {
@@ -322,7 +323,7 @@ export default {
       controlType: "DROP_DOWN",
       customJSControl: "TABLE_COMPUTE_VALUE",
       searchPlaceholderText: "Search by code or name",
-      options: CurrencyDropdownOptions,
+      options: () => getCurrencyDropdownOptions(),
       virtual: true,
       isJSConvertible: true,
       isBindProperty: true,
@@ -334,9 +335,7 @@ export default {
           params: {
             default: "USD",
             required: true,
-            allowedValues: CurrencyDropdownOptions.map(
-              (option) => option.value,
-            ),
+            allowedValues: CurrencyTypeOptions.map((option) => option.currency),
           },
         },
       },

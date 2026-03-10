@@ -8,6 +8,7 @@ import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import {
   MAXIMIZE_BUTTON_TOOLTIP,
   MINIMIZE_BUTTON_TOOLTIP,
+  SPLITPANE_ANNOUNCEMENT,
   createMessage,
 } from "ee/constants/messages";
 import { setIdeEditorViewMode } from "actions/ideActions";
@@ -105,7 +106,7 @@ export const ScreenModeToggle = (props: Props) => {
       <Nudge
         align="center"
         delayOpen={500}
-        message="Write code and configure UI elements side by side"
+        message={createMessage(SPLITPANE_ANNOUNCEMENT.NUDGE_MESSAGE)}
         onDismissClick={dismissNudge}
         side="left"
         trigger={minimiseButton}

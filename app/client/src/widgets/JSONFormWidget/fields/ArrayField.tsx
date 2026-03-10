@@ -32,6 +32,7 @@ import { FIELD_MARGIN_BOTTOM } from "../component/styleConstants";
 import { generateReactKey } from "utils/generators";
 import { schemaItemDefaultValue } from "../helper";
 import { klonaRegularWithTelemetry } from "utils/helpers";
+import { useI18n } from "hooks/useI18n";
 
 type ArrayComponentProps = FieldComponentBaseProps & {
   backgroundColor?: string;
@@ -164,6 +165,7 @@ function ArrayField({
   propertyPath,
   schemaItem,
 }: ArrayFieldProps) {
+  const { translate } = useI18n();
   const { getValues, setValue, watch } = useFormContext();
   const keysRef = useRef<string[]>([]);
   const removedKeys = useRef<string[]>([]);
@@ -367,7 +369,9 @@ function ArrayField({
               type="button"
             >
               {deleteIcon}
-              <span className="t--text">Delete</span>
+              <span className="t--text">
+                {translate("common:delete", { defaultValue: "Delete" })}
+              </span>
             </StyledDeleteButton>
           </StyledItemWrapper>
         </Accordion>
@@ -418,7 +422,9 @@ function ArrayField({
             style={{ color: schemaItem.accentColor || Colors.GREEN }}
           />
         </StyledIconWrapper>
-        <span className="t--text">Add New</span>
+        <span className="t--text">
+          {translate("common:add", { defaultValue: "Add New" })}
+        </span>
       </StyledButton>
     </StyledNestedFormWrapper>
   );

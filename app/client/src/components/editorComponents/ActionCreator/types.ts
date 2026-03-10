@@ -143,7 +143,7 @@ export interface OptionListType {
 
 export interface AppsmithFunctionConfigValues {
   label: (args: FieldProps) => string;
-  defaultText: string;
+  defaultText: string | (() => string);
   options: (args: FieldProps) => null | TreeDropdownOption[] | OptionListType;
   getter: (arg1: string, arg2?: number) => string;
   setter: (

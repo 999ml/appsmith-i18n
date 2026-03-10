@@ -32,6 +32,7 @@ import { DSEventTypes } from "utils/AppsmithUtils";
 import { getBrandColors } from "ee/selectors/organizationSelectors";
 import FocusTrap from "focus-trap-react";
 import { createMessage, FULL_COLOR_PICKER_LABEL } from "ee/constants/messages";
+import { useI18n } from "hooks/useI18n";
 
 const MAX_COLS = 10;
 
@@ -129,6 +130,7 @@ const PopupContainer = styled.div`
 `;
 
 function ColorPickerPopup(props: ColorPickerPopupProps) {
+  const { translate } = useI18n();
   const themeColors = useSelector(getSelectedAppThemeProperties).colors;
   const brandColors = useSelector(getBrandColors);
   const widgets = useSelector(getWidgets);
@@ -171,9 +173,17 @@ function ColorPickerPopup(props: ColorPickerPopupProps) {
     >
       {showThemeColors && (
         <div className="space-y-2">
-          <h2 className="pb-2 font-semibold border-b">Color Styles</h2>
+          <h2 className="pb-2 font-semibold border-b">
+            {translate("widgets:colorPicker.color_styles", {
+              defaultValue: "Color Styles",
+            })}
+          </h2>
           <section className="space-y-2">
-            <h3 className="text-xs">Theme Colors</h3>
+            <h3 className="text-xs">
+              {translate("widgets:colorPicker.theme_colors", {
+                defaultValue: "Theme Colors",
+              })}
+            </h3>
             <div className="grid grid-cols-5 gap-2">
               {Object.keys(themeColors).map((colorKey, colorIndex) => (
                 <div
@@ -203,7 +213,11 @@ function ColorPickerPopup(props: ColorPickerPopupProps) {
       )}
       {brandColors && Object.keys(brandColors).length > 0 && (
         <section className="space-y-2">
-          <h3 className="text-xs">Brand Colors</h3>
+          <h3 className="text-xs">
+            {translate("widgets:colorPicker.brand_colors", {
+              defaultValue: "Brand Colors",
+            })}
+          </h3>
           <div className="grid grid-cols-5 gap-2">
             {Object.keys(brandColors).map(
               (colorKey: string, colorIndex: number) => (
@@ -227,7 +241,11 @@ function ColorPickerPopup(props: ColorPickerPopupProps) {
       )}
       {showApplicationColors && applicationColors.length > 0 && (
         <section className="space-y-2">
-          <h3 className="text-xs">Application Colors</h3>
+          <h3 className="text-xs">
+            {translate("widgets:colorPicker.application_colors", {
+              defaultValue: "Application Colors",
+            })}
+          </h3>
           <div className="grid grid-cols-5 gap-2">
             {Object.values(applicationColors).map(
               (colorCode: string, colorIndex) => (
@@ -254,7 +272,11 @@ function ColorPickerPopup(props: ColorPickerPopupProps) {
         {(showThemeColors ||
           (brandColors && Object.keys(brandColors).length > 0) ||
           (showApplicationColors && applicationColors.length > 0)) && (
-          <h3 className="text-xs">All Colors</h3>
+          <h3 className="text-xs">
+            {translate("widgets:colorPicker.all_colors", {
+              defaultValue: "All Colors",
+            })}
+          </h3>
         )}
         <div
           className="grid grid-cols-5 gap-2 t--tailwind-colors"
@@ -352,6 +374,7 @@ const ColorPickerComponent = React.forwardRef(
       placeholderText,
       setFullColorPicker: setDefaultFullColorPickerValue,
     } = props;
+    const { translate } = useI18n();
     const popupRef = useRef<HTMLDivElement>(null);
     const inputGroupRef = useRef<HTMLInputElement>(null);
     // isClick is used to track whether the input field is in focus by mouse click or by keyboard
@@ -641,7 +664,12 @@ const ColorPickerComponent = React.forwardRef(
             }
             onChange={handleChangeColor}
             onClick={handleInputClick}
-            placeholder={placeholderText || "enter color name or hex"}
+            placeholder={
+              placeholderText ||
+              translate("widgets:colorPicker.enter_color_name_or_hex", {
+                defaultValue: "enter color name or hex",
+              })
+            }
             type={isFullColorPicker ? "color" : "text"}
             value={color}
           />

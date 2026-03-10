@@ -10,8 +10,11 @@
       "children": [
         {
           "label": "Models",
+          "labelKey": "OPEN_AI_QUERY_MODELS_LABEL",
           "tooltipText": "Select the model for response generation",
+          "tooltipTextKey": "OPEN_AI_QUERY_CHAT_MODELS_TOOLTIP",
           "subtitle": "ID of the model to use.",
+          "subtitleKey": "OPEN_AI_QUERY_MODELS_SUBTITLE",
           "isRequired": true,
           "propertyName": "chat_model_id",
           "configProperty": "actionConfiguration.formData.chatModel.data",
@@ -19,6 +22,7 @@
           "initialValue": "",
           "options": [],
           "placeholderText": "All models will be fetched.",
+          "placeholderTextKey": "OPEN_AI_QUERY_MODELS_PLACEHOLDER",
           "fetchOptionsConditionally": true,
           "setFirstOptionAsDefault": true,
           "alternateViewTypes": ["json"],
@@ -39,7 +43,11 @@
           "label": "Max Tokens",
           "tooltipText": "The maximum number of tokens to generate in the chat completion.",
           "subtitle": "The maximum number of tokens to generate in the chat completion.",
-          "Description": "Put a positive integer value",
+          "labelKey": "OPEN_AI_QUERY_MAX_TOKENS_LABEL",
+          "tooltipTextKey": "OPEN_AI_QUERY_MAX_TOKENS_TOOLTIP",
+          "subtitleKey": "OPEN_AI_QUERY_MAX_TOKENS_SUBTITLE",
+          "description": "Put a positive integer value",
+          "descriptionKey": "OPEN_AI_QUERY_MAX_TOKENS_DESCRIPTION",
           "configProperty": "actionConfiguration.formData.maxTokens",
           "controlType": "INPUT_TEXT",
           "initialValue": "16",
@@ -55,25 +63,33 @@
           "label": "Messages",
           "tooltipText": "Ask a question",
           "subtitle": "A list of messages comprising the conversation so far.",
+          "labelKey": "OPEN_AI_QUERY_MESSAGES_LABEL",
+          "tooltipTextKey": "OPEN_AI_QUERY_MESSAGES_TOOLTIP",
+          "subtitleKey": "OPEN_AI_QUERY_MESSAGES_SUBTITLE",
           "propertyName": "messages",
           "isRequired": true,
           "configProperty": "actionConfiguration.formData.messages.data",
           "controlType": "ARRAY_FIELD",
           "alternateViewTypes": ["json"],
           "addMoreButtonLabel": "Add message",
+          "addMoreButtonLabelKey": "OPEN_AI_QUERY_MESSAGES_ADD_BUTTON",
           "schema": [
             {
               "label": "Role",
+              "labelKey": "OPEN_AI_QUERY_MESSAGES_ROLE_LABEL",
               "key": "role",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
               "placeholderText": "user OR system",
+              "placeholderTextKey": "OPEN_AI_QUERY_MESSAGES_ROLE_PLACEHOLDER",
               "initialValue": "user"
             },
             {
               "label": "Content",
+              "labelKey": "OPEN_AI_QUERY_MESSAGES_CONTENT_LABEL",
               "key": "content",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
-              "placeholderText": "{{ UserInput.text }}"
+              "placeholderText": "{{ UserInput.text }}",
+              "placeholderTextKey": "OPEN_AI_QUERY_MESSAGES_CONTENT_PLACEHOLDER"
             }
           ]
         }
@@ -84,9 +100,13 @@
       "children": [
         {
           "label": "Temperature",
+          "labelKey": "OPEN_AI_QUERY_TEMPERATURE_LABEL",
           "tooltipText": "Put a value between 0 and 2",
-          "Description": "Put a value between 0 and 2",
+          "tooltipTextKey": "OPEN_AI_QUERY_TEMPERATURE_TOOLTIP",
+          "description": "Put a value between 0 and 2",
+          "descriptionKey": "OPEN_AI_QUERY_TEMPERATURE_DESCRIPTION",
           "subtitle": "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.",
+          "subtitleKey": "OPEN_AI_QUERY_TEMPERATURE_SUBTITLE",
           "configProperty": "actionConfiguration.formData.temperature",
           "controlType": "INPUT_TEXT",
           "dataType": "NUMBER",

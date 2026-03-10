@@ -120,6 +120,8 @@ export type DropdownProps = CommonComponentProps &
     customBadge?: JSX.Element;
     selectedHighlightBg?: string;
     showEmptyOptions?: boolean;
+    emptyStateTitle?: string;
+    emptyStateSubtitle?: string;
   };
 export interface DefaultDropDownValueNodeProps {
   selected: DropdownOption | DropdownOption[];
@@ -850,11 +852,14 @@ export function RenderDropdownOptions(props: DropdownOptionsProps) {
   };
 
   function EmptyState() {
+    const title = props.emptyStateTitle || "No results found";
+    const subtitle =
+      props.emptyStateSubtitle || "Try to search a different keyword";
     return (
       <EmptyStateWrapper>
-        <Text type={TextType.P1}>No results found</Text>
+        <Text type={TextType.P1}>{title}</Text>
         {props.enableSearch && (
-          <Text type={TextType.P2}>Try to search a different keyword</Text>
+          <Text type={TextType.P2}>{subtitle}</Text>
         )}
       </EmptyStateWrapper>
     );

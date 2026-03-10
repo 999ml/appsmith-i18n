@@ -133,7 +133,7 @@ function SearchBox({ category, query, setCategory, setQuery }: SearchBoxProps) {
         {isMenu(category) && <Icon name="search" size="md" />}
         {category.title && (
           <CategoryDisplay className="t--global-search-category">
-            {category.id}
+            {category.title}
             <Icon
               name="close"
               onClick={() => setCategory({ id: SEARCH_CATEGORY_ID.INIT })}

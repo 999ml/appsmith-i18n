@@ -2,7 +2,6 @@ import React, { useMemo } from "react";
 
 import { useDispatch } from "react-redux";
 import { useBoolean, useEventCallback } from "usehooks-ts";
-import pluralize from "pluralize";
 
 import { Callout, Tooltip, type CalloutLinkProps } from "@appsmith/ads";
 
@@ -18,7 +17,12 @@ import { scrollbarWidth } from "utils/helpers";
 import { openPluginActionSettings } from "../../../../store";
 import {
   createMessage,
+  EDITOR_PANE_TEXTS,
   PREPARED_STATEMENT_WARNING,
+  RESPONSE_META_RECORD_COUNT,
+  RESPONSE_TOOLTIP_RESPONSE_SIZE,
+  RESPONSE_TOOLTIP_STATUS,
+  RESPONSE_TOOLTIP_TIME_TO_RUN,
 } from "ee/constants/messages";
 import { ENTITY_TYPE } from "ee/entities/AppsmithConsole/utils";
 import type { SourceEntity } from "entities/AppsmithConsole";
@@ -95,7 +99,7 @@ export function Response(props: ResponseProps) {
       const messages = [
         [
           "duration",
-          "Time to run",
+          createMessage(RESPONSE_TOOLTIP_TIME_TO_RUN),
           `${(Number(actionResponse.duration) / 1000).toFixed(1)}s`,
         ],
       ];
@@ -103,13 +107,17 @@ export function Response(props: ResponseProps) {
       if (actionResponse.size) {
         messages.push([
           "size",
-          "Response size",
+          createMessage(RESPONSE_TOOLTIP_RESPONSE_SIZE),
           `${(Number(actionResponse.size) / 1000).toFixed(1)}kb`,
         ]);
       }
 
       if (actionResponse.statusCode) {
-        messages.push(["statusCode", "Status", actionResponse.statusCode]);
+        messages.push([
+          "statusCode",
+          createMessage(RESPONSE_TOOLTIP_STATUS),
+          actionResponse.statusCode,
+        ]);
       }
 
       return (
@@ -176,7 +184,10 @@ export function Response(props: ResponseProps) {
   if (isRunning) {
     return (
       <Styled.LoadingContainer>
-        <ActionExecutionInProgressView actionType="query" theme={theme} />
+        <ActionExecutionInProgressView
+          actionType={createMessage(EDITOR_PANE_TEXTS.search_objects.query)}
+          theme={theme}
+        />
       </Styled.LoadingContainer>
     );
   }
@@ -250,7 +261,9 @@ export function Response(props: ResponseProps) {
                     $hasTooltip={!!tooltipContent}
                     data-testid="t--response-record-count"
                     kind="code"
-                  >{`${recordCount} ${pluralize("record", recordCount)}`}</Styled.StatusBarText>
+                  >
+                    {createMessage(RESPONSE_META_RECORD_COUNT, recordCount)}
+                  </Styled.StatusBarText>
                 )}
               </Styled.StatusBarInfo>
             </Tooltip>

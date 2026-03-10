@@ -1,8 +1,29 @@
 import React from "react";
 import {
   ACTION_OPERATION_DESCRIPTION,
+  ACTION_CREATOR_NEW_JS_OBJECT,
+  CREATE_A_NEW_ITEM,
+  CREATE_NEW_DATASOURCE,
+  CREATE_NEW_DATASOURCE_GRAPHQL_API,
+  CREATE_NEW_DATASOURCE_IN_WORKSPACE,
+  CREATE_NEW_DATASOURCE_REST_API,
+  CREATE_QUERY_IN_DATASOURCE,
+  DATASOURCE_QUERY_SHORT_TITLE,
   createMessage,
+  EDITOR_PANE_TEXTS,
+  IMPORT_CURL_REQUEST,
+  IMPORT_FROM_CURL,
   NAV_DESCRIPTION,
+  NEW_API_BUTTON_TEXT,
+  NEW_CURL_IMPORT,
+  NEW_QUERY_FROM_DATASOURCE,
+  OMNIBAR_CATEGORY_CREATE_NEW,
+  OMNIBAR_CATEGORY_NAVIGATE,
+  OMNIBAR_FILTER_ALL_QUERIES,
+  OMNIBAR_FILTER_ALL_WIDGETS,
+  OMNIBAR_FILTER_JS_OBJECTS,
+  PLUS_KEY,
+  SLASH_COMMAND_CREATE_A_QUERY_HEADER,
 } from "ee/constants/messages";
 import type { ValidationTypes } from "constants/WidgetValidation";
 import type { Datasource } from "entities/Datasource";
@@ -60,14 +81,21 @@ export enum SEARCH_ITEM_TYPES {
   actionOperation = "actionOperation",
 }
 
-export const comboHelpText = {
-  [SEARCH_CATEGORY_ID.NAVIGATION]: <>{modText()} P</>,
-  [SEARCH_CATEGORY_ID.INIT]: <>{modText()} K</>,
-  [SEARCH_CATEGORY_ID.ACTION_OPERATION]: (
-    <>
-      {modText()} {shiftText()} {isMacOrIOS() ? "+" : "Plus"}
-    </>
-  ),
+export const getComboHelpText = (categoryId: SEARCH_CATEGORY_ID) => {
+  switch (categoryId) {
+    case SEARCH_CATEGORY_ID.NAVIGATION:
+      return <>{modText()} P</>;
+    case SEARCH_CATEGORY_ID.INIT:
+      return <>{modText()} K</>;
+    case SEARCH_CATEGORY_ID.ACTION_OPERATION:
+      return (
+        <>
+          {modText()} {shiftText()}{" "}
+          {isMacOrIOS() ? "+" : createMessage(PLUS_KEY)}
+        </>
+      );
+  }
+  return null;
 };
 
 export interface Snippet {
@@ -91,21 +119,23 @@ export interface SnippetBody {
 
 export type FilterEntity = WidgetType | EntityTypeValue;
 
-export const filterEntityTypeLabels: Partial<Record<EntityTypeValue, string>> =
-  {
-    ACTION: "All Queries",
-    WIDGET: "All Widgets",
-    JSACTION: "JS Objects",
-  };
+const filterEntityTypeLabelMessages: Partial<
+  Record<EntityTypeValue, () => string>
+> = {
+  ACTION: OMNIBAR_FILTER_ALL_QUERIES,
+  WIDGET: OMNIBAR_FILTER_ALL_WIDGETS,
+  JSACTION: OMNIBAR_FILTER_JS_OBJECTS,
+};
 
 export const getSnippetFilterLabel = (
   state: DefaultRootState,
   label: string,
 ) => {
+  const labelMessage = filterEntityTypeLabelMessages[label as EntityTypeValue];
   return (
     WidgetFactory.widgetConfigMap.get(label as WidgetType)?.widgetName ||
     getPluginByPackageName(state, label)?.name ||
-    filterEntityTypeLabels[label as EntityTypeValue] ||
+    (labelMessage ? createMessage(labelMessage) : undefined) ||
     label
   );
 };
@@ -140,22 +170,29 @@ export function getOptionalFilters(optionalFilterMeta: any) {
   );
 }
 
-export const filterCategories: Record<SEARCH_CATEGORY_ID, SearchCategory> = {
-  [SEARCH_CATEGORY_ID.NAVIGATION]: {
-    title: "Navigate",
-    kind: SEARCH_ITEM_TYPES.category,
-    id: SEARCH_CATEGORY_ID.NAVIGATION,
-    desc: createMessage(NAV_DESCRIPTION),
-  },
-  [SEARCH_CATEGORY_ID.ACTION_OPERATION]: {
-    title: "Create new",
-    kind: SEARCH_ITEM_TYPES.category,
-    id: SEARCH_CATEGORY_ID.ACTION_OPERATION,
-    desc: createMessage(ACTION_OPERATION_DESCRIPTION),
-  },
-  [SEARCH_CATEGORY_ID.INIT]: {
-    id: SEARCH_CATEGORY_ID.INIT,
-  },
+export const initCategory: SearchCategory = {
+  id: SEARCH_CATEGORY_ID.INIT,
+};
+
+export const getFilterCategories = (): Record<
+  SEARCH_CATEGORY_ID,
+  SearchCategory
+> => {
+  return {
+    [SEARCH_CATEGORY_ID.NAVIGATION]: {
+      title: createMessage(OMNIBAR_CATEGORY_NAVIGATE),
+      kind: SEARCH_ITEM_TYPES.category,
+      id: SEARCH_CATEGORY_ID.NAVIGATION,
+      desc: createMessage(NAV_DESCRIPTION),
+    },
+    [SEARCH_CATEGORY_ID.ACTION_OPERATION]: {
+      title: createMessage(OMNIBAR_CATEGORY_CREATE_NEW),
+      kind: SEARCH_ITEM_TYPES.category,
+      id: SEARCH_CATEGORY_ID.ACTION_OPERATION,
+      desc: createMessage(ACTION_OPERATION_DESCRIPTION),
+    },
+    [SEARCH_CATEGORY_ID.INIT]: initCategory,
+  };
 };
 
 export const isNavigation = (category: SearchCategory) =>
@@ -166,7 +203,7 @@ export const isActionOperation = (category: SearchCategory) =>
   category.id === SEARCH_CATEGORY_ID.ACTION_OPERATION;
 
 export const getFilterCategoryList = () =>
-  Object.values(filterCategories).filter((cat: SearchCategory) => {
+  Object.values(getFilterCategories()).filter((cat: SearchCategory) => {
     return cat.show ? cat.show() : true;
   });
 
@@ -292,11 +329,11 @@ export interface ActionOperation {
   tooltip?: string;
 }
 
-export const actionOperations: ActionOperation[] = [
+export const getActionOperations = (): ActionOperation[] => [
   {
-    title: "New blank API",
-    entityExplorerTitle: "REST API",
-    desc: "Create a new API",
+    title: createMessage(NEW_API_BUTTON_TEXT),
+    entityExplorerTitle: createMessage(CREATE_NEW_DATASOURCE_REST_API),
+    desc: createMessage(CREATE_A_NEW_ITEM, "API"),
     kind: SEARCH_ITEM_TYPES.actionOperation,
     action: (
       entityId: string,
@@ -312,9 +349,9 @@ export const actionOperations: ActionOperation[] = [
     focusEntityType: FocusEntity.API,
   },
   {
-    title: "New blank GraphQL API",
-    entityExplorerTitle: "GraphQL API",
-    desc: "Create a new API",
+    title: createMessage(NEW_API_BUTTON_TEXT),
+    entityExplorerTitle: createMessage(CREATE_NEW_DATASOURCE_GRAPHQL_API),
+    desc: createMessage(CREATE_A_NEW_ITEM, "API"),
     icon: <GraphQLIconV2 />,
     kind: SEARCH_ITEM_TYPES.actionOperation,
     action: (
@@ -331,9 +368,12 @@ export const actionOperations: ActionOperation[] = [
     focusEntityType: FocusEntity.API,
   },
   {
-    title: "New JS Object",
-    entityExplorerTitle: "Import from cURL",
-    desc: "Create a new JS Object",
+    title: createMessage(ACTION_CREATOR_NEW_JS_OBJECT),
+    entityExplorerTitle: createMessage(IMPORT_FROM_CURL),
+    desc: createMessage(
+      CREATE_A_NEW_ITEM,
+      createMessage(EDITOR_PANE_TEXTS.search_objects.jsObject),
+    ),
     kind: SEARCH_ITEM_TYPES.actionOperation,
     icon: JsFileIconV2(),
     action: (
@@ -344,8 +384,8 @@ export const actionOperations: ActionOperation[] = [
     focusEntityType: FocusEntity.JS_OBJECT,
   },
   {
-    title: "New cURL import",
-    desc: "Import a cURL Request",
+    title: createMessage(NEW_CURL_IMPORT),
+    desc: createMessage(IMPORT_CURL_REQUEST),
     kind: SEARCH_ITEM_TYPES.actionOperation,
     icon: <CurlIconV2 />,
     action: () => openCurlImportModal(),
@@ -353,21 +393,21 @@ export const actionOperations: ActionOperation[] = [
   },
 ];
 
-export const createQueryOption = {
+export const getCreateQueryOption = (): ActionOperation => ({
   desc: "",
-  title: "Create a query",
+  title: createMessage(SLASH_COMMAND_CREATE_A_QUERY_HEADER),
   kind: SEARCH_ITEM_TYPES.sectionTitle,
   focusEntityType: FocusEntity.QUERY,
-};
+});
 
 export const generateCreateQueryForDSOption = (
   ds: Datasource,
   onClick: (entityId: string, from: EventLocation) => void,
 ) => {
   return {
-    title: `New ${ds.name} query`,
-    shortTitle: `${ds.name} query`,
-    desc: `Create a query in ${ds.name}`,
+    title: createMessage(NEW_QUERY_FROM_DATASOURCE, ds.name),
+    shortTitle: createMessage(DATASOURCE_QUERY_SHORT_TITLE, ds.name),
+    desc: createMessage(CREATE_QUERY_IN_DATASOURCE, ds.name),
     pluginId: ds.pluginId,
     kind: SEARCH_ITEM_TYPES.actionOperation,
     action: onClick,
@@ -383,8 +423,8 @@ export const generateCreateNewDSOption = (
   return [
     ...filteredFileOperations,
     {
-      desc: "Create a new datasource in the workspace",
-      title: "New datasource",
+      desc: createMessage(CREATE_NEW_DATASOURCE_IN_WORKSPACE),
+      title: createMessage(CREATE_NEW_DATASOURCE),
       icon: (
         <EntityIcon>
           <Icon name="plus" size="lg" />

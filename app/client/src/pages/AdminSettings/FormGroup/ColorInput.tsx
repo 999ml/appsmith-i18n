@@ -1,12 +1,21 @@
-import React, { memo, useRef, useCallback, useState } from "react";
+import React, { memo, useRef, useCallback, useMemo, useState } from "react";
 import type { WrappedFieldInputProps, WrappedFieldMetaProps } from "redux-form";
 import { Field } from "redux-form";
-import { startCase } from "lodash";
 import tinycolor from "tinycolor2";
 import styled from "styled-components";
 import { Icon, Text, Tooltip } from "@appsmith/ads";
 import { InputGroup, Classes } from "@blueprintjs/core";
 import Color from "colorjs.io";
+import { objectKeys } from "@appsmith/utils";
+import {
+  ADMIN_BRANDING_COLOR_LABEL_BACKGROUND,
+  ADMIN_BRANDING_COLOR_LABEL_DISABLED,
+  ADMIN_BRANDING_COLOR_LABEL_FONT,
+  ADMIN_BRANDING_COLOR_LABEL_HOVER,
+  ADMIN_BRANDING_COLOR_LABEL_PRIMARY,
+  createMessage,
+  THEME_WDS_COLOR_INPUT_PLACEHOLDER,
+} from "ee/constants/messages";
 
 import type { SettingComponentProps } from "./Common";
 import { FormGroup } from "./Common";
@@ -115,9 +124,7 @@ export const ColorInput = (props: ColorInputProps) => {
 
   const onColorInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      let shades = value;
-
-      shades[selectedIndex] = e.target.value;
+      let shades = { ...value, [selectedIndex]: e.target.value };
 
       logEvent && logEvent(selectedIndex);
       let color = undefined;
@@ -137,14 +144,55 @@ export const ColorInput = (props: ColorInputProps) => {
 
       onChange && onChange(shades);
     },
-    [onChange, selectedIndex, value],
+    [logEvent, onChange, selectedIndex, value],
   );
 
   // if the selected color is empty, use the white color for left icon
   const hex = value[selectedIndex]
     ? tinycolor(value[selectedIndex]).toHexString()
     : "#ffffff";
-  const colorKeys = Object.keys(value) as brandColorsKeys[];
+  const colorKeys = useMemo(
+    () => objectKeys(value) as brandColorsKeys[],
+    [value],
+  );
+  const getColorLabel = (key: brandColorsKeys) => {
+    const labels: Record<brandColorsKeys, string> = {
+      primary: createMessage(ADMIN_BRANDING_COLOR_LABEL_PRIMARY),
+      background: createMessage(ADMIN_BRANDING_COLOR_LABEL_BACKGROUND),
+      font: createMessage(ADMIN_BRANDING_COLOR_LABEL_FONT),
+      hover: createMessage(ADMIN_BRANDING_COLOR_LABEL_HOVER),
+      disabled: createMessage(ADMIN_BRANDING_COLOR_LABEL_DISABLED),
+    };
+
+    return labels[key];
+  };
+  const leftIcon = useMemo(
+    () => <LeftIcon onChange={onColorInputChange} value={hex} />,
+    [hex, onColorInputChange],
+  );
+  const selectedTooltip = useMemo(
+    () => (tooltips ? tooltips[selectedIndex] : undefined),
+    [selectedIndex, tooltips],
+  );
+  const onShadeClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      const colorKey = e.currentTarget.dataset.id as
+        | brandColorsKeys
+        | undefined;
+
+      if (colorKey) setSelectedIndex(colorKey);
+    },
+    [setSelectedIndex],
+  );
+  const shadeStyles = useMemo(() => {
+    const styles = {} as Record<brandColorsKeys, React.CSSProperties>;
+
+    colorKeys.forEach((colorKey) => {
+      styles[colorKey] = { backgroundColor: value[colorKey] };
+    });
+
+    return styles;
+  }, [colorKeys, value]);
 
   return (
     <>
@@ -153,7 +201,7 @@ export const ColorInput = (props: ColorInputProps) => {
         {colorKeys.filter(filter).map((colorKey: brandColorsKeys, index) => (
           <Tooltip
             className="flex-1"
-            content={startCase(colorKey)}
+            content={getColorLabel(colorKey)}
             key={colorKey}
           >
             <ContentBox
@@ -164,8 +212,8 @@ export const ColorInput = (props: ColorInputProps) => {
               }`}
               data-id={colorKey}
               key={`shades-${colorKey}-${index}`}
-              onClick={() => setSelectedIndex(colorKey)}
-              style={{ backgroundColor: value[colorKey] }}
+              onClick={onShadeClick}
+              style={shadeStyles[colorKey]}
             />
           </Tooltip>
         ))}
@@ -186,21 +234,18 @@ export const ColorInput = (props: ColorInputProps) => {
           kind="body-m"
           renderAs="label"
         >
-          {startCase(selectedIndex)}
+          {getColorLabel(selectedIndex)}
         </StyledText>
-        <Tooltip
-          content={tooltips && tooltips[selectedIndex]}
-          key={`tooltip-${selectedIndex}`}
-        >
+        <Tooltip content={selectedTooltip} key={`tooltip-${selectedIndex}`}>
           <Icon className="help-icon" name="question-line" size="md" />
         </Tooltip>
       </div>
 
       <StyledInputGroup
         className={`mb-2 ${className ? className : ""}`}
-        leftIcon={<LeftIcon onChange={onColorInputChange} value={hex} />}
+        leftIcon={leftIcon}
         onChange={onColorInputChange}
-        placeholder="enter color name or hex"
+        placeholder={createMessage(THEME_WDS_COLOR_INPUT_PLACEHOLDER)}
         value={value[selectedIndex]}
       />
     </>

@@ -3,6 +3,11 @@ import React from "react";
 
 import type { PreviewsProps } from ".";
 import PreviewBox from "./PreviewBox";
+import {
+  ADMIN_SETTINGS_BRANDING_LOGO_ALT,
+  ADMIN_SETTINGS_BRANDING_PREVIEW_HOME,
+  createMessage,
+} from "ee/constants/messages";
 
 const DashboardPreview = (props: PreviewsProps) => {
   const { logo, shades } = props;
@@ -13,13 +18,13 @@ const DashboardPreview = (props: PreviewsProps) => {
       style={{
         backgroundColor: shades?.background,
       }}
-      title="Home"
+      title={createMessage(ADMIN_SETTINGS_BRANDING_PREVIEW_HOME)}
     >
       <div className="w-full h-full bg-white">
         <div className="flex flex-col">
           <ContentBox className="px-3 py-2 border-b rounded-none">
             <img
-              alt="Branding Logo"
+              alt={createMessage(ADMIN_SETTINGS_BRANDING_LOGO_ALT)}
               className="block h-4 t--branding-logo"
               src={logo as string}
             />

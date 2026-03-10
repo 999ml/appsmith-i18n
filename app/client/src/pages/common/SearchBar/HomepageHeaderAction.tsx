@@ -5,6 +5,7 @@ import {
   CHAT_WITH_US,
   DOCUMENTATION,
   HELP,
+  RELEASED_TIME_AGO,
   WHATS_NEW,
   createMessage,
 } from "ee/constants/messages";
@@ -30,7 +31,6 @@ import {
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouteMatch } from "react-router";
-import { howMuchTimeBeforeText } from "utils/helpers";
 import { useFeatureFlag } from "utils/hooks/useFeatureFlag";
 import {
   DropdownOnSelectActions,
@@ -41,6 +41,7 @@ import { DOCS_AI_BASE_URL, DOCS_BASE_URL } from "constants/ThirdPartyConstants";
 import { ReduxActionTypes } from "ee/constants/ReduxActionConstants";
 import styled from "styled-components";
 import { getIsAiAgentInstanceEnabled } from "ee/selectors/aiAgentSelectors";
+import moment from "moment";
 const { cloudHosting, intercomAppID } = getAppsmithConfigs();
 
 export const VersionData = styled.div`
@@ -69,7 +70,10 @@ const HomepageHeaderAction = ({
   const isHomePage = useRouteMatch("/applications")?.isExact;
   const isAirgappedInstance = isAirgapped();
   const { appVersion } = getAppsmithConfigs();
-  const howMuchTimeBefore = howMuchTimeBeforeText(appVersion.releaseDate);
+  const releaseDateMoment = moment(appVersion.releaseDate);
+  const releasedTimeAgo = releaseDateMoment.isValid()
+    ? releaseDateMoment.fromNow()
+    : "";
   const [showIntercomConsent, setShowIntercomConsent] = useState(false);
   const isAiAgentInstanceEnabled = useSelector(getIsAiAgentInstanceEnabled);
 
@@ -177,8 +181,8 @@ const HomepageHeaderAction = ({
                         : appVersion.id,
                     )}
                   </div>
-                  {howMuchTimeBefore !== "" && (
-                    <div>Released {howMuchTimeBefore} ago</div>
+                  {releasedTimeAgo !== "" && (
+                    <div>{createMessage(RELEASED_TIME_AGO, releasedTimeAgo)}</div>
                   )}
                 </VersionData>
               </>

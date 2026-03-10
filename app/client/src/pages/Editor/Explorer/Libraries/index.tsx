@@ -14,7 +14,11 @@ import {
   Tooltip,
 } from "@appsmith/ads";
 import Entity, { AddButtonWrapper, EntityClassNames } from "../Entity";
-import { createMessage, customJSLibraryMessages } from "ee/constants/messages";
+import {
+  createMessage,
+  customJSLibraryMessages,
+  HEADER_TITLES,
+} from "ee/constants/messages";
 import { useDispatch, useSelector } from "react-redux";
 import {
   selectInstallationStatus,
@@ -226,7 +230,7 @@ export function LibraryEntity({ lib }: { lib: JSLibrary }) {
 
   const copyToClipboard = useCallback(() => {
     write(lib.accessor[lib.accessor.length - 1]);
-    toast.show("Copied to clipboard", {
+    toast.show(createMessage(customJSLibraryMessages.COPIED_TO_CLIPBOARD), {
       kind: "success",
     });
   }, [lib.accessor]);
@@ -267,7 +271,7 @@ export function LibraryEntity({ lib }: { lib: JSLibrary }) {
       </div>
       <Collapse className="text-xs" isOpen={isOpen}>
         <div className="pr-2 content">
-          Available as{" "}
+          {createMessage(customJSLibraryMessages.AVAILABLE_AS_LABEL)}{" "}
           <div className="accessor">
             {lib.accessor[lib.accessor.length - 1]}{" "}
             <Button
@@ -364,7 +368,7 @@ function JSDependencies() {
       icon={null}
       isDefaultExpanded={isOpen}
       isSticky
-      name="Libraries"
+      name={createMessage(HEADER_TITLES.LIBRARIES)}
       showAddButton={canCreateActions && !isAirgappedInstance}
       step={0}
     >

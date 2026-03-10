@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { Wrapper, Status } from "@googlemaps/react-wrapper";
 
 import Map from "./Map";
+import i18n from "../../../i18n";
 
 export interface MarkerProps {
   lat: number;
@@ -78,7 +79,11 @@ const renderMapStatus = (status: Status) => {
     case Status.LOADING:
       return <MapStatusLoading />;
     case Status.FAILURE:
-      return <MapStatusText>Error while initializing the map</MapStatusText>;
+      return (
+        <MapStatusText>
+          {i18n.t("errors:map_init_error", { defaultValue: "Error while initializing the map" })}
+        </MapStatusText>
+      );
     case Status.SUCCESS:
       return <div />;
   }
@@ -104,12 +109,12 @@ const MapComponent = (props: MapComponentProps) => {
         <Map.PickMyLocation
           allowZoom={allowZoom}
           isEnabled={enablePickLocation}
-          title="Pick My Location"
+          title={i18n.t("widgets:map.pick_my_location", { defaultValue: "Pick My Location" })}
           updateCenter={updateCenter}
         />
         <Map.SearchBox
           isEnabled={enableSearch}
-          placeholder="Enter location to search"
+          placeholder={i18n.t("messages:map.enter_location_search", { defaultValue: "Enter location to search" })}
           updateCenter={updateCenter}
         />
       </Map>

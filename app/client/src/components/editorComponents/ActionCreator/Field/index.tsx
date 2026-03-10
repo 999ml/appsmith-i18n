@@ -2,7 +2,7 @@ import {
   AppsmithFunction,
   FieldType,
   ViewTypes,
-  DEFAULT_SELECTOR_VIEW_TEXT,
+  getDefaultSelectorViewText,
 } from "../constants";
 import type { TreeDropdownOption } from "@appsmith/ads-old";
 import { getFunctionName } from "@shared/ast";
@@ -52,7 +52,11 @@ export function Field(props: FieldProps) {
   const label = FIELD_CONFIG[fieldType].label(props);
   const getterFunction = fieldConfig.getter;
   const value = props.value;
-  const defaultText = FIELD_CONFIG[fieldType].defaultText;
+  const defaultTextConfig = FIELD_CONFIG[fieldType].defaultText;
+  const defaultText =
+    typeof defaultTextConfig === "function"
+      ? defaultTextConfig()
+      : defaultTextConfig;
   const options = FIELD_CONFIG[fieldType].options(props);
   const toolTip = FIELD_CONFIG[fieldType].toolTip;
   const exampleText = FIELD_CONFIG[fieldType].exampleText;
@@ -85,7 +89,7 @@ export function Field(props: FieldProps) {
         ) => {
           let label = option?.label || displayValue;
 
-          if (label === DEFAULT_SELECTOR_VIEW_TEXT && value) {
+          if (label === getDefaultSelectorViewText() && value) {
             label = getFunctionName(value, getEvaluationVersion());
           }
 

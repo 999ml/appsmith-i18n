@@ -10,6 +10,7 @@
           "children": [
             {
               "label": "Action",
+              "labelKey": "DYNAMO_QUERY_ACTION_LABEL",
               "configProperty": "actionConfiguration.path",
               "controlType": "DROP_DOWN",
               "isRequired": true,

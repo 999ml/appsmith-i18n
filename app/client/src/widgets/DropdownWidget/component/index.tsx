@@ -19,6 +19,11 @@ import { Icon } from "@design-system/widgets-old";
 import LabelWithTooltip, {
   labelLayoutStyles,
 } from "widgets/components/LabelWithTooltip";
+import {
+  createMessage,
+  DROPDOWN_FILTER_PLACEHOLDER,
+  DROPDOWN_NO_RESULTS,
+} from "ee/constants/messages";
 
 const FUSE_OPTIONS = {
   shouldSort: true,
@@ -332,6 +337,9 @@ class DropDownComponent extends React.Component<
             activeItem={activeItem}
             className={isLoading ? Classes.SKELETON : ""}
             disabled={disabled}
+            inputProps={{
+              placeholder: createMessage(DROPDOWN_FILTER_PLACEHOLDER),
+            }}
             filterable={this.props.isFilterable}
             hasError={this.props.hasError}
             isSelected={
@@ -347,7 +355,9 @@ class DropDownComponent extends React.Component<
             }
             itemRenderer={this.renderSingleSelectItem}
             items={this.props.options}
-            noResults={<MenuItem disabled text="No Results Found" />}
+            noResults={
+              <MenuItem disabled text={createMessage(DROPDOWN_NO_RESULTS)} />
+            }
             onActiveItemChange={this.handleActiveItemChange}
             onItemSelect={this.onItemSelect}
             onQueryChange={

@@ -12,6 +12,7 @@ export type SelectProps = RCSelectProps & {
   isValid?: boolean;
   isLoading?: boolean;
   dropdownMatchSelectWidth?: boolean | number;
+  searchPlaceholder?: string;
 };
 
 export type SelectOptionProps = OptionProps & {

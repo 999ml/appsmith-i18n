@@ -2,11 +2,14 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "ANTHROPIC_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "Authentication type",
+          "labelKey": "ANTHROPIC_DS_AUTH_TYPE_LABEL",
           "description": "Select the authentication type to use",
+          "descriptionKey": "ANTHROPIC_DS_AUTH_TYPE_DESCRIPTION",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "DROP_DOWN",
           "initialValue": "apiKey",
@@ -14,6 +17,7 @@
           "options": [
             {
               "label": "API Key",
+              "labelKey": "ANTHROPIC_DS_AUTH_TYPE_API_KEY",
               "value": "apiKey"
             }
           ],
@@ -21,6 +25,7 @@
         },
         {
           "label": "API Key",
+          "labelKey": "ANTHROPIC_DS_API_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.value",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",
@@ -30,6 +35,7 @@
         },
         {
           "label": "Endpoint URL (with or without protocol and port no)",
+          "labelKey": "ANTHROPIC_DS_ENDPOINT_URL_LABEL",
           "configProperty": "datasourceConfiguration.url",
           "controlType": "INPUT_TEXT",
           "initialValue": "https://api.anthropic.com",

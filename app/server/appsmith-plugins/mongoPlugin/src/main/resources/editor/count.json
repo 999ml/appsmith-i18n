@@ -11,6 +11,7 @@
       "children": [
         {
           "label": "Collection",
+          "labelKey": "MONGO_QUERY_COLLECTION_LABEL",
           "configProperty": "actionConfiguration.formData.collection.data",
           "controlType": "DROP_DOWN",
           "evaluationSubstitutionType": "TEMPLATE",
@@ -37,6 +38,7 @@
       "children": [
         {
           "label": "Query",
+          "labelKey": "MONGO_QUERY_COUNT_QUERY_LABEL",
           "configProperty": "actionConfiguration.formData.count.query.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "inputType": "JSON",

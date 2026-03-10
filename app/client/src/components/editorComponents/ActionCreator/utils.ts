@@ -22,8 +22,8 @@ import {
 } from "@shared/ast";
 import type { TreeDropdownOption } from "@appsmith/ads-old";
 import type { TActionBlock } from "./types";
-import { AppsmithFunction, DEFAULT_LABELS, FieldType } from "./constants";
-import { FIELD_GROUP_CONFIG } from "./FieldGroup/FieldGroupConfig";
+import { AppsmithFunction, FieldType } from "./constants";
+import { getFieldGroupConfig } from "./FieldGroup/FieldGroupConfig";
 import store from "store";
 import { selectEvaluationVersion } from "ee/selectors/applicationSelectors";
 import { FIELD_CONFIG } from "./Field/FieldConfig";
@@ -306,7 +306,7 @@ export function getSelectedFieldFromValue(
     value.startsWith(option.value),
   );
 
-  const noActionFieldConfig = FIELD_GROUP_CONFIG[AppsmithFunction.none];
+  const noActionFieldConfig = getFieldGroupConfig()[AppsmithFunction.none];
   const noActionOption: TreeDropdownOption = {
     label: noActionFieldConfig.label,
     value: noActionFieldConfig.value || "",
@@ -474,7 +474,7 @@ export function actionToCode(
     success: { blocks: successBlocks, params: successParams },
   } = action;
 
-  const actionFieldConfig = FIELD_GROUP_CONFIG[actionType];
+  const actionFieldConfig = getFieldGroupConfig()[actionType];
   const evaluationVersion = getEvaluationVersion();
 
   if (!actionFieldConfig) {
@@ -641,15 +641,12 @@ export function paramGetter(code: string, argNum?: number) {
 export function sortSubMenuOptions(options: TreeDropdownOption[]) {
   return (options as TreeDropdownOption[]).sort(
     (a: TreeDropdownOption, b: TreeDropdownOption) => {
-      // Makes default labels like "New modal" show up on top
-      if (DEFAULT_LABELS.includes(a.label)) {
-        return -1;
-      } else if (DEFAULT_LABELS.includes(b.label)) {
-        return 1;
-      } else {
-        // numeric - true handles A10 being shown after A2
-        return a.label.localeCompare(b.label, "en", { numeric: true });
-      }
+      const aPinned = a.id === "create" || a.value === "" || a.id === "";
+      const bPinned = b.id === "create" || b.value === "" || b.id === "";
+
+      if (aPinned !== bPinned) return aPinned ? -1 : 1;
+
+      return a.label.localeCompare(b.label, "en", { numeric: true });
     },
   );
 }

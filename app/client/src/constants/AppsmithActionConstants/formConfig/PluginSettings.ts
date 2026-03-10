@@ -1,53 +1,65 @@
 import { ActionRunBehaviour } from "PluginActionEditor/types/PluginActionTypes";
+import {
+  RUN_BEHAVIOR_AUTOMATIC_LABEL,
+  RUN_BEHAVIOR_AUTOMATIC_QUERY_SUBTEXT,
+  RUN_BEHAVIOR_MANUAL_LABEL,
+  RUN_BEHAVIOR_MANUAL_QUERY_SUBTEXT,
+  RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL,
+  RUN_BEHAVIOR_ON_PAGE_LOAD_QUERY_SUBTEXT,
+  RUN_BEHAVIOR_JS_AUTOMATIC_SUBTEXT,
+  RUN_BEHAVIOR_JS_ON_PAGE_LOAD_SUBTEXT,
+  RUN_BEHAVIOR_JS_MANUAL_SUBTEXT,
+  RUN_BEHAVIOR_ON_PAGE_UNLOAD_LABEL,
+  RUN_BEHAVIOR_ON_PAGE_UNLOAD_SUBTEXT,
+  createMessage,
+} from "ee/constants/messages";
 
 export const RUN_BEHAVIOR_CONFIG_PROPERTY = "runBehaviour";
 
-export const RUN_BEHAVIOR_VALUES = [
+export const getRunBehaviorValues = () => [
   {
-    label: "Automatic",
-    subText: "Query runs on page load or when a variable it depends on changes",
+    label: createMessage(RUN_BEHAVIOR_AUTOMATIC_LABEL),
+    subText: createMessage(RUN_BEHAVIOR_AUTOMATIC_QUERY_SUBTEXT),
     value: ActionRunBehaviour.AUTOMATIC,
-    children: "Automatic",
+    children: createMessage(RUN_BEHAVIOR_AUTOMATIC_LABEL),
   },
   {
-    label: "On page load",
-    subText: "Query runs when the page loads or when manually triggered",
+    label: createMessage(RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL),
+    subText: createMessage(RUN_BEHAVIOR_ON_PAGE_LOAD_QUERY_SUBTEXT),
     value: ActionRunBehaviour.ON_PAGE_LOAD,
-    children: "On page load",
+    children: createMessage(RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL),
   },
   {
-    label: "Manual",
-    subText: "Query only runs when called in an event or JS with .run()",
+    label: createMessage(RUN_BEHAVIOR_MANUAL_LABEL),
+    subText: createMessage(RUN_BEHAVIOR_MANUAL_QUERY_SUBTEXT),
     value: ActionRunBehaviour.MANUAL,
-    children: "Manual",
+    children: createMessage(RUN_BEHAVIOR_MANUAL_LABEL),
   },
 ];
 
-export const JS_OBJECT_RUN_BEHAVIOR_VALUES = [
+export const getJsObjectRunBehaviorValues = () => [
   {
-    label: "Automatic",
-    subText:
-      "JS function runs on page load or when a variable it depends on changes",
+    label: createMessage(RUN_BEHAVIOR_AUTOMATIC_LABEL),
+    subText: createMessage(RUN_BEHAVIOR_JS_AUTOMATIC_SUBTEXT),
     value: ActionRunBehaviour.AUTOMATIC,
-    children: "Automatic",
+    children: createMessage(RUN_BEHAVIOR_AUTOMATIC_LABEL),
   },
   {
-    label: "On page load",
-    subText: "JS function runs when the page loads or when manually triggered",
+    label: createMessage(RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL),
+    subText: createMessage(RUN_BEHAVIOR_JS_ON_PAGE_LOAD_SUBTEXT),
     value: ActionRunBehaviour.ON_PAGE_LOAD,
-    children: "On page load",
+    children: createMessage(RUN_BEHAVIOR_ON_PAGE_LOAD_LABEL),
   },
   {
-    label: "Manual",
-    subText:
-      "JS function only runs when called in an event or JS with functionName()",
+    label: createMessage(RUN_BEHAVIOR_MANUAL_LABEL),
+    subText: createMessage(RUN_BEHAVIOR_JS_MANUAL_SUBTEXT),
     value: ActionRunBehaviour.MANUAL,
-    children: "Manual",
+    children: createMessage(RUN_BEHAVIOR_MANUAL_LABEL),
   },
   {
-    label: "On page unload",
-    subText: "Query runs when the page unloads or when manually triggered",
+    label: createMessage(RUN_BEHAVIOR_ON_PAGE_UNLOAD_LABEL),
+    subText: createMessage(RUN_BEHAVIOR_ON_PAGE_UNLOAD_SUBTEXT),
     value: ActionRunBehaviour.ON_PAGE_UNLOAD,
-    children: "On page unload",
+    children: createMessage(RUN_BEHAVIOR_ON_PAGE_UNLOAD_LABEL),
   },
 ];

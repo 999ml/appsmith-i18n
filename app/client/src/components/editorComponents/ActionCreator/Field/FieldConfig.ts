@@ -1,15 +1,48 @@
 import {
   AppsmithFunction,
-  DEFAULT_SELECTOR_VIEW_TEXT,
   EMPTY_BINDING,
   EMPTY_BINDING_WITH_EMPTY_OBJECT,
   FieldType,
-  FILE_TYPE_OPTIONS,
-  NAVIGATION_TARGET_FIELD_OPTIONS,
+  getDefaultSelectorViewText,
+  getFileTypeOptions,
+  getNavigationTargetFieldOptions,
   RESET_CHILDREN_OPTIONS,
   ViewTypes,
 } from "../constants";
-import { ALERT_STYLE_OPTIONS } from "ee/constants/messages";
+import {
+  ACTION_CREATOR_ALLOWED_ORIGINS,
+  ACTION_CREATOR_CALLBACK_FUNCTION,
+  ACTION_CREATOR_CHOOSE_PAGE,
+  ACTION_CREATOR_DATA_TO_DOWNLOAD,
+  ACTION_CREATOR_DELAY_MS,
+  ACTION_CREATOR_ENTER_URL,
+  ACTION_CREATOR_FILE_NAME_WITH_EXTENSION,
+  ACTION_CREATOR_ID,
+  ACTION_CREATOR_KEY,
+  ACTION_CREATOR_MESSAGE,
+  ACTION_CREATOR_MODAL_NAME,
+  ACTION_CREATOR_NAV_TARGET_SAME_WINDOW,
+  ACTION_CREATOR_PARAMS,
+  ACTION_CREATOR_QUERY_PARAMS,
+  ACTION_CREATOR_RESET_CHILDREN,
+  ACTION_CREATOR_SELECT_ACTION,
+  ACTION_CREATOR_SELECT_FILE_TYPE_OPTIONAL,
+  ACTION_CREATOR_SELECT_MODAL,
+  ACTION_CREATOR_SELECT_PAGE,
+  ACTION_CREATOR_SELECT_TYPE,
+  ACTION_CREATOR_SELECT_WIDGET,
+  ACTION_CREATOR_TARGET,
+  ACTION_CREATOR_TEXT_TO_COPY_TO_CLIPBOARD,
+  ACTION_CREATOR_TOOLTIP_ALLOWED_ORIGINS,
+  ACTION_CREATOR_TOOLTIP_POST_MESSAGE_DATA,
+  ACTION_CREATOR_TOOLTIP_SOURCE_TARGET,
+  ACTION_CREATOR_TYPE,
+  ACTION_CREATOR_VALUE,
+  ACTION_CREATOR_WIDGET,
+  ACTION_CREATOR_WINDOW,
+  getAlertStyleOptions,
+  createMessage,
+} from "ee/constants/messages";
 import type {
   ActionIntegrationType,
   ActionType,
@@ -34,14 +67,14 @@ import {
 import store from "store";
 import { getPageList } from "ee/selectors/entitiesSelector";
 import type { TreeDropdownOption } from "@appsmith/ads-old";
-import { FIELD_GROUP_CONFIG } from "../FieldGroup/FieldGroupConfig";
+import { getFieldGroupConfig } from "../FieldGroup/FieldGroupConfig";
 import { getFunctionName, checkIfArgumentExistAtPosition } from "@shared/ast";
 
 export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   [FieldType.ACTION_SELECTOR_FIELD]: {
     label: (props: FieldProps) => props.label || "",
     options: (props: FieldProps) => props.integrationOptions,
-    defaultText: DEFAULT_SELECTOR_VIEW_TEXT,
+    defaultText: getDefaultSelectorViewText,
     exampleText: "",
     getter: (storedValue: string) => {
       if (storedValue === EMPTY_BINDING) {
@@ -55,7 +88,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
       const type: ActionType = (dropdownOption.type ||
         dropdownOption.value) as ActionType;
       let value = dropdownOption.value;
-      const defaultParams = FIELD_GROUP_CONFIG[type].defaultParams;
+      const defaultParams = getFieldGroupConfig()[type]?.defaultParams;
 
       switch (type) {
         case AppsmithFunction.integration:
@@ -81,7 +114,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   },
   // Show Alert
   [FieldType.ALERT_TEXT_FIELD]: {
-    label: () => "Message",
+    label: () => createMessage(ACTION_CREATOR_MESSAGE),
     defaultText: "",
     exampleText: "showAlert('Hello world!', 'info')",
     options: () => null,
@@ -94,10 +127,10 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.ALERT_TYPE_SELECTOR_FIELD]: {
-    label: () => "Type",
+    label: () => createMessage(ACTION_CREATOR_TYPE),
     exampleText: "showAlert('Hello world!', 'info')",
-    options: () => ALERT_STYLE_OPTIONS,
-    defaultText: "Select type",
+    options: () => getAlertStyleOptions(),
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_TYPE),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -118,7 +151,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   },
   // navigateTo
   [FieldType.URL_FIELD]: {
-    label: () => "Enter URL",
+    label: () => createMessage(ACTION_CREATOR_ENTER_URL),
     defaultText: "",
     exampleText: "navigateTo('google.com', { a: 1 }, 'SAME_WINDOW')",
     options: () => null,
@@ -135,7 +168,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.QUERY_PARAMS_FIELD]: {
-    label: () => "Query params",
+    label: () => createMessage(ACTION_CREATOR_QUERY_PARAMS),
     defaultText: "",
     exampleText: "navigateTo('Page1', { a: 1 }, 'SAME_WINDOW')",
     options: () => null,
@@ -163,10 +196,10 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.NAVIGATION_TARGET_FIELD]: {
-    label: () => "Target",
+    label: () => createMessage(ACTION_CREATOR_TARGET),
     exampleText: "navigateTo('Page1', { a: 1 }, 'SAME_WINDOW')",
-    options: () => NAVIGATION_TARGET_FIELD_OPTIONS,
-    defaultText: NAVIGATION_TARGET_FIELD_OPTIONS[0].label,
+    options: () => getNavigationTargetFieldOptions(),
+    defaultText: () => createMessage(ACTION_CREATOR_NAV_TARGET_SAME_WINDOW),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -201,7 +234,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   },
   // Integration
   [FieldType.PARAMS_FIELD]: {
-    label: () => "Params",
+    label: () => createMessage(ACTION_CREATOR_PARAMS),
     defaultText: "{{\n{}\n}}",
     exampleText: "Api1.run({ a: 1 })",
     options: () => null,
@@ -222,7 +255,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.KEY_TEXT_FIELD_REMOVE_VALUE]: {
-    label: () => "Key",
+    label: () => createMessage(ACTION_CREATOR_KEY),
     defaultText: "",
     exampleText: "removeValue('a')",
     options: () => null,
@@ -240,7 +273,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   },
   // storeValue
   [FieldType.KEY_TEXT_FIELD_STORE_VALUE]: {
-    label: () => "Key",
+    label: () => createMessage(ACTION_CREATOR_KEY),
     defaultText: "",
     exampleText: "storeValue('a', 'b')",
     options: () => null,
@@ -257,7 +290,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.VALUE_TEXT_FIELD]: {
-    label: () => "Value",
+    label: () => createMessage(ACTION_CREATOR_VALUE),
     defaultText: "",
     exampleText: "storeValue('a', 'b')",
     options: () => null,
@@ -281,7 +314,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   },
   // download()
   [FieldType.DOWNLOAD_DATA_FIELD]: {
-    label: () => "Data to download",
+    label: () => createMessage(ACTION_CREATOR_DATA_TO_DOWNLOAD),
     defaultText: "",
     exampleText: "download('Image', 'img.png', 'image/png')",
     options: () => null,
@@ -298,7 +331,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.DOWNLOAD_FILE_NAME_FIELD]: {
-    label: () => "File name with extension",
+    label: () => createMessage(ACTION_CREATOR_FILE_NAME_WITH_EXTENSION),
     defaultText: "",
     exampleText: "download('Image', 'img.png', 'image/png')",
     options: () => null,
@@ -321,7 +354,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.COPY_TEXT_FIELD]: {
-    label: () => "Text to be copied to clipboard",
+    label: () => createMessage(ACTION_CREATOR_TEXT_TO_COPY_TO_CLIPBOARD),
     defaultText: "",
     exampleText: "copyToClipboard('example')",
     options: () => null,
@@ -338,7 +371,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.CALLBACK_FUNCTION_FIELD_GEOLOCATION]: {
-    label: () => "Callback function",
+    label: () => createMessage(ACTION_CREATOR_CALLBACK_FUNCTION),
     defaultText: "",
     exampleText: `appsmith.geolocation.getCurrentPosition((location) => { console.log(location) })`,
     options: () => null,
@@ -352,7 +385,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   },
   // setInterval
   [FieldType.CALLBACK_FUNCTION_FIELD_SET_INTERVAL]: {
-    label: () => "Callback function",
+    label: () => createMessage(ACTION_CREATOR_CALLBACK_FUNCTION),
     defaultText: "",
     exampleText: `setInterval(() => {
       const a = 0;
@@ -367,7 +400,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.DELAY_FIELD]: {
-    label: () => "Delay (ms)",
+    label: () => createMessage(ACTION_CREATOR_DELAY_MS),
     defaultText: "",
     exampleText: `setInterval(() => {
       const a = 0;
@@ -394,7 +427,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.ID_FIELD]: {
-    label: () => "Id",
+    label: () => createMessage(ACTION_CREATOR_ID),
     defaultText: "",
     exampleText: "interval-id",
     options: () => null,
@@ -421,7 +454,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.CLEAR_INTERVAL_ID_FIELD]: {
-    label: () => "Id",
+    label: () => createMessage(ACTION_CREATOR_ID),
     defaultText: "",
     exampleText: "clearInterval('1')",
     options: () => null,
@@ -434,10 +467,9 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.SHOW_MODAL_FIELD]: {
-    label: () => "Modal name",
+    label: () => createMessage(ACTION_CREATOR_MODAL_NAME),
     options: (props: FieldProps) => props.modalDropdownList,
-    defaultText: "Select modal",
-    exampleText: "showModal(Modal1.name)",
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_MODAL),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -451,10 +483,9 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.SELECTOR_VIEW,
   },
   [FieldType.CLOSE_MODAL_FIELD]: {
-    label: () => "Modal name",
+    label: () => createMessage(ACTION_CREATOR_MODAL_NAME),
     options: (props: FieldProps) => props.modalDropdownList,
-    defaultText: "Select modal",
-    exampleText: "closeModal(Modal1.name)",
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_MODAL),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -468,10 +499,10 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.SELECTOR_VIEW,
   },
   [FieldType.WIDGET_NAME_FIELD]: {
-    label: () => "Widget",
+    label: () => createMessage(ACTION_CREATOR_WIDGET),
     exampleText: "resetWidget('Modal1', true)",
     options: (props: FieldProps) => props.widgetOptionTree,
-    defaultText: "Select widget",
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_WIDGET),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -485,7 +516,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.SELECTOR_VIEW,
   },
   [FieldType.RESET_CHILDREN_FIELD]: {
-    label: () => "Reset Children",
+    label: () => createMessage(ACTION_CREATOR_RESET_CHILDREN),
     options: () => RESET_CHILDREN_OPTIONS,
     defaultText: "true",
     exampleText: "resetWidget('Modal1', true)",
@@ -508,10 +539,10 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.SELECTOR_VIEW,
   },
   [FieldType.PAGE_SELECTOR_FIELD]: {
-    label: () => "Choose page",
+    label: () => createMessage(ACTION_CREATOR_CHOOSE_PAGE),
     exampleText: "navigateTo('Page1', { a: 1 }, 'SAME_WINDOW')",
     options: (props: FieldProps) => props.pageDropdownOptions,
-    defaultText: "Select page",
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_PAGE),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -525,10 +556,10 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.SELECTOR_VIEW,
   },
   [FieldType.DOWNLOAD_FILE_TYPE_FIELD]: {
-    label: () => "Type",
+    label: () => createMessage(ACTION_CREATOR_TYPE),
     exampleText: "download('Image', 'img.png', 'image/png')",
-    options: () => FILE_TYPE_OPTIONS,
-    defaultText: "Select file type (optional)",
+    options: () => getFileTypeOptions(),
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_FILE_TYPE_OPTIONAL),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -557,7 +588,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     label: () => "",
     exampleText: "",
     options: (props: FieldProps) => props.integrationOptions,
-    defaultText: "Select Action",
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_ACTION),
     view: ViewTypes.NO_VIEW,
     getter: () => "",
     setter: () => "",
@@ -566,13 +597,13 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     label: () => "",
     exampleText: "",
     options: (props: FieldProps) => props.integrationOptions,
-    defaultText: "Select Action",
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_ACTION),
     view: ViewTypes.NO_VIEW,
     getter: () => "",
     setter: () => "",
   },
   [FieldType.PAGE_NAME_AND_URL_TAB_SELECTOR_FIELD]: {
-    label: () => "Type",
+    label: () => createMessage(ACTION_CREATOR_TYPE),
     defaultText: "",
     exampleText: "navigateTo('Page1', { a: 1 }, 'SAME_WINDOW')",
     options: () => null,
@@ -590,7 +621,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
   },
   [FieldType.KEY_VALUE_FIELD]: {
     label: () => "",
-    defaultText: "Select Action",
+    defaultText: () => createMessage(ACTION_CREATOR_SELECT_ACTION),
     exampleText: "",
     options: (props: FieldProps) => props.integrationOptions,
     // TODO: Fix this the next time the file is edited
@@ -627,11 +658,11 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.MESSAGE_FIELD]: {
-    label: () => "Message",
+    label: () => createMessage(ACTION_CREATOR_MESSAGE),
     defaultText: "",
     options: () => null,
     exampleText: "postWindowMessage('hi', 'window', '*')",
-    toolTip: "Data to be sent to the target iframe",
+    toolTip: createMessage(ACTION_CREATOR_TOOLTIP_POST_MESSAGE_DATA),
     getter: (value: string) => {
       return textGetter(value, 0);
     },
@@ -641,11 +672,11 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.TARGET_ORIGIN_FIELD]: {
-    label: () => "Allowed origins",
+    label: () => createMessage(ACTION_CREATOR_ALLOWED_ORIGINS),
     defaultText: "",
     options: () => null,
     exampleText: "postWindowMessage('hi', 'window', '*')",
-    toolTip: "Restricts domains to which the message can be sent",
+    toolTip: createMessage(ACTION_CREATOR_TOOLTIP_ALLOWED_ORIGINS),
     getter: (value: string) => {
       return textGetter(value, 2);
     },
@@ -667,11 +698,14 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TEXT_VIEW,
   },
   [FieldType.SOURCE_FIELD]: {
-    label: () => "Target",
-    defaultText: "Window",
+    label: () => createMessage(ACTION_CREATOR_TARGET),
+    defaultText: () => createMessage(ACTION_CREATOR_WINDOW),
     options: (props: FieldProps) => {
       const { widgetOptionTree } = props;
-      const defaultOption = { label: "Window", value: "'window'" };
+      const defaultOption = {
+        label: createMessage(ACTION_CREATOR_WINDOW),
+        value: "'window'",
+      };
 
       return [
         defaultOption,
@@ -684,7 +718,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
       ];
     },
     exampleText: "postWindowMessage('hi', 'window', '*')",
-    toolTip: "Specifies the target iframe widget name or parent window",
+    toolTip: createMessage(ACTION_CREATOR_TOOLTIP_SOURCE_TARGET),
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     getter: (value: any) => {
@@ -721,7 +755,7 @@ export const FIELD_CONFIG: AppsmithFunctionConfigType = {
     view: ViewTypes.TAB_VIEW,
   },
   [FieldType.CALLBACK_FUNCTION_API_AND_QUERY]: {
-    label: () => "Callback function",
+    label: () => createMessage(ACTION_CREATOR_CALLBACK_FUNCTION),
     defaultText: "",
     exampleText: `() => { showAlert("Some message!") }`,
     options: () => null,

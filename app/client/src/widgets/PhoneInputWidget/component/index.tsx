@@ -1,6 +1,6 @@
 import React from "react";
 import ISDCodeDropdown, {
-  ISDCodeDropdownOptions,
+  getISDCodeDropdownOptions,
   getSelectedISDCode,
 } from "./ISDCodeDropdown";
 import type { BaseInputComponentProps } from "widgets/BaseInputWidget/component";
@@ -27,7 +27,7 @@ class PhoneInputComponent extends React.PureComponent<PhoneInputComponentProps> 
         borderRadius={this.props.borderRadius}
         disabled={!!this.props.disabled}
         onISDCodeChange={this.props.onISDCodeChange}
-        options={ISDCodeDropdownOptions}
+        options={getISDCodeDropdownOptions()}
         selected={selectedISDCode}
         widgetId={this.props.widgetId}
       />

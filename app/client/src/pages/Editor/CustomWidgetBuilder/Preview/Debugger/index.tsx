@@ -58,7 +58,7 @@ export default function Debugger() {
               .length || 0
           }
         />
-        <Tooltip content="Clear console">
+        <Tooltip content={createMessage(CUSTOM_WIDGET_FEATURE.debugger.clearConsoleTooltip)}>
           <Icon
             name="forbid-line"
             onClick={() => {
@@ -71,7 +71,13 @@ export default function Debugger() {
             style={{ cursor: "pointer" }}
           />
         </Tooltip>
-        <Tooltip content={open ? "Close console" : "Open console"}>
+        <Tooltip
+          content={
+            open
+              ? createMessage(CUSTOM_WIDGET_FEATURE.debugger.closeConsoleTooltip)
+              : createMessage(CUSTOM_WIDGET_FEATURE.debugger.openConsoleTooltip)
+          }
+        >
           <Icon
             name={open ? "arrow-down-s-line" : "arrow-up-s-line"}
             onClick={() => toggle()}

@@ -8,8 +8,11 @@
       "children": [
         {
           "label": "Entity",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ENTITY_LABEL",
           "tooltipText": "The entity to query on the datasource",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_ENTITY_TOOLTIP",
           "description": "Select the entity that you would like to work with",
+          "descriptionKey": "GOOGLE_SHEETS_QUERY_ENTITY_DESCRIPTION",
           "propertyName": "entityType",
           "configProperty": "actionConfiguration.formData.entityType.data",
           "controlType": "DROP_DOWN",
@@ -20,16 +23,19 @@
             {
               "disabled": "{{ ['INSERT_ONE', 'UPDATE_ONE', 'DELETE_ONE', 'FETCH_MANY', 'UPDATE_MANY', 'INSERT_MANY'].includes(actionConfiguration.formData.command.data) === false }}",
               "label": "Sheet Row(s)",
+              "labelKey": "GOOGLE_SHEETS_QUERY_ENTITY_ROWS",
               "value": "ROWS"
             },
             {
               "disabled": "{{ ['FETCH_MANY', 'FETCH_DETAILS', 'INSERT_ONE', 'DELETE_ONE'].includes(actionConfiguration.formData.command.data) === false || (['INSERT_ONE', 'DELETE_ONE'].includes(actionConfiguration.formData.command.data) === true &&  ['https://www.googleapis.com/auth/drive.file'].includes(datasourceConfiguration.authentication.scopeString) === true)}}",
               "label": "Spreadsheet",
+              "labelKey": "GOOGLE_SHEETS_QUERY_ENTITY_SPREADSHEET",
               "value": "SPREADSHEET"
             },
             {
               "disabled": "{{ ['DELETE_ONE'].includes(actionConfiguration.formData.command.data) === false }}",
               "label": "Sheet",
+              "labelKey": "GOOGLE_SHEETS_QUERY_ENTITY_SHEET",
               "value": "SHEET"
             }
           ],
@@ -42,7 +48,9 @@
         },
         {
           "label": "Spreadsheet",
+          "labelKey": "GOOGLE_SHEETS_QUERY_SPREADSHEET_LABEL",
           "tooltipText": "The URL of the spreadsheet in your Google Drive",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_SPREADSHEET_TOOLTIP",
           "propertyName": "rows_get_spreadsheetUrl",
           "configProperty": "actionConfiguration.formData.sheetUrl.data",
           "controlType": "DROP_DOWN",
@@ -66,8 +74,10 @@
         },
         {
           "label": "Sheet name",
+          "labelKey": "GOOGLE_SHEETS_QUERY_SHEET_NAME_LABEL",
           "propertyName": "rows_get_sheetName",
           "tooltipText": "The name of the sheet inside the spreadsheet",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_SHEET_NAME_TOOLTIP",
           "configProperty": "actionConfiguration.formData.sheetName.data",
           "controlType": "DROP_DOWN",
           "isSearchable": true,
@@ -92,7 +102,9 @@
         },
         {
           "label": "Table heading row index",
+          "labelKey": "GOOGLE_SHEETS_QUERY_TABLE_HEADING_ROW_INDEX_LABEL",
           "tooltipText": "The index of the column names in the sheet (starts from 1)",
+          "tooltipTextKey": "GOOGLE_SHEETS_QUERY_TABLE_HEADING_ROW_INDEX_TOOLTIP",
           "propertyName": "rows_get_tableHeadingRowIndex",
           "configProperty": "actionConfiguration.formData.tableHeaderIndex.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",

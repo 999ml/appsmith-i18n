@@ -8,6 +8,7 @@ import {
   createMessage,
   DEPLOY_BUTTON_TOOLTIP,
   DEPLOY_MENU_OPTION,
+  DEPLOY_THIS_APP,
   PACKAGE_UPGRADING_ACTION_STATUS,
 } from "ee/constants/messages";
 import { getIsPackageUpgrading } from "ee/selectors/packageSelectors";
@@ -44,7 +45,10 @@ function DeployButton() {
   const { toggleOpsModal } = useGitOps();
 
   const deployTooltipText = isPackageUpgrading
-    ? createMessage(PACKAGE_UPGRADING_ACTION_STATUS, "deploy this app")
+    ? createMessage(
+        PACKAGE_UPGRADING_ACTION_STATUS,
+        createMessage(DEPLOY_THIS_APP),
+      )
     : createMessage(DEPLOY_BUTTON_TOOLTIP);
 
   const dispatch = useDispatch();

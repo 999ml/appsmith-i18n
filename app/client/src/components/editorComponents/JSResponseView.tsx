@@ -8,6 +8,7 @@ import {
   DEBUGGER_RESPONSE,
   DEBUGGER_STATE,
   EXECUTING_FUNCTION,
+  JS_RESPONSE_FUNCTION_EXECUTION_FAILED_CALLOUT,
   NO_JS_FUNCTION_RETURN_VALUE,
   UPDATING_JS_COLLECTION,
 } from "ee/constants/messages";
@@ -142,7 +143,7 @@ function JSResponseView(props: Props) {
           <ResponseErrorContainer>
             <ResponseErrorContent>
               <div className="t--js-response-parse-error-call-out">
-                Function failed to execute. Check logs for more information.
+                {createMessage(JS_RESPONSE_FUNCTION_EXECUTION_FAILED_CALLOUT)}
               </div>
             </ResponseErrorContent>
           </ResponseErrorContainer>

@@ -1,5 +1,6 @@
 import { Icon, SearchInput, Spinner, Text } from "@appsmith/ads";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { useIsMobileDevice } from "utils/hooks/useDeviceDetect";
 import WorkspaceSearchItems from "pages/common/SearchBar/WorkspaceSearchItems";
@@ -37,6 +38,7 @@ const SearchListContainer = styled.div`
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const DesktopEntitySearchField = (props: any) => {
   const isMobile = useIsMobileDevice();
+  const { t } = useTranslation();
 
   const {
     applicationsList,
@@ -63,7 +65,7 @@ const DesktopEntitySearchField = (props: any) => {
       <SearchInput
         data-testid="t--application-search-input"
         onChange={handleSearchInput}
-        placeholder={""}
+        placeholder={t("common:search", { defaultValue: "Search" })}
         ref={searchInputRef}
         value={searchInput}
       />
@@ -82,10 +84,15 @@ const DesktopEntitySearchField = (props: any) => {
                 size="lg"
               />
               <Text className="!mb-1 !block" kind="heading-xs">
-                No search results found
+                {t("messages:search.noResultsTitle", {
+                  defaultValue: "No search results found",
+                })}
               </Text>
               <Text className="!mb-1 !block" kind="body-m">
-                Please try again with a <br /> different search query
+                {t("messages:search.noResultsTip", {
+                  defaultValue:
+                    "Please try again with a different search query",
+                })}
               </Text>
             </div>
           ) : (

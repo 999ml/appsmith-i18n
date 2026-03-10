@@ -3,7 +3,7 @@ import { isString, noop } from "lodash";
 
 import { CellWrapper } from "../TableStyledWrappers";
 import type { BaseCellComponentProps, ImageSize } from "../Constants";
-
+import { useI18n } from "hooks/useI18n";
 /*
  * Function to split the CSV of image url's
  */
@@ -46,6 +46,7 @@ export function ImageCell(props: renderImageType) {
     value,
     verticalAlignment,
   } = props;
+  const { translate } = useI18n();
 
   if (!value) {
     return (
@@ -80,7 +81,9 @@ export function ImageCell(props: renderImageType) {
         textSize={textSize}
         verticalAlignment={verticalAlignment}
       >
-        <div>Invalid Image </div>
+        <div>
+          {translate("errors:invalid_image", { defaultValue: "Invalid Image" })}
+        </div>
       </CellWrapper>
     );
   }
@@ -119,7 +122,13 @@ export function ImageCell(props: renderImageType) {
             </div>
           );
         } else {
-          return <div key={index}>Invalid Image</div>;
+          return (
+            <div key={index}>
+              {translate("errors:invalid_image", {
+                defaultValue: "Invalid Image",
+              })}
+            </div>
+          );
         }
       })}
     </CellWrapper>

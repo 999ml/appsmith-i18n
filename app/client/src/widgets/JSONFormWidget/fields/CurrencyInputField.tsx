@@ -3,7 +3,7 @@ import React, { useCallback, useContext, useMemo, useState } from "react";
 import type { BaseInputComponentProps } from "./BaseInputField";
 import BaseInputField, { parseRegex } from "./BaseInputField";
 import CurrencyTypeDropdown, {
-  CurrencyDropdownOptions,
+  getCurrencyDropdownOptions,
   getDefaultCurrency,
 } from "widgets/CurrencyInputWidget/component/CurrencyCodeDropdown";
 import FormContext from "../FormContext";
@@ -105,7 +105,7 @@ function CurrencyTypeDropdownComponent({
       allowCurrencyChange={allowCurrencyChange && !isDisabled}
       borderRadius={borderRadius}
       onCurrencyTypeChange={onCurrencyTypeChange}
-      options={CurrencyDropdownOptions}
+      options={getCurrencyDropdownOptions()}
       selected={selectedCurrencyCountryCode}
       widgetId={fieldName}
     />

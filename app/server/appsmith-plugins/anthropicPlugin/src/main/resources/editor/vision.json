@@ -10,8 +10,11 @@
       "children": [
         {
           "label": "Models",
+          "labelKey": "ANTHROPIC_QUERY_MODELS_LABEL",
           "tooltipText": "Select the model for response generation",
+          "tooltipTextKey": "ANTHROPIC_QUERY_MODELS_TOOLTIP",
           "subtitle": "ID of the model to use.",
+          "subtitleKey": "ANTHROPIC_QUERY_MODELS_SUBTITLE",
           "isRequired": true,
           "propertyName": "vision_model_id",
           "configProperty": "actionConfiguration.formData.visionModel.data",
@@ -19,6 +22,7 @@
           "initialValue": "",
           "options": [],
           "placeholderText": "All models will be fetched.",
+          "placeholderTextKey": "ANTHROPIC_QUERY_MODELS_PLACEHOLDER",
           "fetchOptionsConditionally": true,
           "setFirstOptionAsDefault": true,
           "alternateViewTypes": ["json"],
@@ -37,9 +41,13 @@
         },
         {
           "label": "Max Tokens",
+          "labelKey": "ANTHROPIC_QUERY_MAX_TOKENS_LABEL",
           "tooltipText": "The maximum number of tokens to generate in the chat completion.",
+          "tooltipTextKey": "ANTHROPIC_QUERY_MAX_TOKENS_TOOLTIP",
           "subtitle": "The maximum number of tokens to generate in the chat completion.",
-          "Description": "Put a positive integer value",
+          "subtitleKey": "ANTHROPIC_QUERY_MAX_TOKENS_SUBTITLE",
+          "description": "Put a positive integer value",
+          "descriptionKey": "ANTHROPIC_QUERY_MAX_TOKENS_DESCRIPTION",
           "configProperty": "actionConfiguration.formData.maxTokens",
           "controlType": "INPUT_TEXT",
           "initialValue": "256",
@@ -53,62 +61,78 @@
       "children": [
         {
           "label": "System Prompt",
-          "Description": "Provide additional instructions for the AI model as system prompt",
+          "labelKey": "ANTHROPIC_QUERY_SYSTEM_PROMPT_LABEL",
+          "description": "Provide additional instructions for the AI model as system prompt",
+          "descriptionKey": "ANTHROPIC_QUERY_SYSTEM_PROMPT_DESCRIPTION",
           "subtitle": "Provide additional instructions for the AI model as system prompt",
+          "subtitleKey": "ANTHROPIC_QUERY_SYSTEM_PROMPT_SUBTITLE",
           "configProperty": "actionConfiguration.formData.systemPrompt.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "ANTHROPIC_QUERY_SYSTEM_PROMPT_PLACEHOLDER",
           "initialValue": "",
           "isRequired": false
         },
         {
           "label": "Messages",
+          "labelKey": "ANTHROPIC_QUERY_MESSAGES_LABEL",
           "tooltipText": "Ask a question",
+          "tooltipTextKey": "ANTHROPIC_QUERY_MESSAGES_TOOLTIP",
           "subtitle": "A list of messages comprising the conversation so far. You can pass base64 encoded image directly in the request.",
+          "subtitleKey": "ANTHROPIC_QUERY_VISION_MESSAGES_SUBTITLE",
           "propertyName": "messages",
           "isRequired": true,
           "configProperty": "actionConfiguration.formData.messages.data",
           "controlType": "ARRAY_FIELD",
           "addMoreButtonLabel": "Add message",
+          "addMoreButtonLabelKey": "ANTHROPIC_QUERY_MESSAGES_ADD_BUTTON",
           "alternateViewTypes": ["json"],
           "schema": [
             {
               "label": "Role",
+              "labelKey": "ANTHROPIC_QUERY_MESSAGES_ROLE_LABEL",
               "key": "role",
               "controlType": "DROP_DOWN",
               "initialValue": "Human",
               "options": [
                 {
                   "label": "Human",
+                  "labelKey": "ANTHROPIC_QUERY_ROLE_HUMAN",
                   "value": "Human"
                 },
                 {
                   "label": "Assistant",
+                  "labelKey": "ANTHROPIC_QUERY_ROLE_ASSISTANT",
                   "value": "Assistant"
                 }
               ]
             },
             {
               "label": "Type",
+              "labelKey": "ANTHROPIC_QUERY_MESSAGES_TYPE_LABEL",
               "key": "type",
               "controlType": "DROP_DOWN",
               "initialValue": "text",
               "options": [
                 {
                   "label": "Text",
+                  "labelKey": "ANTHROPIC_QUERY_MESSAGE_TYPE_TEXT",
                   "value": "text"
                 },
                 {
                   "label": "Image",
+                  "labelKey": "ANTHROPIC_QUERY_MESSAGE_TYPE_IMAGE",
                   "value": "image"
                 }
               ]
             },
             {
               "label": "Content",
+              "labelKey": "ANTHROPIC_QUERY_MESSAGES_CONTENT_LABEL",
               "key": "content",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
-              "placeholderText": "{{Img1.image}} or {{Input1.text}}"
+              "placeholderText": "{{Img1.image}} or {{Input1.text}}",
+              "placeholderTextKey": "ANTHROPIC_QUERY_VISION_MESSAGES_CONTENT_PLACEHOLDER"
             }
           ]
         }
@@ -119,9 +143,13 @@
       "children": [
         {
           "label": "Temperature",
+          "labelKey": "ANTHROPIC_QUERY_TEMPERATURE_LABEL",
           "tooltipText": "Put a value between 0 and 1",
-          "Description": "Put a value between 0 and 1",
+          "tooltipTextKey": "ANTHROPIC_QUERY_TEMPERATURE_TOOLTIP",
+          "description": "Put a value between 0 and 1",
+          "descriptionKey": "ANTHROPIC_QUERY_TEMPERATURE_DESCRIPTION",
           "subtitle": "Defaults to 1. Ranges from 0 to 1. Use temp closer to 0 for analytical / multiple choice, and closer to 1 for creative and generative tasks.",
+          "subtitleKey": "ANTHROPIC_QUERY_TEMPERATURE_SUBTITLE",
           "configProperty": "actionConfiguration.formData.temperature",
           "controlType": "INPUT_TEXT",
           "dataType": "NUMBER",

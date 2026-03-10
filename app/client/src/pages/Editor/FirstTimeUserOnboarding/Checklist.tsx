@@ -39,6 +39,7 @@ import {
   ONBOARDING_CHECKLIST_ADD_WIDGETS,
   ONBOARDING_CHECKLIST_CONNECT_DATA_TO_WIDGET,
   ONBOARDING_CHECKLIST_DEPLOY_APPLICATIONS,
+  ONBOARDING_CHECKLIST_COMPLETION_INFO,
   createMessage,
   SIGNPOSTING_POPUP_SUBTITLE,
   SIGNPOSTING_SUCCESS_POPUP,
@@ -478,9 +479,8 @@ export default function OnboardingChecklist() {
             data-testid="checklist-completion-info"
             kind="heading-xs"
           >
-            {completedTasks} of 5{" "}
+            {createMessage(ONBOARDING_CHECKLIST_COMPLETION_INFO, completedTasks, 5)}
           </Text>
-          <Text>steps complete</Text>
         </div>
         <StyledDivider className="mt-1" />
       </div>

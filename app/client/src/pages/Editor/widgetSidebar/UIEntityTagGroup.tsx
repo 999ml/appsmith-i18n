@@ -18,6 +18,7 @@ import SeeMoreButton from "./SeeMoreButton";
 import styled from "styled-components";
 import { EDITOR_PANE_TEXTS, createMessage } from "ee/constants/messages";
 import WidgetCard from "./WidgetCard";
+import i18n from "i18next";
 
 const LoadingWrapper = styled.div`
   display: flex;
@@ -40,6 +41,31 @@ interface Props {
 }
 
 const UIEntityTagGroup = (props: Props) => {
+  const localizedTag = React.useMemo(() => {
+    const keyMap: Record<string, string> = {
+      [WIDGET_TAGS.SUGGESTED_WIDGETS]: "suggestedWidgets",
+      [WIDGET_TAGS.INPUTS]: "inputs",
+      [WIDGET_TAGS.BUTTONS]: "buttons",
+      [WIDGET_TAGS.SELECT]: "select",
+      [WIDGET_TAGS.DISPLAY]: "display",
+      [WIDGET_TAGS.LAYOUT]: "layout",
+      [WIDGET_TAGS.MEDIA]: "media",
+      [WIDGET_TAGS.TOGGLES]: "toggles",
+      [WIDGET_TAGS.SLIDERS]: "sliders",
+      [WIDGET_TAGS.CONTENT]: "content",
+      [WIDGET_TAGS.EXTERNAL]: "external",
+      [WIDGET_TAGS.BUILDING_BLOCKS]: "buildingBlocks",
+    };
+
+    const key = keyMap[props.tag];
+
+    if (!key) return props.tag;
+
+    return i18n.t(`widgets:widgetCategories.${key}`, {
+      defaultValue: props.tag,
+    });
+  }, [props.tag]);
+
   const [showFullItems, setShowFullItems] = React.useState(false);
   const toggleShowFullItems = () => {
     setShowFullItems(!showFullItems);
@@ -58,7 +84,7 @@ const UIEntityTagGroup = (props: Props) => {
             color="var(--ads-v2-color-gray-600)"
             kind="heading-xs"
           >
-            {props.tag}
+            {localizedTag}
           </Text>
         </CollapsibleHeader>
         <LoadingContainer>
@@ -89,7 +115,7 @@ const UIEntityTagGroup = (props: Props) => {
           color="var(--ads-v2-color-gray-600)"
           kind="heading-xs"
         >
-          {props.tag}
+          {localizedTag}
         </Text>
       </CollapsibleHeader>
       <CollapsibleContent>

@@ -2,10 +2,12 @@
   "form": [
     {
       "sectionName": "Details",
+      "sectionNameKey": "DYNAMO_DS_SECTION_DETAILS",
       "id": 1,
       "children": [
         {
           "label": "Region",
+          "labelKey": "DYNAMO_DS_REGION_LABEL",
           "configProperty": "datasourceConfiguration.authentication.databaseName",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -139,6 +141,7 @@
         },
         {
           "label": "AWS Access key ID",
+          "labelKey": "DYNAMO_DS_AWS_ACCESS_KEY_ID_LABEL",
           "configProperty": "datasourceConfiguration.authentication.username",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
@@ -147,6 +150,7 @@
         },
         {
           "label": "AWS Secret Access Key",
+          "labelKey": "DYNAMO_DS_AWS_SECRET_ACCESS_KEY_LABEL",
           "configProperty": "datasourceConfiguration.authentication.password",
           "controlType": "INPUT_TEXT",
           "dataType": "PASSWORD",

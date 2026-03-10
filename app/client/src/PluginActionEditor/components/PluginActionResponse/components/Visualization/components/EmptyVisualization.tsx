@@ -1,6 +1,11 @@
 import { Flex, Text } from "@appsmith/ads";
 import NoVisualizationSVG from "assets/images/no-visualization.svg";
 import React from "react";
+import {
+  createMessage,
+  NO_VISUALIZATION_ALT,
+  RESPONSE_VISUALIZATION_WILL_SHOW_HERE,
+} from "ee/constants/messages";
 
 export const EmptyVisualization = () => {
   return (
@@ -11,8 +16,8 @@ export const EmptyVisualization = () => {
       height="100%"
       justifyContent="center"
     >
-      <img alt="No visualization" src={NoVisualizationSVG} />
-      <Text>The response visualization will be shown here</Text>
+      <img alt={createMessage(NO_VISUALIZATION_ALT)} src={NoVisualizationSVG} />
+      <Text>{createMessage(RESPONSE_VISUALIZATION_WILL_SHOW_HERE)}</Text>
     </Flex>
   );
 };

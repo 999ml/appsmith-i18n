@@ -11,7 +11,9 @@
       "children": [
         {
           "label": "Try out these examples",
-          "Description": "Try out these examples",
+          "labelKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_LABEL",
+          "description": "Try out these examples",
+          "descriptionKey": "APPSMITH_AI_QUERY_TRY_EXAMPLES_DESCRIPTION",
           "subtitle": "",
           "configProperty": "",
           "controlType": "FORM_TEMPLATE",
@@ -19,6 +21,7 @@
           "options": [
             {
               "label": "KYC document",
+              "labelKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_TEMPLATE_KYC_DOCUMENT",
               "value": {
                 "actionConfiguration.formData.imageEntity.input.data": "https://i.imgur.com/5h9SfGf.jpgg",
                 "actionConfiguration.formData.imageEntity.labels.data": "name, date of birth, gender, licence number, height",
@@ -27,6 +30,7 @@
             },
             {
               "label": "Expense report",
+              "labelKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_TEMPLATE_EXPENSE_REPORT",
               "value": {
                 "actionConfiguration.formData.imageEntity.input.data": "https://i.imgur.com/z2PlaKB.jpg",
                 "actionConfiguration.formData.imageEntity.labels.data": "food items, tax, total cost, date of purchase",
@@ -43,29 +47,41 @@
       "children": [
         {
           "label": "Input",
-          "Description": "Provide an image URL or the base64 encoded image",
+          "labelKey": "APPSMITH_AI_QUERY_IMAGE_INPUT_LABEL",
+          "description": "Provide an image URL or the base64 encoded image",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_INPUT_DESCRIPTION",
           "subtitle": "Provide an image URL or the base64 encoded image",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_INPUT_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageEntity.input.data",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "isRequired": true
         },
         {
           "label": "Entities",
-          "Description": "Provide a comma separated list of entities to extract from the Input",
+          "labelKey": "APPSMITH_AI_QUERY_ENTITIES_LABEL",
+          "description": "Provide a comma separated list of entities to extract from the Input",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_ENTITIES_DESCRIPTION",
           "subtitle": "Provide a comma separated list of entities to extract from the Input",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_ENTITIES_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageEntity.labels.data",
           "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
           "placeholderText": "Write a list of comma separated text values or use {{ }} to reference a dynamic value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_COMMA_SEPARATED_PLACEHOLDER",
           "isRequired": true
         },
         {
           "label": "Additional Instructions",
-          "Description": "Provide additional instructions for the AI to tweak the entity extraction",
+          "labelKey": "APPSMITH_AI_QUERY_ADDITIONAL_INSTRUCTIONS_LABEL",
+          "description": "Provide additional instructions for the AI to tweak the entity extraction",
+          "descriptionKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_INSTRUCTIONS_DESCRIPTION",
           "subtitle": "Provide additional instructions for the AI to tweak the entity extraction",
+          "subtitleKey": "APPSMITH_AI_QUERY_IMAGE_ENTITY_INSTRUCTIONS_SUBTITLE",
           "configProperty": "actionConfiguration.formData.imageEntity.instructions.data",
           "controlType": "QUERY_DYNAMIC_TEXT",
           "placeholderText": "Write some text or use {{ }} to reference a dynamic text value",
+          "placeholderTextKey": "APPSMITH_AI_QUERY_TEXT_DYNAMIC_PLACEHOLDER",
           "initialValue": "",
           "isRequired": false
         }

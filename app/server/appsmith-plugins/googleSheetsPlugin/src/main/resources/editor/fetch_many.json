@@ -15,13 +15,16 @@
           "children": [
             {
               "label": "Columns",
+              "labelKey": "GOOGLE_SHEETS_QUERY_COLUMNS_LABEL",
               "tooltipText": "The columns to fetch from the google sheet",
+              "tooltipTextKey": "GOOGLE_SHEETS_QUERY_COLUMNS_TOOLTIP",
               "propertyName": "rows_get_projection",
               "configProperty": "actionConfiguration.formData.projection.data",
               "controlType": "PROJECTION",
               "initialValue": [],
               "options": [],
               "placeholderText": "All columns will be fetched.",
+              "placeholderTextKey": "GOOGLE_SHEETS_QUERY_COLUMNS_PLACEHOLDER",
               "fetchOptionsConditionally": true,
               "alternateViewTypes": ["json"],
               "conditionals": {
@@ -50,7 +53,9 @@
           "children": [
             {
               "label": "Filter Format",
+              "labelKey": "GOOGLE_SHEETS_QUERY_FILTER_FORMAT_LABEL",
               "tooltipText": "The format of the filter to be applied on the data",
+              "tooltipTextKey": "GOOGLE_SHEETS_QUERY_FILTER_FORMAT_TOOLTIP",
               "propertyName": "rows_get_queryFormat",
               "conditionals": {
                 "show": "{{actionConfiguration.formData.entityType.data === 'ROWS'}}"
@@ -61,19 +66,24 @@
               "options": [
                 {
                   "label": "Where Clause",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_FILTER_FORMAT_WHERE_CLAUSE",
                   "value": "ROWS"
                 },
                 {
                   "label": "Cell range",
+                  "labelKey": "GOOGLE_SHEETS_QUERY_FILTER_FORMAT_CELL_RANGE",
                   "value": "RANGE"
                 }
               ]
             },
             {
               "label": "Cell range",
+              "labelKey": "GOOGLE_SHEETS_QUERY_CELL_RANGE_LABEL",
               "propertyName": "rows_get_cellRange",
               "tooltipText": "The Google Sheet notation of cells to filter (A1:B)",
+              "tooltipTextKey": "GOOGLE_SHEETS_QUERY_CELL_RANGE_TOOLTIP",
               "subtitle": "Specify the google sheet range of cells",
+              "subtitleKey": "GOOGLE_SHEETS_QUERY_CELL_RANGE_SUBTITLE",
               "configProperty": "actionConfiguration.formData.range.data",
               "controlType": "QUERY_DYNAMIC_INPUT_TEXT",
               "conditionals": {
@@ -94,14 +104,18 @@
           "controlType": "SINGLE_COLUMN_ZONE",
           "identifier": "ROWS-SECTION-Z2",
           "label": "Rows Section",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROWS_SECTION_LABEL",
           "conditionals": {
             "show": "{{actionConfiguration.formData.queryFormat.data === 'ROWS'}}"
           },
           "children": [
             {
               "label": "Filter By",
+              "labelKey": "GOOGLE_SHEETS_QUERY_FILTER_BY_LABEL",
               "tooltipText": "Filters data returned",
+              "tooltipTextKey": "GOOGLE_SHEETS_QUERY_FILTER_BY_TOOLTIP",
               "subtitle": "The filter applied on the data. Can be empty",
+              "subtitleKey": "GOOGLE_SHEETS_QUERY_FILTER_BY_SUBTITLE",
               "propertyName": "rows_get_rowSheetName",
               "configProperty": "actionConfiguration.formData.where.data",
               "nestedLevels": 3,
@@ -109,10 +123,12 @@
               "logicalTypes": [
                 {
                   "label": "AND",
+                  "labelKey": "LOGICAL_AND",
                   "value": "AND"
                 },
                 {
                   "label": "OR",
+                  "labelKey": "LOGICAL_OR",
                   "value": "OR"
                 }
               ],
@@ -143,14 +159,17 @@
                 },
                 {
                   "label": "in",
+                  "labelKey": "COMPARISON_IN",
                   "value": "IN"
                 },
                 {
                   "label": "contains",
+                  "labelKey": "GOOGLE_SHEETS_COMPARISON_CONTAINS",
                   "value": "CONTAINS"
                 },
                 {
                   "label": "not in",
+                  "labelKey": "COMPARISON_NOT_IN",
                   "value": "NOT_IN"
                 }
               ],
@@ -168,13 +187,16 @@
           "controlType": "SINGLE_COLUMN_ZONE",
           "identifier": "ROWS-SECTION-Z3",
           "label": "Rows Section",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROWS_SECTION_LABEL",
           "conditionals": {
             "show": "{{actionConfiguration.formData.queryFormat.data === 'ROWS'}}"
           },
           "children": [
             {
               "label": "Sort By",
+              "labelKey": "GOOGLE_SHEETS_QUERY_SORT_BY_LABEL",
               "tooltipText": "The parameters to sort the data by",
+              "tooltipTextKey": "GOOGLE_SHEETS_QUERY_SORT_BY_TOOLTIP",
               "configProperty": "actionConfiguration.formData.sortBy.data",
               "controlType": "SORTING",
               "-subtitle": "Array of Objects",
@@ -193,6 +215,7 @@
           "controlType": "SINGLE_COLUMN_ZONE",
           "identifier": "ROWS-SECTION-Z4",
           "label": "Rows Section",
+          "labelKey": "GOOGLE_SHEETS_QUERY_ROWS_SECTION_LABEL",
           "conditionals": {
             "show": "{{actionConfiguration.formData.queryFormat.data === 'ROWS'}}"
           },

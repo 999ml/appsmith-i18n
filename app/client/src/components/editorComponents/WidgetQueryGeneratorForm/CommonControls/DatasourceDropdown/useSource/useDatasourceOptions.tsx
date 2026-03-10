@@ -35,6 +35,7 @@ import { WidgetQueryGeneratorFormContext } from "components/editorComponents/Wid
 import { getAssetUrl } from "ee/utils/airgapHelpers";
 import { getDatasourceConnectionMode } from "components/editorComponents/WidgetQueryGeneratorForm/utils";
 import { DROPDOWN_VARIANT } from "../types";
+import { createMessage, DATASOURCE_DROPDOWN_OPTIONS } from "ee/constants/messages";
 
 interface DatasourceOptionsProps {
   widget: WidgetProps;
@@ -91,6 +92,7 @@ function useDatasourceOptions(props: DatasourceOptionsProps) {
             isValid: isEnvironmentValid(datasource, currentEnvironment),
             pluginPackageName: pluginsPackageNamesMap[datasource.pluginId],
             isSample: false,
+            displayLabel: datasource.name,
             connectionMode: getDatasourceConnectionMode(
               pluginsPackageNamesMap[datasource.pluginId],
               getEnvironmentConfiguration(datasource, currentEnvironment),
@@ -177,7 +179,9 @@ function useDatasourceOptions(props: DatasourceOptionsProps) {
           })
           .map((datasource) => ({
             id: "sample " + datasource.name,
-            label: "sample " + datasource.name,
+            label:
+              createMessage(DATASOURCE_DROPDOWN_OPTIONS.SAMPLE_PREFIX) +
+              datasource.name,
             value: "sample " + datasource.name,
             data: {
               pluginId: invert(pluginsPackageNamesMap)[
@@ -185,6 +189,7 @@ function useDatasourceOptions(props: DatasourceOptionsProps) {
               ],
               pluginPackageName: datasource.packageName,
               isSample: true,
+              displayLabel: datasource.name,
             },
             icon: (
               <ImageWrapper>

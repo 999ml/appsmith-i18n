@@ -10,6 +10,11 @@ import LOG_TYPE from "entities/AppsmithConsole/logtype";
 import { type Action } from "entities/Action";
 import type { ActionResponse } from "api/ActionAPI";
 import type { SourceEntity } from "entities/AppsmithConsole";
+import {
+  createMessage,
+  RESPONSE_ERROR_LABEL,
+  RESPONSE_ERROR_REQUEST_FAILED,
+} from "ee/constants/messages";
 
 import { getErrorMessageFromActionResponse } from "../../utils";
 import { REACT_JSON_PROPS } from "../../constants";
@@ -68,7 +73,7 @@ export const ErrorView: React.FC<ErrorViewProps> = ({
               $isError
               kind="code"
             >
-              Error
+              {createMessage(RESPONSE_ERROR_LABEL)}
             </Styled.StatusBarText>
           </Styled.StatusBarInfo>
         </Tooltip>
@@ -76,7 +81,7 @@ export const ErrorView: React.FC<ErrorViewProps> = ({
       <Styled.ErrorContainer>
         <Styled.ErrorContent>
           <Styled.ErrorDefaultMessage>
-            Request has failed to execute
+            {createMessage(RESPONSE_ERROR_REQUEST_FAILED)}
             {errorMessage && ":"}
           </Styled.ErrorDefaultMessage>
           <div data-testid="t--response-error">{errorTitle}</div>

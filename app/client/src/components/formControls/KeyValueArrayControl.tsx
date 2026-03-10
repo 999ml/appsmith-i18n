@@ -14,6 +14,16 @@ import type { InputProps } from "@appsmith/ads";
 import { setDefaultKeyValPairFlag } from "actions/datasourceActions";
 import { useDispatch } from "react-redux";
 import { Button, Icon, Input, Text, Tooltip } from "@appsmith/ads";
+import {
+  KEY_VALUE_ARRAY_ADD_MORE,
+  KEY_VALUE_ARRAY_KEY_LABEL,
+  KEY_VALUE_ARRAY_KEY_PLACEHOLDER,
+  KEY_VALUE_ARRAY_VALUE_LABEL,
+  KEY_VALUE_ARRAY_VALUE_OPTIONAL_PLACEHOLDER,
+  KEY_VALUE_ARRAY_VALUE_PLACEHOLDER,
+  KEY_VALUE_ARRAY_VALUE_WITH_TYPE_PLACEHOLDER,
+  createMessage,
+} from "ee/constants/messages";
 export interface KeyValueArrayControlProps extends ControlProps {
   name: string;
   label: string;
@@ -146,7 +156,7 @@ function KeyValueRow(
         <FlexContainer>
           <div className="key-value">
             <Text kind="body-m" renderAs="label">
-              Key
+              {createMessage(KEY_VALUE_ARRAY_KEY_LABEL)}
             </Text>
             {props.headerTooltips && (
               <Tooltip
@@ -165,7 +175,7 @@ function KeyValueRow(
           </div>
           <div className="key-value">
             <Text kind="body-m" renderAs="label">
-              Value
+              {createMessage(KEY_VALUE_ARRAY_VALUE_LABEL)}
             </Text>
             {props.headerTooltips && (
               <Tooltip
@@ -211,7 +221,7 @@ function KeyValueRow(
                   isKeyFieldValid: isKeyFieldValid,
                   placeholder: props.extraData
                     ? props.extraData[0]?.placeholderText
-                    : `Key ${index + 1}`,
+                    : createMessage(KEY_VALUE_ARRAY_KEY_PLACEHOLDER, index + 1),
                   isRequired: extraData[0]?.isRequired,
                   name: keyTextFieldName,
                 }}
@@ -231,7 +241,10 @@ function KeyValueRow(
                       defaultValue: extraData[1]?.initialValue,
                       placeholder: props.extraData
                         ? props.extraData[1]?.placeholderText
-                        : `Value ${index + 1}`,
+                        : createMessage(
+                            KEY_VALUE_ARRAY_VALUE_PLACEHOLDER,
+                            index + 1,
+                          ),
                       name: valueTextFieldName,
                       isRequired: extraData[1]?.isRequired,
                     }}
@@ -256,8 +269,11 @@ function KeyValueRow(
                 placeholder={
                   props.actionConfig[index].mandatory &&
                   props.actionConfig[index].type
-                    ? `Value (Type: ${props.actionConfig[index].type})`
-                    : `Value (optional)`
+                    ? createMessage(
+                        KEY_VALUE_ARRAY_VALUE_WITH_TYPE_PLACEHOLDER,
+                        props.actionConfig[index].type,
+                      )
+                    : createMessage(KEY_VALUE_ARRAY_VALUE_OPTIONAL_PLACEHOLDER)
                 }
               />
             )}
@@ -271,7 +287,7 @@ function KeyValueRow(
         size="md"
         startIcon="add-more"
       >
-        Add more
+        {createMessage(KEY_VALUE_ARRAY_ADD_MORE)}
       </AddMoreButton>
     </>
   ) : null;

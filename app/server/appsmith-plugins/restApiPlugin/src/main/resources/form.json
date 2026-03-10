@@ -2,26 +2,32 @@
   "form": [
     {
       "sectionName": "General",
+      "sectionNameKey": "REST_API_DS_SECTION_GENERAL",
       "children": [
         {
           "label": "URL",
+          "labelKey": "REST_API_DS_URL_LABEL",
           "configProperty": "datasourceConfiguration.url",
           "controlType": "INPUT_TEXT",
           "isRequired": true,
-          "placeholderText": "https://example.com"
+          "placeholderText": "https://example.com",
+          "placeholderTextKey": "REST_API_DS_URL_PLACEHOLDER"
         },
         {
           "label": "Headers",
+          "labelKey": "REST_API_DS_HEADERS_LABEL",
           "configProperty": "datasourceConfiguration.headers",
           "controlType": "KEYVALUE_ARRAY"
         },
         {
           "label": "Query Params",
+          "labelKey": "REST_API_DS_QUERY_PARAMS_LABEL",
           "configProperty": "datasourceConfiguration.queryParameters",
           "controlType": "KEYVALUE_ARRAY"
         },
         {
           "label": "Send authentication Information key (do not edit)",
+          "labelKey": "REST_API_DS_SEND_AUTHENTICATION_INFO_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].key",
           "controlType": "INPUT_TEXT",
           "hidden": true,
@@ -29,6 +35,7 @@
         },
         {
           "label": "Send Appsmith signature header (X-APPSMITH-SIGNATURE)",
+          "labelKey": "REST_API_DS_SEND_SIGNATURE_HEADER_LABEL",
           "configProperty": "datasourceConfiguration.properties[0].value",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -36,16 +43,19 @@
           "options": [
             {
               "label": "Yes",
+              "labelKey": "REST_API_DS_YES",
               "value": "Y"
             },
             {
               "label": "No",
+              "labelKey": "REST_API_DS_NO",
               "value": "N"
             }
           ]
         },
         {
           "label": "Session details signature key key (do not edit)",
+          "labelKey": "REST_API_DS_SESSION_SIGNATURE_KEY_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].key",
           "controlType": "INPUT_TEXT",
           "hidden": true,
@@ -53,6 +63,7 @@
         },
         {
           "label": "Session details signature key",
+          "labelKey": "REST_API_DS_SESSION_SIGNATURE_KEY_LABEL",
           "configProperty": "datasourceConfiguration.properties[1].value",
           "controlType": "INPUT_TEXT",
           "hidden": {
@@ -63,33 +74,40 @@
         },
         {
           "label": "Authentication type",
+          "labelKey": "REST_API_DS_AUTHENTICATION_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.authenticationType",
           "controlType": "DROP_DOWN",
           "options": [
             {
               "label": "None",
+              "labelKey": "REST_API_DS_AUTHENTICATION_TYPE_NONE",
               "value": "dbAuth"
             },
             {
               "label": "Basic",
+              "labelKey": "REST_API_DS_AUTHENTICATION_TYPE_BASIC",
               "value": "basic"
             },
             {
               "label": "OAuth 2.0",
+              "labelKey": "REST_API_DS_AUTHENTICATION_TYPE_OAUTH2",
               "value": "oAuth2"
             },
             {
               "label": "API key",
+              "labelKey": "REST_API_DS_AUTHENTICATION_TYPE_API_KEY",
               "value": "apiKey"
             },
             {
               "label": "Bearer token",
+              "labelKey": "REST_API_DS_AUTHENTICATION_TYPE_BEARER_TOKEN",
               "value": "bearerToken"
             }
           ]
         },
         {
           "label": "Grant type",
+          "labelKey": "REST_API_DS_GRANT_TYPE_LABEL",
           "configProperty": "datasourceConfiguration.authentication.grantType",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -97,6 +115,7 @@
         },
         {
           "label": "Access token URL",
+          "labelKey": "REST_API_DS_ACCESS_TOKEN_URL_LABEL",
           "configProperty": "datasourceConfiguration.authentication.accessTokenUrl",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -108,6 +127,7 @@
         },
         {
           "label": "Client Id",
+          "labelKey": "REST_API_DS_CLIENT_ID_LABEL",
           "configProperty": "datasourceConfiguration.authentication.clientId",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -119,6 +139,7 @@
         },
         {
           "label": "Client secret",
+          "labelKey": "REST_API_DS_CLIENT_SECRET_LABEL",
           "configProperty": "datasourceConfiguration.authentication.clientSecret",
           "dataType": "PASSWORD",
           "controlType": "INPUT_TEXT",
@@ -131,6 +152,7 @@
         },
         {
           "label": "Scope(s)",
+          "labelKey": "REST_API_DS_SCOPES_LABEL",
           "configProperty": "datasourceConfiguration.authentication.scopeString",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -142,9 +164,11 @@
         },
         {
           "label": "Header prefix",
+          "labelKey": "REST_API_DS_HEADER_PREFIX_LABEL",
           "configProperty": "datasourceConfiguration.authentication.headerPrefix",
           "controlType": "INPUT_TEXT",
           "placeholderText": "Bearer (default)",
+          "placeholderTextKey": "REST_API_DS_HEADER_PREFIX_PLACEHOLDER",
           "isRequired": false,
           "hidden": {
             "path": "datasourceConfiguration.authentication.authenticationType",
@@ -154,6 +178,7 @@
         },
         {
           "label": "Add token to",
+          "labelKey": "REST_API_DS_ADD_TOKEN_TO_LABEL",
           "configProperty": "datasourceConfiguration.authentication.isTokenHeader",
           "controlType": "DROP_DOWN",
           "isRequired": false,
@@ -165,16 +190,19 @@
           "options": [
             {
               "label": "Header",
+              "labelKey": "REST_API_DS_ADD_TOKEN_TO_HEADER",
               "value": true
             },
             {
               "label": "Query parameters",
+              "labelKey": "REST_API_DS_ADD_TOKEN_TO_QUERY_PARAMS",
               "value": false
             }
           ]
         },
         {
           "label": "Audience(s)",
+          "labelKey": "REST_API_DS_AUDIENCES_LABEL",
           "configProperty": "datasourceConfiguration.authentication.audience",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -186,6 +214,7 @@
         },
         {
           "label": "Resource(s)",
+          "labelKey": "REST_API_DS_RESOURCES_LABEL",
           "configProperty": "datasourceConfiguration.authentication.resource",
           "controlType": "INPUT_TEXT",
           "isRequired": false,
@@ -197,6 +226,7 @@
         },
         {
           "label": "Send scope with refresh token",
+          "labelKey": "REST_API_DS_SEND_SCOPE_WITH_REFRESH_TOKEN_LABEL",
           "configProperty": "datasourceConfiguration.authentication.sendScopeWithRefreshToken",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -204,16 +234,19 @@
           "options": [
             {
               "label": "Yes",
+              "labelKey": "REST_API_DS_YES",
               "value": true
             },
             {
               "label": "No",
+              "labelKey": "REST_API_DS_NO",
               "value": false
             }
           ]
         },
         {
           "label": "Send client credentials with (on refresh token)",
+          "labelKey": "REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_LABEL",
           "configProperty": "datasourceConfiguration.authentication.refreshTokenClientCredentialsLocation",
           "controlType": "DROP_DOWN",
           "isRequired": true,
@@ -221,10 +254,12 @@
           "options": [
             {
               "label": "Body",
+              "labelKey": "REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_BODY",
               "value": "BODY"
             },
             {
               "label": "Header",
+              "labelKey": "REST_API_DS_REFRESH_TOKEN_CLIENT_CREDENTIALS_LOCATION_HEADER",
               "value": "HEADER"
             }
           ]

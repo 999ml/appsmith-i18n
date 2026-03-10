@@ -24,7 +24,7 @@ import {
 } from "ee/constants/messages";
 import type { FieldGroupConfig } from "../types";
 
-export const FIELD_GROUP_CONFIG: FieldGroupConfig = {
+export const getFieldGroupConfig = (): FieldGroupConfig => ({
   [AppsmithFunction.none]: {
     label: createMessage(NO_ACTION),
     fields: [],
@@ -174,4 +174,4 @@ export const FIELD_GROUP_CONFIG: FieldGroupConfig = {
     defaultParams: `""`,
     icon: "logout",
   },
-};
+});

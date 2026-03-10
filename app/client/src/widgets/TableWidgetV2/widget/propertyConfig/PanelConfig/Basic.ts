@@ -181,6 +181,9 @@ export default {
       controlType: "OPEN_CONFIG_PANEL",
       buttonConfig: {
         label: "Configure",
+        labelKey: "TABLE_WIDGET_V2.configureButton",
+        ns: "widgets",
+        defaultLabel: "Configure",
         icon: "settings-v3",
       },
       label: "Configure menu items",

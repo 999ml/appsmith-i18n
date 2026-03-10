@@ -13,6 +13,16 @@ import { getActionTypeLabel } from "../ActionBlockTree/utils";
 import classNames from "classnames";
 import type { AdditionalDynamicDataTree } from "utils/autocomplete/customTreeTypeDefCreator";
 import { klonaLiteWithTelemetry } from "utils/helpers";
+import {
+  ACTION_CREATOR_ACTIONS_COUNT,
+  ACTION_CREATOR_CALLBACKS,
+  ACTION_CREATOR_FAILURE_TOOLTIP,
+  ACTION_CREATOR_NO_ACTIONS,
+  ACTION_CREATOR_ON_FAILURE,
+  ACTION_CREATOR_ON_SUCCESS,
+  ACTION_CREATOR_SUCCESS_TOOLTIP,
+  createMessage,
+} from "ee/constants/messages";
 
 const CallbackBlockContainer = styled.div<{
   isSelected: boolean;
@@ -174,20 +184,18 @@ export default function ActionTree(props: {
 
   const callbackBlocks = [
     {
-      label: "On success",
+      label: createMessage(ACTION_CREATOR_ON_SUCCESS),
       handleAddBlock: handleAddSuccessBlock,
       callbacks: successBlocks,
       blockType: "success",
-      tooltipContent:
-        "Show a message, chain other actions, or both when the parent action block runs successfully. All nested actions run at the same time.",
+      tooltipContent: createMessage(ACTION_CREATOR_SUCCESS_TOOLTIP),
     },
     {
-      label: "On failure",
+      label: createMessage(ACTION_CREATOR_ON_FAILURE),
       handleAddBlock: handleAddErrorBlock,
       callbacks: errorBlocks,
       blockType: "failure",
-      tooltipContent:
-        "Show a message, chain actions, or both when the parent action block fails to run. All nested actions run at the same time.",
+      tooltipContent: createMessage(ACTION_CREATOR_FAILURE_TOOLTIP),
     },
   ];
 
@@ -221,10 +229,12 @@ export default function ActionTree(props: {
             setCallbacksExpanded((prev) => !prev);
           }}
         >
-          <Text kind="action-s">Callbacks</Text>
+          <Text kind="action-s">{createMessage(ACTION_CREATOR_CALLBACKS)}</Text>
           <div className="flex items-center gap-1">
             <Text kind="action-s">
-              {actionsCount > 0 ? actionsCount : "No"} actions
+              {actionsCount > 0
+                ? createMessage(ACTION_CREATOR_ACTIONS_COUNT, actionsCount)
+                : createMessage(ACTION_CREATOR_NO_ACTIONS)}
             </Text>
             <Icon
               name={callbacksExpanded ? "expand-less" : "expand-more"}
@@ -249,7 +259,7 @@ export default function ActionTree(props: {
                 label,
                 tooltipContent,
               }) => (
-                <li key={label}>
+                <li key={blockType}>
                   <div className="flex flex-col pl-1">
                     <CallbackBlockContainer
                       className="flex flex-row justify-between items-start action-callback-add"
