@@ -34,8 +34,8 @@ mongodb:
   tolerations: []
   image:
     registry: docker.io
-    repository: bitnamilegacy/mongodb
-    tag: 6.0.13
+    repository: appsmith/mongodb
+    tag: 6.0.27
   arbiter:
     nodeSelector: {}
     affinity: {}
@@ -146,6 +146,10 @@ serviceAccount:
   ##
   annotations: {}
 
+## @param annotations Annotations to add to the Deployment/StatefulSet resource
+##
+annotations: {}
+
 podAnnotations: {}
 
 podLabels: {}
@@ -161,6 +165,22 @@ securityContext: {}
   # For non-root user
   # runAsNonRoot: true
   # runAsUser: 1000
+
+## @param extraVolumes Additional volumes to add to the pod
+## e.g:
+## extraVolumes:
+##   - name: tmp-dir
+##     emptyDir: {}
+##
+extraVolumes: []
+
+## @param extraVolumeMounts Additional volume mounts to add to the appsmith container
+## e.g:
+## extraVolumeMounts:
+##   - name: tmp-dir
+##     mountPath: /tmp
+##
+extraVolumeMounts: []
 
 service:
   ## @param service.type Kubernetes Service type
@@ -270,6 +290,18 @@ resources:
   requests:
      cpu: 500m
      memory: 3000Mi
+
+## @param workload.kind Select workload resource type: Deployment or StatefulSet
+## When set to Deployment, the chart creates a Deployment instead of a StatefulSet.
+## Note: This value is ignored when autoscaling.enabled is true (Deployment is used).
+##
+workload:
+  kind: StatefulSet
+
+## @param replicas Number of replicas when autoscaling is disabled
+## Only used when workload.kind is Deployment and autoscaling.enabled is false
+##
+replicas: 1
 
 autoscaling:
   enabled: false

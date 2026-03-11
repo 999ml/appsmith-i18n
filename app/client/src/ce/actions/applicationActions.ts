@@ -79,6 +79,34 @@ export const updateApplication = (
   };
 };
 
+export const persistAppSlug = (slug: string, onSuccess?: () => void) => {
+  return {
+    type: ReduxActionTypes.PERSIST_APP_SLUG,
+    payload: {
+      slug,
+      onSuccess,
+    },
+  };
+};
+
+export const validateAppSlug = (slug: string) => {
+  return {
+    type: ReduxActionTypes.VALIDATE_APP_SLUG,
+    payload: {
+      slug,
+    },
+  };
+};
+
+export const fetchAppSlugSuggestion = (applicationId: string) => {
+  return {
+    type: ReduxActionTypes.FETCH_APP_SLUG_SUGGESTION,
+    payload: {
+      applicationId,
+    },
+  };
+};
+
 export const updateCurrentApplicationIcon = (icon: IconNames) => {
   return {
     type: ReduxActionTypes.CURRENT_APPLICATION_ICON_UPDATE,
@@ -151,6 +179,15 @@ export const deleteApplicationNavigationLogoSuccessAction = () => {
 export const publishApplication = (applicationId: string) => {
   return {
     type: ReduxActionTypes.PUBLISH_APPLICATION_INIT,
+    payload: {
+      applicationId,
+    },
+  };
+};
+
+export const redeployApplication = (applicationId: string) => {
+  return {
+    type: ReduxActionTypes.REDEPLOY_APPLICATION_INIT,
     payload: {
       applicationId,
     },
@@ -289,4 +326,29 @@ export const setIsAppSidebarPinned = (payload: boolean) => ({
 
 export const fetchAllPackages = () => {
   return {};
+};
+
+export const enableStaticUrl = (slug: string, onSuccess?: () => void) => {
+  return {
+    type: ReduxActionTypes.ENABLE_STATIC_URL,
+    payload: {
+      slug,
+      onSuccess,
+    },
+  };
+};
+
+export const disableStaticUrl = (onSuccess?: () => void) => {
+  return {
+    type: ReduxActionTypes.DISABLE_STATIC_URL,
+    payload: {
+      onSuccess,
+    },
+  };
+};
+
+export const resetAppSlugValidation = () => {
+  return {
+    type: ReduxActionTypes.RESET_APP_SLUG_VALIDATION,
+  };
 };

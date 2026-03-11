@@ -148,7 +148,7 @@ const Header = () => {
   );
 
   const deployLink = useHref(viewerURL, {
-    basePageId: currentPage?.basePageId,
+    basePageId: currentPage?.basePageId || null,
   });
 
   const updateApplicationDispatch = (
@@ -168,7 +168,10 @@ const Header = () => {
         <IDEHeader.Center>
           {currentWorkspace.name && (
             <>
-              <Link className="mr-1.5" to={APPLICATIONS_URL}>
+              <Link
+                className="mr-1.5"
+                to={`${APPLICATIONS_URL}?workspaceId=${currentWorkspace.id}`}
+              >
                 {currentWorkspace.name}
               </Link>
               {"/"}

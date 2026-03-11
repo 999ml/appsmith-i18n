@@ -38,7 +38,7 @@ describe(
       cy.getAlert("onCheckChange");
       _.deployMode.DeployApp();
       //Checkbox Functionality To Check Label
-      cy.get(publish.checkboxWidget + " " + "label").should(
+      cy.get(publish.checkboxWidget + " " + ".t--checkbox-widget-label").should(
         "have.text",
         this.dataSet.checkbocInputName,
       );
@@ -82,40 +82,6 @@ describe(
       cy.get(".t--property-control-defaultstate label").last().click();
       // Check if isDirty is reset to false
       cy.get(".t--widget-textwidget").should("contain", "false");
-      _.deployMode.DeployApp();
-    });
-
-    it("Validate onCheckChange event is triggered on programmatic state change", function () {
-      cy.openPropertyPane("textwidget");
-      cy.updateCodeInput(".t--property-control-text", `{{checker.isChecked}}`);
-      _.agHelper.GetNAssertElementText(_.locators._textWidget, "false");
-
-      cy.openPropertyPane("checkboxwidget");
-      _.propPane.EnterJSContext(
-        "onCheckChange",
-        "{{showAlert('Checkbox state changed programmatically')}}",
-      );
-
-      cy.openPropertyPane("buttonwidget");
-      _.propPane.EnterJSContext(
-        "onClick",
-        "{{checker.setValue(!checker.isChecked)}}",
-      );
-
-      _.agHelper.ClickButton("Submit");
-      _.agHelper.ValidateToastMessage(
-        "Checkbox state changed programmatically",
-      );
-
-      _.agHelper.GetNAssertElementText(_.locators._textWidget, "true");
-
-      _.agHelper.ClickButton("Submit");
-      _.agHelper.ValidateToastMessage(
-        "Checkbox state changed programmatically",
-      );
-
-      _.agHelper.GetNAssertElementText(_.locators._textWidget, "false");
-
       _.deployMode.DeployApp();
     });
   },

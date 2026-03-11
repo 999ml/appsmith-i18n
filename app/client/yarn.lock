@@ -2605,6 +2605,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@betterbugs/web-sdk@npm:^0.0.40":
+  version: 0.0.40
+  resolution: "@betterbugs/web-sdk@npm:0.0.40"
+  peerDependencies:
+    react: ">=16.8.0"
+    react-dom: ">=16.8.0"
+  peerDependenciesMeta:
+    react:
+      optional: false
+    react-dom:
+      optional: false
+  checksum: b31b1ce0c8fa92285ae3570012518e63461d1de5d6b72b0a6454b09b1a01cd803a953eddea7ca5e26d987f86ce538b90c4e46c7994b33bc35dbd224d246ccc0c
+  languageName: node
+  linkType: hard
+
 "@blueprintjs/core@npm:3.47.0":
   version: 3.47.0
   resolution: "@blueprintjs/core@npm:3.47.0"
@@ -13612,7 +13627,7 @@ __metadata:
     "@types/node": "*"
     "@types/nodemailer": ^6.4.17
     "@types/readline-sync": ^1.4.8
-    axios: ^1.8.3
+    axios: ^1.12.0
     dotenv: 10.0.0
     express: ^4.20.0
     express-validator: ^6.14.2
@@ -13645,6 +13660,7 @@ __metadata:
     "@aws-sdk/lib-storage": ^3.622.0
     "@babel/core": ^7.26.10
     "@babel/standalone": ^7.26.10
+    "@betterbugs/web-sdk": ^0.0.40
     "@blueprintjs/core": ^3.43.0
     "@blueprintjs/datetime": ^3.23.6
     "@blueprintjs/icons": 3.22.0
@@ -13756,7 +13772,7 @@ __metadata:
     assert-never: ^1.2.1
     astring: ^1.7.5
     async-mutex: ^0.5.0
-    axios: ^1.8.3
+    axios: ^1.12.0
     babel-jest: ^27.4.2
     babel-loader: ^8.2.3
     babel-plugin-lodash: ^3.3.4
@@ -14429,14 +14445,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.8.3":
-  version: 1.8.3
-  resolution: "axios@npm:1.8.3"
+"axios@npm:^1.12.0":
+  version: 1.12.2
+  resolution: "axios@npm:1.12.2"
   dependencies:
     follow-redirects: ^1.15.6
-    form-data: ^4.0.0
+    form-data: ^4.0.4
     proxy-from-env: ^1.1.0
-  checksum: 85fc8ad7d968e43ea9da5513310637d29654b181411012ee14cc0a4b3662782e6c81ac25eea40b5684f86ed2d8a01fa6fc20b9b48c4da14ef4eaee848fea43bc
+  checksum: f0331594fe053a4bbff04104edb073973a3aabfad2e56b0aa18de82428aa63f6f0839ca3d837258ec739cb4528014121793b1649a21e5115ffb2bf8237eadca3
   languageName: node
   linkType: hard
 

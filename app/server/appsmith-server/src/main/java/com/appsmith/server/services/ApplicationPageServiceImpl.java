@@ -26,6 +26,7 @@ import com.appsmith.server.solutions.ApplicationPermission;
 import com.appsmith.server.solutions.DatasourcePermission;
 import com.appsmith.server.solutions.PagePermission;
 import com.appsmith.server.solutions.WorkspacePermission;
+import com.appsmith.server.staticurl.StaticUrlService;
 import com.appsmith.server.themes.base.ThemeService;
 import io.micrometer.observation.ObservationRegistry;
 import lombok.extern.slf4j.Slf4j;
@@ -38,6 +39,7 @@ public class ApplicationPageServiceImpl extends ApplicationPageServiceCEImpl imp
     public ApplicationPageServiceImpl(
             WorkspaceService workspaceService,
             ApplicationService applicationService,
+            StaticUrlService staticUrlService,
             SessionUserService sessionUserService,
             WorkspaceRepository workspaceRepository,
             UpdateLayoutService updateLayoutService,
@@ -65,10 +67,12 @@ public class ApplicationPageServiceImpl extends ApplicationPageServiceCEImpl imp
             ClonePageService<ActionCollection> actionCollectionClonePageService,
             ObservationRegistry observationRegistry,
             CacheableRepositoryHelper cacheableRepositoryHelper,
-            PostPublishHookCoordinatorService<Application> postApplicationPublishHookCoordinatorService) {
+            PostPublishHookCoordinatorService<Application> postApplicationPublishHookCoordinatorService,
+            UserDataService userDataService) {
         super(
                 workspaceService,
                 applicationService,
+                staticUrlService,
                 sessionUserService,
                 workspaceRepository,
                 updateLayoutService,
@@ -96,6 +100,7 @@ public class ApplicationPageServiceImpl extends ApplicationPageServiceCEImpl imp
                 actionCollectionClonePageService,
                 observationRegistry,
                 cacheableRepositoryHelper,
-                postApplicationPublishHookCoordinatorService);
+                postApplicationPublishHookCoordinatorService,
+                userDataService);
     }
 }

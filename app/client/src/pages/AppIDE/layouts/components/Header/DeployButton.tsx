@@ -10,16 +10,21 @@ import {
   DEPLOY_MENU_OPTION,
   DEPLOY_THIS_APP,
   PACKAGE_UPGRADING_ACTION_STATUS,
+  UNCOMMITTED_CHANGES,
+  REDEPLOY_APP_BUTTON_TOOLTIP,
 } from "ee/constants/messages";
 import { getIsPackageUpgrading } from "ee/selectors/packageSelectors";
+import { getRedeployApplicationTrigger } from "ee/selectors/applicationSelectors";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
 import { useGitOps } from "git/hooks";
+import useArtifactSelector from "git/hooks/useArtifactSelector";
+import { selectStatusState } from "git/store/selectors/gitArtifactSelectors";
 import {
   useGitProtectedMode,
   useGitConnected,
   useGitModEnabled,
 } from "pages/Editor/gitSync/hooks/modHooks";
-import React, { useCallback } from "react";
+import React, { useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getCurrentApplicationId,
@@ -43,13 +48,32 @@ function DeployButton() {
   const isGitConnected = useGitConnected();
   const isGitModEnabled = useGitModEnabled();
   const { toggleOpsModal } = useGitOps();
+  const gitStatusState = useArtifactSelector(selectStatusState);
+  const redeployTrigger = useSelector(getRedeployApplicationTrigger);
 
-  const deployTooltipText = isPackageUpgrading
-    ? createMessage(
+  const tooltipText = useMemo(() => {
+    if (isPackageUpgrading) {
+      return createMessage(
         PACKAGE_UPGRADING_ACTION_STATUS,
         createMessage(DEPLOY_THIS_APP),
-      )
-    : createMessage(DEPLOY_BUTTON_TOOLTIP);
+      );
+    }
+
+    if (isGitConnected && !gitStatusState?.loading) {
+      const hasPendingCommits =
+        gitStatusState?.value && !gitStatusState.value.isClean;
+
+      if (hasPendingCommits) {
+        return createMessage(UNCOMMITTED_CHANGES);
+      }
+
+      if (redeployTrigger) {
+        return createMessage(REDEPLOY_APP_BUTTON_TOOLTIP);
+      }
+    }
+
+    return createMessage(DEPLOY_BUTTON_TOOLTIP);
+  }, [isPackageUpgrading, isGitConnected, gitStatusState, redeployTrigger]);
 
   const dispatch = useDispatch();
 
@@ -80,8 +104,25 @@ function DeployButton() {
     toggleOpsModal,
   ]);
 
+  const startIcon = useMemo(() => {
+    if (isGitConnected && !gitStatusState?.loading) {
+      const hasPendingCommits =
+        gitStatusState?.value && !gitStatusState.value.isClean;
+
+      if (!hasPendingCommits && redeployTrigger) {
+        return "rocket-dot";
+      }
+
+      if (hasPendingCommits) {
+        return "rocket-dot";
+      }
+    }
+
+    return "rocket";
+  }, [isGitConnected, gitStatusState, redeployTrigger]);
+
   return (
-    <Tooltip content={deployTooltipText} placement="bottomRight">
+    <Tooltip content={tooltipText} placement="bottomRight">
       <StyledTooltipTarget>
         <Button
           className="t--application-publish-btn"
@@ -92,7 +133,7 @@ function DeployButton() {
           kind="tertiary"
           onClick={handleClickDeploy}
           size="md"
-          startIcon={"rocket"}
+          startIcon={startIcon}
         >
           {createMessage(DEPLOY_MENU_OPTION)}
         </Button>

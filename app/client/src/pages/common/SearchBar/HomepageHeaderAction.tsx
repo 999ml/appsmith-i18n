@@ -5,6 +5,7 @@ import {
   CHAT_WITH_US,
   DOCUMENTATION,
   HELP,
+  SEND_SUPPORT_INFO,
   RELEASED_TIME_AGO,
   WHATS_NEW,
   createMessage,
@@ -41,8 +42,11 @@ import { DOCS_AI_BASE_URL, DOCS_BASE_URL } from "constants/ThirdPartyConstants";
 import { ReduxActionTypes } from "ee/constants/ReduxActionConstants";
 import styled from "styled-components";
 import { getIsAiAgentInstanceEnabled } from "ee/selectors/aiAgentSelectors";
+import BetterbugsUtil from "utils/Analytics/betterbugs";
+import { useBetterbugsMetadata } from "utils/hooks/useBetterbugsMetadata";
 import moment from "moment";
-const { cloudHosting, intercomAppID } = getAppsmithConfigs();
+
+const { betterbugs, cloudHosting, intercomAppID } = getAppsmithConfigs();
 
 export const VersionData = styled.div`
   display: flex;
@@ -76,6 +80,7 @@ const HomepageHeaderAction = ({
     : "";
   const [showIntercomConsent, setShowIntercomConsent] = useState(false);
   const isAiAgentInstanceEnabled = useSelector(getIsAiAgentInstanceEnabled);
+  const betterbugsMetadata = useBetterbugsMetadata();
 
   if (!isHomePage || !!isCreateNewAppFlow) return null;
 
@@ -145,6 +150,16 @@ const HomepageHeaderAction = ({
                 >
                   {createMessage(DOCUMENTATION)}
                 </MenuItem>
+                {betterbugs.enabled && !isAirgapped() && (
+                  <MenuItem
+                    onClick={() => {
+                      BetterbugsUtil.show(user, betterbugsMetadata);
+                    }}
+                    startIcon="support"
+                  >
+                    {createMessage(SEND_SUPPORT_INFO)}
+                  </MenuItem>
+                )}
                 {intercomAppID && window.Intercom && !isAirgapped() && (
                   <MenuItem
                     onSelect={(e) => {
@@ -182,7 +197,9 @@ const HomepageHeaderAction = ({
                     )}
                   </div>
                   {releasedTimeAgo !== "" && (
-                    <div>{createMessage(RELEASED_TIME_AGO, releasedTimeAgo)}</div>
+                    <div>
+                      {createMessage(RELEASED_TIME_AGO, releasedTimeAgo)}
+                    </div>
                   )}
                 </VersionData>
               </>

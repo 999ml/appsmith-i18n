@@ -49,9 +49,12 @@ const getApiActionSettingsConfig = () => [
       {
         label: createMessage(API_SETTINGS_SMART_JSON_SUBSTITUTION_LABEL),
         configProperty: "actionConfiguration.pluginSpecifiedTemplates[0].value",
-        controlType: "SWITCH",
-        tooltipText: createMessage(API_SETTINGS_SMART_JSON_SUBSTITUTION_TOOLTIP),
+        controlType: "SWITCH_WITH_CONFIRMATION",
+        tooltipText: createMessage(
+          API_SETTINGS_SMART_JSON_SUBSTITUTION_TOOLTIP,
+        ),
         initialValue: true,
+        modalType: "SMART_SUBSTITUTION",
       },
       {
         label: createMessage(API_SETTINGS_PROTOCOL_LABEL),

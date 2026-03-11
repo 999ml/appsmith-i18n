@@ -35,6 +35,8 @@ export const initialState: ApplicationsReduxState = {
   creatingApplication: {},
   deletingApplication: false,
   forkingApplication: false,
+  favoriteApplicationIds: [],
+  isFetchingFavorites: false,
   importingApplication: false,
   importedApplication: null,
   isImportAppModalOpen: false,
@@ -45,6 +47,12 @@ export const initialState: ApplicationsReduxState = {
   isErrorSavingNavigationSetting: false,
   isUploadingNavigationLogo: false,
   isDeletingNavigationLogo: false,
+  isPersistingAppSlug: false,
+  isErrorPersistingAppSlug: false,
+  isValidatingAppSlug: false,
+  isApplicationSlugValid: true,
+  isFetchingAppSlugSuggestion: false,
+  appSlugSuggestion: "",
   loadingStates: {
     isFetchingAllRoles: false,
     isFetchingAllUsers: false,
@@ -744,6 +752,179 @@ export const handlers = {
       isSavingNavigationSetting: false,
     };
   },
+  [ReduxActionTypes.RESET_APP_SLUG_VALIDATION]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isValidatingAppSlug: false,
+      isApplicationSlugValid: true,
+    };
+  },
+  [ReduxActionTypes.VALIDATE_APP_SLUG]: (state: ApplicationsReduxState) => {
+    return {
+      ...state,
+      isValidatingAppSlug: true,
+      isApplicationSlugValid: true, // Reset to valid while validating
+    };
+  },
+  [ReduxActionTypes.VALIDATE_APP_SLUG_SUCCESS]: (
+    state: ApplicationsReduxState,
+    action: ReduxAction<{ slug: string; isValid: boolean }>,
+  ) => {
+    return {
+      ...state,
+      isValidatingAppSlug: false,
+      isApplicationSlugValid: action.payload.isValid,
+    };
+  },
+  [ReduxActionTypes.VALIDATE_APP_SLUG_ERROR]: (
+    state: ApplicationsReduxState,
+    action: ReduxAction<{ slug: string; isValid: boolean }>,
+  ) => {
+    return {
+      ...state,
+      isValidatingAppSlug: false,
+      isApplicationSlugValid: action.payload.isValid,
+    };
+  },
+  [ReduxActionTypes.FETCH_APP_SLUG_SUGGESTION]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isFetchingAppSlugSuggestion: true,
+      appSlugSuggestion: "",
+    };
+  },
+  [ReduxActionTypes.FETCH_APP_SLUG_SUGGESTION_SUCCESS]: (
+    state: ApplicationsReduxState,
+    action: ReduxAction<{ uniqueApplicationSlug: string }>,
+  ) => {
+    return {
+      ...state,
+      isFetchingAppSlugSuggestion: false,
+      appSlugSuggestion: action.payload.uniqueApplicationSlug,
+    };
+  },
+  [ReduxActionErrorTypes.FETCH_APP_SLUG_SUGGESTION_ERROR]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isFetchingAppSlugSuggestion: false,
+      appSlugSuggestion: "",
+    };
+  },
+  [ReduxActionTypes.ENABLE_STATIC_URL]: (state: ApplicationsReduxState) => {
+    return {
+      ...state,
+      isPersistingAppSlug: true,
+    };
+  },
+  [ReduxActionTypes.ENABLE_STATIC_URL_SUCCESS]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isPersistingAppSlug: false,
+      appSlugSuggestion: "",
+    };
+  },
+  [ReduxActionErrorTypes.ENABLE_STATIC_URL_ERROR]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isPersistingAppSlug: false,
+    };
+  },
+  [ReduxActionTypes.DISABLE_STATIC_URL]: (state: ApplicationsReduxState) => {
+    return {
+      ...state,
+      isPersistingAppSlug: true,
+    };
+  },
+  [ReduxActionTypes.DISABLE_STATIC_URL_SUCCESS]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isPersistingAppSlug: false,
+    };
+  },
+  [ReduxActionErrorTypes.DISABLE_STATIC_URL_ERROR]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isPersistingAppSlug: false,
+    };
+  },
+  [ReduxActionTypes.PERSIST_APP_SLUG]: (state: ApplicationsReduxState) => {
+    return {
+      ...state,
+      isPersistingAppSlug: true,
+    };
+  },
+  [ReduxActionTypes.PERSIST_APP_SLUG_SUCCESS]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isPersistingAppSlug: false,
+    };
+  },
+  [ReduxActionTypes.PERSIST_APP_SLUG_ERROR]: (
+    state: ApplicationsReduxState,
+  ) => {
+    return {
+      ...state,
+      isPersistingAppSlug: false,
+    };
+  },
+  [ReduxActionTypes.TOGGLE_FAVORITE_APPLICATION_SUCCESS]: (
+    state: ApplicationsReduxState,
+    action: ReduxAction<{ applicationId: string; isFavorited: boolean }>,
+  ) => {
+    const { applicationId, isFavorited } = action.payload;
+    const matchedApp = state.applicationList.find(
+      (app) => (app.baseId || app.id) === applicationId,
+    );
+    const canonicalId = matchedApp ? matchedApp.id : applicationId;
+
+    return {
+      ...state,
+      favoriteApplicationIds: isFavorited
+        ? [...state.favoriteApplicationIds, canonicalId]
+        : state.favoriteApplicationIds.filter((id) => id !== canonicalId),
+      applicationList: state.applicationList.map((app) =>
+        (app.baseId || app.id) === applicationId
+          ? { ...app, isFavorited }
+          : app,
+      ),
+    };
+  },
+  [ReduxActionTypes.FETCH_FAVORITE_APPLICATIONS_INIT]: (
+    state: ApplicationsReduxState,
+  ) => ({
+    ...state,
+    isFetchingFavorites: true,
+  }),
+  [ReduxActionTypes.FETCH_FAVORITE_APPLICATIONS_SUCCESS]: (
+    state: ApplicationsReduxState,
+    action: ReduxAction<ApplicationPayload[]>,
+  ) => ({
+    ...state,
+    isFetchingFavorites: false,
+    favoriteApplicationIds: action.payload.map((app) => app.id),
+  }),
+  [ReduxActionErrorTypes.FETCH_FAVORITE_APPLICATIONS_ERROR]: (
+    state: ApplicationsReduxState,
+  ) => ({
+    ...state,
+    isFetchingFavorites: false,
+  }),
 };
 
 const applicationsReducer = createReducer(initialState, handlers);
@@ -761,6 +942,8 @@ export interface ApplicationsReduxState {
   createApplicationError?: string;
   deletingApplication: boolean;
   forkingApplication: boolean;
+  favoriteApplicationIds: string[];
+  isFetchingFavorites: boolean;
   currentApplication?: ApplicationPayload;
   importingApplication: boolean;
   importedApplication: unknown;
@@ -775,6 +958,12 @@ export interface ApplicationsReduxState {
   isErrorSavingNavigationSetting: boolean;
   isUploadingNavigationLogo: boolean;
   isDeletingNavigationLogo: boolean;
+  isPersistingAppSlug: boolean;
+  isErrorPersistingAppSlug: boolean;
+  isValidatingAppSlug: boolean;
+  isApplicationSlugValid: boolean;
+  isFetchingAppSlugSuggestion: boolean;
+  appSlugSuggestion: string;
   loadingStates: {
     isFetchingAllRoles: boolean;
     isFetchingAllUsers: boolean;

@@ -22,6 +22,7 @@ import com.appsmith.server.dtos.UserSignupDTO;
 import com.appsmith.server.dtos.UserUpdateDTO;
 import com.appsmith.server.exceptions.AppsmithError;
 import com.appsmith.server.exceptions.AppsmithException;
+import com.appsmith.server.helpers.RedirectHelper;
 import com.appsmith.server.helpers.UserServiceHelper;
 import com.appsmith.server.helpers.UserUtils;
 import com.appsmith.server.instanceconfigs.helpers.InstanceVariablesHelper;
@@ -44,6 +45,7 @@ import org.apache.hc.core5.http.NameValuePair;
 import org.apache.hc.core5.http.message.BasicNameValuePair;
 import org.apache.hc.core5.net.WWWFormCodec;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.query.UpdateDefinition;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -107,6 +109,41 @@ public class UserServiceCEImpl extends BaseService<UserRepository, User, String>
 
     private final UserServiceHelper userPoliciesComputeHelper;
     private final InstanceVariablesHelper instanceVariablesHelper;
+
+    @Value("${APPSMITH_BASE_URL:}")
+    private String appsmithBaseUrl;
+
+    /**
+     * Resolves and validates the base URL for security-sensitive operations like password reset
+     * and email verification. This method ensures that URLs in emails point to trusted domains.
+     *
+     * <p>In single-org (CE) mode:
+     * <ul>
+     *   <li>If APPSMITH_BASE_URL is configured, validates that the provided URL matches it</li>
+     *   <li>If APPSMITH_BASE_URL is not configured, uses the provided URL (backward compatibility)</li>
+     * </ul>
+     *
+     * <p>This method can be overridden in EE to handle multi-org setups where each organization
+     * has its own base URL.
+     *
+     * @param providedBaseUrl The base URL from the request (typically from Origin header)
+     * @return Mono<String> The validated/resolved base URL to use for constructing email links
+     */
+    protected Mono<String> resolveSecureBaseUrl(String providedBaseUrl) {
+        // If APPSMITH_BASE_URL is not configured, use provided URL for backwards compatibility
+        if (!StringUtils.hasText(appsmithBaseUrl)) {
+            return Mono.just(providedBaseUrl);
+        }
+
+        // If APPSMITH_BASE_URL is configured, validate that Origin header matches it
+        if (!appsmithBaseUrl.equals(providedBaseUrl)) {
+            return Mono.error(new AppsmithException(
+                    AppsmithError.GENERIC_BAD_REQUEST,
+                    "Origin header does not match APPSMITH_BASE_URL configuration."));
+        }
+
+        return Mono.just(appsmithBaseUrl);
+    }
 
     protected static final WebFilterChain EMPTY_WEB_FILTER_CHAIN = serverWebExchange -> Mono.empty();
     private static final String FORGOT_PASSWORD_CLIENT_URL_FORMAT = "%s/user/resetPassword?token=%s";
@@ -188,7 +225,17 @@ public class UserServiceCEImpl extends BaseService<UserRepository, User, String>
             return Mono.error(new AppsmithException(AppsmithError.INVALID_PARAMETER, FieldName.ORIGIN));
         }
 
-        String email = resetUserPasswordDTO.getEmail();
+        // Resolve the secure base URL (validates in single-org, may be overridden for multi-org)
+        return resolveSecureBaseUrl(resetUserPasswordDTO.getBaseUrl()).flatMap(secureBaseUrl -> {
+            // Use the resolved secure base URL instead of the client-provided one
+            resetUserPasswordDTO.setBaseUrl(secureBaseUrl);
+            String email = resetUserPasswordDTO.getEmail();
+            return processForgotPasswordTokenGeneration(email, resetUserPasswordDTO);
+        });
+    }
+
+    private Mono<Boolean> processForgotPasswordTokenGeneration(
+            String email, ResetUserPasswordDTO resetUserPasswordDTO) {
 
         // Create a random token to be sent out.
         final String token = UUID.randomUUID().toString();
@@ -811,7 +858,17 @@ public class UserServiceCEImpl extends BaseService<UserRepository, User, String>
             return Mono.error(new AppsmithException(AppsmithError.INVALID_PARAMETER, FieldName.ORIGIN));
         }
 
-        String email = resendEmailVerificationDTO.getEmail();
+        // Resolve the secure base URL (validates in single-org, may be overridden for multi-org)
+        return resolveSecureBaseUrl(resendEmailVerificationDTO.getBaseUrl()).flatMap(secureBaseUrl -> {
+            // Use the resolved secure base URL instead of the client-provided one
+            resendEmailVerificationDTO.setBaseUrl(secureBaseUrl);
+            String email = resendEmailVerificationDTO.getEmail();
+            return processResendEmailVerification(email, resendEmailVerificationDTO, redirectUrl);
+        });
+    }
+
+    private Mono<Boolean> processResendEmailVerification(
+            String email, ResendEmailVerificationDTO resendEmailVerificationDTO, String redirectUrl) {
 
         // Create a random token to be sent out.
         final String token = UUID.randomUUID().toString();
@@ -911,9 +968,14 @@ public class UserServiceCEImpl extends BaseService<UserRepository, User, String>
             String baseUrl = exchange.getRequest().getHeaders().getOrigin();
             if (redirectUrl == null) {
                 redirectUrl = baseUrl + DEFAULT_REDIRECT_URL;
+            } else {
+                // Sanitize user-supplied redirectUrl to prevent open redirect attacks
+                redirectUrl = RedirectHelper.sanitizeRedirectUrl(
+                        redirectUrl, exchange.getRequest().getHeaders());
             }
 
-            String postVerificationRedirectUrl = "/signup-success?redirectUrl=" + redirectUrl
+            String postVerificationRedirectUrl = "/signup-success?redirectUrl="
+                    + URLEncoder.encode(redirectUrl, StandardCharsets.UTF_8)
                     + "&enableFirstTimeUserExperience=" + enableFirstTimeUserExperienceParam;
             String errorRedirectUrl = "";
 

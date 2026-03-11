@@ -56,14 +56,24 @@ import {
   isEditorPath,
   isViewerPath,
   matchEditorPath,
+  matchViewerPathTyped,
 } from "ee/pages/Editor/Explorer/helpers";
 import { APP_MODE } from "../entities/App";
-import { GIT_BRANCH_QUERY_KEY, matchViewerPath } from "../constants/routes";
+import { GIT_BRANCH_QUERY_KEY } from "../constants/routes";
 import AnalyticsUtil from "ee/utils/AnalyticsUtil";
-import { getAppMode } from "ee/selectors/applicationSelectors";
+import {
+  getAppMode,
+  getFavoriteApplicationIds,
+} from "ee/selectors/applicationSelectors";
 import { getDebuggerErrors } from "selectors/debuggerSelectors";
 import { deleteErrorLog } from "actions/debuggerActions";
 import { getCurrentUser } from "actions/authActions";
+import { getCurrentUser as getCurrentUserSelector } from "selectors/usersSelectors";
+import { ANONYMOUS_USERNAME } from "constants/userConstants";
+import history from "utils/history";
+import { APPLICATIONS_URL } from "constants/routes";
+import { FAVORITES_KEY } from "ee/constants/workspaceConstants";
+import { toast } from "@appsmith/ads";
 
 import { getCurrentOrganization } from "ee/actions/organizationActions";
 import {
@@ -209,7 +219,7 @@ export function* reportSWStatus() {
   }
 }
 
-function* executeActionDuringUserDetailsInitialisation(
+export function* executeActionDuringUserDetailsInitialisation(
   actionType: string,
   shouldInitialiseUserDetails?: boolean,
 ) {
@@ -226,17 +236,25 @@ export function* getInitResponses({
   branch,
   mode,
   shouldInitialiseUserDetails,
+  staticApplicationSlug,
+  staticPageSlug,
 }: {
   applicationId?: string;
   basePageId?: string;
   mode?: APP_MODE;
   shouldInitialiseUserDetails?: boolean;
   branch?: string;
+  staticApplicationSlug?: string;
+  staticPageSlug?: string;
 }) {
+  const isStaticPageUrl = staticApplicationSlug && staticPageSlug;
+
   const params = {
     applicationId,
     defaultPageId: basePageId,
     branchName: branch,
+    staticApplicationSlug,
+    staticPageSlug,
   };
   let response: InitConsolidatedApi | undefined;
 
@@ -248,10 +266,26 @@ export function* getInitResponses({
     );
 
     const rootSpan = startRootSpan("fetch-consolidated-api");
+    const consolidatedApiParams = isStaticPageUrl
+      ? {
+          branchName: branch,
+          applicationId: staticApplicationSlug,
+          defaultPageId: staticPageSlug,
+        }
+      : {
+          applicationId,
+          defaultPageId: basePageId,
+          branchName: branch,
+        };
+
     const initConsolidatedApiResponse: ApiResponse<InitConsolidatedApi> =
       yield mode === APP_MODE.EDIT
-        ? ConsolidatedPageLoadApi.getConsolidatedPageLoadDataEdit(params)
-        : ConsolidatedPageLoadApi.getConsolidatedPageLoadDataView(params);
+        ? ConsolidatedPageLoadApi.getConsolidatedPageLoadDataEdit(
+            consolidatedApiParams,
+          )
+        : ConsolidatedPageLoadApi.getConsolidatedPageLoadDataView(
+            consolidatedApiParams,
+          );
 
     endSpan(rootSpan);
 
@@ -310,11 +344,6 @@ export function* getInitResponses({
   yield put(getCurrentOrganization(false, organizationConfig));
 
   yield put(fetchProductAlertInit(productAlert));
-  yield call(
-    executeActionDuringUserDetailsInitialisation,
-    ReduxActionTypes.END_CONSOLIDATED_PAGE_LOAD,
-    shouldInitialiseUserDetails,
-  );
 
   return rest;
 }
@@ -325,7 +354,11 @@ export function* startAppEngine(action: ReduxAction<AppEnginePayload>) {
     pageId: action.payload.basePageId,
     applicationId: action.payload.applicationId,
     branch: action.payload.branch,
+    staticApplicationSlug: action.payload.staticApplicationSlug,
+    staticPageSlug: action.payload.staticPageSlug,
   });
+  const isStaticPageUrl =
+    action.payload.staticApplicationSlug && action.payload.staticPageSlug;
 
   try {
     const engine: AppEngine = AppEngineFactory.create(
@@ -347,6 +380,8 @@ export function* startAppEngine(action: ReduxAction<AppEnginePayload>) {
     endSpan(getInitResponsesSpan);
 
     yield put({ type: ReduxActionTypes.LINT_SETUP });
+
+    // First, load app data to stabilize page states
     const { applicationId, toLoadBasePageId, toLoadPageId } = yield call(
       engine.loadAppData,
       action.payload,
@@ -354,11 +389,20 @@ export function* startAppEngine(action: ReduxAction<AppEnginePayload>) {
       rootSpan,
     );
 
-    yield call(engine.loadAppURL, {
-      basePageId: toLoadBasePageId,
-      basePageIdInUrl: action.payload.basePageId,
-      rootSpan,
-    });
+    yield call(
+      executeActionDuringUserDetailsInitialisation,
+      ReduxActionTypes.END_CONSOLIDATED_PAGE_LOAD,
+      action.payload.shouldInitialiseUserDetails,
+    );
+
+    if (!isStaticPageUrl) {
+      // Defer the load actions until after page states are stabilized
+      yield call(engine.loadAppURL, {
+        basePageId: toLoadBasePageId,
+        basePageIdInUrl: action.payload.basePageId,
+        rootSpan,
+      });
+    }
 
     yield call(
       engine.loadAppEntities,
@@ -373,7 +417,34 @@ export function* startAppEngine(action: ReduxAction<AppEnginePayload>) {
   } catch (e) {
     log.error(e);
 
+    yield call(
+      executeActionDuringUserDetailsInitialisation,
+      ReduxActionTypes.END_CONSOLIDATED_PAGE_LOAD,
+      action.payload.shouldInitialiseUserDetails,
+    );
+
     if (e instanceof AppEngineApiError) return;
+
+    if (e instanceof PageNotFoundError) {
+      const currentUser: ReturnType<typeof getCurrentUserSelector> =
+        yield select(getCurrentUserSelector);
+
+      if (currentUser && currentUser.email !== ANONYMOUS_USERNAME) {
+        // Only redirect to favorites page if the app was actually favorited;
+        // otherwise fall through to safeCrashAppRequest to show the error page.
+        const favoriteIds: string[] = yield select(getFavoriteApplicationIds);
+
+        if (favoriteIds.includes(action.payload.applicationId ?? "")) {
+          history.replace(`${APPLICATIONS_URL}?workspaceId=${FAVORITES_KEY}`);
+          yield put({
+            type: ReduxActionTypes.FETCH_FAVORITE_APPLICATIONS_INIT,
+          });
+          toast.show("Application not found or deleted.", { kind: "error" });
+
+          return;
+        }
+      }
+    }
 
     appsmithTelemetry.captureException(e, { errorName: "AppEngineError" });
     yield put(safeCrashAppRequest());
@@ -485,11 +556,17 @@ function* eagerPageInitSaga() {
 
     if (matchedEditorParams) {
       const {
-        params: { baseApplicationId, basePageId },
+        params: {
+          baseApplicationId,
+          basePageId,
+          staticApplicationSlug,
+          staticPageSlug,
+        },
       } = matchedEditorParams;
       const branch = getSearchQuery(search, GIT_BRANCH_QUERY_KEY);
+      const isStaticPageUrl = staticApplicationSlug && staticPageSlug;
 
-      if (basePageId) {
+      if (basePageId || isStaticPageUrl) {
         yield put(
           initEditorAction({
             basePageId,
@@ -497,6 +574,8 @@ function* eagerPageInitSaga() {
             branch,
             mode: APP_MODE.EDIT,
             shouldInitialiseUserDetails: true,
+            staticApplicationSlug,
+            staticPageSlug,
           }),
         );
 
@@ -504,15 +583,21 @@ function* eagerPageInitSaga() {
       }
     }
   } else if (isViewerPath(url)) {
-    const matchedViewerParams = matchViewerPath(url);
+    const matchedViewerParams = matchViewerPathTyped(url);
 
     if (matchedViewerParams) {
       const {
-        params: { baseApplicationId, basePageId },
+        params: {
+          baseApplicationId,
+          basePageId,
+          staticApplicationSlug,
+          staticPageSlug,
+        },
       } = matchedViewerParams;
       const branch = getSearchQuery(search, GIT_BRANCH_QUERY_KEY);
+      const isStaticPageUrl = staticApplicationSlug && staticPageSlug;
 
-      if (baseApplicationId || basePageId) {
+      if (baseApplicationId || basePageId || isStaticPageUrl) {
         yield put(
           initAppViewerAction({
             baseApplicationId,
@@ -520,6 +605,8 @@ function* eagerPageInitSaga() {
             basePageId,
             mode: APP_MODE.PUBLISHED,
             shouldInitialiseUserDetails: true,
+            staticApplicationSlug,
+            staticPageSlug,
           }),
         );
 
@@ -533,6 +620,11 @@ function* eagerPageInitSaga() {
       shouldInitialiseUserDetails: true,
       mode: APP_MODE.PUBLISHED,
     });
+    yield call(
+      executeActionDuringUserDetailsInitialisation,
+      ReduxActionTypes.END_CONSOLIDATED_PAGE_LOAD,
+      true,
+    );
   } catch (e) {}
 }
 

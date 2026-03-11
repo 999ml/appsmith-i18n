@@ -10,6 +10,7 @@ import com.appsmith.server.domains.ApplicationMode;
 import com.appsmith.server.domains.ApplicationPage;
 import com.appsmith.server.domains.Layout;
 import com.appsmith.server.domains.NewPage;
+import com.appsmith.server.domains.NewPage.Fields;
 import com.appsmith.server.domains.UserData;
 import com.appsmith.server.dtos.ApplicationPagesDTO;
 import com.appsmith.server.dtos.PageDTO;
@@ -135,6 +136,21 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
     @Override
     public Flux<PageDTO> findByApplicationId(String applicationId, AclPermission permission, Boolean view) {
         return findNewPagesByApplicationId(applicationId, permission).flatMap(page -> getPageByViewMode(page, view));
+    }
+
+    @Override
+    public Flux<NewPage> findByBasePageId(
+            String basePageId, AclPermission permission, List<String> projectedFieldNames) {
+        return repository.findByBasePageId(basePageId, permission, projectedFieldNames);
+    }
+
+    @Override
+    public Mono<NewPage> findByIdAndApplicationMode(String id, ApplicationMode mode) {
+        AclPermission permission = ApplicationMode.PUBLISHED.equals(mode)
+                ? pagePermission.getReadPermission()
+                : pagePermission.getEditPermission();
+
+        return findById(id, permission);
     }
 
     @Override
@@ -344,6 +360,8 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
             Application application, List<NewPage> newPages, boolean viewMode) {
 
         String homePageId = getHomePageId(application, viewMode);
+        boolean isStaticUrlEnabled = application.getStaticUrlSettings() != null
+                && Boolean.TRUE.equals(application.getStaticUrlSettings().getEnabled());
         List<PageNameIdDTO> pageNameIdDTOList = new ArrayList<>();
         List<ApplicationPage> applicationPages = application.getPages();
         List<ApplicationPage> publishedApplicationPages = application.getPublishedPages();
@@ -363,7 +381,7 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
         }
 
         for (NewPage pageFromDb : newPages) {
-            PageNameIdDTO pageNameIdDTO = getPageNameIdDTO(pageFromDb, homePageId, viewMode);
+            PageNameIdDTO pageNameIdDTO = getPageNameIdDTO(pageFromDb, homePageId, viewMode, isStaticUrlEnabled);
             pageNameIdDTOList.add(pageNameIdDTO);
         }
 
@@ -384,7 +402,8 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
         return applicationPagesDTO;
     }
 
-    private static PageNameIdDTO getPageNameIdDTO(NewPage pageFromDb, String homePageId, boolean viewMode) {
+    private static PageNameIdDTO getPageNameIdDTO(
+            NewPage pageFromDb, String homePageId, boolean viewMode, boolean isStaticUrlEnabled) {
         PageNameIdDTO pageNameIdDTO = new PageNameIdDTO();
         pageNameIdDTO.setId(pageFromDb.getId());
         pageNameIdDTO.setBaseId(pageFromDb.getBaseIdOrFallback());
@@ -400,6 +419,10 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
             pageDTO = pageFromDb.getPublishedPage();
         } else {
             pageDTO = pageFromDb.getUnpublishedPage();
+        }
+
+        if (isStaticUrlEnabled) {
+            pageNameIdDTO.setUniqueSlug(pageFromDb.getUniqueSlugOrFallback(viewMode));
         }
 
         pageNameIdDTO.setName(pageDTO.getName());
@@ -432,10 +455,12 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
     }
 
     @Override
-    public Mono<List<NewPage>> archivePagesByApplicationId(String applicationId, AclPermission permission) {
+    public Mono<Void> archivePagesByApplicationId(String applicationId, AclPermission permission) {
+        // Limit concurrency to avoid saturating the MongoDB NIO event loop thread pool
+        // during bulk application deletion.
         return findNewPagesByApplicationId(applicationId, permission)
-                .flatMap(repository::archive)
-                .collectList();
+                .flatMap(repository::archive, 4)
+                .then();
     }
 
     @Override
@@ -549,7 +574,12 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
                         refName,
                         basePageId,
                         permission,
-                        List.of(NewPage.Fields.id, NewPage.Fields.applicationId))
+                        List.of(
+                                NewPage.Fields.id,
+                                Fields.baseId,
+                                NewPage.Fields.applicationId,
+                                NewPage.Fields.refName,
+                                NewPage.Fields.branchName))
                 .name(getQualifiedSpanName(GET_PAGE, mode))
                 .tap(Micrometer.observation(observationRegistry));
     }
@@ -661,5 +691,27 @@ public class NewPageServiceCEImpl extends BaseService<NewPageRepository, NewPage
                     return !isDeletedOrNull;
                 })
                 .flatMap(page -> getPageByViewMode(page, viewMode));
+    }
+
+    @Override
+    public Mono<NewPage> findByApplicationIdAndUniquePageSlug(
+            String applicationId, String uniquePageName, ApplicationMode applicationMode) {
+        AclPermission permission = ApplicationMode.PUBLISHED.equals(applicationMode)
+                ? pagePermission.getReadPermission()
+                : pagePermission.getEditPermission();
+
+        boolean viewMode = ApplicationMode.PUBLISHED.equals(applicationMode);
+        return repository.findByUniquePageSlug(applicationId, uniquePageName, permission, viewMode);
+    }
+
+    @Override
+    public Mono<NewPage> findByApplicationIdAndPageSlug(
+            String applicationId, String pageSlug, ApplicationMode mode, List<String> projections) {
+        boolean viewMode = ApplicationMode.PUBLISHED.equals(mode);
+        AclPermission permission = ApplicationMode.PUBLISHED.equals(mode)
+                ? pagePermission.getReadPermission()
+                : pagePermission.getEditPermission();
+
+        return repository.findByApplicationIdAndPageSlug(applicationId, pageSlug, viewMode, permission, projections);
     }
 }

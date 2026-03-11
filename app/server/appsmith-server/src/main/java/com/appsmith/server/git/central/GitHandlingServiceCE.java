@@ -1,5 +1,6 @@
 package com.appsmith.server.git.central;
 
+import com.appsmith.external.dtos.GitLogDTO;
 import com.appsmith.external.dtos.GitRefDTO;
 import com.appsmith.external.dtos.GitStatusDTO;
 import com.appsmith.external.dtos.MergeStatusDTO;
@@ -33,6 +34,17 @@ public interface GitHandlingServiceCE {
 
     // TODO: modify git auth class for native implementation
     Mono<GitAuth> getGitAuthForUser();
+
+    /**
+     * Get GitAuth for the current user based on the GitConnectDTO.
+     * If sshKeyId is provided in the DTO, looks up the SSH key by ID and verifies
+     * that the current user has access (either as owner or shared).
+     * If sshKeyId is not provided, falls back to the user's default deploy key.
+     *
+     * @param gitConnectDTO the connection DTO potentially containing sshKeyId
+     * @return Mono containing the GitAuth for authentication
+     */
+    Mono<GitAuth> getGitAuthForUser(GitConnectDTO gitConnectDTO);
 
     Boolean isGitAuthInvalid(GitAuth gitAuth);
 
@@ -132,4 +144,6 @@ public interface GitHandlingServiceCE {
      * @return a Mono that emits TRUE after the cleanup attempt has been scheduled
      */
     Mono<Boolean> removeDanglingLocks(ArtifactJsonTransformationDTO jsonTransformationDTO);
+
+    Mono<List<GitLogDTO>> getCommitHistory(Artifact branchedArtifact);
 }

@@ -2,6 +2,7 @@ package com.appsmith.server.git.central;
 
 import com.appsmith.external.constants.AnalyticsEvents;
 import com.appsmith.external.constants.ErrorReferenceDocUrl;
+import com.appsmith.external.dtos.GitLogDTO;
 import com.appsmith.external.dtos.GitRefDTO;
 import com.appsmith.external.dtos.GitStatusDTO;
 import com.appsmith.external.dtos.MergeStatusDTO;
@@ -77,6 +78,10 @@ import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 
 import java.io.IOException;
+import java.net.ConnectException;
+import java.net.NoRouteToHostException;
+import java.net.UnknownHostException;
+import java.nio.channels.UnresolvedAddressException;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -135,6 +140,50 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
     protected static final String ORIGIN = "origin/";
     protected static final String REMOTE_NAME_REPLACEMENT = "";
 
+    private boolean isInvalidSshKeyError(Throwable throwable) {
+        // Log the original error for debugging purposes
+        log.debug(
+                "Checking if error is due to invalid SSH key. Error type: {}, Message: {}",
+                throwable.getClass().getName(),
+                throwable.getMessage(),
+                throwable);
+
+        // Inspect the causal chain and messages to distinguish SSH auth errors from network/connectivity issues
+        Throwable t = throwable;
+        while (t != null) {
+            String msg = t.getMessage() == null ? "" : t.getMessage().toLowerCase();
+            // Positive signals for invalid key/auth
+            if (msg.contains("cannot log in")
+                    || msg.contains("auth fail")
+                    || msg.contains("authentication failed")
+                    || msg.contains("no more keys to try")
+                    || msg.contains("publickey: no more keys to try")
+                    || msg.contains("userauth")) {
+                return true;
+            }
+
+            // Negative signals: clear network/offline/connectivity hints
+            if (t instanceof UnresolvedAddressException
+                    || t instanceof UnknownHostException
+                    || t instanceof ConnectException
+                    || t instanceof NoRouteToHostException) {
+                return false;
+            }
+
+            if (msg.contains("unresolvedaddressexception")
+                    || msg.contains("defaultconnectfuture")
+                    || msg.contains("network is unreachable")
+                    || msg.contains("connection refused")
+                    || msg.contains("connection timed out")
+                    || msg.contains("host is down")) {
+                return false;
+            }
+
+            t = t.getCause();
+        }
+        return false;
+    }
+
     protected Mono<Boolean> isRepositoryLimitReachedForWorkspace(String workspaceId, Boolean isRepositoryPrivate) {
         if (!isRepositoryPrivate) {
             return Mono.just(FALSE);
@@ -179,7 +228,8 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
         Mono<Boolean> isRepositoryLimitReachedForWorkspaceMono = isRepositoryPrivateMonoCached.flatMap(
                 isRepositoryPrivate -> isRepositoryLimitReachedForWorkspace(workspaceId, isRepositoryPrivate));
 
-        Mono<GitAuth> gitAuthMonoCached = gitHandlingService.getGitAuthForUser().cache();
+        Mono<GitAuth> gitAuthMonoCached =
+                gitHandlingService.getGitAuthForUser(gitConnectDTO).cache();
 
         Mono<? extends Artifact> blankArtifactForImportMono = isRepositoryLimitReachedForWorkspaceMono
                 .flatMap(isLimitReachedForPrivateRepositories -> {
@@ -970,6 +1020,10 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                 sink -> deleteReferenceMono.subscribe(sink::success, sink::error, null, sink.currentContext()));
     }
 
+    protected Mono<? extends Artifact> manageSSHKey(GitConnectDTO gitConnectDTO, Artifact artifact) {
+        return Mono.just(artifact);
+    }
+
     /**
      * Connect the artifact from Appsmith to a git repo
      * This is the prerequisite step needed to perform all the git operation for an artifact
@@ -1026,6 +1080,7 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
 
         Mono<? extends Artifact> artifactToConnectMono = gitArtifactHelper
                 .getArtifactById(baseArtifactId, connectToGitPermission)
+                .flatMap(artifact -> manageSSHKey(gitConnectDTO, artifact))
                 .cache();
         Mono<? extends Artifact> connectedArtifactMono = Mono.zip(profileMono, isPrivateRepoMono, artifactToConnectMono)
                 .flatMap(tuple -> {
@@ -1064,8 +1119,13 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                     if (error instanceof AppsmithException e) {
                                         appsmithException = e;
                                     } else if (error instanceof TransportException) {
-                                        appsmithException =
-                                                new AppsmithException(AppsmithError.INVALID_GIT_SSH_CONFIGURATION);
+                                        if (isInvalidSshKeyError(error)) {
+                                            appsmithException =
+                                                    new AppsmithException(AppsmithError.INVALID_GIT_SSH_CONFIGURATION);
+                                        } else {
+                                            appsmithException = new AppsmithException(
+                                                    AppsmithError.GIT_GENERIC_ERROR, error.getMessage());
+                                        }
                                     } else if (error instanceof InvalidRemoteException) {
                                         appsmithException = new AppsmithException(
                                                 AppsmithError.INVALID_GIT_CONFIGURATION, error.getMessage());
@@ -1204,7 +1264,8 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                             // If the push fails remove all the cloned files from local repo
                                             return this.detachRemote(baseArtifactId, artifactType, gitType)
                                                     .flatMap(isDeleted -> {
-                                                        if (error instanceof TransportException) {
+                                                        if (error instanceof TransportException
+                                                                && isInvalidSshKeyError(error)) {
                                                             return gitAnalyticsUtils
                                                                     .addAnalyticsForGitOperation(
                                                                             AnalyticsEvents.GIT_CONNECT,
@@ -1698,10 +1759,53 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                         fetchRemoteMono = Mono.defer(() -> gitHandlingService
                                 .fetchRemoteReferences(
                                         jsonTransformationDTO, fetchRemoteDTO, baseGitMetadata.getGitAuth())
-                                .onErrorResume(error -> Mono.error(new AppsmithException(
-                                        AppsmithError.GIT_ACTION_FAILED,
-                                        GitCommandConstants.FETCH_REMOTE,
-                                        error.getMessage()))));
+                                .onErrorResume(error -> {
+                                    log.error(
+                                            "Error while fetching remote references for artifact: {}, branch: {}",
+                                            baseArtifactId,
+                                            finalBranchName,
+                                            error);
+
+                                    AppsmithException appsmithException = null;
+                                    if (error instanceof AppsmithException e) {
+                                        appsmithException = e;
+                                    } else if (error instanceof TransportException) {
+                                        if (isInvalidSshKeyError(error)) {
+                                            appsmithException =
+                                                    new AppsmithException(AppsmithError.INVALID_GIT_SSH_CONFIGURATION);
+                                        } else {
+                                            appsmithException = new AppsmithException(
+                                                    AppsmithError.GIT_ACTION_FAILED,
+                                                    GitCommandConstants.FETCH_REMOTE,
+                                                    error.getMessage());
+                                        }
+                                    } else if (error instanceof InvalidRemoteException) {
+                                        appsmithException = new AppsmithException(
+                                                AppsmithError.INVALID_GIT_CONFIGURATION, error.getMessage());
+                                    } else if (error instanceof TimeoutException) {
+                                        appsmithException = new AppsmithException(AppsmithError.GIT_EXECUTION_TIMEOUT);
+                                    } else if (error instanceof ClassCastException) {
+                                        // To catch TransportHttp cast error in case HTTP URL is passed
+                                        // instead of SSH URL
+                                        if (error.getMessage() != null
+                                                && error.getMessage().contains("TransportHttp")) {
+                                            appsmithException =
+                                                    new AppsmithException(AppsmithError.INVALID_GIT_SSH_URL);
+                                        } else {
+                                            appsmithException = new AppsmithException(
+                                                    AppsmithError.GIT_ACTION_FAILED,
+                                                    GitCommandConstants.FETCH_REMOTE,
+                                                    error.getMessage());
+                                        }
+                                    } else {
+                                        appsmithException = new AppsmithException(
+                                                AppsmithError.GIT_ACTION_FAILED,
+                                                GitCommandConstants.FETCH_REMOTE,
+                                                error.getMessage());
+                                    }
+
+                                    return Mono.error(appsmithException);
+                                }));
                     }
 
                     return removeDanglingChanges
@@ -1891,27 +1995,28 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                             .getGitArtifactMetadata()
                                             .getIsRepoPrivate()))
                             .flatMap(importedBranchedArtifact -> {
-                                return gitArtifactHelper
-                                        .publishArtifact(importedBranchedArtifact, false)
-                                        .then(getGitUserForArtifactId(baseArtifactId))
-                                        .flatMap(gitAuthor -> {
-                                            CommitDTO commitDTO = new CommitDTO();
-                                            commitDTO.setMessage(DEFAULT_COMMIT_MESSAGE
-                                                    + GitDefaultCommitMessage.SYNC_WITH_REMOTE_AFTER_PULL.getReason());
-                                            commitDTO.setAuthor(gitAuthor);
+                                return gitArtifactHelper.publishArtifact(importedBranchedArtifact, false);
+                            })
+                            .flatMap(publishedArtifact -> {
+                                return getGitUserForArtifactId(baseArtifactId).flatMap(gitAuthor -> {
+                                    CommitDTO commitDTO = new CommitDTO();
+                                    commitDTO.setMessage(DEFAULT_COMMIT_MESSAGE
+                                            + GitDefaultCommitMessage.SYNC_WITH_REMOTE_AFTER_PULL.getReason());
+                                    commitDTO.setAuthor(gitAuthor);
 
-                                            GitPullDTO gitPullDTO = new GitPullDTO();
-                                            gitPullDTO.setMergeStatus(status);
-                                            gitPullDTO.setArtifact(importedBranchedArtifact);
+                                    GitPullDTO gitPullDTO = new GitPullDTO();
+                                    gitPullDTO.setMergeStatus(status);
+                                    gitPullDTO.setArtifact(publishedArtifact);
 
-                                            return Mono.defer(() -> commitArtifact(
-                                                            commitDTO,
-                                                            baseArtifact,
-                                                            importedBranchedArtifact,
-                                                            gitType,
-                                                            false))
-                                                    .thenReturn(gitPullDTO);
-                                        });
+                                    // TODO: this can be done async as well.
+                                    return Mono.defer(() -> commitArtifact(
+                                                    commitDTO,
+                                                    publishedArtifact.getId(),
+                                                    publishedArtifact.getArtifactType(),
+                                                    gitType,
+                                                    false))
+                                            .thenReturn(gitPullDTO);
+                                });
                             });
                 });
     }
@@ -1975,10 +2080,39 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                             gitType,
                             throwable);
 
+                    AppsmithException appsmithException = null;
+                    if (throwable instanceof AppsmithException e) {
+                        appsmithException = e;
+                    } else if (throwable instanceof TransportException) {
+                        if (isInvalidSshKeyError(throwable)) {
+                            appsmithException = new AppsmithException(AppsmithError.INVALID_GIT_SSH_CONFIGURATION);
+                        } else {
+                            appsmithException = new AppsmithException(
+                                    AppsmithError.GIT_ACTION_FAILED, "fetch", throwable.getMessage());
+                        }
+                    } else if (throwable instanceof InvalidRemoteException) {
+                        appsmithException =
+                                new AppsmithException(AppsmithError.INVALID_GIT_CONFIGURATION, throwable.getMessage());
+                    } else if (throwable instanceof TimeoutException) {
+                        appsmithException = new AppsmithException(AppsmithError.GIT_EXECUTION_TIMEOUT);
+                    } else if (throwable instanceof ClassCastException) {
+                        // To catch TransportHttp cast error in case HTTP URL is passed
+                        // instead of SSH URL
+                        if (throwable.getMessage() != null
+                                && throwable.getMessage().contains("TransportHttp")) {
+                            appsmithException = new AppsmithException(AppsmithError.INVALID_GIT_SSH_URL);
+                        } else {
+                            appsmithException = new AppsmithException(
+                                    AppsmithError.GIT_ACTION_FAILED, "fetch", throwable.getMessage());
+                        }
+                    } else {
+                        appsmithException =
+                                new AppsmithException(AppsmithError.GIT_ACTION_FAILED, "fetch", throwable.getMessage());
+                    }
+
                     return gitRedisUtils
                             .releaseFileLock(artifactType, baseArtifactId, isFileLock)
-                            .then(Mono.error(new AppsmithException(
-                                    AppsmithError.GIT_ACTION_FAILED, "fetch", throwable.getMessage())));
+                            .then(Mono.error(appsmithException));
                 })
                 .elapsed()
                 .zipWith(currUserMono)
@@ -2140,6 +2274,11 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
 
     protected Mono<? extends Artifact> discardChanges(
             Artifact branchedArtifact, GitType gitType, Boolean isValidateAndPublish) {
+        return discardChanges(branchedArtifact, gitType, isValidateAndPublish, FALSE);
+    }
+
+    protected Mono<? extends Artifact> discardChanges(
+            Artifact branchedArtifact, GitType gitType, Boolean isValidateAndPublish, Boolean shouldHydratePackages) {
         ArtifactType artifactType = branchedArtifact.getArtifactType();
         GitArtifactMetadata branchedGitData = branchedArtifact.getGitArtifactMetadata();
 
@@ -2190,8 +2329,15 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                             return gitArtifactHelper.publishArtifact(artifactFromLastCommit, true);
                                         }
 
-                                        return gitArtifactHelper.validateAndPublishArtifact(
-                                                artifactFromLastCommit, true);
+                                        // Hydrate missing package versions before validation only if requested
+                                        // This is typically needed for CI/CD auto-deployment to ensure all required
+                                        // package artifacts are available when validateAndPublishArtifact runs
+                                        Mono<Void> hydrationMono = TRUE.equals(shouldHydratePackages)
+                                                ? hydrateMissingPackageVersions(artifactFromLastCommit, gitType)
+                                                : Mono.empty();
+
+                                        return hydrationMono.then(gitArtifactHelper.validateAndPublishArtifact(
+                                                artifactFromLastCommit, true));
                                     })
                                     .flatMap(publishedArtifact -> gitAnalyticsUtils.addAnalyticsForGitOperation(
                                             AnalyticsEvents.GIT_DISCARD_CHANGES, publishedArtifact, null))
@@ -2667,28 +2813,17 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
 
     @Override
     public Mono<GitAuth> generateSSHKey(String keyType) {
-        GitAuth gitAuth = GitDeployKeyGenerator.generateSSHKey(keyType);
-
-        GitDeployKeys gitDeployKeys = new GitDeployKeys();
-        gitDeployKeys.setGitAuth(gitAuth);
-
-        return sessionUserService
-                .getCurrentUser()
-                .flatMap(user -> {
-                    gitDeployKeys.setEmail(user.getEmail());
-                    return gitDeployKeysRepository
-                            .findByEmail(user.getEmail())
-                            .switchIfEmpty(gitDeployKeysRepository.save(gitDeployKeys))
-                            .flatMap(gitDeployKeys1 -> {
-                                if (gitDeployKeys.equals(gitDeployKeys1)) {
-                                    return Mono.just(gitDeployKeys1);
-                                }
-                                // Overwrite the existing keys
-                                gitDeployKeys1.setGitAuth(gitDeployKeys.getGitAuth());
-                                return gitDeployKeysRepository.save(gitDeployKeys1);
-                            });
-                })
-                .thenReturn(gitAuth);
+        return sessionUserService.getCurrentUser().flatMap(user -> {
+            return gitDeployKeysRepository
+                    .findByEmail(user.getEmail())
+                    .switchIfEmpty(Mono.just(new GitDeployKeys()))
+                    .flatMap(gitDeployKeys -> {
+                        GitAuth gitAuth = GitDeployKeyGenerator.generateSSHKey(keyType);
+                        gitDeployKeys.setGitAuth(gitAuth);
+                        gitDeployKeys.setEmail(user.getEmail());
+                        return gitDeployKeysRepository.save(gitDeployKeys).thenReturn(gitAuth);
+                    });
+        });
     }
 
     @Override
@@ -2732,10 +2867,59 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
         GitArtifactHelper<?> gitArtifactHelper = gitArtifactHelperResolver.getArtifactHelper(artifactType);
         AclPermission editPermission = gitArtifactHelper.getArtifactEditPermission();
 
+        String artifactId = branchedArtifact.getId();
+        log.info(
+                "[GENERATE_ARTIFACT] Starting generateArtifactForRefCreation - artifactId: {}, refName: {}, refType: {}, artifactType: {}, permission: {}",
+                artifactId,
+                refName,
+                refType,
+                artifactType,
+                editPermission);
+
         return gitArtifactHelper
-                .getArtifactById(branchedArtifact.getId(), editPermission)
-                .flatMap(sourceArtifact ->
-                        gitArtifactHelper.createNewArtifactForCheckout(sourceArtifact, refName, refType));
+                .getArtifactById(artifactId, editPermission)
+                .doOnSuccess(artifact -> log.info(
+                        "[GENERATE_ARTIFACT] Successfully fetched artifact by ID - artifactId: {}, refName: {}, artifactNotNull: {}",
+                        artifactId,
+                        refName,
+                        artifact != null))
+                .doOnError(error -> log.error(
+                        "[GENERATE_ARTIFACT] Failed to fetch artifact by ID - artifactId: {}, refName: {}, error: {}",
+                        artifactId,
+                        refName,
+                        error.getMessage(),
+                        error))
+                .switchIfEmpty(Mono.defer(() -> {
+                    log.error(
+                            "[GENERATE_ARTIFACT] getArtifactById returned empty - artifactId: {}, refName: {}, refType: {}. This indicates the artifact was not found or permission check failed.",
+                            artifactId,
+                            refName,
+                            refType);
+                    return Mono.error(new AppsmithException(
+                            AppsmithError.NO_RESOURCE_FOUND,
+                            artifactType,
+                            artifactId + " (refName: " + refName + ", refType: " + refType + ")"));
+                }))
+                .flatMap(sourceArtifact -> {
+                    log.info(
+                            "[GENERATE_ARTIFACT] Creating new artifact for checkout - artifactId: {}, refName: {}, refType: {}",
+                            artifactId,
+                            refName,
+                            refType);
+                    return gitArtifactHelper
+                            .createNewArtifactForCheckout(sourceArtifact, refName, refType)
+                            .doOnSuccess(newArtifact -> log.info(
+                                    "[GENERATE_ARTIFACT] Successfully created new artifact for checkout - artifactId: {}, refName: {}, newArtifactId: {}",
+                                    artifactId,
+                                    refName,
+                                    newArtifact != null ? newArtifact.getId() : "null"))
+                            .doOnError(error -> log.error(
+                                    "[GENERATE_ARTIFACT] Failed to create new artifact for checkout - artifactId: {}, refName: {}, error: {}",
+                                    artifactId,
+                                    refName,
+                                    error.getMessage(),
+                                    error));
+                });
     }
 
     /**
@@ -2756,6 +2940,18 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
             gitDocsDTOList.add(gitDocsDTO);
         }
         return Mono.just(gitDocsDTOList);
+    }
+
+    @Override
+    public Mono<List<GitLogDTO>> getCommitHistory(
+            String branchedArtifactId, ArtifactType artifactType, GitType gitType) {
+        GitArtifactHelper<?> gitArtifactHelper = gitArtifactHelperResolver.getArtifactHelper(artifactType);
+        AclPermission artifactEditPermission = gitArtifactHelper.getArtifactEditPermission();
+        GitHandlingService gitHandlingService = gitHandlingServiceResolver.getGitHandlingService(gitType);
+
+        return gitArtifactHelper
+                .getArtifactById(branchedArtifactId, artifactEditPermission)
+                .flatMap(gitHandlingService::getCommitHistory);
     }
 
     @Override
@@ -3172,5 +3368,9 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
 
         return Mono.create(
                 sink -> mergeableStatusMono.subscribe(sink::success, sink::error, null, sink.currentContext()));
+    }
+
+    protected Mono<Void> hydrateMissingPackageVersions(Artifact branchedArtifact, GitType gitType) {
+        return Mono.empty();
     }
 }

@@ -134,6 +134,20 @@ public class GitFSServiceCEImpl implements GitHandlingServiceCE {
                                         "Unable to find git configuration for logged-in user. Please contact Appsmith team for support")));
     }
 
+    /**
+     * Get GitAuth based on the GitConnectDTO.
+     * In CE, sshKeyId is ignored (SSH key manager is an EE feature).
+     * Always uses the user's default deploy key.
+     *
+     * @param gitConnectDTO the connection DTO (sshKeyId is ignored in CE)
+     * @return Mono containing the GitAuth for authentication
+     */
+    @Override
+    public Mono<GitAuth> getGitAuthForUser(GitConnectDTO gitConnectDTO) {
+        // CE only supports deploy keys - sshKeyId is ignored (SSH key manager is EE only)
+        return getGitAuthForUser();
+    }
+
     @Override
     public Boolean isGitAuthInvalid(GitAuth gitAuth) {
         return !StringUtils.hasText(gitAuth.getPrivateKey()) || !StringUtils.hasText(gitAuth.getPublicKey());
@@ -956,5 +970,28 @@ public class GitFSServiceCEImpl implements GitHandlingServiceCE {
                 jsonTransformationDTO.getRepoName());
 
         return commonGitFileUtils.removeDanglingLocks(repoSuffix);
+    }
+
+    @Override
+    public Mono<List<com.appsmith.external.dtos.GitLogDTO>> getCommitHistory(Artifact branchedArtifact) {
+        GitArtifactMetadata gitData = branchedArtifact.getGitArtifactMetadata();
+        if (gitData == null || !StringUtils.hasText(gitData.getRefName())) {
+            return Mono.error(new AppsmithException(AppsmithError.INVALID_GIT_CONFIGURATION, GIT_CONFIG_ERROR));
+        }
+
+        ArtifactType artifactType = branchedArtifact.getArtifactType();
+        GitArtifactHelper<?> gitArtifactHelper = gitArtifactHelperResolver.getArtifactHelper(artifactType);
+
+        Path repoSuffix = gitArtifactHelper.getRepoSuffixPath(
+                branchedArtifact.getWorkspaceId(), gitData.getDefaultArtifactId(), gitData.getRepoName());
+
+        return fsGitHandler
+                .checkoutToBranch(repoSuffix, gitData.getRefName())
+                .onErrorResume(e ->
+                        Mono.error(new AppsmithException(AppsmithError.GIT_ACTION_FAILED, "checkout", e.getMessage())))
+                .then(fsGitHandler
+                        .getCommitHistory(repoSuffix)
+                        .onErrorResume(e -> Mono.error(
+                                new AppsmithException(AppsmithError.GIT_ACTION_FAILED, "log", e.getMessage()))));
     }
 }

@@ -55,7 +55,9 @@ parts.push(`
 
 (file_server) {
   file_server {
-    precompressed br gzip
+    # temporarily disabling precompressed files to deal with with https://github.com/appsmithorg/appsmith/issues/41313
+    # uncomment the next line and remove this one when Caddy 2.10.3+ is released.
+    # precompressed br gzip
     disable_canonical_uris
   }
 }
@@ -81,6 +83,9 @@ parts.push(`
     path_regexp ^.*\.(js|css)\.map$
   }
   log_skip @source-map-files
+
+  # On-the-fly compression, honoring the client's Accept-Encoding header.
+  encode zstd gzip
 
   # The internal request ID header should never be accepted from an incoming request.
   request_header -X-Appsmith-Request-Id

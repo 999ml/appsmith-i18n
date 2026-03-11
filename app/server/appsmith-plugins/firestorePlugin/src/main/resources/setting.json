@@ -48,8 +48,9 @@
           "tooltipText": "Turning on this property fixes the JSON substitution of bindings in the Body field by adding/removing quotes intelligently and reduces developer errors",
           "tooltipTextKey": "FIRESTORE_QUERY_SETTING_SMART_JSON_SUBSTITUTION_TOOLTIP",
           "configProperty": "actionConfiguration.formData.smartSubstitution",
-          "controlType": "SWITCH",
-          "initialValue": true
+          "controlType": "SWITCH_WITH_CONFIRMATION",
+          "initialValue": true,
+          "modalType": "SMART_SUBSTITUTION"
         },
         {
           "label": "Query timeout (in milliseconds)",

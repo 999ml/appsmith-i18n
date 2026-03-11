@@ -30,7 +30,6 @@ import com.appsmith.server.dtos.ApplicationPublishingMetaDTO;
 import com.appsmith.server.dtos.ClonePageMetaDTO;
 import com.appsmith.server.dtos.CustomJSLibContextDTO;
 import com.appsmith.server.dtos.PageDTO;
-import com.appsmith.server.dtos.PageNameIdDTO;
 import com.appsmith.server.dtos.PluginTypeAndCountDTO;
 import com.appsmith.server.exceptions.AppsmithError;
 import com.appsmith.server.exceptions.AppsmithException;
@@ -54,12 +53,14 @@ import com.appsmith.server.repositories.WorkspaceRepository;
 import com.appsmith.server.services.AnalyticsService;
 import com.appsmith.server.services.PermissionGroupService;
 import com.appsmith.server.services.SessionUserService;
+import com.appsmith.server.services.UserDataService;
 import com.appsmith.server.services.WorkspaceService;
 import com.appsmith.server.solutions.ActionPermission;
 import com.appsmith.server.solutions.ApplicationPermission;
 import com.appsmith.server.solutions.DatasourcePermission;
 import com.appsmith.server.solutions.PagePermission;
 import com.appsmith.server.solutions.WorkspacePermission;
+import com.appsmith.server.staticurl.StaticUrlService;
 import com.appsmith.server.themes.base.ThemeService;
 import com.google.common.base.Strings;
 import io.micrometer.observation.ObservationRegistry;
@@ -88,6 +89,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -106,6 +108,7 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
 
     private final WorkspaceService workspaceService;
     private final ApplicationService applicationService;
+    private final StaticUrlService staticUrlService;
     private final SessionUserService sessionUserService;
     private final WorkspaceRepository workspaceRepository;
     private final UpdateLayoutService updateLayoutService;
@@ -138,6 +141,7 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
     private final CacheableRepositoryHelper cacheableRepositoryHelper;
 
     private final PostPublishHookCoordinatorService<Application> postApplicationPublishHookCoordinatorService;
+    private final UserDataService userDataService;
 
     @Override
     public Mono<PageDTO> createPage(PageDTO page) {
@@ -278,6 +282,7 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
                     NewPage.Fields.publishedPage_icon,
                     NewPage.Fields.publishedPage_slug,
                     NewPage.Fields.publishedPage_customSlug,
+                    NewPage.Fields.publishedPage_uniqueSlug,
                     NewPage.Fields.publishedPage_isHidden,
                     NewPage.Fields.userPermissions,
                     NewPage.Fields.policies,
@@ -538,10 +543,14 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
                     }
                     return Flux.fromIterable(List.of(application));
                 })
-                .flatMap(application -> {
-                    log.debug("Archiving application with id: {}", application.getId());
-                    return deleteApplicationByResource(application);
-                })
+                // Limit concurrency to avoid saturating the event loop during deletion of
+                // git-connected apps with many branches
+                .flatMap(
+                        application -> {
+                            log.debug("Archiving application with id: {}", application.getId());
+                            return deleteApplicationByResource(application);
+                        },
+                        2)
                 .then(applicationMono)
                 .flatMap(application -> {
                     GitArtifactMetadata gitData = application.getGitApplicationMetadata();
@@ -569,6 +578,7 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
         Mono<AclPermission> actionPermissionMono =
                 actionPermission.getDeletePermission().cache();
         Mono<AclPermission> pagePermissionMono = pagePermission.getDeletePermission();
+        String favoriteId = application.getBaseId();
         return actionPermissionMono
                 .flatMap(actionDeletePermission -> actionCollectionService.archiveActionCollectionByApplicationId(
                         application.getId(), actionDeletePermission))
@@ -577,7 +587,8 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
                 .then(pagePermissionMono.flatMap(pageDeletePermission ->
                         newPageService.archivePagesByApplicationId(application.getId(), pageDeletePermission)))
                 .then(themeService.archiveApplicationThemes(application))
-                .flatMap(applicationService::archive);
+                .then(userDataService.removeApplicationFromAllFavorites(favoriteId))
+                .then(applicationService.archive(application));
     }
 
     protected Mono<Application> sendAppDeleteAnalytics(Application deletedApplication) {
@@ -585,7 +596,16 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
                 Map.of(FieldName.APP_MODE, ApplicationMode.EDIT.toString(), FieldName.APPLICATION, deletedApplication);
         final Map<String, Object> data = Map.of(FieldName.EVENT_DATA, eventData);
 
-        return analyticsService.sendDeleteEvent(deletedApplication, data);
+        // Run analytics/audit-log on the elastic scheduler so it does not block the
+        // MongoDB NIO event-loop threads, and swallow errors to avoid failing the delete.
+        return analyticsService
+                .sendDeleteEvent(deletedApplication, data)
+                .subscribeOn(LoadShifter.elasticScheduler)
+                .onErrorResume(throwable -> {
+                    log.error(
+                            "Error sending delete analytics for application {}", deletedApplication.getId(), throwable);
+                    return Mono.just(deletedApplication);
+                });
     }
 
     @Override
@@ -633,27 +653,44 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
         return sourcePageMono
                 .flatMap(page -> {
                     clonePageMetaDTO.setBranchedSourcePageId(page.getId());
-                    Mono<ApplicationPagesDTO> pageNamesMono =
-                            newPageService.findApplicationPagesByBranchedApplicationIdAndViewMode(
-                                    page.getApplicationId(), false, false);
+
+                    List<String> pageFields = List.of(
+                            NewPage.Fields.id,
+                            NewPage.Fields.baseId,
+                            NewPage.Fields.applicationId,
+                            NewPage.Fields.refName,
+                            NewPage.Fields.refType,
+                            NewPage.Fields.branchName,
+                            NewPage.Fields.gitSyncId,
+                            NewPage.Fields.unpublishedPage_name,
+                            NewPage.Fields.unpublishedPage_slug,
+                            NewPage.Fields.unpublishedPage_customSlug,
+                            NewPage.Fields.unpublishedPage_uniqueSlug);
+
+                    Mono<List<NewPage>> editModePagesMono = newPageService
+                            .findNewPagesByApplicationId(
+                                    page.getApplicationId(), pagePermission.getReadPermission(), pageFields)
+                            .collectList();
 
                     Mono<Application> destinationApplicationMono = applicationService
                             .findById(applicationId, applicationPermission.getEditPermission())
                             .switchIfEmpty(Mono.error(new AppsmithException(
                                     AppsmithError.NO_RESOURCE_FOUND, FieldName.APPLICATION, applicationId)));
 
-                    return Mono.zip(pageNamesMono, destinationApplicationMono)
+                    return Mono.zip(editModePagesMono, destinationApplicationMono)
                             // If a new page name suffix is given,
                             // set a unique name for the cloned page and then create the page.
                             .flatMap(tuple -> {
-                                ApplicationPagesDTO pageNames = tuple.getT1();
+                                List<NewPage> editModePages = tuple.getT1();
                                 Application application = tuple.getT2();
 
                                 if (!Strings.isNullOrEmpty(newPageNameSuffix)) {
                                     String newPageName = page.getName() + newPageNameSuffix;
 
-                                    Set<String> names = pageNames.getPages().stream()
-                                            .map(PageNameIdDTO::getName)
+                                    Set<String> names = editModePages.stream()
+                                            .map(NewPage::getUnpublishedPage)
+                                            .filter(Objects::nonNull)
+                                            .map(PageDTO::getName)
                                             .collect(Collectors.toSet());
 
                                     int i = 0;
@@ -673,7 +710,10 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
                                 if (gitData != null) {
                                     page.setRefName(gitData.getRefName());
                                 }
-                                return newPageService.createDefault(page);
+
+                                return staticUrlService
+                                        .updateUniqueSlugBeforeClone(page, editModePages)
+                                        .flatMap(incomingPageDTO -> newPageService.createDefault(incomingPageDTO));
                             });
                 })
                 .flatMap(clonedPage -> {
@@ -1121,9 +1161,6 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
 
                     Mono<Boolean> archivePageMono;
 
-                    Mono<Boolean> evictDeletedDefaultPageIdsMono =
-                            cacheableRepositoryHelper.evictCachedBasePageIds(new ArrayList<>(publishedPageIds));
-
                     if (!publishedPageIds.isEmpty()) {
                         archivePageMono = newPageService.archiveByIds(publishedPageIds);
                     } else {
@@ -1143,11 +1180,7 @@ public class ApplicationPageServiceCEImpl implements ApplicationPageServiceCE {
 
                     // Archive the deleted pages and save the application changes and then return the pages so that
                     // the pages can also be published; In addition invalidate the cache for the deleted page Ids
-                    return Mono.when(
-                                    archivePageMono,
-                                    publishPagesMono,
-                                    applicationService.save(application),
-                                    evictDeletedDefaultPageIdsMono)
+                    return Mono.when(archivePageMono, publishPagesMono, applicationService.save(application))
                             .thenReturn(pages);
                 })
                 .cache(); // caching as we'll need this to send analytics attributes after publishing the app

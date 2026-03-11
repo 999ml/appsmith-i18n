@@ -11,6 +11,10 @@ import type { GitApplicationMetadata } from "ee/api/ApplicationApi";
 import { getApplicationsOfWorkspace } from "ee/selectors/selectedWorkspaceSelectors";
 import { type ThemeSetting, defaultThemeSetting } from "constants/AppConstants";
 import { DEFAULT_EVALUATION_VERSION } from "constants/EvalConstants";
+import {
+  REDEPLOY_TRIGGERS,
+  type RedeployTriggerValue,
+} from "ee/constants/DeploymentConstants";
 
 const fuzzySearchOptions = {
   keys: ["applications.name", "workspace.name", "packages.name"],
@@ -57,6 +61,12 @@ export const getIsSavingAppName = (state: DefaultRootState) =>
   state.ui.applications.isSavingAppName;
 export const getIsErroredSavingAppName = (state: DefaultRootState) =>
   state.ui.applications.isErrorSavingAppName;
+export const getIsPersistingAppSlug = (state: DefaultRootState) =>
+  state.ui.applications.isPersistingAppSlug;
+export const getIsValidatingAppSlug = (state: DefaultRootState) =>
+  state.ui.applications.isValidatingAppSlug;
+export const getIsApplicationSlugValid = (state: DefaultRootState) =>
+  state.ui.applications.isApplicationSlugValid;
 
 export const getApplicationList = createSelector(
   getApplications,
@@ -202,3 +212,62 @@ export const getAppThemeSettings = (state: DefaultRootState) => {
     state.ui.applications.currentApplication?.applicationDetail?.themeSetting,
   );
 };
+
+export const getIsFetchingAppSlugSuggestion = (state: DefaultRootState) =>
+  state.ui.applications.isFetchingAppSlugSuggestion;
+
+export const getAppSlugSuggestion = (state: DefaultRootState) =>
+  state.ui.applications.appSlugSuggestion;
+
+export const getRedeployApplicationTrigger = createSelector(
+  getCurrentApplication,
+  (currentApplication): RedeployTriggerValue | null => {
+    if (!currentApplication?.modifiedAt) {
+      return null;
+    }
+
+    if (!currentApplication?.lastDeployedAt) {
+      return REDEPLOY_TRIGGERS.PendingDeployment;
+    }
+
+    const lastDeployedAtMs = new Date(
+      currentApplication.lastDeployedAt,
+    ).getTime();
+    const modifiedAtMs = new Date(currentApplication.modifiedAt).getTime();
+
+    // If modifiedAt is greater than lastDeployedAt by more than 1 second, deployment is needed
+    if (modifiedAtMs - lastDeployedAtMs > 1000) {
+      return REDEPLOY_TRIGGERS.PendingDeployment;
+    }
+
+    return null;
+  },
+);
+
+export const getFavoriteApplicationIds = (state: DefaultRootState) =>
+  state.ui.applications.favoriteApplicationIds;
+
+export const getFavoriteApplications = createSelector(
+  [getApplications, getFavoriteApplicationIds],
+  (
+    allApps: ApplicationPayload[] | undefined,
+    favoriteIds: string[] | undefined,
+  ) => {
+    const apps = allApps ?? [];
+    const ids = favoriteIds ?? [];
+    const favoriteIdSet = new Set(ids);
+
+    return apps
+      .filter((app: ApplicationPayload) =>
+        favoriteIdSet.has(app.baseId || app.id),
+      )
+      .sort((a: ApplicationPayload, b: ApplicationPayload) =>
+        a.name.localeCompare(b.name),
+      );
+  },
+);
+
+export const getHasFavorites = createSelector(
+  [getFavoriteApplicationIds],
+  (favoriteIds: string[] | undefined) => (favoriteIds ?? []).length > 0,
+);

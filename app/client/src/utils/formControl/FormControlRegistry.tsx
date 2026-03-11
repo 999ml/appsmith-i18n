@@ -8,6 +8,8 @@ import type { DropDownControlProps } from "components/formControls/DropDownContr
 import DropDownControl from "components/formControls/DropDownControl";
 import type { SwitchControlProps } from "components/formControls/SwitchControl";
 import SwitchControl from "components/formControls/SwitchControl";
+import type { SwitchWithConfirmationControlProps } from "components/formControls/SwitchWithConfirmationControl";
+import SwitchWithConfirmationControl from "components/formControls/SwitchWithConfirmationControl";
 import type { KeyValueArrayControlProps } from "components/formControls/KeyValueArrayControl";
 import KeyValueArrayControl from "components/formControls/KeyValueArrayControl";
 import type { FilePickerControlProps } from "components/formControls/FilePickerControl";
@@ -51,7 +53,8 @@ import {
   DatasourceLinkControl,
   type DatasourceLinkControlProps,
 } from "components/formControls/DatasourceLinkControl";
-import { CustomActionsControl } from "components/formControls/CustomActionsConfigControl";
+import { CustomActionsControl } from "components/formControls/CustomActionControls/CustomActionsConfigControl";
+import { CustomGraphQLActionsControl } from "components/formControls/CustomActionControls/CustomGraphQLActionsConfigControl";
 import {
   AiChatSystemInstructionsControl,
   type AiChatSystemInstructionsControlProps,
@@ -98,6 +101,16 @@ class FormControlRegistry {
         return <SwitchControl {...controlProps} />;
       },
     });
+    FormControlFactory.registerControlBuilder(
+      formControlTypes.SWITCH_WITH_CONFIRMATION,
+      {
+        buildPropertyControl(
+          controlProps: SwitchWithConfirmationControlProps,
+        ): JSX.Element {
+          return <SwitchWithConfirmationControl {...controlProps} />;
+        },
+      },
+    );
     FormControlFactory.registerControlBuilder(formControlTypes.KEYVALUE_ARRAY, {
       buildPropertyControl(
         controlProps: KeyValueArrayControlProps,
@@ -278,6 +291,15 @@ class FormControlRegistry {
       {
         buildPropertyControl(controlProps): JSX.Element {
           return <CustomActionsControl {...controlProps} />;
+        },
+      },
+    );
+
+    FormControlFactory.registerControlBuilder(
+      formControlTypes.CUSTOM_GRAPHQL_ACTIONS_CONFIG_FORM,
+      {
+        buildPropertyControl(controlProps): JSX.Element {
+          return <CustomGraphQLActionsControl {...controlProps} />;
         },
       },
     );
