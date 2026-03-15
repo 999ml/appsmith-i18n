@@ -7,7 +7,6 @@ import {
   validatePageSlug,
 } from "actions/pageActions";
 import {
-  createMessage,
   PAGE_SETTINGS_SHOW_PAGE_NAV,
   PAGE_SETTINGS_PAGE_NAME_LABEL,
   PAGE_SETTINGS_PAGE_URL_LABEL,

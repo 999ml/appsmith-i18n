@@ -19,6 +19,11 @@ import {
   ADMIN_SETTINGS_ALLOW_EMBEDDING_EVERYWHERE_LABEL,
   ADMIN_SETTINGS_APPSMITH_DB_URL_LABEL,
   ADMIN_SETTINGS_APPSMITH_DB_URL_SUBTEXT,
+  ADMIN_SETTINGS_APPSMITH_BASE_URL_EMPTY_VALIDATION,
+  ADMIN_SETTINGS_APPSMITH_BASE_URL_LABEL,
+  ADMIN_SETTINGS_APPSMITH_BASE_URL_PLACEHOLDER,
+  ADMIN_SETTINGS_APPSMITH_BASE_URL_PROTOCOL_VALIDATION,
+  ADMIN_SETTINGS_APPSMITH_BASE_URL_SUBTEXT,
   ADMIN_SETTINGS_CONFIGURATION_TITLE,
   ADMIN_SETTINGS_CONNECTION_POOL_SIZE_LABEL,
   ADMIN_SETTINGS_CONNECTION_POOL_SIZE_PLACEHOLDER,
@@ -63,17 +68,18 @@ export const APPSMITH_BASE_URL: Setting = {
   category: SettingCategories.CONFIGURATION,
   controlType: SettingTypes.TEXTINPUT,
   controlSubType: SettingSubtype.TEXT,
-  label: "Appsmith Base URL",
-  subText:
-    "* The base URL where Appsmith is accessible. This is required for password reset and email verification links to work correctly.",
-  placeholder: "https://appsmith.example.com",
+  label: createMessage(ADMIN_SETTINGS_APPSMITH_BASE_URL_LABEL),
+  subText: createMessage(ADMIN_SETTINGS_APPSMITH_BASE_URL_SUBTEXT),
+  placeholder: createMessage(ADMIN_SETTINGS_APPSMITH_BASE_URL_PLACEHOLDER),
   validate: (value: string) => {
     if (!value || value.trim() === "") {
-      return "This field cannot be empty";
+      return createMessage(ADMIN_SETTINGS_APPSMITH_BASE_URL_EMPTY_VALIDATION);
     }
 
     if (!value.startsWith("http://") && !value.startsWith("https://")) {
-      return "Base URL must start with http:// or https://";
+      return createMessage(
+        ADMIN_SETTINGS_APPSMITH_BASE_URL_PROTOCOL_VALIDATION,
+      );
     }
   },
 };

@@ -282,11 +282,7 @@
     "strokeStyle",
     "thickness"
   ],
-  "DOCUMENT_VIEWER_WIDGET": [
-    "animateLoading",
-    "docUrl",
-    "isVisible"
-  ],
+  "DOCUMENT_VIEWER_WIDGET": ["animateLoading", "docUrl", "isVisible"],
   "DROP_DOWN_WIDGET": [
     "animateLoading",
     "defaultOptionValue",
@@ -1028,8 +1024,11 @@
     "displayText",
     "enableClientSideSearch",
     "enableServerSideFiltering",
+    "evenRowColor",
     "firstDayOfWeek",
     "fontStyle",
+    "headerRowColor",
+    "headerTextColor",
     "horizontalAlignment",
     "iconAlign",
     "iconColor",
@@ -1079,6 +1078,7 @@
     "onSort",
     "onSubmit",
     "onTableFilterUpdate",
+    "oddRowColor",
     "outputFormat",
     "placeholderText",
     "primaryColumnId",

@@ -468,6 +468,7 @@ export function WorkspaceMenuItem({
 }: any) {
   const history = useHistory();
   const location = useLocation();
+  const { t } = useTranslation();
   const [imageError, setImageError] = React.useState(false);
 
   const handleWorkspaceClick = () => {
@@ -487,12 +488,16 @@ export function WorkspaceMenuItem({
   if (!workspace.id) return null;
 
   const isFavoritesWorkspace = workspace.id === FAVORITES_KEY;
+  const favoritesName = t("messages:application.favorites", {
+    defaultValue: DEFAULT_FAVORITES_WORKSPACE.name,
+  });
+  const workspaceName = isFavoritesWorkspace ? favoritesName : workspace?.name;
   const hasLogo = workspace?.logoUrl && !imageError;
   const displayText = isFetchingWorkspaces
-    ? workspace?.name
-    : workspace?.name?.length > 22
-      ? workspace.name.slice(0, 22).concat(" ...")
-      : workspace?.name;
+    ? workspaceName
+    : workspaceName?.length > 22
+      ? workspaceName.slice(0, 22).concat(" ...")
+      : workspaceName;
 
   // Use custom component for favorites workspace with heart icon
   if (isFavoritesWorkspace && !isFetchingWorkspaces) {
@@ -503,7 +508,7 @@ export function WorkspaceMenuItem({
         selected={selected}
       >
         <WorkspaceIconContainer>
-          <WorkspaceLogoImage alt="Favorites" src={HeartIconRed} />
+          <WorkspaceLogoImage alt={favoritesName} src={HeartIconRed} />
           <Text type={TextType.H5} weight={FontWeight.NORMAL}>
             {displayText}
           </Text>
@@ -1148,6 +1153,7 @@ export const ApplictionsMainPage = (props: any) => {
   const workspaceIdFromQueryParams = urlParams.get("workspaceId");
   const dispatch = useDispatch();
   const history = useHistory();
+  const { t } = useTranslation();
   const isFetchingWorkspaces = useSelector(getIsFetchingWorkspaces);
   const fetchedWorkspaces = useSelector(getFetchedWorkspaces);
   const fetchedApplications = useSelector(getApplicationsOfWorkspace);
@@ -1183,7 +1189,14 @@ export const ApplictionsMainPage = (props: any) => {
     (hasFavorites || workspaceIdFromQueryParams === FAVORITES_KEY) &&
     !isFetchingWorkspaces
   ) {
-    workspaces = [DEFAULT_FAVORITES_WORKSPACE, ...workspaces];
+    const favoritesWorkspace = {
+      ...DEFAULT_FAVORITES_WORKSPACE,
+      name: t("messages:application.favorites", {
+        defaultValue: DEFAULT_FAVORITES_WORKSPACE.name,
+      }),
+    };
+
+    workspaces = [favoritesWorkspace, ...workspaces];
   }
 
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<
@@ -1215,7 +1228,12 @@ export const ApplictionsMainPage = (props: any) => {
       );
 
       if (!activeWorkspace && activeWorkspaceId === FAVORITES_KEY) {
-        activeWorkspace = DEFAULT_FAVORITES_WORKSPACE;
+        activeWorkspace = {
+          ...DEFAULT_FAVORITES_WORKSPACE,
+          name: t("messages:application.favorites", {
+            defaultValue: DEFAULT_FAVORITES_WORKSPACE.name,
+          }),
+        };
       }
 
       if (activeWorkspace) {
@@ -1242,7 +1260,6 @@ export const ApplictionsMainPage = (props: any) => {
       )
     : [];
 
-  const { t } = useTranslation();
   return (
     <PageWrapper
       displayName={t("messages:applications.title", {

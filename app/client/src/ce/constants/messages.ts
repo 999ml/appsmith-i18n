@@ -2717,6 +2717,15 @@ export const ADMIN_SETTINGS_APPSMITH_DB_URL_SUBTEXT = () =>
 export const ADMIN_SETTINGS_REDIS_URL_LABEL = () => "Redis URL";
 export const ADMIN_SETTINGS_REDIS_URL_SUBTEXT = () =>
   "* Appsmith internally uses Redis for session storage. Change this to an external redis for clustering";
+export const ADMIN_SETTINGS_APPSMITH_BASE_URL_LABEL = () => "Appsmith Base URL";
+export const ADMIN_SETTINGS_APPSMITH_BASE_URL_SUBTEXT = () =>
+  "* The base URL where Appsmith is accessible. This is required for password reset and email verification links to work correctly.";
+export const ADMIN_SETTINGS_APPSMITH_BASE_URL_PLACEHOLDER = () =>
+  "https://appsmith.example.com";
+export const ADMIN_SETTINGS_APPSMITH_BASE_URL_EMPTY_VALIDATION = () =>
+  "This field cannot be empty";
+export const ADMIN_SETTINGS_APPSMITH_BASE_URL_PROTOCOL_VALIDATION = () =>
+  "Base URL must start with http:// or https://";
 export const ADMIN_SETTINGS_CONNECTION_POOL_SIZE_LABEL = () =>
   "Connection pool size";
 export const ADMIN_SETTINGS_CONNECTION_POOL_SIZE_SUBTEXT = () =>

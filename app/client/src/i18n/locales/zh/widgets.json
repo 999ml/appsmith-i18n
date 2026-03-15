@@ -1538,6 +1538,11 @@
       "help": "设置组件的标签文本",
       "placeholder": "我同意条款和条件"
     },
+    "labelTooltip": {
+      "label": "标签提示",
+      "help": "显示帮助文本或说明",
+      "placeholder": "添加提示文本"
+    },
     "labelPosition": {
       "label": "位置",
       "help": "设置组件的标签位置",
@@ -4438,6 +4443,22 @@
     "cellBackground": {
       "label": "单元格背景颜色",
       "help": "更改单元格的背景颜色"
+    },
+    "headerRowColor": {
+      "label": "表头行背景颜色",
+      "help": "更改表头行的背景颜色"
+    },
+    "headerTextColor": {
+      "label": "表头文字颜色",
+      "help": "更改表头行的文字颜色"
+    },
+    "oddRowColor": {
+      "label": "奇数行背景颜色",
+      "help": "更改奇数行的背景颜色"
+    },
+    "evenRowColor": {
+      "label": "偶数行背景颜色",
+      "help": "更改偶数行的背景颜色"
     },
     "buttonLabel": {
       "label": "文本",
